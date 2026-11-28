@@ -7,7 +7,13 @@ function Bloco({ bloco }) {
     case "p":
       return <p className="doc__p">{bloco.v}</p>;
     case "pre":
-      return <pre className="doc__pre">{bloco.v}</pre>;
+      // Array e string são aceitos: o array é unido por quebra de linha.
+      // Sem o join, o React concatena os itens e o bloco perde a formatação.
+      return (
+        <pre className="doc__pre">
+          {Array.isArray(bloco.v) ? bloco.v.join("\n") : bloco.v}
+        </pre>
+      );
     case "quote":
       return <blockquote className="doc__quote">{bloco.v}</blockquote>;
     case "sign":

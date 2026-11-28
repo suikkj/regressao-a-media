@@ -520,7 +520,10 @@ export const PUZZLES = [
     id: "RAM-032", sector: 6, tier: 5, title: "A média",
     brief:
       "Seis números recuperados de seis pacotes diferentes. O índice não quer a soma. Quer a média — é o único número que ele respeita.",
-    artifacts: [{ k: "text", label: "amostras", v: "12 · 44 · 07 · 91 · 23 · 18" }],
+    artifacts: [
+      { k: "text", label: "amostras", v: "12 · 44 · 07 · 91 · 23 · 18" },
+      { k: "doc", id: "d11" },
+    ],
     fields: ["Média aritmética"],
     hints: [
       "Some os seis e divida por seis.",
@@ -574,6 +577,7 @@ export const PUZZLES = [
       "Este pacote não traz artefato. Ele pede as seis chaves que você recuperou, na ordem dos setores. O índice não aceita nenhuma delas com erro.",
     artifacts: [
       { k: "text", label: "formulário de selo", v: "SETOR 01 ................\nSETOR 02 ................\nSETOR 03 ................\nSETOR 04 ................\nSETOR 05 ................\nSETOR 06 ................" },
+      { k: "doc", id: "d12" },
     ],
     fields: [
       "Chave do setor 01",
