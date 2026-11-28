@@ -129,7 +129,10 @@ export const PUZZLES = [
     id: "RAM-005", sector: 1, tier: 1, title: "Contagem do lote",
     brief:
       "Uma etiqueta binária no fundo da caixa. O índice só aceita número decimal na ficha.",
-    artifacts: [{ k: "text", label: "etiqueta", v: "101101" }],
+    artifacts: [
+      { k: "text", label: "etiqueta", v: "101101" },
+      { k: "doc", id: "d13" },
+    ],
     fields: ["Número da etiqueta em decimal"],
     hints: [
       "Binário tem base 2: cada posição vale o dobro da anterior, da direita para a esquerda.",
@@ -183,7 +186,10 @@ export const PUZZLES = [
     id: "RAM-009", sector: 2, tier: 2, title: "Data do abandono",
     brief:
       "A investigação diz quando os pais saíram e quantos anos a criança tinha. O índice quer o ano em que ela nasceu.",
-    artifacts: [{ k: "doc", id: "d1" }],
+    artifacts: [
+      { k: "doc", id: "d1" },
+      { k: "doc", id: "d14" },
+    ],
     fields: ["Ano de nascimento de Kali"],
     hints: [
       "Saída em 08/11/5871, com 8 anos.",
@@ -284,6 +290,7 @@ export const PUZZLES = [
       "Três tons puros em sequência. Dois são o mesmo. O do meio não é — e é esse que importa.",
     artifacts: [
       { k: "audio", src: "/arquivos/portadora.wav", name: "portadora.wav", meta: "143 KB · WAV 16 kHz mono" },
+      { k: "doc", id: "d15" },
     ],
     fields: ["Frequência do tom intruso, em Hz"],
     hints: [
@@ -358,6 +365,7 @@ export const PUZZLES = [
     artifacts: [
       { k: "image", src: "/arquivos/captura_a.png", name: "captura_a.png", meta: "919 KB · PNG" },
       { k: "image", src: "/arquivos/captura_b.png", name: "captura_b.png", meta: "926 KB · PNG" },
+      { k: "doc", id: "d16" },
     ],
     fields: ["Quantos moradores a diferença revela?"],
     hints: [
@@ -440,6 +448,7 @@ export const PUZZLES = [
       "Um PNG de 551 KB que abre normalmente. Ele também é outra coisa: procure depois do fim da imagem.",
     artifacts: [
       { k: "file", src: "/arquivos/lacre.png", name: "lacre.png", meta: "551 KB · PNG" },
+      { k: "doc", id: "d17" },
     ],
     fields: ["Código do manuscrito"],
     hints: [
