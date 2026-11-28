@@ -22,10 +22,15 @@ function Audio({ a }) {
     <div className="artifact">
       <div className="artifact__bar">
         <span className="label">{a.name}</span>
-        <span className="artifact__hint">{a.meta}</span>
+        <span className="artifact__hint">
+          {a.meta}
+          <a className="artifact__dl" href={a.src} download>
+            baixar
+          </a>
+        </span>
       </div>
       {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
-      <audio className="artifact__audio" controls preload="none" src={a.src}>
+      <audio className="artifact__audio" controls preload="metadata" src={a.src}>
         Seu navegador não toca áudio.
       </audio>
     </div>
@@ -37,7 +42,12 @@ function Imagem({ a }) {
     <figure className="artifact artifact--img">
       <div className="artifact__bar">
         <span className="label">{a.name}</span>
-        <span className="artifact__hint">{a.meta}</span>
+        <span className="artifact__hint">
+          {a.meta}
+          <a className="artifact__dl" href={a.src} download>
+            baixar
+          </a>
+        </span>
       </div>
       <a href={a.src} target="_blank" rel="noreferrer" title="abrir em tamanho real">
         <img src={a.src} alt={a.name} loading="lazy" />
@@ -222,6 +232,7 @@ export default function PuzzleView({
               <input
                 value={valores[i]}
                 onChange={(e) => mudar(i, e.target.value)}
+                placeholder="digite a resposta"
                 autoComplete="off"
                 autoCapitalize="none"
                 autoCorrect="off"
@@ -250,7 +261,7 @@ export default function PuzzleView({
               </span>
             </button>
             <span className="pz__tries">
-              {tentativas === 0 ? "sem tentativas" : `${tentativas} tentativa(s)`}
+              {tentativas === 0 ? "0 tentativas" : `${tentativas} tentativa(s)`}
             </span>
           </div>
 

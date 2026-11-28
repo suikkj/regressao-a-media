@@ -1677,6 +1677,7 @@ input {
   position: relative;
   min-width: 0;
   padding: clamp(20px, 2.6vw, 34px) clamp(20px, 2.8vw, 38px) 56px;
+  overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
@@ -2129,7 +2130,21 @@ input {
   width: 100%;
   padding: 14px 12px;
   accent-color: var(--amber);
-  filter: invert(0.92) hue-rotate(180deg);
+  color-scheme: dark;
+}
+
+.artifact__dl {
+  display: inline-block;
+  padding: 4px 2px;
+  margin-left: 10px;
+  color: var(--amber);
+  text-decoration: none;
+  border-bottom: 1px solid var(--amber-line);
+  padding-bottom: 1px;
+}
+
+.artifact__dl:hover {
+  background: var(--amber-soft);
 }
 
 .artifact--img {
@@ -2220,6 +2235,11 @@ input {
   background: rgba(237, 234, 227, 0.025);
 }
 
+.pz__field input::placeholder {
+  color: #5f6459;
+  letter-spacing: 0.06em;
+}
+
 .pz__field.is-erro {
   border-bottom-color: var(--oxide);
   background: rgba(192, 85, 60, 0.07);
@@ -2233,10 +2253,11 @@ input {
 }
 
 .pz__field input {
-  background: transparent;
+  background: rgba(0, 0, 0, 0.22);
   border: 0;
+  border-radius: 0;
   outline: none;
-  padding: 3px 0;
+  padding: 3px 8px;
   font-size: 14px;
   letter-spacing: 0.03em;
   color: var(--ink);
@@ -2789,6 +2810,9 @@ input {
     padding-bottom: 4px;
     min-width: 0;
     max-width: 100%;
+    /* esmaece a borda direita: sinaliza que a faixa rola */
+    -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 82%, transparent 100%);
   }
 
   .sitem {
@@ -2798,8 +2822,12 @@ input {
   }
 
   .crail__foot {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: 1fr 1fr;
     margin-top: 8px;
+  }
+
+  .crail__foot .crail__btn--out {
+    grid-column: 1 / -1;
   }
 
   .crail__btn {
@@ -2813,6 +2841,11 @@ input {
     overflow: visible;
     padding: 20px var(--gut) 40px;
     min-width: 0;
+  }
+
+  /* a varredura animada sai da caixa quando a coluna vira a página inteira */
+  .scanline {
+    display: none;
   }
 
   .sec__stats {
