@@ -1,0 +1,610 @@
+/* =====================================================================
+   INSTRUMENTOS — Antena, shader de fundo e transições de vista.
+   Depende das variáveis de global.css. Só aqui existem superfícies
+   "de máquina": bordas de 1px, leituras mono, nenhum arredondamento.
+   ===================================================================== */
+
+.ambient {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  display: block;
+  pointer-events: none;
+}
+
+/* ───────────────────────── transição de vista ───────────────────────── */
+
+::view-transition-old(root) {
+  animation: vt-sai 180ms ease-out both;
+}
+
+::view-transition-new(root) {
+  animation: vt-entra 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes vt-sai {
+  to {
+    opacity: 0;
+    filter: brightness(1.4);
+  }
+}
+
+@keyframes vt-entra {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* ───────────────────────── rack ───────────────────────── */
+
+.antena {
+  padding: clamp(18px, 2.6vw, 34px) clamp(16px, 2.6vw, 34px) 40px;
+  max-width: 980px;
+}
+
+.antena__head {
+  margin-bottom: 20px;
+}
+
+.antena__tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  margin-bottom: 22px;
+}
+
+.antena__tab {
+  appearance: none;
+  border: 0;
+  background: var(--panel);
+  color: var(--ink-2);
+  text-align: left;
+  padding: 12px 14px;
+  display: grid;
+  gap: 3px;
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.antena__tab .mono {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--ink-3);
+}
+
+.antena__tab b {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.antena__tab i {
+  font-style: normal;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.antena__tab:hover:not([data-locked="1"]) {
+  background: var(--panel-2);
+  color: var(--ink);
+}
+
+.antena__tab[aria-current="true"] {
+  background: var(--panel-2);
+  color: var(--ink);
+  box-shadow: inset 0 -2px 0 var(--amber);
+}
+
+.antena__tab[aria-current="true"] i {
+  color: var(--amber);
+}
+
+.antena__tab[data-locked="1"] {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.antena__foot {
+  margin-top: 26px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: var(--ink-3);
+  letter-spacing: 0.06em;
+}
+
+/* ───────────────────────── instrumento genérico ───────────────────────── */
+
+.inst {
+  border: 1px solid var(--rule);
+  background: linear-gradient(180deg, var(--panel), var(--bg) 140%);
+  padding: 18px;
+}
+
+.inst__head {
+  margin-bottom: 16px;
+}
+
+.inst__id {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 6px;
+}
+
+.inst__title {
+  font-family: var(--serif);
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 400;
+  margin: 0 0 6px;
+  letter-spacing: 0.01em;
+}
+
+.inst__desc {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  line-height: 1.65;
+  max-width: 62ch;
+}
+
+.inst__nota {
+  margin: 16px 0 0;
+  font-size: 11.5px;
+  color: var(--ink-3);
+  border-left: 1px solid var(--rule-2);
+  padding-left: 12px;
+}
+
+.inst__erro {
+  margin: 14px 0 0;
+  color: var(--oxide);
+  font-size: 12px;
+}
+
+/* ───────────────────────── rádio ───────────────────────── */
+
+.radio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 180px;
+  gap: 22px;
+  align-items: center;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 18px 0;
+}
+
+.radio__dial {
+  min-width: 0;
+}
+
+.radio__num {
+  font-family: var(--mono);
+  font-size: clamp(34px, 5.6vw, 56px);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.radio__num span {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--ink-3);
+}
+
+.radio__sig {
+  margin: 14px 0 10px;
+  height: 4px;
+  background: var(--rule);
+  position: relative;
+  overflow: hidden;
+}
+
+.radio__sig i {
+  display: block;
+  height: 100%;
+  background: var(--ink-3);
+  transition: width 120ms linear, background 200ms ease;
+}
+
+.radio__sig i[data-quente="true"] {
+  background: var(--amber);
+  box-shadow: 0 0 12px var(--amber-line);
+}
+
+.radio__scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--ink-3);
+  margin-bottom: 8px;
+}
+
+.radio__range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 26px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.radio__range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--rule-2);
+}
+
+.radio__range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 10px;
+  height: 22px;
+  margin-top: -10px;
+  background: var(--amber);
+  border: 0;
+  border-radius: 0;
+}
+
+.radio__range::-moz-range-track {
+  height: 2px;
+  background: var(--rule-2);
+}
+
+.radio__range::-moz-range-thumb {
+  width: 10px;
+  height: 22px;
+  background: var(--amber);
+  border: 0;
+  border-radius: 0;
+}
+
+.radio__range:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.radio__lado {
+  display: grid;
+  gap: 10px;
+  align-content: center;
+  justify-items: start;
+}
+
+.radio__estado {
+  margin: 0;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.radio__estado[data-on="true"] {
+  color: var(--amber);
+}
+
+/* ───────────────────────── transmissão ───────────────────────── */
+
+.transmissao {
+  margin-top: 18px;
+  border-left: 2px solid var(--amber);
+  background: var(--amber-soft);
+  padding: 14px 16px;
+}
+
+.transmissao__tag {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--amber);
+  margin-bottom: 8px;
+}
+
+.transmissao p {
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ink);
+  max-width: 66ch;
+  animation: fala 700ms ease both;
+  opacity: 0;
+}
+
+@keyframes fala {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+.transmissao__fim {
+  margin: 10px 0 0 !important;
+  font-size: 10px !important;
+  letter-spacing: 0.16em;
+  color: var(--ink-3) !important;
+}
+
+/* ───────────────────────── satélite ───────────────────────── */
+
+.sat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px;
+  gap: 24px;
+  align-items: start;
+}
+
+.sat__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  aspect-ratio: 1;
+  max-width: 420px;
+}
+
+.sat__cell {
+  appearance: none;
+  border: 1px solid var(--rule-2);
+  background: var(--panel);
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease,
+    box-shadow 200ms ease, transform 90ms ease;
+}
+
+.sat__cell:hover {
+  border-color: var(--ink-3);
+}
+
+.sat__cell:active {
+  transform: scale(0.97);
+}
+
+.sat__cell[data-marcado="true"] {
+  background: var(--panel-2);
+  border-color: var(--amber-line);
+}
+
+.sat__cell[data-brilho="true"] {
+  background: var(--amber);
+  border-color: var(--amber);
+  box-shadow: 0 0 24px var(--amber-line);
+}
+
+.sat__painel {
+  display: grid;
+  gap: 10px;
+  border-left: 1px solid var(--rule);
+  padding-left: 18px;
+}
+
+.sat__linha {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  color: var(--ink-3);
+  text-transform: uppercase;
+}
+
+.sat__linha b {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.sat__janela {
+  height: 3px;
+  background: var(--rule);
+  overflow: hidden;
+}
+
+.sat__janela i {
+  display: block;
+  height: 100%;
+  background: var(--oxide);
+  transition: width 100ms linear;
+}
+
+.sat__estado {
+  margin: 0;
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  min-height: 30px;
+}
+
+.sat__estado[data-estado="aguardando"] {
+  color: var(--amber);
+}
+
+.sat__estado[data-estado="erro"] {
+  color: var(--oxide);
+}
+
+.sat__estado[data-estado="pronto-final"] {
+  color: var(--amber);
+}
+
+/* ───────────────────────── espectrógrafo ───────────────────────── */
+
+.esp__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.esp__tab {
+  appearance: none;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink-3);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  padding: 7px 10px;
+  cursor: pointer;
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.esp__tab:hover {
+  color: var(--ink);
+  border-color: var(--ink-3);
+}
+
+.esp__tab[aria-selected="true"] {
+  color: var(--bg);
+  background: var(--amber);
+  border-color: var(--amber);
+}
+
+.esp__quadro {
+  position: relative;
+  border: 1px solid var(--rule);
+  background: #060806;
+  padding: 8px 8px 22px 30px;
+}
+
+.esp__canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.esp__eixos {
+  position: absolute;
+  inset: 8px 8px 22px 30px;
+  pointer-events: none;
+}
+
+.esp__eixo-y,
+.esp__eixo-x {
+  position: absolute;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.esp__eixo-y {
+  top: 0;
+  left: -26px;
+  writing-mode: vertical-rl;
+}
+
+.esp__eixo-y--baixo {
+  top: auto;
+  bottom: 0;
+}
+
+.esp__eixo-x {
+  bottom: -18px;
+  left: 0;
+}
+
+.esp__eixo-x--fim {
+  left: auto;
+  right: 0;
+}
+
+.esp__aviso {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  background: rgba(6, 8, 6, 0.7);
+}
+
+.esp__aviso--erro {
+  color: var(--oxide);
+}
+
+.esp__pe {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+  font-size: 10.5px;
+  color: var(--ink-3);
+  letter-spacing: 0.08em;
+}
+
+.btn--mini {
+  padding: 6px 10px;
+  font-size: 10.5px;
+}
+
+/* ───────────────────────── responsivo ───────────────────────── */
+
+@media (max-width: 860px) {
+  .radio,
+  .sat {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sat__painel {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+    padding-left: 0;
+    padding-top: 14px;
+  }
+
+  .sat__grid {
+    max-width: none;
+  }
+
+  .antena__tabs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+
+  .transmissao p {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* linha auxiliar dentro de uma célula do metagrid */
+.metagrid__sub {
+  display: block;
+  font-style: normal;
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  color: var(--ink-3);
+  margin-top: 2px;
+}

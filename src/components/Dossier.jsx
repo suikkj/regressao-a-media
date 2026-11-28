@@ -43,6 +43,13 @@ export default function Dossier({ children }) {
             <span className="metagrid__val">{PROJECT.node}</span>
           </div>
           <div className="metagrid__cell metagrid__cell--wide">
+            <span className="label">Interlocutora</span>
+            <span className="metagrid__val">
+              {PROJECT.interlocutor}
+              <i className="metagrid__sub">{PROJECT.interlocutorRole}</i>
+            </span>
+          </div>
+          <div className="metagrid__cell metagrid__cell--wide">
             <span className="label">Órgão</span>
             <span className="metagrid__val">{PROJECT.org}</span>
           </div>

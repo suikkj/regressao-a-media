@@ -22,6 +22,8 @@ export const PROJECT = {
   subtitle: "Índice de continuidade",
   operator: "K. MINERVA",
   role: "DIRETORIA DE CONTINUIDADE",
+  interlocutor: "E. FORTUNA",
+  interlocutorRole: "CANAL 13 / NÃO INDEXADO",
   org: "T.U.R. — UNIDADE TÁTICA DE RESTAURAÇÃO",
   node: "RAM-01 / BRT",
   classification: "RESTRITO — NÍVEL 4",
@@ -33,8 +35,8 @@ export const BOOT = {
   titleRunning: "AGUARDANDO JANELA DE ACESSO",
   titleOpen: "JANELA AUTORIZADA",
   note:
-    "A RAM mede o quanto uma sequência insiste em voltar ao seu ponto médio. " +
-    "Este terminal reconstrói o que sobrou dela.",
+    "O índice reconstrói uma memória que não é sua. Cada ponto percentual é um " +
+    "pedaço de sonho que voltou ao lugar de onde saiu.",
   logs: [
     { at: 140, label: "núcleo RAM-01 · inicialização a frio", value: "OK", tone: "ok" },
     { at: 520, label: "montando índice de continuidade", value: "6 SETORES", tone: "mute" },
@@ -57,7 +59,7 @@ export const BOOT = {
 export const LOGIN = {
   eyebrow: "TERMINAL DE AUTENTICAÇÃO",
   hint:
-    "Credenciais emitidas pela operadora. Sem credencial válida, o índice não abre.",
+    "Credenciais emitidas antes do sonho começar. Sem elas, o índice não abre a sala do terceiro patamar.",
   idLabel: "IDENTIFICADOR",
   idPlaceholder: "server-…",
   keyLabel: "CHAVE DE ACESSO",
@@ -93,18 +95,20 @@ export const HUB = {
 export const CHANNELS = [
   {
     id: "CN-001",
-    from: "K. MINERVA",
-    origin: "TERMINAL INTERNO / RAM-01",
+    from: "E. FORTUNA",
+    origin: "ANTENA / CANAL 13 · NÃO INDEXADO",
     at: "28 NOV 2026 · 04:41",
     title: "Nota de abertura",
     state: "open",
     body: [
-      "Se esta mensagem chegou até você, a chave funcionou. Isso não significa que você deveria estar aqui.",
-      "A RAM não prevê nada. Ela mede o quanto uma sequência insiste em voltar ao seu ponto médio — e o quanto foi apagado para que ela voltasse.",
-      "Recuperei três setores de seis. O restante está selado com chaves que não foram emitidas por mim. Não tente adivinhar. Registre o que encontrar.",
+      "Se você está lendo isto, achou o computador. Bom. Eu tenho pouca janela, e você tem menos.",
+      "O lugar onde vocês estão não é um labirinto. É um sonho com paredes. O sonho é do Kali, e ele está preso no fundo dele, num ponto em que o corredor se repete.",
+      "Não procurem o Kali sala por sala. Procurem pelo índice. Cada pacote que este terminal aceita é uma lembrança que volta para o lugar dela — quando o índice fechar, o sonho não vai ter para onde se esconder.",
+      "Eu falo com vocês pela antena. Se eu disser algo que ainda não aconteceu, não corrija. Ainda não aconteceu para vocês.",
+      "E não perguntem meu nome ao índice. Eu não estou nele.",
       "Se o padrão se repetir, não conserte. Só anote a hora.",
     ],
-    sign: "— K. MINERVA · DIRETORIA DE CONTINUIDADE",
+    sign: "— E. FORTUNA · CANAL 13",
   },
   {
     id: "CN-002",

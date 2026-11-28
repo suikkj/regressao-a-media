@@ -1,4 +1,5 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import gsap from "gsap";
 import { SECTORS, puzzlesOfSector, PUZZLE_BY_ID, PUZZLES } from "../content/puzzles.js";
 import { PROJECT } from "../content/ram.js";
 import {
@@ -21,6 +22,7 @@ import useNow from "../hooks/useNow.js";
 import PuzzleView from "./PuzzleView.jsx";
 import DossieView from "./DossieView.jsx";
 import Toolkit from "./Toolkit.jsx";
+import Antena from "./Antena.jsx";
 
 /* ───────────────────────── relógio ───────────────────────── */
 
@@ -173,6 +175,28 @@ export default function Archive({ session, onLogout }) {
   const total = resolvidos.size;
   const pct = Math.round((total / TOTAL_PACOTES) * 100);
 
+  // Coreografia de entrada: cada troca de vista reencena a lista.
+  const mainRef = useRef(null);
+  useEffect(() => {
+    const raiz = mainRef.current;
+    if (!raiz) return undefined;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const alvos = raiz.querySelectorAll(
+      ".sec__head > *, .pac, .inst, .pz__head, .antena__head > *, .antena__tabs, .doc__head > *"
+    );
+    if (!alvos.length) return undefined;
+    const tw = gsap.from(alvos, {
+      y: 12,
+      autoAlpha: 0,
+      duration: 0.46,
+      stagger: 0.028,
+      ease: "power2.out",
+      clearProps: "all",
+      overwrite: true,
+    });
+    return () => tw.kill();
+  }, [view]);
+
   const conteudo = useMemo(() => {
     if (view.kind === "puzzle") {
       const puzzle = PUZZLE_BY_ID[view.id];
@@ -200,6 +224,7 @@ export default function Archive({ session, onLogout }) {
     }
 
     if (view.kind === "tools") return <Toolkit />;
+    if (view.kind === "antena") return <Antena />;
     if (view.kind === "notas") return <Caderno notas={notas} onSalvar={salvarNotasAgora} />;
 
     const setor = SECTORS.find((s) => s.n === (view.n ?? 1)) ?? SECTORS[0];
@@ -345,6 +370,14 @@ export default function Archive({ session, onLogout }) {
         <div className="crail__foot">
           <button
             type="button"
+            className="crail__btn crail__btn--antena"
+            aria-current={view.kind === "antena" ? "true" : undefined}
+            onClick={() => setView({ kind: "antena" })}
+          >
+            Antena
+          </button>
+          <button
+            type="button"
             className="crail__btn"
             aria-current={view.kind === "tools" ? "true" : undefined}
             onClick={() => setView({ kind: "tools" })}
@@ -365,7 +398,7 @@ export default function Archive({ session, onLogout }) {
         </div>
       </aside>
 
-      <main className="cmain">
+      <main className="cmain" ref={mainRef}>
         <div className="scanline" aria-hidden="true" />
         {conteudo}
       </main>

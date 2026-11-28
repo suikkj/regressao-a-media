@@ -14,6 +14,8 @@
     "arquivos": "python3.12 tools/gerar_arquivos.py"
   },
   "dependencies": {
+    "gsap": "^3.15.1",
+    "motion": "^14.14.0",
     "react": "^19.1.1",
     "react-dom": "^19.1.1"
   },

@@ -1,5 +1,6 @@
 import { useCallback, useState } from "react";
 import Shell from "./components/Shell.jsx";
+import Ambient from "./components/Ambient.jsx";
 import BootScreen from "./components/BootScreen.jsx";
 import LoginScreen from "./components/LoginScreen.jsx";
 import Archive from "./components/Archive.jsx";
@@ -36,6 +37,7 @@ export default function App() {
 
   return (
     <Shell>
+      <Ambient />
       {state.view === "boot" && <BootScreen onUnlocked={handleUnlocked} />}
       {state.view === "login" && (
         <LoginScreen onAuthenticated={handleAuthenticated} />

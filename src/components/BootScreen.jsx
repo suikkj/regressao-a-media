@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
 import Dossier from "./Dossier.jsx";
 import Countdown from "./Countdown.jsx";
 import useNow from "../hooks/useNow.js";
@@ -39,6 +40,28 @@ export default function BootScreen({ onUnlocked }) {
     const el = logRef.current;
     if (el) el.scrollTop = el.scrollHeight;
   }, [shown, open]);
+
+  // Rajada final: o índice estoura em branco e o glitch atravessa o fundo.
+  useEffect(() => {
+    if (!open) return undefined;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    window.dispatchEvent(new CustomEvent("ram:glitch", { detail: { intensidade: 1.4 } }));
+    const tl = gsap.timeline();
+    tl.to(".pct", {
+      scale: 1.07,
+      transformOrigin: "left center",
+      duration: 0.24,
+      ease: "power2.out",
+    })
+      .to(".pct", { scale: 1, duration: 0.7, ease: "elastic.out(1, 0.45)" })
+      .fromTo(
+        ".terminal",
+        { filter: "brightness(1)" },
+        { filter: "brightness(1.45)", duration: 0.1, yoyo: true, repeat: 3 },
+        0
+      );
+    return () => tl.kill();
+  }, [open]);
 
   return (
     <div className="view view--boot">

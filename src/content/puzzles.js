@@ -22,7 +22,7 @@ export const SECTORS = [
     tier: [1, 2],
     state: "recuperado",
     intro:
-      "O lote apreendido no portão do Refúgio Cigarra. Nada aqui chegou ao destinatário. São cifras simples — o arquivo ainda tinha pressa.",
+      "O lote apreendido no portão do Refúgio Cigarra. Nada aqui chegou ao destinatário. Dentro do sonho estas cartas continuam sendo escritas — e continuam sendo interceptadas.",
   },
   {
     n: 2,
@@ -31,7 +31,7 @@ export const SECTORS = [
     tier: [2, 3],
     state: "recuperado",
     intro:
-      "Fichas, datas e contagens. O índice não aceita estimativa: quem responde por aproximação fica preso no mesmo número para sempre.",
+      "Fichas, datas e contagens. O índice não aceita estimativa: quem responde por aproximação fica preso no mesmo número para sempre — e o labirinto devolve o corredor inteiro para você medir de novo.",
   },
   {
     n: 3,
@@ -40,7 +40,7 @@ export const SECTORS = [
     tier: [3, 4],
     state: "corrompido",
     intro:
-      "Áudio recuperado do corredor norte. Este setor sobreviveu pela metade: o que se ouve não é o que está gravado.",
+      "Áudio recuperado do corredor norte. Este setor sobreviveu pela metade: o que se ouve não é o que está gravado. O receptor do abrigo ainda pega o canal — mas ninguém sabe em que frequência a voz está.",
   },
   {
     n: 4,
@@ -49,7 +49,7 @@ export const SECTORS = [
     tier: [3, 5],
     state: "ausente",
     intro:
-      "Nunca chegou ao núcleo. Não há índice deste setor — só fragmentos que outras pessoas deixaram em outros lugares.",
+      "Nunca chegou ao núcleo. Não há índice deste setor — só fragmentos que outras pessoas deixaram em outros lugares. O sonho também tem buracos, e os buracos têm forma.",
   },
   {
     n: 5,
@@ -58,7 +58,7 @@ export const SECTORS = [
     tier: [4, 5],
     state: "recuperado",
     intro:
-      "O que restou depois que o índice desistiu de indexar. Camadas dentro de camadas: cada pacote aqui tem um pacote dentro.",
+      "O que restou depois que o índice desistiu de indexar. Camadas dentro de camadas: cada pacote aqui tem um pacote dentro — e cada camada custa um pedaço de corredor.",
   },
   {
     n: 6,
@@ -67,7 +67,7 @@ export const SECTORS = [
     tier: [5, 5],
     state: "selado",
     intro:
-      "Os seis marcos, a média e o que sempre retorna. Este setor não esconde nada novo: ele cobra o que você já viu.",
+      "Os seis marcos, a média e o que sempre retorna. Este setor não esconde nada novo: ele cobra o que você já viu. É aqui que o sonho admite, sem pudor, que está repetindo.",
   },
 ];
 
