@@ -35,7 +35,7 @@ export default function Dossier({ children }) {
 
         <div className="metagrid">
           <div className="metagrid__cell">
-            <span className="label">Operadora</span>
+            <span className="label">Operador</span>
             <span className="metagrid__val">{PROJECT.operator}</span>
           </div>
           <div className="metagrid__cell">
