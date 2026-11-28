@@ -1,18 +1,20 @@
 /**
  * Fonte única de tempo do terminal.
  *
- * A janela de acesso é um INSTANTE ABSOLUTO (2026-11-28T17:00:00-03:00).
+ * A janela de acesso é um INSTANTE ABSOLUTO (2026-11-29T17:00:00-03:00).
  * Nunca some contadores: todo cálculo parte de Date.now() para não acumular
  * deriva e para não depender de setInterval disparar na hora certa.
  *
- * Em dev existe um override por query string (?t=2026-11-28T16:59:50-03:00)
+ * Em dev existe um override por query string (?t=2026-11-29T16:59:50-03:00)
  * que vira OFFSET, então o relógio continua andando — dá para assistir a
  * janela abrir sem esperar até as 17h. Em produção o Vite troca
  * import.meta.env.DEV por false e o bloco é removido do bundle.
  */
 
-export const UNLOCK_AT = Date.parse("2026-11-28T17:00:00-03:00"); // 1795896000000
-export const PROGRESS_WINDOW_MS = 24 * 60 * 60 * 1000;
+export const UNLOCK_AT = Date.parse("2026-11-29T17:00:00-03:00"); // 1795982400000
+// 48h: com a data nova o terminal fica mais de um dia na ante-sala, e uma
+// janela de 24h deixaria a barra travada no piso por horas.
+export const PROGRESS_WINDOW_MS = 48 * 60 * 60 * 1000;
 export const TIMEZONE = "America/Sao_Paulo";
 
 const DEV_OFFSET = (() => {
@@ -36,7 +38,7 @@ export function isOpen(t) {
 }
 
 /**
- * Progresso da "reconstrução do índice": 0% ao abrir a janela de 24h de
+ * Progresso da "reconstrução do índice": 0% ao abrir a janela de 48h de
  * antecedência, 100% exatamente às 17h. Fica travado em 99.999 enquanto o
  * segundo final não chega, para o número nunca mentir.
  */

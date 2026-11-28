@@ -131,8 +131,8 @@ export default function BootScreen({ onUnlocked }) {
               )}
               <span className="window__note">
                 {open
-                  ? "28 NOV 2026 · 17:00 BRT (UTC−3)"
-                  : "28 NOV 2026 · 17:00 BRT (UTC−3)"}
+                  ? "29 NOV 2026 · 17:00 BRT (UTC−3)"
+                  : "29 NOV 2026 · 17:00 BRT (UTC−3)"}
               </span>
             </div>
           </div>

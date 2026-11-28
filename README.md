@@ -28,8 +28,8 @@ npm test           # 326 asserções sobre os 36 enigmas
 ### Testar sem esperar as 17h
 
 ```
-http://localhost:5173/?t=2026-11-28T16:59:50-03:00   # 10s antes de abrir
-http://localhost:5173/?t=2026-11-28T17:00:05-03:00   # já aberto
+http://localhost:5173/?t=2026-11-29T16:59:50-03:00   # 10s antes de abrir
+http://localhost:5173/?t=2026-11-29T17:00:05-03:00   # já aberto
 ```
 
 O override é um **offset** (o relógio continua andando) e só existe em `dev`:
@@ -53,7 +53,7 @@ Instante absoluto, não data local do visitante:
 
 ```js
 // src/lib/time.js
-export const UNLOCK_AT = Date.parse("2026-11-28T17:00:00-03:00");
+export const UNLOCK_AT = Date.parse("2026-11-29T17:00:00-03:00");
 ```
 
 Abre às **17:00 BRT** para qualquer pessoa, em qualquer fuso. A tela de boot

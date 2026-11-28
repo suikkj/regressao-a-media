@@ -114,7 +114,7 @@ export default function LoginScreen({ onAuthenticated }) {
             <span className="dot" aria-hidden="true" />
             Aberta
           </span>
-          <span className="winline__note">28 NOV 2026 · 17:00 BRT</span>
+          <span className="winline__note">29 NOV 2026 · 17:00 BRT</span>
         </div>
       </Dossier>
 

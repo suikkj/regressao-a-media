@@ -27,7 +27,7 @@ export const PROJECT = {
   org: "T.U.R. — UNIDADE TÁTICA DE RESTAURAÇÃO",
   node: "RAM-01 / BRT",
   classification: "RESTRITO — NÍVEL 4",
-  windowLabel: "28 NOV 2026 · 17:00 BRT (UTC−3)",
+  windowLabel: "29 NOV 2026 · 17:00 BRT (UTC−3)",
 };
 
 export const BOOT = {
@@ -97,7 +97,7 @@ export const CHANNELS = [
     id: "CN-001",
     from: "E. FORTUNA",
     origin: "ANTENA / CANAL 13 · NÃO INDEXADO",
-    at: "28 NOV 2026 · 04:41",
+    at: "29 NOV 2026 · 04:41",
     title: "Nota de abertura",
     state: "open",
     body: [
@@ -140,7 +140,7 @@ export const FILES = [
   {
     id: "ARQ-01",
     name: "indice_continuidade.ram",
-    meta: "2.4 MB · RAM/ÍNDICE · 28/11/2026",
+    meta: "2.4 MB · RAM/ÍNDICE · 29/11/2026",
     seal: "9f2a…c41d",
     state: "sealed",
     keyDigest: null,
