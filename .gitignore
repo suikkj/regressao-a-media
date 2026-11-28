@@ -10,3 +10,6 @@ dist-ssr/
 .env.*
 !.env.example
 .vercel
+
+# material de trabalho: lore extraída dos documentos e imagens de verificação
+_lore/

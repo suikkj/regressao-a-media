@@ -1,12 +1,12 @@
 # REGRESSÃO A MEDIA
 
-Terminal do **Projeto RAM** — peça de ARG para RPG. O visitante entra num sistema
-restrito da Diretoria de Continuidade (T.U.R.) operado por **K. Minerva**, começa
-numa tela de reconstrução de índice com contagem regressiva e, quando a janela
-abre, recebe o terminal de autenticação.
+Terminal do **Projeto RAM** — ARG de RPG. O visitante entra num sistema restrito
+da Diretoria de Continuidade (T.U.R.) operado por **K. Minerva**: primeiro uma
+tela de reconstrução de índice com contagem regressiva, depois o terminal de
+autenticação, depois um arquivo de **36 pacotes em 6 setores** que precisam ser
+decifrados, um por um, com dificuldade crescente.
 
-Feito com **React 19 + Vite 6**, sem roteador e sem backend. Um único bundle
-estático: dá para hospedar em qualquer lugar (Vercel, Netlify, GitHub Pages).
+React 19 + Vite 6, sem backend, sem roteador. Bundle estático.
 
 ---
 
@@ -15,153 +15,157 @@ estático: dá para hospedar em qualquer lugar (Vercel, Netlify, GitHub Pages).
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm run build      # gera dist/
-npm run preview    # serve o dist/ em http://localhost:4173
+npm run build      # dist/
+npm run preview    # serve dist/ em http://localhost:4173
+npm test           # 326 asserções sobre os 36 enigmas
 ```
 
-> **Abre por `localhost` ou `https`, nunca por `file://`.**
-> O login usa `crypto.subtle` (Web Crypto), que o navegador só expõe em contexto
-> seguro. Abrir `dist/index.html` com duplo clique cai na mensagem
-> "TERMINAL SEM SUPORTE CRIPTOGRÁFICO".
+> **Abra por `localhost` ou `https`, nunca por `file://`.**
+> Login, selos e recompensas usam `crypto.subtle`, que só existe em contexto
+> seguro. Duplo clique no `dist/index.html` cai em "TERMINAL SEM SUPORTE
+> CRIPTOGRÁFICO".
 
----
-
-## Publicar na Vercel
-
-1. Suba o repositório no GitHub (privado).
-2. Vercel → **Add New… → Project** → importe o repositório.
-3. Preset: **Vite** (a Vercel detecta sozinha). Build `npm run build`, output `dist`.
-4. Deploy. Nada de variável de ambiente.
-
-O `vercel.json` já traz o rewrite catch-all `/(.*) → /index.html`, que é o que
-faz qualquer caminho cair no app em vez de dar 404 (documentação da Vercel sobre
-Vite SPA). O site não usa rotas, mas o rewrite também serve para não vazar
-caminho inexistente.
-
-O domínio `regressaoamedia.vercel.app` precisa ser atribuído ao projeto
-(Settings → Domains).
-
----
-
-## O relógio
-
-A janela de acesso é um **instante absoluto**, não uma data local do visitante:
-
-```
-src/lib/time.js  →  UNLOCK_AT = Date.parse("2026-11-28T17:00:00-03:00")
-```
-
-`-03:00` fixa o horário de Brasília, então abre às **17:00 BRT** para qualquer
-pessoa, em qualquer fuso, independente do relógio do computador estar certo
-(se o relógio do aparelho estiver errado, ele abre na hora errada — é o limite de
-um site sem backend).
-
-Para mudar a data/hora basta trocar essa string. Para mudar o dia do ARG:
-
-```js
-export const UNLOCK_AT = Date.parse("2027-03-14T20:00:00-03:00");
-```
-
-### Porcentagem
-
-`progress()` em `src/lib/time.js` mapeia as **24 h anteriores** à abertura:
-0 % quando faltam 24 h, 99,999 % no último segundo, 100 % exatamente na hora.
-O número nunca passa de 99,999 antes da hora — a barra não mente.
-
-A tela de boot mostra a contagem, e quando o relógio cruza 17:00 ela roda a
-sequência final (log de "janela autorizada"), fecha em 100 % e entrega o login
-sozinha, sem recarregar. Quem chega depois das 17:00 vai direto ao login.
-
-### Testar sem esperar
-
-Em **desenvolvimento** existe um override por query string. Ele é um *offset*,
-então o relógio continua andando e dá para assistir a virada:
+### Testar sem esperar as 17h
 
 ```
 http://localhost:5173/?t=2026-11-28T16:59:50-03:00   # 10s antes de abrir
 http://localhost:5173/?t=2026-11-28T17:00:05-03:00   # já aberto
 ```
 
-Esse atalho é compilado fora da build de produção (`import.meta.env.DEV` +
-tree-shaking); no bundle final não sobra nem o `URLSearchParams`. Confirmado
-com `grep` no `dist/`. Portanto **não** existe como burlar o horário pelo deploy.
+O override é um **offset** (o relógio continua andando) e só existe em `dev`:
+`import.meta.env.DEV` vira `false` no build e o bloco é removido pelo
+minificador. Verificado: `URLSearchParams` não aparece no `dist/`.
 
 ---
 
-## Credenciais
+## Publicar na Vercel
 
-| campo | valor |
-|---|---|
-| identificador | `Server-Projeto-RAM` |
-| chave de acesso | `31eb31c9c973efc585c6e7eb55302024a527f5f2c124c23bcce3e7ad091a25cb` |
-
-⚠️ Repositório privado. **Não torne público sem trocar a chave.**
-
-O bundle **não contém** nem o usuário nem a senha em texto puro — só o
-`SHA-256` de `sal + valor normalizado`:
-
-```
-src/lib/auth.js
-ID_DIGEST  = 578c5d77…   (SHA-256 de "RAM::ID::server-projeto-ram")
-KEY_DIGEST = 0db606d7…   (SHA-256 de "RAM::KEY::31eb31c9…")
-```
-
-Normalização: identificador vai para minúsculas e perde espaços; a chave vai
-para minúsculas e é aparada (hex não deveria diferenciar caixa). O campo de
-chave também mostra o digest parcial do que você digita, em tempo real, na
-linha `DIGEST LOCAL` — quando bate com o alvo, o prefixo é `0db606d7f0af52e3`.
-
-### Trocar a chave
-
-```bash
-node -e "const c=require('crypto');console.log(c.createHash('sha256').update('RAM::KEY::'+process.argv[1].toLowerCase()).digest('hex'))" SUA_CHAVE_NOVA
-```
-
-Cole o resultado em `KEY_DIGEST` (`src/lib/auth.js`). Mesma coisa para o
-identificador, com o sal `RAM::ID::`.
+1. Importe o repositório (privado) na Vercel. Preset **Vite**. Build `npm run build`, output `dist`.
+2. **Nomeie o projeto `regressaoamedia`** — sem hífens. É o nome do projeto que
+   define o subdomínio; com hífen a URL sai `regressao-a-media.vercel.app`.
+3. Nada de variável de ambiente. O `vercel.json` já traz o rewrite SPA.
 
 ---
 
-## Enigmas (o que falta)
+## O relógio
 
-O hub já tem a mecânica de **desbloquear / descriptografar** funcionando: campo
-de chave, verificação por digest, abertura do pacote e persistência na aba
-(`sessionStorage`). O que falta são as chaves e o conteúdo — de propósito, para
-serem desenhados depois.
-
-Tudo em `src/content/ram.js`:
+Instante absoluto, não data local do visitante:
 
 ```js
-{
-  id: "ARQ-01",
-  name: "indice_continuidade.ram",
-  state: "sealed",
-  keyDigest: null,          // ← null = "CANAL DE CHAVE FECHADO"
-  cipher: "1a7f 3c02 …",    // ← texto cifrado decorativo
-  body: null,               // ← o que aparece depois de abrir
-}
+// src/lib/time.js
+export const UNLOCK_AT = Date.parse("2026-11-28T17:00:00-03:00");
 ```
 
-Para transformar um pacote em enigma:
+Abre às **17:00 BRT** para qualquer pessoa, em qualquer fuso. A tela de boot
+mapeia as **24h anteriores** em porcentagem (0% às 17:00 do dia 27, 99,999% no
+último segundo, 100% no instante) e, quando a janela abre **com a aba já
+carregada**, roda a sequência final e entrega o login sozinha — sem recarregar.
+Testado com 8 segundos de espera e uma única entrada de navegação no
+`performance.getEntriesByType`.
 
-1. Gere o digest da chave do jogador:
+Para mudar a data, troque a string. Para mudar o dia inteiro do ARG, é só isso.
+
+---
+
+## Os 36 enigmas
+
+Seis setores, seis pacotes cada, dificuldade de 1 a 5 **não decrescente dentro
+do setor** (o teste automatizado garante). Cada setor abre com **3 pacotes
+resolvidos** no anterior.
+
+| Setor | Tema | Nível | Mecânicas |
+|---|---|---|---|
+| 01 Correspondência | cartas apreendidas | 1–2 | César, Atbash, Base64, Morse, binário, ROT13 |
+| 02 Registros civis | fichas e datas | 2–3 | A1Z26, hex, leitura de dossiê, aritmética |
+| 03 Transcrições | áudio recuperado | 3–4 | espectrograma, morse em áudio, DTMF, FFT, acróstico |
+| 04 Dados ausentes | fragmentos | 3–5 | EXIF, diferença de imagens, QR remontado, LSB, ficha de 5 campos |
+| 05 Arquivo morto | camadas | 4–5 | Base64 duplo, polyglot PNG+ZIP, Vigenère, XOR, força bruta de hash, Bacon |
+| 06 O que insiste em voltar | meta | 5 | cronologia, média, cruzamento, selo final de 6 chaves |
+
+O pacote **RAM-024** é a ficha de identificação obrigatória: cinco campos
+respondidos a partir do dossiê `d3` — **Aisha / Iselin / 2 / Deserto / 3**.
+O **RAM-036** fecha o jogo pedindo as seis chaves de setor.
+
+### Onde mexer
+
+```
+src/content/puzzles.js    os 36 pacotes: título, briefing, artefato, campos, pistas
+src/content/dossies.js    os 8 documentos que tornam os enigmas solucionáveis
+src/content/selos.js      GERADO — digests das respostas
+src/content/rewards.js    GERADO — recompensas cifradas
+_gabarito/answers.json    respostas em texto puro (não publicado)
+_gabarito/rewards.json    recompensas em texto puro (não publicado)
+_gabarito/SOLUCOES.md     GERADO — caminho de resolução de cada pacote
+```
+
+### Adicionar um enigma
+
+1. Escreva o pacote em `src/content/puzzles.js` (sem `reward`).
+2. Ponha a resposta em `_gabarito/answers.json`:
+
+   ```json
+   "RAM-037": ["resposta"]
+   "RAM-038": [["a"], ["b"], ["2", "dois"]]
+   ```
+
+   A primeira forma é um campo com uma resposta; a segunda são três campos, cada
+   um com seus sinônimos aceitos.
+3. Ponha a recompensa em `_gabarito/rewards.json`.
+4. Regenere:
+
+   ```bash
+   node tools/selos.mjs          # selos + recompensas cifradas
+   node tools/gerar-gabarito.mjs
+   npm test
+   ```
+
+O `npm test` falha se: faltar selo, o número de campos não bater, alguma
+resposta aceita não validar, alguma recompensa não decifrar, algum artefato não
+existir em `public/`, ou a dificuldade decrescer dentro de um setor.
+
+### Por que as recompensas são cifradas
+
+O bundle leva apenas `AES-GCM(ciphertext)`. A chave é
+`SHA-256("RAM::REW::" + resposta normalizada)` — ou seja, **a própria solução**.
+Quem resolveu decifra; quem abrir o DevTools procurando o gabarito encontra
+bytes. Não é sigilo militar (quem chutar a resposta certa decifra, que é o
+objetivo), mas impede que alguém faça `grep` no bundle e queime a escada inteira
+em dois minutos.
+
+### Por que as respostas são digests
+
+O mesmo princípio: `SELOS["RAM-001"]` é uma lista de SHA-256, não a palavra. A
+validação normaliza caixa, acento, espaço e pontuação antes de hashear, então
+`CARTAS`, `cartas` e ` cartas ` abrem o mesmo pacote.
+
+---
+
+## Artefatos
+
+`public/arquivos/` tem 15 arquivos **reais**, gerados por
+`tools/gerar_arquivos.py`:
+
+| Arquivo | O que esconde |
+|---|---|
+| `canal_09.wav` | "AISHA" desenhado no espectrograma (escala linear) |
+| `pulso_07.wav` | morse "OTTO KALI" (ponto 75 ms, traço 225 ms, palavra 7 unidades) |
+| `ramal_13.wav` | DTMF 4-5-1-2 |
+| `portadora.wav` | três tons: 1000 / 1313 / 1000 Hz |
+| `registro_07.jpg` | EXIF com `UserComment = "chave de indexacao 5889"` |
+| `captura_a.png` / `captura_b.png` | diferença de ±0,075 no texto (revela com níveis) |
+| `foto_lsb.png` | "PROFANIDADE" na LSB do canal vermelho, terminado em 0x00 |
+| `qr_1..4.png` | QR `TUR://ARQUIVO/7714` cortado em quatro |
+| `lacre.png` | PNG com ZIP colado depois do IEND (`MARFIM-09`) |
 
 ```bash
-node -e "const c=require('crypto');console.log(c.createHash('sha256').update('RAM::SEAL::'+process.argv[1].toLowerCase()).digest('hex'))" SENHA_DO_ENIGMA
+python3.12 tools/gerar_arquivos.py        # regera tudo
+python3.12 tools/verificar_arquivos.py    # extrai de volta e prova que funciona
 ```
 
-2. Cole em `keyDigest` e escreva a recompensa em `body`.
-3. A partir daí o campo valida de verdade: chave errada responde
-   `CHAVE REJEITADA`, chave certa abre o pacote e troca a cifra pelo texto.
-
-O mecanismo foi testado ponta a ponta (chave errada, chave certa, persistência,
-volta ao selado depois do logout). Pacotes com `keyDigest: null` respondem
-`CANAL DE CHAVE FECHADO — nenhuma chave foi emitida para este pacote`, que é a
-frase que segura o jogador sem parecer bug.
-
-Outros textos que você vai querer editar: `CHANNELS` (comunicadores),
-`FILES` (arquivos), `CLEARED` (módulos ainda sem conteúdo), `HUB.modules`
-(nomes/status do menu), `PROJECT` (títulos e classificação).
+O verificador é obrigatório: ele refaz a STFT do WAV, lê o EXIF, extrai a LSB,
+abre o ZIP de dentro do PNG, mede as frequências dos tons e remonta o QR
+comparando pixel a pixel com o original. Se um enigma quebrar, é aqui que
+aparece.
 
 ---
 
@@ -169,49 +173,78 @@ Outros textos que você vai querer editar: `CHANNELS` (comunicadores),
 
 ```
 src/
-  main.jsx              entrada
-  App.jsx               máquina de estados: boot → login → hub
-  content/ram.js        TODO o texto, canais, arquivos e selos
+  App.jsx                 boot → login → arquivo
+  content/
+    ram.js                identidade do projeto, textos do boot e do login
+    puzzles.js            36 pacotes
+    dossies.js            8 documentos do acervo
+    selos.js              digests (gerado)
+    rewards.js            recompensas AES-GCM (gerado)
   lib/
-    time.js             janela absoluta, progresso, relógio de Brasília
-    auth.js             digests, sessão, selos dos pacotes
-  hooks/useNow.js       tick que sempre deriva de Date.now()
+    time.js               janela absoluta, progresso, relógio BRT
+    auth.js               credenciais por digest, sessão
+    progress.js           selos, progresso, liberação de setor, caderno
+    reward.js             decifra a recompensa com a resposta
+    decoders.js           base64, hex, binário, César, Atbash, ROT13, Morse,
+                          A1Z26, Vigenère, Bacon, iniciais
   components/
-    Shell.jsx           moldura (barra superior, rodapé, relógio)
-    Dossier.jsx         coluna de dossiê (marca + ficha técnica)
-    BootScreen.jsx      reconstrução do índice + contagem
-    LoginScreen.jsx     autenticação
-    HubScreen.jsx       módulos, comunicadores, arquivos
-    Countdown.jsx       contador
-  styles/global.css     sistema visual inteiro
+    BootScreen / LoginScreen / Dossier / Countdown
+    Archive.jsx           console: trilha de setores, cartões, telemetria
+    PuzzleView.jsx        artefatos, campos, pistas, recompensa
+    DossieView.jsx        leitor de documento
+    Toolkit.jsx           decodificador in-site
+  styles/global.css       o sistema visual inteiro
+tools/                    geradores e testes (não vão para o dist)
+_gabarito/                respostas, recompensas e soluções (não vão para o dist)
 ```
 
 ---
 
-## Limites (leia antes de abrir para muita gente)
+## Credenciais do terminal
 
-O portão é **client-side**. Não há servidor, então:
+| campo | valor |
+|---|---|
+| identificador | `Server-Projeto-RAM` |
+| chave | `31eb31c9c973efc585c6e7eb55302024a527f5f2c124c23bcce3e7ad091a25cb` |
 
-- quem abrir o DevTools consegue marcar a sessão na mão (`localStorage`) e entrar;
-- quem trocar o relógio do computador abre a janela antes da hora;
-- o "acesso" é teatral, não segurança de verdade.
+⚠️ Repositório privado. Não torne público sem trocar a chave.
 
-Para um ARG é o comportamento aceitável: o objetivo é criar ritual, não proteger
-dado sigiloso. Se um dia precisar de portão real, o caminho é uma função
-serverless (`/api/login`) validando a chave com `scrypt`/`argon2` e devolvendo um
-cookie; a interface não muda.
+O bundle não contém nem usuário nem senha: só `SHA-256("RAM::ID::…")` e
+`SHA-256("RAM::KEY::…")` em `src/lib/auth.js`. Para trocar:
 
-Cada tentativa errada mostra o contador `n / 5` e, na quinta, um bloqueio de 30
-segundos — só para dar peso, sem travar ninguém de verdade.
+```bash
+node -e "const c=require('crypto');console.log(c.createHash('sha256').update('RAM::KEY::'+process.argv[1].toLowerCase()).digest('hex'))" NOVA_CHAVE
+```
 
 ---
 
-## Detalhes que não são decoração
+## Limites, sem enfeite
 
-- `prefers-reduced-motion` desliga animações e pulsos.
-- Foco de teclado visível em âmbar; campos com `label` real, não placeholder.
-- `robots: noindex,nofollow,noarchive` — site de ARG não deve aparecer no Google.
-- A contagem sempre deriva de `Date.now()`; nenhum contador é incrementado, então
-  aba em segundo plano não atrasa o relógio.
-- Fontes: Instrument Serif (marca) + IBM Plex Mono (sistema), via Google Fonts,
-  com fallback de sistema.
+O portão e os enigmas são **client-side**. Não há servidor, então:
+
+- quem abrir o DevTools marca a sessão no `localStorage` e entra;
+- trocar o relógio do computador abre a janela antes da hora;
+- as respostas estão no cliente como **digest** e as recompensas como
+  **ciphertext** — não em texto puro, mas um jogador disposto a escrever script
+  resolve por força bruta (as respostas são palavras curtas);
+- o caderno, o progresso e as pistas ficam no navegador de cada jogador.
+
+Isso é o comportamento certo para um ARG: o produto é o ritual, não o sigilo.
+Se um dia precisar de portão de verdade, o caminho é uma serverless
+(`/api/login`) com `scrypt`/`argon2` e cookie — a interface não muda.
+
+---
+
+## Referências de design de enigma
+
+A escada foi montada com o que se aprende estudando os ARGs longos:
+
+- **Cicada 3301** — camadas independentes (César → OutGuess → livro-cifra →
+  PGP → .onion), cada uma ensinando a ferramenta da seguinte.
+- **Do Not Believe Her Lies** — grupos temáticos com níveis internos (5 níveis ×
+  7 pecados, 4+ passos por enigma), não linear, com pistas escassas.
+- **Prática de CTF** — EXIF, LSB, polyglot, esteganografia de áudio: técnicas
+  padronizadas, cada uma com ferramenta pública.
+- **Regra que guiou tudo**: o artefato nunca entrega a resposta, entrega o
+  caminho. E todo enigma tem três pistas escalonadas, para ninguém ficar preso
+  para sempre.

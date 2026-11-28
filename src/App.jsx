@@ -2,7 +2,7 @@ import { useCallback, useState } from "react";
 import Shell from "./components/Shell.jsx";
 import BootScreen from "./components/BootScreen.jsx";
 import LoginScreen from "./components/LoginScreen.jsx";
-import HubScreen from "./components/HubScreen.jsx";
+import Archive from "./components/Archive.jsx";
 import { endSession, readSession, startSession } from "./lib/auth.js";
 import { isOpen, now } from "./lib/time.js";
 
@@ -41,7 +41,7 @@ export default function App() {
         <LoginScreen onAuthenticated={handleAuthenticated} />
       )}
       {state.view === "hub" && (
-        <HubScreen session={state.session} onLogout={handleLogout} />
+        <Archive session={state.session} onLogout={handleLogout} />
       )}
     </Shell>
   );

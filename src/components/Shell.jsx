@@ -35,9 +35,7 @@ export default function Shell({ children }) {
       <main className="stage">{children}</main>
 
       <footer className="bottombar">
-        <div>
-          {PROJECT.code} · setores 3/6 · índice parcial
-        </div>
+        <div>{PROJECT.code} · índice de continuidade</div>
         <div className="bottombar__right">
           <span className="statusline">
             <span className="dot" aria-hidden="true" />

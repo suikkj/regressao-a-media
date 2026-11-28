@@ -1,0 +1,106 @@
+#!/usr/bin/env node
+/**
+ * Gera _gabarito/SOLUCOES.md — o caminho de resolução de cada pacote.
+ *
+ * Este arquivo NUNCA é publicado: fica fora de public/, então não entra no
+ * dist/ e a Vercel não serve. É para o autor do ARG, não para o jogador.
+ *
+ * Rodar:  node tools/gerar-gabarito.mjs
+ */
+
+import { readFileSync, writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+
+import { SECTORS, PUZZLES, puzzlesOfSector } from "../src/content/puzzles.js";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const respostas = JSON.parse(readFileSync(join(root, "_gabarito", "answers.json"), "utf8"));
+const recompensas = JSON.parse(readFileSync(join(root, "_gabarito", "rewards.json"), "utf8"));
+
+const MECANICA = {
+  "RAM-001": "César +3",
+  "RAM-002": "Atbash",
+  "RAM-003": "Base64",
+  "RAM-004": "Morse",
+  "RAM-005": "Binário → decimal",
+  "RAM-006": "ROT13",
+  "RAM-007": "A1Z26",
+  "RAM-008": "Hexadecimal → ASCII",
+  "RAM-009": "Aritmética de data (dossiê d1)",
+  "RAM-010": "Leitura de tabela (d7)",
+  "RAM-011": "Leitura (d2)",
+  "RAM-012": "Soma (d7)",
+  "RAM-013": "Espectrograma (escala linear)",
+  "RAM-014": "Morse em áudio",
+  "RAM-015": "DTMF",
+  "RAM-016": "Análise de espectro / FFT",
+  "RAM-017": "Aritmética de tempo (d4)",
+  "RAM-018": "Acróstico (d6)",
+  "RAM-019": "Aritmética simples",
+  "RAM-020": "EXIF",
+  "RAM-021": "Diferença de imagens / níveis",
+  "RAM-022": "QR remontado",
+  "RAM-023": "LSB (bit menos significativo)",
+  "RAM-024": "Leitura de dossiê (d3) — ficha de 5 campos",
+  "RAM-025": "Base64 duplo",
+  "RAM-026": "Arquivo polyglot (PNG + ZIP)",
+  "RAM-027": "Vigenère (chave escondida)",
+  "RAM-028": "XOR de byte único",
+  "RAM-029": "Força bruta de SHA-256 (10.000)",
+  "RAM-030": "Cifra de Bacon",
+  "RAM-031": "Subtração de anos (d5)",
+  "RAM-032": "Média aritmética",
+  "RAM-033": "Leitura (d1)",
+  "RAM-034": "Leitura (d7)",
+  "RAM-035": "Soma (d1)",
+  "RAM-036": "Selo final — seis chaves de setor",
+};
+
+const linhas = [
+  "# SOLUÇÕES — Projeto RAM",
+  "",
+  "**Não publicar.** Este arquivo fica fora de `public/`, então não entra no `dist/`.",
+  "Serve para testar o jogo e para responder jogador travado.",
+  "",
+  "Respostas são validadas por digest: o site aceita variação de caixa, acento, espaço e pontuação.",
+  "",
+  `Total: **${PUZZLES.length} pacotes**, **${SECTORS.length} setores**.`,
+  "",
+];
+
+for (const setor of SECTORS) {
+  linhas.push(`## ${setor.code} — ${setor.name}`, "", `*${setor.intro}*`, "");
+  for (const p of puzzlesOfSector(setor.n)) {
+    const gab = respostas[p.id];
+    const campos = Array.isArray(gab[0]) ? gab : [gab];
+    linhas.push(`### ${p.id} · ${p.title} — nível ${p.tier}`);
+    linhas.push("");
+    linhas.push(`**Mecânica:** ${MECANICA[p.id] ?? "—"}`);
+    linhas.push("");
+    linhas.push(`**Artefato:** ${(p.artifacts ?? []).map((a) => a.name ?? a.label ?? a.id).join(" · ") || "nenhum"}`);
+    linhas.push("");
+    if (campos.length === 1) {
+      const aceitas = Array.isArray(campos[0]) ? campos[0] : [campos[0]];
+      linhas.push(`**Resposta:** \`${aceitas[0]}\`${aceitas.length > 1 ? ` (aceita também: ${aceitas.slice(1).map((a) => `\`${a}\``).join(", ")})` : ""}`);
+    } else {
+      linhas.push("**Respostas (na ordem dos campos):**");
+      linhas.push("");
+      campos.forEach((campo, i) => {
+        const aceitas = Array.isArray(campo) ? campo : [campo];
+        linhas.push(`${i + 1}. ${p.fields[i]} → \`${aceitas[0]}\`${aceitas.length > 1 ? ` (ou ${aceitas.slice(1).join(" / ")})` : ""}`);
+      });
+    }
+    linhas.push("");
+    linhas.push("**Pistas:**");
+    p.hints.forEach((h, i) => linhas.push(`${i + 1}. ${h}`));
+    linhas.push("");
+    linhas.push("**Recompensa (o que o jogador lê ao acertar):**");
+    linhas.push("");
+    linhas.push(`> ${(recompensas[p.id] ?? "").replace(/\n/g, " ")}`);
+    linhas.push("");
+  }
+}
+
+writeFileSync(join(root, "_gabarito", "SOLUCOES.md"), linhas.join("\n"), "utf8");
+console.log(`_gabarito/SOLUCOES.md gerado — ${PUZZLES.length} pacotes documentados`);

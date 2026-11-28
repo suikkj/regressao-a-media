@@ -1,0 +1,415 @@
+import { useCallback, useMemo, useState } from "react";
+import { SECTORS, puzzlesOfSector, PUZZLE_BY_ID, PUZZLES } from "../content/puzzles.js";
+import { PROJECT } from "../content/ram.js";
+import {
+  MINIMO_PARA_ABRIR,
+  TOTAL_PACOTES,
+  lerLog,
+  lerNotas,
+  lerPistas,
+  lerResolvidos,
+  resolvidosNoSetor,
+  salvarLog,
+  salvarNotas,
+  salvarRespostas,
+  salvarPistas,
+  salvarResolvidos,
+  setorLiberado,
+} from "../lib/progress.js";
+import { clockBRT, dateBRT } from "../lib/time.js";
+import useNow from "../hooks/useNow.js";
+import PuzzleView from "./PuzzleView.jsx";
+import DossieView from "./DossieView.jsx";
+import Toolkit from "./Toolkit.jsx";
+
+/* ───────────────────────── relógio ───────────────────────── */
+
+function Relogio() {
+  const t = useNow(1000);
+  return (
+    <span className="ctel__clock mono">
+      {dateBRT(t)} · {clockBRT(t)} BRT
+    </span>
+  );
+}
+
+/* ───────────────────────── pips de nível ───────────────────────── */
+
+function Pips({ n }) {
+  return (
+    <span className="pips" aria-label={`nível ${n} de 5`}>
+      {[1, 2, 3, 4, 5].map((i) => (
+        <i key={i} data-on={i <= n ? "1" : "0"} />
+      ))}
+    </span>
+  );
+}
+
+/* ───────────────────────── cartão de pacote ───────────────────────── */
+
+function Pacote({ puzzle, estado, proximo, onAbrir }) {
+  const rotulo =
+    estado === "resolvido"
+      ? "resolvido"
+      : estado === "bloqueado"
+        ? "bloqueado"
+        : proximo
+          ? "próximo"
+          : "abrir";
+
+  return (
+    <button
+      type="button"
+      className="pac"
+      data-state={estado}
+      data-next={proximo && estado === "aberto" ? "1" : "0"}
+      onClick={() => onAbrir(puzzle, estado)}
+    >
+      <span className="pac__top">
+        <span className="pac__id">{puzzle.id}</span>
+        <Pips n={puzzle.tier} />
+      </span>
+      <span className="pac__title">{puzzle.title}</span>
+      <span className="pac__foot">
+        <span>{rotulo}</span>
+        <span aria-hidden="true">{estado === "resolvido" ? "●" : "→"}</span>
+      </span>
+    </button>
+  );
+}
+
+/* ───────────────────────── caderno ───────────────────────── */
+
+function Caderno({ notas, onSalvar }) {
+  return (
+    <div className="caderno">
+      <header className="tool__head">
+        <span className="label">memória auxiliar</span>
+        <h2 className="tool__title">Caderno</h2>
+        <p className="tool__sub">
+          Fica salvo neste navegador. Use para as respostas parciais, os números do setor 06 e o
+          que você não quer esquecer entre uma sessão e outra.
+        </p>
+      </header>
+      <textarea
+        className="caderno__area"
+        value={notas.texto ?? ""}
+        onChange={(e) => onSalvar({ ...notas, texto: e.target.value })}
+        placeholder={
+          "setor 01 — cartas…\nsetor 03 — ramal 4 5 1 2…\nsetor 06 — média 32,5…"
+        }
+        spellCheck={false}
+        rows={18}
+      />
+      <p className="caderno__foot">
+        {String(notas.texto ?? "").length} caracteres · salvo automaticamente
+      </p>
+    </div>
+  );
+}
+
+/* ───────────────────────── console ───────────────────────── */
+
+export default function Archive({ session, onLogout }) {
+  const [resolvidos, setResolvidos] = useState(() => lerResolvidos());
+  const [log, setLog] = useState(() => lerLog());
+  const [notas, setNotas] = useState(() => lerNotas());
+  const [pistas, setPistas] = useState(() => lerPistas());
+  const [view, setView] = useState({ kind: "setor", n: 1 });
+  const [aviso, setAviso] = useState("");
+
+  const setorAtual = view.kind === "setor" || view.kind === "puzzle" ? view.n ?? 1 : null;
+
+  const resolver = useCallback((id, valores) => {
+    if (Array.isArray(valores)) salvarRespostas(id, valores);
+    setResolvidos((antes) => {
+      const proximo = new Set(antes);
+      proximo.add(id);
+      salvarResolvidos(proximo);
+      return proximo;
+    });
+    setLog((antes) => {
+      const proximo = [{ id, t: Date.now() }, ...antes].slice(0, 24);
+      salvarLog(proximo);
+      return proximo;
+    });
+  }, []);
+
+  const pedirPista = useCallback((id, n) => {
+    setPistas((antes) => {
+      const proximo = { ...antes, [id]: Math.max(antes[id] ?? 0, n) };
+      salvarPistas(proximo);
+      return proximo;
+    });
+  }, []);
+
+  const salvarNotasAgora = useCallback((valor) => {
+    setNotas(valor);
+    salvarNotas(valor);
+  }, []);
+
+  function abrirPacote(puzzle, estado) {
+    if (estado === "bloqueado") {
+      setAviso(
+        `setor ${String(puzzle.sector).padStart(2, "0")} ainda lacrado — resolva ${MINIMO_PARA_ABRIR} pacotes no setor anterior.`
+      );
+      return;
+    }
+    setAviso("");
+    setView({ kind: "puzzle", id: puzzle.id, n: puzzle.sector });
+  }
+
+  function irParaSetor(n) {
+    if (!setorLiberado(resolvidos, n)) {
+      setAviso(
+        `setor ${String(n).padStart(2, "0")} lacrado — resolva ${MINIMO_PARA_ABRIR} pacotes no setor ${String(n - 1).padStart(2, "0")} para abrir.`
+      );
+      return;
+    }
+    setAviso("");
+    setView({ kind: "setor", n });
+  }
+
+  const total = resolvidos.size;
+  const pct = Math.round((total / TOTAL_PACOTES) * 100);
+
+  const conteudo = useMemo(() => {
+    if (view.kind === "puzzle") {
+      const puzzle = PUZZLE_BY_ID[view.id];
+      if (!puzzle) return null;
+      return (
+        <PuzzleView
+          puzzle={puzzle}
+          resolvido={resolvidos.has(puzzle.id)}
+          pistasReveladas={pistas[puzzle.id] ?? 0}
+          onPedirPista={(n) => pedirPista(puzzle.id, n)}
+          onResolver={resolver}
+          onAbrirDossie={(id) => setView({ kind: "doc", id, n: puzzle.sector, voltarPara: puzzle.id })}
+          onVoltar={() => setView({ kind: "setor", n: puzzle.sector })}
+        />
+      );
+    }
+
+    if (view.kind === "doc") {
+      return (
+        <DossieView
+          id={view.id}
+          onVoltar={() => setView({ kind: "puzzle", id: view.voltarPara ?? "RAM-001", n: view.n ?? 1 })}
+        />
+      );
+    }
+
+    if (view.kind === "tools") return <Toolkit />;
+    if (view.kind === "notas") return <Caderno notas={notas} onSalvar={salvarNotasAgora} />;
+
+    const setor = SECTORS.find((s) => s.n === (view.n ?? 1)) ?? SECTORS[0];
+    const lista = puzzlesOfSector(setor.n);
+    const liberado = setorLiberado(resolvidos, setor.n);
+    const feitos = resolvidosNoSetor(resolvidos, setor.n);
+    const proximoId = lista.find((p) => !resolvidos.has(p.id))?.id ?? null;
+
+    return (
+      <div className="sec">
+        <header className="sec__head">
+          <div className="sec__crumb">
+            <span className="label">arquivo</span>
+            <span className="sec__slash">/</span>
+            <span className="label">{setor.code}</span>
+          </div>
+
+          <div className="sec__titlebar">
+            <h2 className="sec__title">{setor.name}</h2>
+            <span
+              className={
+                setor.state === "corrompido"
+                  ? "chip chip--deny"
+                  : setor.state === "ausente"
+                    ? "chip chip--deny"
+                    : "chip chip--open"
+              }
+            >
+              <span className="dot" aria-hidden="true" />
+              {setor.state}
+            </span>
+          </div>
+
+          <p className="sec__intro">{setor.intro}</p>
+
+          <div className="sec__stats">
+            <div className="sec__stat">
+              <span className="label">pacotes</span>
+              <b className="mono">
+                {feitos} <i>/ 6</i>
+              </b>
+            </div>
+            <div className="sec__stat">
+              <span className="label">nível</span>
+              <b className="mono">
+                {setor.tier[0]}–{setor.tier[1]}
+              </b>
+            </div>
+            <div className="sec__stat sec__stat--wide">
+              <span className="label">reconstrução do setor</span>
+              <span className="sec__meter">
+                <i style={{ width: `${(feitos / 6) * 100}%` }} />
+              </span>
+            </div>
+          </div>
+        </header>
+
+        {!liberado && (
+          <div className="banner">
+            <b aria-hidden="true">▲</b>
+            <span>
+              Setor lacrado. Resolva {MINIMO_PARA_ABRIR} pacotes no setor{" "}
+              {String(setor.n - 1).padStart(2, "0")} para que o índice libere este.
+            </span>
+          </div>
+        )}
+
+        {aviso && (
+          <p className="msg msg--deny" role="status">
+            {aviso}
+          </p>
+        )}
+
+        <div className="cards">
+          {lista.map((p) => (
+            <Pacote
+              key={p.id}
+              puzzle={p}
+              proximo={p.id === proximoId}
+              estado={
+                resolvidos.has(p.id)
+                  ? "resolvido"
+                  : liberado
+                    ? "aberto"
+                    : "bloqueado"
+              }
+              onAbrir={abrirPacote}
+            />
+          ))}
+        </div>
+      </div>
+    );
+  }, [view, resolvidos, pistas, notas, aviso, setorAtual, pedirPista, resolver, salvarNotasAgora]);
+
+  return (
+    <div className="console">
+      <aside className="crail">
+        <div className="crail__head">
+          <span className="label">{PROJECT.code} · arquivo</span>
+          <h1 className="crail__title">Índice</h1>
+          <div className="crail__count">
+            <b className="mono">{total}</b>
+            <span className="mono">/ {TOTAL_PACOTES}</span>
+          </div>
+          <div className="crail__meter">
+            <i style={{ width: `${pct}%` }} />
+          </div>
+          <span className="crail__sub">pacotes rompidos</span>
+        </div>
+
+        <nav className="crail__sectors" aria-label="Setores">
+          {SECTORS.map((s) => {
+            const liberado = setorLiberado(resolvidos, s.n);
+            const feitos = resolvidosNoSetor(resolvidos, s.n);
+            return (
+              <button
+                key={s.n}
+                type="button"
+                className="sitem"
+                data-locked={liberado ? "0" : "1"}
+                aria-current={
+                  (view.kind === "setor" || view.kind === "puzzle") && setorAtual === s.n
+                    ? "true"
+                    : undefined
+                }
+                onClick={() => irParaSetor(s.n)}
+              >
+                <span className="sitem__n mono">{String(s.n).padStart(2, "0")}</span>
+                <span className="sitem__body">
+                  <span className="sitem__name">{s.name}</span>
+                  <span className="sitem__bar">
+                    <i style={{ width: `${(feitos / 6) * 100}%` }} />
+                  </span>
+                </span>
+                <span className="sitem__n2 mono">
+                  {liberado ? `${feitos}/6` : "··"}
+                </span>
+              </button>
+            );
+          })}
+        </nav>
+
+        <div className="crail__foot">
+          <button
+            type="button"
+            className="crail__btn"
+            aria-current={view.kind === "tools" ? "true" : undefined}
+            onClick={() => setView({ kind: "tools" })}
+          >
+            Ferramentas
+          </button>
+          <button
+            type="button"
+            className="crail__btn"
+            aria-current={view.kind === "notas" ? "true" : undefined}
+            onClick={() => setView({ kind: "notas" })}
+          >
+            Caderno
+          </button>
+          <button type="button" className="crail__btn crail__btn--out" onClick={onLogout}>
+            Encerrar sessão
+          </button>
+        </div>
+      </aside>
+
+      <main className="cmain">
+        <div className="scanline" aria-hidden="true" />
+        {conteudo}
+      </main>
+
+      <aside className="ctel">
+        <div className="ctel__block">
+          <span className="label">sessão</span>
+          <code className="ctel__code">{session?.n ?? "—"}</code>
+          <Relogio />
+        </div>
+
+        <div className="ctel__block">
+          <span className="label">índice reconstruído</span>
+          <div className="ctel__big mono">{pct}%</div>
+          <span className="ctel__small">
+            {total} de {TOTAL_PACOTES} pacotes · {SECTORS.filter((s) => setorLiberado(resolvidos, s.n)).length} de 6 setores
+          </span>
+        </div>
+
+        <div className="ctel__block">
+          <span className="label">últimos selos</span>
+          {log.length === 0 && <span className="ctel__small">nenhum selo rompido ainda</span>}
+          <ul className="ctel__log">
+            {log.slice(0, 6).map((e) => (
+              <li key={`${e.id}-${e.t}`}>
+                <b>{e.id}</b>
+                <span>{clockBRT(e.t)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="ctel__block">
+          <span className="label">integridade</span>
+          <div className="ctel__bars" aria-hidden="true">
+            {PUZZLES.map((p) => (
+              <i key={p.id} data-on={resolvidos.has(p.id) ? "1" : "0"} title={p.id} />
+            ))}
+          </div>
+          <span className="ctel__small">
+            falhas registradas: {PUZZLES.length - total} · setor 03 corrompido
+          </span>
+        </div>
+      </aside>
+    </div>
+  );
+}
