@@ -608,3 +608,8 @@
   color: var(--ink-3);
   margin-top: 2px;
 }
+
+/* recompensas longas (fechos de fase) mantêm as quebras de parágrafo */
+.reward__text {
+  white-space: pre-wrap;
+}

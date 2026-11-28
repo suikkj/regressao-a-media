@@ -309,8 +309,16 @@ export const DOSSIES = [
     id: "d11",
     code: "PROTOCOLO RAM / FUNDAMENTO · SÍNTESE",
     title: "Regressão à média",
-    subtitle: "Anexo técnico revisado · cinco cláusulas e sete cálculos",
+    subtitle: "Anexo técnico · rascunho de trabalho · revisão 2",
     body: [
+      { t: "p", v: "Estado do protocolo: em desenvolvimento. A teoria está à frente da máquina — é o inverso do usual." },
+      { t: "kv", v: [
+        ["Fechado no papel", "as cinco cláusulas abaixo"],
+        ["Exatidão projetada", "92%"],
+        ["Implementação", "nenhuma"],
+        ["O que falta", "o código que pondera cada momento"],
+      ] },
+      { t: "p", v: "As cinco cláusulas são o que está fechado na teoria. Não são o que já funciona. Quem ler isto procurando um manual não vai encontrar: o protocolo ainda não existe." },
       { t: "p", v: "No sentido estatístico, regressão à média é o retorno de uma medida extrema ao valor esperado. Não é força: é o que sobra quando a correlação entre duas medidas é imperfeita. Galton, 1886, medindo estatura de pais e filhos." },
       { t: "pre", v: [
         "E[Y | X=x] = mu + rho (sigmaY/sigmaX)(x - mu)",
