@@ -613,3 +613,8 @@
 .reward__text {
   white-space: pre-wrap;
 }
+
+/* medida de leitura para os fechos longos */
+.reward__text {
+  max-width: 68ch;
+}
