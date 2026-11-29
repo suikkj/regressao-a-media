@@ -90,6 +90,21 @@ O som é pré-renderizado: `public/voz/{0..9,a..h}.wav`, 18 amostras curtas
 por quem visita o site. As letras são sintetizadas pelo **nome** em português
 (á, bê, cê…), não pela letra crua.
 
+### ENS-02 a ENS-08
+
+| Ensaio | Mecânica |
+|---|---|
+| 02 Roteador | malha lógica **6×6**, um caminho único que produz o bit exigido |
+| 03 Repetição | quatro rodadas em grade fechada: **5×5/6 pulsos, 6×6/6, 7×7/7, 8×8/8**; janela de 11 s a 7 s |
+| 04 Filtro | **alvo móvel**: a frase só fica nítida perto de um ajuste que orbita; sustente 3 s |
+| 05 Sonar | **saída sempre visível**, paredes só aparecem quando a sonda bate; caminho garantido, 30 sondas |
+| 06 Dedução | cofre de cinco discos, seis símbolos, sete tentativas |
+| 07 Roteador II | malha lógica **16×16** com célula morta; construção por caminho sorteado, sem enumerar 155 milhões |
+| 08 Sincronia | cada eixo fica travado por **6 s** e destrava sozinho; os quatro precisam estar travados na mesma janela |
+
+O laboratório isolado (`ram-lab/`, fora do repositório) roda os oito ensaios
+na porta **5181** sem tocar no build publicado.
+
 ```bash
 python3.12 -m pip install edge-tts   # só para regerar
 npm run vozes                        # precisa de ffmpeg no PATH

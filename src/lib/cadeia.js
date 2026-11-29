@@ -29,12 +29,12 @@ export const TOTAL = 8;
 
 export const FASES = [
   { n: 1, cod: "ENS-01", nome: "Sintonia", func: "receptor de banda larga" },
-  { n: 2, cod: "ENS-02", nome: "Roteador", func: "malha lógica de 4×4" },
+  { n: 2, cod: "ENS-02", nome: "Roteador", func: "malha lógica de 6×6" },
   { n: 3, cod: "ENS-03", nome: "Repetição", func: "uplink de órbita baixa" },
   { n: 4, cod: "ENS-04", nome: "Filtro", func: "analisador de ruído" },
   { n: 5, cod: "ENS-05", nome: "Sonar", func: "mapeamento por eco" },
   { n: 6, cod: "ENS-06", nome: "Dedução", func: "cofre de cinco discos" },
-  { n: 7, cod: "ENS-07", nome: "Roteador II", func: "malha lógica de 5×5" },
+  { n: 7, cod: "ENS-07", nome: "Roteador II", func: "malha lógica de 16×16" },
   { n: 8, cod: "ENS-08", nome: "Sincronia", func: "quatro eixos em fase" },
 ];
 

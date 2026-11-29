@@ -205,7 +205,10 @@
 
 .malha--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .malha--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.malha--6 { grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: 520px; }
 .malha--8 { grid-template-columns: repeat(8, minmax(0, 1fr)); max-width: 460px; }
+.malha--16 { grid-template-columns: repeat(16, minmax(0, 1fr)); max-width: 560px; gap: 3px; }
+.malha--16 .malha__c { font-size: 11px; }
 
 .malha__c {
   appearance: none;
@@ -227,6 +230,7 @@
 
 .sonar__c { font-size: 12px; }
 .sonar__c[data-eco="parede"] { color: var(--oxide); border-color: var(--oxide); }
+.sonar__c[data-eco="passo"] { color: var(--ink-3); }
 .sonar__c[data-eco="perto"] { color: var(--amber); }
 .sonar__c[data-eco="morno"] { color: var(--ink-2); }
 .sonar__c[data-eco="longe"] { color: var(--ink-3); }
@@ -238,6 +242,20 @@
 .filtro { display: grid; gap: 14px; }
 .filtro canvas { width: 100%; height: auto; image-rendering: pixelated; border: 1px solid var(--rule); }
 .filtro__ctrl { display: grid; gap: 10px; }
+
+.filtro__lock {
+  height: 4px;
+  background: var(--rule);
+  overflow: hidden;
+}
+
+.filtro__lock i {
+  display: block;
+  height: 100%;
+  background: var(--amber);
+  box-shadow: 0 0 8px var(--amber-line);
+  transition: width 120ms linear;
+}
 
 .filtro__ctrl label {
   display: grid;
@@ -378,6 +396,21 @@
 .sinc__mostrador[data-preso="true"] i {
   background: var(--amber);
   box-shadow: 0 0 10px var(--amber);
+}
+
+.sinc__timer {
+  width: 100%;
+  max-width: 96px;
+  height: 3px;
+  background: var(--rule);
+  overflow: hidden;
+}
+
+.sinc__timer i {
+  display: block;
+  height: 100%;
+  background: var(--amber);
+  transition: width 100ms linear;
 }
 
 .sinc__st {

@@ -43,13 +43,57 @@ function caminhos(n) {
   return out;
 }
 
+/** Caminho monotônico sorteado (só direita/baixo), para grades grandes. */
+function caminhoAleatorio(n) {
+  let r = 0;
+  let c = 0;
+  const cam = [0];
+  while (r < n - 1 || c < n - 1) {
+    if (r === n - 1) c += 1;
+    else if (c === n - 1) r += 1;
+    else if (Math.random() < 0.5) c += 1;
+    else r += 1;
+    cam.push(r * n + c);
+  }
+  return cam;
+}
+
 const aplicar = (cam, celulas, inicial) =>
   cam.reduce((b, i) => OPS[celulas[i]].f(b), inicial);
 
+/**
+ * Grade grande: enumerar 155 milhões de caminhos num 16×16 é inviável.
+ * Sorteia UM caminho e distribui os operadores para que ele feche a conta —
+ * o jogador não precisa achar "o" caminho, precisa achar um que produza o bit.
+ */
+function gerarMalhaGrande(n, inicial, bloqueado) {
+  for (let t = 0; t < 80; t += 1) {
+    let caminho = caminhoAleatorio(n);
+    if (bloqueado >= 0) {
+      let tentativas = 0;
+      while (caminho.includes(bloqueado) && tentativas < 40) {
+        caminho = caminhoAleatorio(n);
+        tentativas += 1;
+      }
+      if (caminho.includes(bloqueado)) continue;
+    }
+    const alvoBit = Math.random() < 0.5 ? 1 : 0;
+    const celulas = Array.from({ length: n * n }, () => Math.floor(Math.random() * 4));
+    celulas[0] = 0; // entrada sempre zera
+    celulas[caminho[caminho.length - 2]] = alvoBit ? 3 : 2; // válvula antes da saída
+    celulas[caminho[caminho.length - 1]] = 1;              // saída não reescreve
+    if (aplicar(caminho, celulas, inicial) !== alvoBit) continue;
+    return { celulas, alvoBit, solucao: caminho, n };
+  }
+  return null;
+}
+
 function gerarMalha(n, inicial, bloqueado = -1) {
+  if (n > 8) return gerarMalhaGrande(n, inicial, bloqueado);
+
   const todos = caminhos(n);
   const validos = todos.filter((c) => !c.includes(bloqueado));
-  for (let t = 0; t < 500; t += 1) {
+  for (let t = 0; t < 600; t += 1) {
     const celulas = Array.from({ length: n * n }, (_, i) =>
       i === 0 ? 0 : Math.floor(Math.random() * 4)
     );
@@ -57,7 +101,7 @@ function gerarMalha(n, inicial, bloqueado = -1) {
     const bons = validos.filter((c) => aplicar(c, celulas, inicial) === alvoBit);
     if (bons.length === 1) return { celulas, alvoBit, solucao: bons[0], n };
   }
-  return null;
+  return gerarMalhaGrande(n, inicial, bloqueado);
 }
 
 function Malha({ n, inicial, bloqueado, onWin, anima }) {
@@ -147,8 +191,8 @@ function Malha({ n, inicial, bloqueado, onWin, anima }) {
 
 export function Roteador({ fase, onWin }) {
   return (
-    <Moldura fase={fase} dica="Não precisa programar. Ache o único caminho até a saída que produza o bit exigido — cada célula transforma o sinal.">
-      <Malha n={4} inicial={1} bloqueado={-1} onWin={onWin} />
+    <Moldura fase={fase} dica="Seis por seis. Não precisa programar: ache o único caminho até a saída que produza o bit exigido — cada célula transforma o sinal.">
+      <Malha n={6} inicial={1} bloqueado={-1} onWin={onWin} />
     </Moldura>
   );
 }
@@ -156,13 +200,13 @@ export function Roteador({ fase, onWin }) {
 export function RoteadorII({ fase, onWin }) {
   const [inicial, setInicial] = useState(1);
   return (
-    <Moldura fase={fase} dica="Cinco por cinco, uma célula morta e a entrada é sua escolha. Só um caminho fecha a conta.">
+    <Moldura fase={fase} dica="Dezesseis por dezesseis, uma célula morta e a entrada é sua escolha. Não existe atalho: ache um caminho que feche a conta.">
       <div className="ens__linha">
         <span>entrada</span>
         <button className="btn btn--mini" type="button" data-on={inicial === 0} onClick={() => setInicial(0)}>0</button>
         <button className="btn btn--mini" type="button" data-on={inicial === 1} onClick={() => setInicial(1)}>1</button>
       </div>
-      <Malha n={5} inicial={inicial} bloqueado={7} onWin={onWin} />
+      <Malha n={16} inicial={inicial} bloqueado={7} onWin={onWin} />
     </Moldura>
   );
 }
@@ -170,10 +214,10 @@ export function RoteadorII({ fase, onWin }) {
 /* ═════════════════════ 03 · REPETIÇÃO (sequência) ═════════════════════ */
 
 const RODADAS = [
-  { tamanho: 4, janela: 11000 },
-  { tamanho: 5, janela: 9500 },
-  { tamanho: 6, janela: 8000 },
-  { tamanho: 7, janela: 7000 },
+  { lado: 5, tamanho: 6, janela: 11000 },
+  { lado: 6, tamanho: 6, janela: 9500 },
+  { lado: 7, tamanho: 7, janela: 8000 },
+  { lado: 8, tamanho: 8, janela: 7000 },
 ];
 
 export function Repeticao({ fase, onWin }) {
@@ -182,7 +226,8 @@ export function Repeticao({ fase, onWin }) {
       const d = JSON.parse(localStorage.getItem("ram.ensaio3.v1") || "null");
       if (!d || !Array.isArray(d.seq) || d.seq.length === 0) return null;
       const r = Math.min(RODADAS.length - 1, Math.max(0, Number(d.rodada) || 0));
-      return { rodada: r, seq: d.seq.filter((n) => n >= 0 && n < 25) };
+      const lado = RODADAS[r].lado;
+      return { rodada: r, seq: d.seq.filter((n) => n >= 0 && n < lado * lado) };
     } catch { return null; }
   })();
 
@@ -198,11 +243,11 @@ export function Repeticao({ fase, onWin }) {
   const limpar = () => { timers.current.forEach(clearTimeout); timers.current = []; };
   useEffect(() => () => limpar(), []);
 
-  const sortear = (n) => {
+  const sortear = (n, lado) => {
     const s = [];
     let ant = -1;
     while (s.length < n) {
-      const c = Math.floor(Math.random() * 25);
+      const c = Math.floor(Math.random() * lado * lado);
       if (c === ant) continue;
       s.push(c); ant = c;
     }
@@ -211,7 +256,8 @@ export function Repeticao({ fase, onWin }) {
 
   const iniciar = (i, fixa) => {
     const cfg = RODADAS[i];
-    const nova = fixa && fixa.length === cfg.tamanho ? fixa : sortear(cfg.tamanho);
+    const cabe = fixa && fixa.length === cfg.tamanho && fixa.every((n) => n < cfg.lado * cfg.lado);
+    const nova = cabe ? fixa : sortear(cfg.tamanho, cfg.lado);
     try {
       localStorage.setItem("ram.ensaio3.v1", JSON.stringify({ rodada: i, seq: nova }));
     } catch { /* modo privado */ }
@@ -268,10 +314,10 @@ export function Repeticao({ fase, onWin }) {
   const pct = cfg ? (restante / cfg.janela) * 100 : 0;
 
   return (
-    <Moldura fase={fase} dica="O nó repete um padrão e não espera. Quatro rodadas, cada uma mais longa e com menos tempo.">
+    <Moldura fase={fase} dica="Grade fechada: 5×5 com 6 pulsos na primeira rodada, até 8×8 com 8 na última. O nó não espera.">
       <div className="sat sat--amplo">
-        <div className="sat__grid">
-          {Array.from({ length: 25 }, (_, i) => (
+        <div className="sat__grid" style={{ gridTemplateColumns: `repeat(${cfg.lado}, minmax(0, 1fr))` }}>
+          {Array.from({ length: cfg.lado * cfg.lado }, (_, i) => (
             <button key={i} type="button" className="sat__cell"
               data-brilho={brilho === i}
               data-marcado={entrada.includes(i) && estado === "aguardando"}
@@ -311,8 +357,18 @@ export function Filtro({ fase, onWin }) {
   const [limiar, setLimiar] = useState(20);
   const [ganho, setGanho] = useState(0.6);
   const [lido, setLido] = useState(false);
+  const [alvo, setAlvo] = useState({ l: 232, g: 9 });
+  const [lock, setLock] = useState(0);
   const mascarRef = useRef(null);
   const ruidoRef = useRef(null);
+  const limiarRef = useRef(limiar);
+  const ganhoRef = useRef(ganho);
+  const dentroMsRef = useRef(0);
+  const fimRef = useRef(false);
+  const winRef = useRef(onWin);
+  winRef.current = onWin;
+  limiarRef.current = limiar;
+  ganhoRef.current = ganho;
 
   useEffect(() => {
     const c = ref.current;
@@ -337,11 +393,14 @@ export function Filtro({ fase, onWin }) {
 
     const mask = mascarRef.current;
     const ruido = ruidoRef.current;
+    // A clareza depende de quão perto o ajuste está do alvo que se move.
+    const perto = Math.max(0, 1 - Math.abs(limiar - alvo.l) / 18 - Math.abs(ganho - alvo.g) / 2.8);
+    const clareza = 0.25 + 0.75 * perto;
     const ctx = c.getContext("2d");
     const img = ctx.createImageData(W, H);
     for (let i = 0, p = 0; i < W * H; i += 1, p += 4) {
       const m = mask[p] / 255;
-      const bruto = Math.min(255, ruido[i] + m * 235);
+      const bruto = Math.min(255, ruido[i] + m * 235 * clareza);
       const v = Math.max(0, Math.min(255, (bruto - limiar) * ganho));
       img.data[p] = v * 0.95;
       img.data[p + 1] = v * 0.84;
@@ -349,20 +408,39 @@ export function Filtro({ fase, onWin }) {
       img.data[p + 3] = 255;
     }
     ctx.putImageData(img, 0, 0);
-  }, [limiar, ganho]);
+  }, [limiar, ganho, alvo]);
 
-  const winRef = useRef(onWin);
-  winRef.current = onWin;
-
+  // O alvo percorre uma órbita lenta dentro da faixa legível. O jogador não vê
+  // o número: vê a frase abrir e precisa manter o ajuste nela.
   useEffect(() => {
-    const dentro = limiar >= 222 && limiar <= 242 && ganho >= 4.5 && ganho <= 14;
-    if (!dentro) return undefined;
-    const id = setTimeout(() => { setLido(true); winRef.current(); }, 1400);
-    return () => clearTimeout(id);
-  }, [limiar, ganho]);
+    const id = setInterval(() => {
+      const t = performance.now() / 1000;
+      const novo = {
+        l: 232 + 9 * Math.sin(t / 2.4),
+        g: 9 + 2.2 * Math.sin(t / 3.3 + 1),
+      };
+      setAlvo(novo);
+
+      const dentro =
+        Math.abs(limiarRef.current - novo.l) <= 9 &&
+        Math.abs(ganhoRef.current - novo.g) <= 1.4;
+      // um deslize curto não zera a sustentação; um deslize longo, sim.
+      dentroMsRef.current = dentro
+        ? dentroMsRef.current + 160
+        : Math.max(0, dentroMsRef.current - 480);
+      setLock(Math.min(1, dentroMsRef.current / 3200));
+
+      if (dentroMsRef.current >= 3200 && !fimRef.current) {
+        fimRef.current = true;
+        setLido(true);
+        winRef.current();
+      }
+    }, 160);
+    return () => clearInterval(id);
+  }, []);
 
   return (
-    <Moldura fase={fase} dica="O chiado ocupa a faixa inteira. Suba o limiar até cortar o ruído e o ganho até a letra subir do preto — no começo a tela é só neve.">
+    <Moldura fase={fase} dica="O ponto de escuta se move. Persiga a frase até ela ficar nítida e sustente por três segundos — encostar não basta.">
       <div className="filtro">
         <canvas ref={ref} className="esp__canvas" aria-label="Sinal filtrado" />
         <div className="filtro__ctrl">
@@ -374,6 +452,9 @@ export function Filtro({ fase, onWin }) {
             ganho <b>{ganho.toFixed(2)}</b>
             <input type="range" min="0.30" max="16.00" step="0.10" value={ganho} onChange={(e) => setGanho(Number(e.target.value))} />
           </label>
+          <div className="filtro__lock" aria-label="sustentação do sinal">
+            <i style={{ width: `${lock * 100}%` }} />
+          </div>
         </div>
       </div>
       {lido ? ok("frase estabilizada — registrada no índice") : null}
@@ -384,16 +465,36 @@ export function Filtro({ fase, onWin }) {
 /* ═════════════════════ 05 · SONAR (busca espacial) ═════════════════════ */
 
 const N5 = 8;
+const SONDAS = 30;
+
+/**
+ * Labirinto com caminho garantido: sorteia a saída no quadrante inferior e
+ * abre um caminho monotônico até ela. As paredes são sorteadas fora desse
+ * caminho — o jogador vê o destino, não a rota.
+ */
 function gerarSonar() {
   const inicio = 0;
-  let saida = 0;
-  while (saida === inicio || saida === inicio + 1 || saida === inicio + N5) {
-    saida = Math.floor(Math.random() * N5 * N5);
+  const sr = 4 + Math.floor(Math.random() * 4);
+  const sc = 4 + Math.floor(Math.random() * 4);
+  const saida = sr * N5 + sc;
+
+  let r = 0;
+  let c = 0;
+  const caminho = [0];
+  while (r < sr || c < sc) {
+    if (r === sr) c += 1;
+    else if (c === sc) r += 1;
+    else if (Math.random() < 0.5) c += 1;
+    else r += 1;
+    caminho.push(r * N5 + c);
   }
+  const abertas = new Set(caminho);
+
   const paredes = new Set();
   while (paredes.size < 13) {
-    const c = Math.floor(Math.random() * N5 * N5);
-    if (c !== inicio && c !== saida) paredes.add(c);
+    const cel = Math.floor(Math.random() * N5 * N5);
+    if (cel === inicio || cel === saida || abertas.has(cel)) continue;
+    paredes.add(cel);
   }
   return { inicio, saida, paredes };
 }
@@ -405,44 +506,43 @@ export function Sonar({ fase, onWin }) {
   const [usados, setUsados] = useState(0);
   const [aviso, setAviso] = useState("");
   const [fim, setFim] = useState(false);
-  const MARCA = 34;
-
-  const distancia = (a, b) => {
-    const dr = Math.abs(Math.floor(a / N5) - Math.floor(b / N5));
-    const dc = Math.abs((a % N5) - (b % N5));
-    return dr + dc;
-  };
 
   const mover = (i) => {
-    if (fim || usados >= MARCA) return;
-    if (i !== pos - 1 && i !== pos + 1 && i !== pos - N5 && i !== pos + N5) return;
+    if (fim || usados >= SONDAS) return;
+    // Adjacência de verdade: sem atravessar a borda da linha.
+    const vizinho =
+      i === pos - N5 ||
+      i === pos + N5 ||
+      (i === pos - 1 && pos % N5 !== 0) ||
+      (i === pos + 1 && pos % N5 !== N5 - 1);
+    if (!vizinho) return;
+
     setUsados((u) => u + 1);
     if (mapa.paredes.has(i)) {
       setEcos((e) => ({ ...e, [i]: "parede" }));
-      setAviso("parede — o eco volta colado");
+      setAviso("parede — a sonda morre no eco");
       glitch(0.35);
       return;
     }
     setAviso("");
     setPos(i);
-    const d = distancia(i, mapa.saida);
-    const leitura = d === 0 ? "saída" : d <= 2 ? "perto" : d <= 4 ? "morno" : "longe";
-    setEcos((e) => ({ ...e, [i]: leitura }));
+    setEcos((e) => ({ ...e, [i]: i === mapa.saida ? "saida" : "passo" }));
     if (i === mapa.saida) { setFim(true); onWin(); }
   };
 
   return (
-    <Moldura fase={fase} dica={`Só o eco fala. ${MARCA} sondagens para mapear oito por oito e achar a saída — a parede também gasta sonda.`}>
+    <Moldura fase={fase} dica={`A saída está no mapa. O caminho, não: cada parede só aparece quando a sonda bate nela. ${SONDAS} sondas.`}>
       <div className="ens__linha">
-        <span>sondas <b data-erro={usados > MARCA - 8 ? "1" : "0"}>{MARCA - usados}</b></span>
+        <span>sondas <b data-erro={usados > SONDAS - 8 ? "1" : "0"}>{SONDAS - usados}</b></span>
         <span>posição <b>{String.fromCharCode(65 + (pos % N5))}{(Math.floor(pos / N5) + 1)}</b></span>
+        <span>saída <b>{String.fromCharCode(65 + (mapa.saida % N5))}{(Math.floor(mapa.saida / N5) + 1)}</b></span>
       </div>
       <div className="malha malha--8">
         {Array.from({ length: N5 * N5 }, (_, i) => (
           <button key={i} type="button" className="malha__c sonar__c"
-            data-on={i === pos} data-eco={ecos[i] || ""}
+            data-on={i === pos} data-eco={i === mapa.saida ? "saida" : ecos[i] || ""}
             onClick={() => mover(i)} aria-label={`célula ${i + 1}`}>
-            {i === pos ? "◉" : ecos[i] === "saída" ? "★" : ecos[i] === "parede" ? "×" : ""}
+            {i === pos ? "◉" : i === mapa.saida ? "★" : ecos[i] === "parede" ? "×" : ecos[i] ? "·" : ""}
           </button>
         ))}
       </div>
@@ -529,22 +629,24 @@ export function Deducao({ fase, onWin }) {
 /* ═════════════════════ 08 · SINCRONIA (tempo real) ═════════════════════ */
 
 const CANAIS = [
-  { nome: "eixo A", vel: 40 },
-  { nome: "eixo B", vel: 57 },
-  { nome: "eixo C", vel: 74 },
-  { nome: "eixo D", vel: 91 },
+  { nome: "eixo A", vel: 30 },
+  { nome: "eixo B", vel: 42 },
+  { nome: "eixo C", vel: 54 },
+  { nome: "eixo D", vel: 66 },
 ];
 
-const TOL = 12; // janela de acerto, em graus
+const TOL = 14;          // janela de acerto, em graus
+const PRESO_MS = 6000;   // quanto tempo cada eixo fica travado
 
 export function Sincronia({ fase, onWin }) {
   const [angulos, setAngulos] = useState([0, 90, 180, 270]);
-  const [travados, setTravados] = useState([false, false, false, false]);
+  const [travados, setTravados] = useState([0, 0, 0, 0]);
+  const [restantes, setRestantes] = useState([0, 0, 0, 0]);
   const [erro, setErro] = useState("");
   const [fim, setFim] = useState(false);
 
   const angRef = useRef(angulos);
-  const travRef = useRef([false, false, false, false]);
+  const travRef = useRef([0, 0, 0, 0]);
   const winRef = useRef(onWin);
   const fimRef = useRef(false);
   winRef.current = onWin;
@@ -557,11 +659,29 @@ export function Sincronia({ fase, onWin }) {
     const passo = (agora) => {
       const dt = Math.min(0.05, (agora - ultimo) / 1000);
       ultimo = agora;
-      const proximos = angRef.current.map((v, k) =>
-        travRef.current[k] ? v : (v + CANAIS[k].vel * dt) % 360
-      );
+      const agoraMs = performance.now();
+      let destravou = false;
+
+      const proximos = angRef.current.map((v, k) => {
+        const t = travRef.current[k];
+        if (t) {
+          if (agoraMs - t >= PRESO_MS) {
+            travRef.current[k] = 0;
+            destravou = true;
+            return 0; // volta ao topo e retoma o giro
+          }
+          return v;
+        }
+        return (v + CANAIS[k].vel * dt) % 360;
+      });
+
       angRef.current = proximos;
       setAngulos(proximos);
+      if (destravou) {
+        setTravados([...travRef.current]);
+        setErro("um eixo destravou — a janela fechou");
+        glitch(0.4);
+      }
       raf = requestAnimationFrame(passo);
     };
 
@@ -569,20 +689,40 @@ export function Sincronia({ fase, onWin }) {
     return () => cancelAnimationFrame(raf);
   }, [fim]);
 
+  useEffect(() => {
+    const id = setInterval(() => {
+      const agora = performance.now();
+      setRestantes(travRef.current.map((t) => (t ? Math.max(0, PRESO_MS - (agora - t)) : 0)));
+    }, 100);
+    return () => clearInterval(id);
+  }, []);
+
   const tentar = (k) => {
     if (fimRef.current || travRef.current[k]) return;
     const ang = angRef.current[k];
     const dentro = ang < TOL || ang > 360 - TOL;
     if (!dentro) {
-      setErro(`${CANAIS[k].nome} passou fora da marca`);
+      const fora = Math.min(ang, 360 - ang);
+      setErro(`${CANAIS[k].nome} passou a ${Math.round(fora)}° da marca`);
       glitch(0.5);
       return;
     }
-    travRef.current[k] = true;
-    const total = travRef.current.filter(Boolean).length;
-    setTravados([...travRef.current]);
+    travRef.current[k] = performance.now();
+    // Antes de checar a vitória, derruba travas que já venceram entre frames.
+    const agora = performance.now();
+    let expirou = false;
+    const atuais = travRef.current.map((t) => {
+      if (t && agora - t >= PRESO_MS) { expirou = true; return 0; }
+      return t;
+    });
+    travRef.current = atuais;
+    setTravados([...atuais]);
+    if (expirou) {
+      setErro("um eixo destravou — a janela fechou");
+      return;
+    }
     setErro("");
-    if (total >= 4) {
+    if (atuais.every(Boolean)) {
       fimRef.current = true;
       setFim(true);
       winRef.current();
@@ -592,27 +732,31 @@ export function Sincronia({ fase, onWin }) {
   const presos = travados.filter(Boolean).length;
 
   return (
-    <Moldura fase={fase} dica="Cada eixo gira na sua própria velocidade. Clique no mostrador quando o ponteiro estiver na marca do topo para travá-lo — os quatro, e a fase abre.">
+    <Moldura fase={fase} dica="Cada eixo fica travado por 6 segundos e destrava sozinho. Acerte os quatro na mesma janela — o primeiro clique é o relógio.">
       <div className="sinc">
         {CANAIS.map((c, k) => {
           const ang = angulos[k];
           const perto = ang < TOL || ang > 360 - TOL;
+          const preso = travados[k] > 0;
           return (
             <div key={c.nome} className="sinc__eixo">
               <button
                 type="button"
                 className="sinc__mostrador"
                 data-perto={perto}
-                data-preso={travados[k]}
+                data-preso={preso}
                 onClick={() => tentar(k)}
                 aria-label={`travar ${c.nome}`}
-                disabled={travados[k] || fim}
+                disabled={preso || fim}
               >
                 <i style={{ transform: `rotate(${ang}deg)` }} />
                 <b />
               </button>
               <span className="label">{c.nome}</span>
-              <span className="sinc__st">{travados[k] ? "travado" : `${Math.round(c.vel)}°/s`}</span>
+              <span className="sinc__st">{preso ? `${(restantes[k] / 1000).toFixed(1)}s` : `${Math.round(c.vel)}°/s`}</span>
+              <div className="sinc__timer" aria-hidden="true">
+                <i style={{ width: `${preso ? (restantes[k] / PRESO_MS) * 100 : 0}%` }} />
+              </div>
             </div>
           );
         })}
