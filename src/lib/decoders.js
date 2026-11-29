@@ -170,6 +170,47 @@ export function deBacon(texto) {
   return grupos.map((g) => BACON[g] ?? "?").join("");
 }
 
+export function deBrainfuck(texto) {
+  const codigo = String(texto).replace(/[^+\-<>.,[\]]/g, "");
+  if (!codigo) return null;
+  const mem = new Uint8Array(30000);
+  let p = 0;
+  let i = 0;
+  let out = "";
+  let passos = 0;
+  while (i < codigo.length && passos < 3000000) {
+    const c = codigo[i];
+    if (c === ">") p = Math.min(29999, p + 1);
+    else if (c === "<") p = Math.max(0, p - 1);
+    else if (c === "+") mem[p] = (mem[p] + 1) & 255;
+    else if (c === "-") mem[p] = (mem[p] - 1) & 255;
+    else if (c === ".") out += String.fromCharCode(mem[p]);
+    else if (c === ",") mem[p] = 0;
+    else if (c === "[") {
+      if (mem[p] === 0) {
+        let d = 1;
+        while (d && i + 1 < codigo.length) {
+          i += 1;
+          if (codigo[i] === "[") d += 1;
+          else if (codigo[i] === "]") d -= 1;
+        }
+      }
+    } else if (c === "]") {
+      if (mem[p] !== 0) {
+        let d = 1;
+        while (d && i - 1 >= 0) {
+          i -= 1;
+          if (codigo[i] === "]") d += 1;
+          else if (codigo[i] === "[") d -= 1;
+        }
+      }
+    }
+    i += 1;
+    passos += 1;
+  }
+  return out || null;
+}
+
 /* ───────── utilidades ───────── */
 
 export function contarLetras(texto) {

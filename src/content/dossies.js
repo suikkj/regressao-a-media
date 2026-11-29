@@ -151,7 +151,7 @@ export const DOSSIES = [
       { t: "p", v: "Respostas são uma palavra ou um número. O terminal normaliza caixa, acento e espaço — não é preciso acertar a formatação." },
       { t: "h", v: "Ferramentas" },
       { t: "list", v: [
-        "O próprio terminal tem decodificador: base64, hexadecimal, binário, César, Atbash, ROT13, Morse, A1Z26, Vigenère e Bacon.",
+        "O próprio terminal tem decodificador: base64, hexadecimal, binário, César, Atbash, ROT13, Morse, A1Z26, Vigenère, Bacon e Brainfuck.",
         "Metadados de imagem: qualquer leitor de EXIF serve (exiftool, Aperi'Solve, ou as propriedades do arquivo).",
         "Áudio: Audacity em modo espectrograma, com escala de frequência linear. Vale também Sonic Visualiser.",
         "O rack de instrumentos do abrigo (Antena) tem receptor, uplink de satélite e espectrógrafo. O receptor abre o uplink; o uplink abre o analisador.",

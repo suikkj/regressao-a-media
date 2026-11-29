@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import QuebraCabeca from "./mini/QuebraCabeca.jsx";
 import MorseAudio from "./mini/MorseAudio.jsx";
 import Disco from "./mini/Disco.jsx";
+import { Sintonia } from "./mini/Sintonia.jsx";
 import { Deducao, Roteador, Sincronia } from "./mini/ensaios.jsx";
 import { conferir, lerRespostas } from "../lib/progress.js";
 import { abrirRecompensa } from "../lib/reward.js";
@@ -10,13 +11,19 @@ import { DOSSIE_BY_ID } from "../content/dossies.js";
 /* ───────────────────────── artefatos ───────────────────────── */
 
 function Texto({ a }) {
+  const bloqueado = a.copiavel === false;
   return (
     <div className="artifact">
       <div className="artifact__bar">
         <span className="label">{a.label}</span>
-        <span className="artifact__hint">copiável</span>
+        <span className="artifact__hint">{bloqueado ? "não copiável" : "copiável"}</span>
       </div>
-      <pre className="artifact__text">{a.v}</pre>
+      <pre
+        className={`artifact__text${bloqueado ? " artifact__text--naocopiavel" : ""}`}
+        onCopy={bloqueado ? (evento) => evento.preventDefault() : undefined}
+      >
+        {a.v}
+      </pre>
     </div>
   );
 }
@@ -97,6 +104,30 @@ function Documento({ a, onAbrir }) {
   );
 }
 
+function Sinal({ a }) {
+  const [aberto, setAberto] = useState(false);
+  return (
+    <div className="artifact artifact--sinal">
+      <div className="artifact__bar">
+        <span className="label">{a.label}</span>
+        <span className="artifact__hint">{a.meta}</span>
+      </div>
+      <Sintonia
+        fase={{ cod: "RAM-010", func: "RECEPTOR", nome: "Novo sinal" }}
+        onWin={() => setAberto(true)}
+      />
+      {aberto ? (
+        <MorseAudio a={{ label: "gravação liberada", meta: "pulsos", phrase: a.hex }} />
+      ) : null}
+      {aberto ? (
+        <p className="inst__nota">
+          O receptor liberou a gravação. Passe os pulsos para texto e depois os pares para ASCII.
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
 function Artefato({ a, onAbrirDossie }) {
   if (a.k === "text") return <Texto a={a} />;
   if (a.k === "audio") return <Audio a={a} />;
@@ -105,6 +136,7 @@ function Artefato({ a, onAbrirDossie }) {
   if (a.k === "image") return <Imagem a={a} />;
   if (a.k === "file") return <Arquivo a={a} />;
   if (a.k === "doc") return <Documento a={a} onAbrir={onAbrirDossie} />;
+  if (a.k === "sinal") return <Sinal a={a} />;
   return null;
 }
 

@@ -27,11 +27,11 @@ export const SECTORS = [
   {
     n: 2,
     code: "SETOR 02",
-    name: "Registros civis",
-    tier: [2, 3],
+    name: "Fantasma do Profano",
+    tier: [2, 5],
     state: "recuperado",
     intro:
-      "Fichas, datas e contagens. O índice não aceita estimativa: quem responde por aproximação fica preso no mesmo número para sempre — e o labirinto devolve o corredor inteiro para você medir de novo.",
+      "O outro lado do labirinto. Carlito, Desi, Eris e o Protocolo — e a pergunta que o índice não responde: onde nós estamos? O que se recupera aqui não é registro civil: é o que sobrou de alguém que talvez nunca tenha estado vivo.",
   },
   {
     n: 3,
@@ -191,85 +191,115 @@ export const PUZZLES = [
 
   /* ─────────────── SETOR 02 ─────────────── */
   {
-    id: "RAM-007", sector: 2, tier: 2, title: "Ficha sem nome",
+    id: "RAM-007", sector: 2, tier: 2, title: "Tem alguém falando comigo",
     brief:
-      "A ficha clínica perdeu o nome do sujeito. Sobraram as posições das letras no alfabeto.",
-    artifacts: [{ k: "text", label: "campos da ficha", v: "5 18 9 19" }],
-    fields: ["Nome do sujeito"],
-    hints: [
-      "A=1, B=2, C=3. Cada número é uma letra.",
-      "5 é E, 18 é R, 9 é I.",
-      "É a pesquisadora do arquivo psicológico 07.",
-    ],
-
-  },
-  {
-    id: "RAM-008", sector: 2, tier: 2, title: "Órgão emissor",
-    brief:
-      "O carimbo do órgão saiu em quatro bytes, a sigla do programa que criou o Portão.",
-    artifacts: [{ k: "text", label: "carimbo", v: "50 47 50 4D" }],
-    fields: ["Sigla do programa"],
-    hints: [
-      "Cada par hexadecimal é um caractere em ASCII. 50 é a letra P.",
-      "47 é G, 4D é M.",
-      "São quatro letras e o nome do programa aparece na cronologia.",
-    ],
-
-  },
-  {
-    id: "RAM-009", sector: 2, tier: 2, title: "Data do abandono",
-    brief:
-      "A investigação diz quando os pais saíram e quantos anos a criança tinha. O índice quer o ano em que ela nasceu.",
+      "Eu não sei se é realmente ele... mas ele fica falando alguma coisa. Ele sempre aparece nos cantos falando algo... Eu não sei o que fazer.",
     artifacts: [
-      { k: "doc", id: "d1" },
-      { k: "doc", id: "d14" },
+      {
+        k: "morseAudio",
+        label: "gravação",
+        meta: "um sinal, não uma voz",
+        phrase: "VaobccêdteafmgbhéimjtkálpmenrodpiqdrosntéuPvrwaxzyezraCbacrdleiftgohEiujtkelnmhnoorpoqdrasdtouavqwuxiypzoarbacndoesfegnhaidjakÉlbmonmovpeqrrusmtnuovvwoxryozsatbocPdoedfegmheiajjkuldmanroEpuqtrasvtauevmwuxmyazcaabscadeenfogrhmiejaknltmensodpaqqrusitUumvawpxeyrzgaubnctdaevfogchêicjoknlhmencoepDqerssit",
+      },
     ],
-    fields: ["Ano de nascimento de Kali"],
+    fields: ["Quem ele procura?"],
     hints: [
-      "Saída em 08/11/5871, com 8 anos.",
-      "5871 menos 8.",
-      "O ano começa com 58.",
+      "O som não é fala: são pulsos curtos e longos. Grave e reduza a velocidade se precisar.",
+      "Depois de ler os pulsos, sobra uma letra extra entre cada letra da frase. O alfabeto entra em ordem e recomeça no fim.",
+      "A resposta é um nome próprio. O primeiro nome é Desi.",
     ],
-
   },
   {
-    id: "RAM-010", sector: 2, tier: 2, title: "Quantas chegaram",
+    id: "RAM-008", sector: 2, tier: 3, title: "Nem fudendo",
     brief:
-      "O lote inteiro foi apreendido no portão. A pergunta é a única que importa: quantas cartas o destinatário leu?",
-    artifacts: [{ k: "doc", id: "d7" }],
-    fields: ["Cartas entregues ao destinatário"],
-    hints: [
-      "Leia a linha “Entregues ao destinatário” com atenção.",
-      "O número está na tabela do lote.",
-      "Não é 86.",
+      "Eu usei uma antena e achei um sinal estranho e alto pra porra. Só recebi um sinal e que porra é essa.",
+    artifacts: [
+      {
+        k: "text",
+        label: "sinal capturado",
+        meta: "transcreva — não dá para copiar",
+        copiavel: false,
+        v: "++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++.[-]+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++.[-]+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++.[-]+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++.[-]+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++.[-]++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++.[-]+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++.[-]++++++++++++++++++++++++++++++++++++++++++++++.[-]++++++++++++++++++++++++++++++++.[-]++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++.[-]+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++.[-]+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++.[-]++++++++++++++++++++++++++++++++.[-]++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++.[-]+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++.[-]++++++++++++++++++++++++++++++++.[-]+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++.[-]+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++.[-]+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++.[-]++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++.[-]+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++.[-]++++++++++++++++++++++++++++++++++++++++++++++.[-]",
+      },
     ],
-
+    fields: ["O que a antena captou?"],
+    hints: [
+      "Não é texto comum: são oito comandos que mexem numa fita de memória. O terminal auxiliar agora aceita essa família.",
+      "Transcreva o código e rode no decodificador. O resultado é uma frase curta.",
+      "A frase começa com “Desista”. O resto é o que não existe.",
+    ],
   },
   {
-    id: "RAM-011", sector: 2, tier: 2, title: "Tentativa",
+    id: "RAM-009", sector: 2, tier: 3, title: "Nunca fui bom em Artes",
     brief:
-      "O briefing de integração é explícito sobre quantos grupos vieram antes do seu. O índice quer o número do grupo atual.",
-    artifacts: [{ k: "doc", id: "d2" }],
-    fields: ["Número do grupo atual"],
-    hints: [
-      "Criaturas se adaptam. Vocês são a enésima tentativa.",
-      "Os outros grupos não aprenderam.",
-      "É o número seguinte ao 12.",
+      "Achei uma sala onde tinha várias pinturas. Algumas eram famosas até. Outras... eu nunca ouvi falar. Tinha uma no meio que me chamou a atenção pela ironia. Espero saber algo dela depois.",
+    artifacts: [
+      { k: "image", label: "pintura", name: "RAM009.jpg", meta: "a imagem inteira", src: "/arquivos/RAM009.jpg" },
     ],
-
+    fields: ["Qual é o centro?"],
+    hints: [
+      "A tela mostra o labirinto de Creta. O fio de Ariadne está ali, mas o centro não é o minotauro.",
+      "O labirinto fica na ilha de Creta. O centro administrativo da ilha tem um nome que vem de Héracles.",
+      "A resposta é uma cidade. Começa com H e tem acento no ão.",
+    ],
   },
   {
-    id: "RAM-012", sector: 2, tier: 2, title: "Soma do lote",
+    id: "RAM-010", sector: 2, tier: 4, title: "Novo sinal",
     brief:
-      "A caixa 04 tem duas pilhas de envelopes, uma do pai e uma da mãe. O índice quer o total.",
-    artifacts: [{ k: "doc", id: "d7" }],
-    fields: ["Total de cartas no lote"],
-    hints: [
-      "55 de um, 31 de outra.",
-      "Some os dois números.",
-      "Passa de 80 e não chega a 90.",
+      "Recebi um sinal criptografado da antena. Essa é nova. É o primeiro sinal que eu recebo desde que vim pra cá. Vou deixar ele sendo gravado enquanto exploro aquela casa denovo. Quando chegar eu tento descriptografar.",
+    artifacts: [
+      {
+        k: "sinal",
+        label: "receptor",
+        meta: "sintonize para liberar a gravação",
+        hex: "44 65 74 65 63 74 61 64 6f 3a 20 4d 6f 76 69 6d 65 6e 74 6f 20 64 61 20 42 61 73 65 20 65 6d 20 31 20 6d 65 74 72 6f 2e 0a 53 69 6e 61 69 73 20 56 69 74 61 69 73 3a 20 44 65 73 61 70 61 72 65 63 69 64 6f 0a 4c 6f 63 61 6c 69 7a 61 c3 a7 c3 a3 6f 3a 20 44 69 6d 65 6e 73 c3 a3 6f 20 44 65 73 63 6f 6e 68 65 63 69 64 61 0a 49 44 20 64 61 20 53 65 73 73 c3 a3 6f 3a 20 4d 69 6e 33 72 76 34",
+      },
     ],
-
+    fields: ["Qual o ID da Sessão?"],
+    hints: [
+      "O receptor é o mesmo do acesso antecipado: oito pares, uma faixa estreita. Sintonize e mantenha.",
+      "O que sai depois é um sinal de pulsos. Ele não está em texto — está em pares de dígitos.",
+      "O último campo do relatório é o ID. Ele tem letra e número.",
+    ],
+  },
+  {
+    id: "RAM-011", sector: 2, tier: 4, title: "Se a Eris estivesse aqui...",
+    brief:
+      "Achei uma sala nova... Agora parece ter várias coisas de química. A sala tava cheia de frascos, mas quando eu verifiquei, o líquido dentro era diferente do rótulo. No rótulo do Tálio, tinha Erbio. Na do Estanho, tinha Rubídio. Não to entendendo nada.... Tem um quadro com umas fórmulas escritas. Vou tentar ver o que é depois.",
+    artifacts: [
+      {
+        k: "text",
+        label: "armário 13",
+        meta: "quadro de elementos",
+        v: "QUADRO DE AMOSTRAS — ARMÁRIO 13\nRÓTULO (Z)          CONTEÚDO (Z)\nTl Tálio (81)       Er Érbio (68)\nSn Estanho (50)     Rb Rubídio (37)\nRf Rutherfórdio (104) Pa Protactínio (91)\nMd Mendelévio (101) Ra Rádio (88)\nOg Oganessônio (118) Db Dúbnio (105)\nHo Hólmio (67)      Xe Xenônio (54)\n\n— o rótulo mente por 13. o conteúdo é o que vale.\n— quatro símbolos, na ordem do armário, formam a palavra.",
+      },
+    ],
+    fields: ["Qual efeito evitar no Protocolo?"],
+    hints: [
+      "Compare o rótulo com o conteúdo: o número atômico de cima é sempre 13 maior que o de baixo.",
+      "Os quatro símbolos de baixo, na ordem do armário, formam uma palavra. O primeiro é Pa e o segundo é Ra.",
+      "A palavra é o nome do efeito que o Protocolo precisa evitar. Em português, é uma palavra só.",
+    ],
+  },
+  {
+    id: "RAM-012", sector: 2, tier: 5, title: "Efeito Droste",
+    brief:
+      "Eu recebi uma notificação de uma mensagem recebida pela antena. Me surpreendeu mais o Carlito saber alguma coisa de tecnologia do que realmente receber uma mensagem. Era só uma foto. Pensei que ele tava tentando se comunicar de alguma forma mas ele não respondeu depois. Que cara estranho.... Se for mesmo um cara e não o senhor vazio que te mata e foda-se.",
+    artifacts: [
+      {
+        k: "image",
+        label: "fotografia",
+        name: "ram012.jpg",
+        meta: "baixe · renomeie para .zip · 5 fotos",
+        src: "/arquivos/ram012.jpg",
+      },
+    ],
+    fields: ["Onde nós estamos?"],
+    hints: [
+      "A imagem é maior do que parece. O fim do arquivo não é o fim da imagem.",
+      "Renomeie para .zip e abra. Dentro há uma pasta com cinco fotos e nomes estranhos.",
+      "Ordene pelas fotos pelo nome. O metadado “Artist” de cada uma tem uma frase. A última fecha o diagnóstico.",
+    ],
   },
 
   /* ─────────────── SETOR 03 ─────────────── */
@@ -632,7 +662,7 @@ export const PUZZLES = [
     ],
     hints: [
       "Cada chave é a resposta que abriu o pacote mais importante do setor: 001, 009, 015, 022, 026, 031.",
-      "Setor 01: quem acordou no gravador. Setor 02: o ano de nascimento. Setor 03: o ramal.",
+      "Setor 01: quem acordou no gravador. Setor 02: o centro do labirinto. Setor 03: o ramal.",
       "Setor 04: o código do QR (022). Setor 05: o código do manuscrito. Setor 06: o intervalo em anos.",
     ],
 

@@ -6,6 +6,7 @@ import {
   deBacon,
   deBase64,
   deBinario,
+  deBrainfuck,
   deHex,
   deMorse,
   iniciaisDeLinhas,
@@ -25,6 +26,7 @@ const TIPOS = [
   { id: "a1z26", nome: "A1Z26", dica: "número = posição da letra" },
   { id: "vig", nome: "Vigenère", dica: "precisa da chave" },
   { id: "bacon", nome: "Bacon", dica: "cinco A/B por letra" },
+  { id: "bf", nome: "Brainfuck", dica: "oito comandos, uma fita" },
   { id: "ini", nome: "Iniciais", dica: "primeira letra de cada linha" },
 ];
 
@@ -57,6 +59,8 @@ export default function Toolkit() {
         return { valor: vigenere(texto, chave, true), extra: vigenere(texto, chave, false) };
       case "bacon":
         return { valor: deBacon(texto) };
+      case "bf":
+        return { valor: deBrainfuck(texto) };
       case "ini":
         return { valor: iniciaisDeLinhas(texto) };
       default:

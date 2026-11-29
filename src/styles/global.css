@@ -2166,6 +2166,26 @@ input {
   background: rgba(0, 0, 0, 0.22);
 }
 
+.artifact__text--naocopiavel {
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+
+.artifact--sinal {
+  padding: 0;
+}
+
+.artifact--sinal > .inst {
+  border: 0;
+  padding: 0;
+}
+
+.artifact--sinal .artifact {
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
+
 .artifact__audio {
   width: 100%;
   padding: 14px 12px;

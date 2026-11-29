@@ -17,7 +17,7 @@ npm install
 npm run dev        # http://localhost:5173
 npm run build      # dist/
 npm run preview    # serve dist/ em http://localhost:4173
-npm test           # 326 asserções sobre os 36 enigmas
+npm test           # 352 asserções sobre os 36 enigmas
 ```
 
 > **Abra por `localhost` ou `https`, nunca por `file://`.**
@@ -154,8 +154,8 @@ resolvidos** no anterior.
 
 | Setor | Tema | Nível | Mecânicas |
 |---|---|---|---|
-| 01 Correspondência | cartas apreendidas | 1–2 | César, Atbash, Base64, Morse, binário, ROT13 |
-| 02 Registros civis | fichas e datas | 2–3 | A1Z26, hex, leitura de dossiê, aritmética |
+| 01 Mensagens perdidas | cartas apreendidas | 1–2 | Morse, áudio, ROT13, disco, hex, quebra-cabeça |
+| 02 Fantasma do Profano | o outro lado do labirinto | 2–5 | Morse com camada, Brainfuck, pintura, Sintonia + hex, química, polyglot + EXIF |
 | 03 Transcrições | áudio recuperado | 3–4 | espectrograma, morse em áudio, DTMF, FFT, acróstico |
 | 04 Dados ausentes | fragmentos | 3–5 | EXIF, diferença de imagens, QR remontado, LSB, ficha de 5 campos |
 | 05 Arquivo morto | camadas | 4–5 | Base64 duplo, polyglot PNG+ZIP, Vigenère, XOR, força bruta de hash, Bacon |
@@ -163,7 +163,8 @@ resolvidos** no anterior.
 
 O pacote **RAM-024** é a ficha de identificação obrigatória: cinco campos
 respondidos a partir do dossiê `d3` — **Aisha / Iselin / 2 / Deserto / 3**.
-O **RAM-036** fecha o jogo pedindo as seis chaves de setor.
+O **RAM-036** fecha o jogo pedindo as seis chaves de setor — a chave do setor 02
+é **Heraclião** (a resposta do RAM-009), não o antigo `5863`.
 
 Cada pacote aberto tem **próximo** no topo (e um botão **próximo pacote** logo
 abaixo da recompensa): o jogador segue RAM a RAM sem voltar ao índice do setor.
