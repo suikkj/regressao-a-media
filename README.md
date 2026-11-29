@@ -83,11 +83,20 @@ propositalmente **sujo**: ruído largo, estalo e hum de rede, e continua alto em
 cima da portadora; a voz chega baixa, filtrada e levemente distorcida, para não
 ser inteligível de graça.
 
-A leitura tem **oito janelas de 3 s**. Em cada janela a voz lê **um par**
-(dígito + letra, **1 s** entre os dois); o jogador tem **1,2 s** para
-reencontrar o alvo, ouve o par e o clica no **grid 8×8** (linhas 1–8, colunas
-A–H). Par fora de fase fica **vermelho** e não conta; “tentar de novo” recomeça
-a caçada com a mesma sequência. O dial ainda deriva um pouco.
+A estação **não para**: uma vez ligado o receptor, os oito pares são lidos em
+sequência num **loop de 24 s**, e as vozes são disparadas mesmo fora de faixa —
+sintonizar só **torna a voz audível** (o barramento de voz vai de 0 a 0,95).
+Sair da faixa silencia, mas não reinicia nada. Em cada janela de 3 s a voz lê
+**um par** (dígito + letra, **1 s** entre os dois), com **1,2 s** para
+reencontrar o alvo; a captura é checada **0,4 s depois** de cada caractere
+começar, para quem sintoniza no meio da leitura não perder o par de graça.
+
+O par inteiro ouvido fica **preso no painel de captura**, em ordem — inclusive
+atravessando voltas: quem perdeu o par 3 na primeira volta o recupera na
+segunda, sem perder os pares 4–8 já capturados. Par com metade ouvida aparece
+como `··`; par completo mostra a célula (ex. `5A`). Quando os oito estão
+capturados, a estação sai do ar e o **grid 8×8** (linhas 1–8, colunas A–H) é
+liberado para registrar a sequência. O dial ainda deriva um pouco.
 
 O **canvas de ondas** mostra a portadora: fora de sintonia, onda curta e
 agitada; em fase, onda larga e calma. A onda é só a bússola — quem entrega o
@@ -127,6 +136,7 @@ http://localhost:5173/?t=2026-11-29T10:00:00-03:00   # 7h antes da janela
 &codigo=5A4B8C3D5E5F1G2H                             # fixa os oito pares do ENS-01
 &freq=103.7                                          # fixa a portadora inicial
 &fixo=1                                              # congela a portadora (sem saltos)
+&semderiva=1                                         # desliga a deriva do dial (E2E)
 &tudo=1                                             # abre os seis setores
 ```
 

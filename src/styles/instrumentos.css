@@ -340,6 +340,63 @@
   border-color: var(--oxide);
 }
 
+.escuta i[data-estado="parcial"] {
+  background: transparent;
+  border-color: var(--oxide);
+  box-shadow: inset 0 0 0 1px var(--oxide);
+}
+
+/* painel de captura: a sequência em ordem, presa à medida que é ouvida */
+.captura {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.captura__c {
+  display: grid;
+  place-items: center;
+  gap: 3px;
+  padding: 7px 2px 6px;
+  border: 1px solid var(--rule-2);
+  background: var(--panel);
+  font-family: var(--mono);
+  line-height: 1;
+}
+
+.captura__c b {
+  font-size: 8.5px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--ink-3);
+}
+
+.captura__c em {
+  font-style: normal;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+}
+
+.captura__c[data-estado="parcial"] {
+  border-color: var(--oxide);
+}
+
+.captura__c[data-estado="parcial"] em {
+  color: var(--oxide);
+}
+
+.captura__c[data-estado="ok"] {
+  border-color: var(--amber);
+  background: var(--amber-soft);
+}
+
+.captura__c[data-estado="ok"] b,
+.captura__c[data-estado="ok"] em {
+  color: var(--amber);
+}
+
 .escuta__form {
   display: flex;
   align-items: flex-end;

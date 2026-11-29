@@ -4,23 +4,25 @@ import { glitch } from "../../lib/anim.js";
 /**
  * ENS-01 · SINTONIA
  *
- * O receptor varre 97–220 MHz. A portadora é sorteada e ANDA: a cada 3 s ela
- * salta 3–10 MHz. O chiado é propositalmente sujo — ruído largo, estalo e hum
- * de rede — e continua alto em cima da portadora, para a voz não chegar limpa.
+ * A estação transmite SEM PARAR. Oito pares em sequência, em loop de 24 s.
+ * Sintonizar a portadora só torna a voz audível: fora da faixa ela fica
+ * enterrada no chiado, mas a transmissão continua rodando. Sair da faixa não
+ * reinicia nada — o que já foi capturado fica preso no painel, em ordem.
  *
- * A leitura tem OITO JANELAS de 3 s. Em cada janela a voz lê UM PAR (dígito +
- * letra), com 1 s entre o dígito e a letra. O jogador precisa reencontrar o alvo
- * em 1,2 s, ouvir o par e clicá-lo no GRID 8×8 (1–8 × A–H). Par fora de fase
- * fica vermelho e não conta; "tentar de novo" recomeça a caçada com a mesma
- * sequência. O dial ainda deriva um pouco.
+ * A cada 3 s a portadora salta 3–10 MHz. Em cada janela a voz lê um par
+ * (dígito + letra, 1 s entre os dois). O par só é capturado se o dial estiver
+ * em faixa durante a leitura dos DOIS caracteres; um caractere sozinho deixa o
+ * par "em curso" e a volta seguinte completa. Quando os oito pares estão
+ * capturados, a estação sai do ar e o grid é liberado.
  *
- * A voz é pré-renderizada em public/voz (18 clipes); a estática e o estalo são
+ * A voz é pré-renderizada em public/voz (18 clipes); chiado, estalo e hum são
  * sintetizados no cliente. O alvo NÃO é exibido — a onda e a estática guiam.
  *
  * Atalhos de desenvolvimento (o bloco some no build):
  *   ?codigo=5A4B8C3D5E5F1G2H  fixa os oito pares
- *   ?freq=103.7               fixa a portadora inicial
+ *   ?freq=103.7               fixa o dial inicial
  *   ?fixo=1                   congela a portadora (não salta a cada 3 s)
+ *   ?semderiva=1              desliga a deriva do dial (só para E2E)
  */
 
 const FM_MIN = 97.0;
@@ -28,11 +30,11 @@ const FM_MAX = 220.0;
 const FM_INICIAL = 158.5;
 const BANDA = 2.0;            // meia-largura da portadora, em MHz
 const PROX_RANGE = 45;        // alcance do gradiente da estática
-const ESTABILIZA_MS = 650;    // tempo em faixa antes de a leitura começar
 const JANELA = 3.0;           // duração de cada janela/alvo
 const INICIO_PAR = 1.2;       // dígito, em segundos dentro da janela
 const FIM_PAR = 2.2;          // letra (1 s depois do dígito)
-const PAUSA_PAR = 1.0;        // mantido explícito: dígito → letra
+const CHECAGEM_MS = 400;      // margem para sintonizar depois de o caractere começar
+const LOOP = JANELA * 8;      // 24 s por volta
 const DERIVA_MS = 400;
 const DERIVA_BASE = 0.018;
 const DERIVA_RUIDO = 0.006;
@@ -80,10 +82,15 @@ const FIXO_DEV = (() => {
   return q === "1" || q === "true";
 })();
 
+const SEM_DERIVA_DEV = (() => {
+  if (!import.meta.env.DEV || typeof location === "undefined") return false;
+  const q = new URLSearchParams(location.search).get("semderiva");
+  return q === "1" || q === "true";
+})();
+
 const TEXTO = {
   repouso: "receptor em repouso",
-  busca: "varrendo a faixa",
-  lendo: "recebendo",
+  lendo: "transmissão contínua",
   codigo: "leitura completa",
   feito: "escuta registrada",
 };
@@ -113,8 +120,8 @@ export function Sintonia({ fase, onWin }) {
   const [estado, setEstado] = useState("repouso");
   const [sel, setSel] = useState([]);
   const [janelas, setJanelas] = useState(() => Array(PARES).fill(""));
+  const [volta, setVolta] = useState(0);
   const [erro, setErro] = useState("");
-  const [repetindo, setRepetindo] = useState(false);
 
   const ctxRef = useRef(null);
   const nosRef = useRef(null);
@@ -124,8 +131,14 @@ export function Sintonia({ fase, onWin }) {
   const estadoRef = useRef(estado);
   const ligadoRef = useRef(ligado);
   const naBandaRef = useRef(false);
-  const dentroDesdeRef = useRef(0);
-  const leituraRef = useRef({ id: 0, timers: [], fontes: [] });
+  const capturaRef = useRef({
+    d: Array(PARES).fill(false),
+    l: Array(PARES).fill(false),
+    ok: Array(PARES).fill(false),
+  });
+  const transmissaoRef = useRef({ id: 0, timers: [], fontes: [] });
+  const loopRef = useRef(0);
+  const fimLeituraRef = useRef(false);
   const winRef = useRef(onWin);
   const fimRef = useRef(false);
   const vivoRef = useRef(true);
@@ -143,18 +156,33 @@ export function Sintonia({ fase, onWin }) {
 
   const vazio = () => Array(PARES).fill("");
 
-  const pararLeitura = () => {
-    leituraRef.current.id += 1;
-    leituraRef.current.timers.forEach(clearTimeout);
-    leituraRef.current.timers = [];
-    leituraRef.current.fontes.forEach((fonte) => {
+  const retrato = () => {
+    const c = capturaRef.current;
+    return c.ok.map((ok, i) => (ok ? "ok" : c.d[i] || c.l[i] ? "parcial" : ""));
+  };
+
+  const cancelarTransmissao = () => {
+    const t = transmissaoRef.current;
+    t.id += 1;
+    t.timers.forEach(clearTimeout);
+    t.timers = [];
+  };
+
+  const pararFontes = () => {
+    const t = transmissaoRef.current;
+    t.fontes.forEach((fonte) => {
       try { fonte.stop(); } catch { /* já parada */ }
     });
-    leituraRef.current.fontes = [];
+    t.fontes = [];
+  };
+
+  const pararTudo = () => {
+    cancelarTransmissao();
+    pararFontes();
   };
 
   const desligar = () => {
-    pararLeitura();
+    pararTudo();
     const nos = nosRef.current;
     const ctx = ctxRef.current;
     if (ctx && nos) {
@@ -178,14 +206,20 @@ export function Sintonia({ fase, onWin }) {
     ctxRef.current = null;
     vozesRef.current = null;
     naBandaRef.current = false;
-    dentroDesdeRef.current = 0;
+    capturaRef.current = {
+      d: Array(PARES).fill(false),
+      l: Array(PARES).fill(false),
+      ok: Array(PARES).fill(false),
+    };
+    loopRef.current = 0;
+    fimLeituraRef.current = false;
     setLigado(false);
     setCarregando(false);
     setDentro(false);
     setForca(0);
     setSel([]);
     setJanelas(vazio());
-    setRepetindo(false);
+    setVolta(0);
     setErro("");
     setEst("repouso");
   };
@@ -208,8 +242,25 @@ export function Sintonia({ fase, onWin }) {
       estado: () => estadoRef.current,
       freq: () => freqRef.current,
       janelas: () => janelas,
+      capturados: () => capturaRef.current.ok.filter(Boolean).length,
+      parciais: () => retrato().filter((j) => j === "parcial").length,
+      volta: () => loopRef.current,
+      emBanda: () => Math.abs(freqRef.current - alvoRef.current) <= BANDA,
+      sinal: () => nosRef.current?.gSinal.gain.value ?? 0,
+      ctxState: () => ctxRef.current?.state ?? "sem-ctx",
+      rmsVoz: () => {
+        const a = nosRef.current?.analisador;
+        if (!a) return 0;
+        const buf = new Float32Array(a.fftSize);
+        a.getFloatTimeDomainData(buf);
+        let soma = 0;
+        for (let i = 0; i < buf.length; i += 1) soma += buf[i] * buf[i];
+        return Math.sqrt(soma / buf.length);
+      },
+      sintonizar: () => setFreq(alvoRef.current),
     };
     return () => { delete window.__ramSintonia; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [seq, janelas]);
 
   async function ligar() {
@@ -268,7 +319,7 @@ export function Sintonia({ fase, onWin }) {
 
       // Voz: baixa, filtrada e levemente distorcida — ela não chega limpa.
       const voz = ctx.createGain();
-      voz.gain.value = 0.45;
+      voz.gain.value = 0.55;
       const hp = ctx.createBiquadFilter();
       hp.type = "highpass";
       hp.frequency.value = 320;
@@ -284,6 +335,15 @@ export function Sintonia({ fase, onWin }) {
       shaper.curve = curva;
       shaper.oversample = "2x";
 
+      // O sinal da voz só chega ao master quando o dial está em faixa:
+      // a estação toca sempre, sintonizar é que a torna audível.
+      const gSinal = ctx.createGain();
+      gSinal.gain.value = 0;
+
+      // Medidor do barramento de voz (só para o E2E provar a audibilidade).
+      const analisador = ctx.createAnalyser();
+      analisador.fftSize = 2048;
+
       const master = ctx.createGain();
       master.gain.value = 0;
       const comp = ctx.createDynamicsCompressor();
@@ -297,7 +357,9 @@ export function Sintonia({ fase, onWin }) {
       estalo.connect(hpEstalo).connect(gEstalo).connect(master);
       hum.connect(lpHum).connect(gHum).connect(master);
       tom.connect(gTom).connect(master);
-      voz.connect(hp).connect(lp).connect(shaper).connect(master);
+      voz.connect(hp).connect(lp).connect(shaper).connect(gSinal);
+      gSinal.connect(analisador);
+      gSinal.connect(master);
       master.connect(comp).connect(ctx.destination);
       ruido.start();
       estalo.start();
@@ -305,13 +367,19 @@ export function Sintonia({ fase, onWin }) {
       tom.start();
       master.gain.linearRampToValueAtTime(0.6, ctx.currentTime + 0.35);
 
-      nosRef.current = { ruido, banda, gRuido, estalo, gEstalo, hum, gHum, tom, gTom, voz, master };
+      nosRef.current = { ruido, banda, gRuido, estalo, gEstalo, hum, gHum, tom, gTom, voz, gSinal, analisador, master };
+      capturaRef.current = {
+        d: Array(PARES).fill(false),
+        l: Array(PARES).fill(false),
+        ok: Array(PARES).fill(false),
+      };
+      fimLeituraRef.current = false;
       setLigado(true);
-      setEst("busca");
+      setEst("lendo");
       setErro("");
       setSel([]);
       setJanelas(vazio());
-      setRepetindo(false);
+      setVolta(1);
       setCarregando(true);
 
       const chars = [...new Set(seq.join("").split(""))];
@@ -325,6 +393,7 @@ export function Sintonia({ fase, onWin }) {
       if (!vivoRef.current || ctxRef.current !== ctx) return;
       vozesRef.current = mapa;
       setCarregando(false);
+      iniciarTransmissao();
     } catch {
       if (!vivoRef.current) return;
       desligar();
@@ -343,84 +412,108 @@ export function Sintonia({ fase, onWin }) {
     alvoRef.current = Math.min(FM_MAX, Math.max(FM_MIN, Math.round(novo * 10) / 10));
   };
 
+  const marcar = (i, tipo) => {
+    const c = capturaRef.current;
+    if (c.ok[i]) return;
+    if (tipo === "d") c.d[i] = true;
+    else c.l[i] = true;
+
+    if (c.d[i] && c.l[i]) {
+      c.ok[i] = true;
+      setJanelas(retrato());
+      if (c.ok.every(Boolean)) finalizar();
+    } else {
+      setJanelas(retrato());
+    }
+  };
+
+  const finalizar = () => {
+    if (!vivoRef.current || fimLeituraRef.current || estadoRef.current !== "lendo") return;
+    fimLeituraRef.current = true;
+    cancelarTransmissao();
+    const ctx = ctxRef.current;
+    const nos = nosRef.current;
+    setTimeout(() => {
+      if (!vivoRef.current) return;
+      if (ctx && nos) {
+        try {
+          nos.master.gain.cancelScheduledValues(ctx.currentTime);
+          nos.master.gain.setTargetAtTime(0, ctx.currentTime, 0.2);
+        } catch { /* contexto morto */ }
+      }
+      setEst("codigo");
+      setDentro(false);
+      setTimeout(() => { if (vivoRef.current) pararFontes(); }, 550);
+    }, 420);
+  };
+
   /**
-   * Agenda oito janelas de 3 s. Em cada janela: dígito em +1,2 s, letra em
-   * +2,2 s; a portadora salta no início da janela (menos na primeira). O par
-   * só conta se o jogador estiver em faixa nas duas leituras.
+   * Agenda uma volta da transmissão. A voz de cada caractere é SEMPRE
+   * disparada; a captura só acontece se o dial estiver em faixa no momento
+   * da checagem. Se um par ficar incompleto, a volta seguinte o repete.
    */
-  const tocar = (aoTerminar) => {
+  const programarVolta = (indice) => {
     const ctx = ctxRef.current;
     const nos = nosRef.current;
     const vozes = vozesRef.current;
     if (!ctx || !nos || !vozes) return;
 
-    const id = ++leituraRef.current.id;
-    leituraRef.current.timers.forEach(clearTimeout);
-    leituraRef.current.timers = [];
-    const estados = Array(seq.length).fill("");
-    setJanelas([...estados]);
+    const id = transmissaoRef.current.id;
+    loopRef.current = indice;
+    setVolta(indice + 1);
+
+    const agenda = (ms, fn) => {
+      const t = setTimeout(() => {
+        if (transmissaoRef.current.id !== id) return;
+        fn();
+      }, ms);
+      transmissaoRef.current.timers.push(t);
+    };
+
+    const ouvir = (buffer, i, tipo) => {
+      if (!buffer) return;
+      const fonte = ctx.createBufferSource();
+      fonte.buffer = buffer;
+      fonte.connect(nos.voz);
+      fonte.start();
+      transmissaoRef.current.fontes.push(fonte);
+      agenda(CHECAGEM_MS, () => {
+        if (Math.abs(freqRef.current - alvoRef.current) <= BANDA) marcar(i, tipo);
+      });
+    };
 
     seq.forEach((par, i) => {
-      const base = i * JANELA;
+      const base = i * JANELA * 1000;
+      if (i > 0 || indice > 0) agenda(base, saltarAlvo);
       const d = vozes.get(par[0]);
       const l = vozes.get(par[1]);
-      let okD = false;
-      let okL = false;
-
-      if (d) {
-        leituraRef.current.timers.push(setTimeout(() => {
-          if (leituraRef.current.id !== id) return;
-          if (Math.abs(freqRef.current - alvoRef.current) > BANDA) return;
-          const fonte = ctx.createBufferSource();
-          fonte.buffer = d;
-          fonte.connect(nos.voz);
-          fonte.start();
-          leituraRef.current.fontes.push(fonte);
-          okD = true;
-        }, (base + INICIO_PAR) * 1000));
-      }
-
-      if (l) {
-        leituraRef.current.timers.push(setTimeout(() => {
-          if (leituraRef.current.id !== id) return;
-          if (Math.abs(freqRef.current - alvoRef.current) > BANDA) return;
-          const fonte = ctx.createBufferSource();
-          fonte.buffer = l;
-          fonte.connect(nos.voz);
-          fonte.start();
-          leituraRef.current.fontes.push(fonte);
-          okL = true;
-        }, (base + FIM_PAR) * 1000));
-      }
-
-      leituraRef.current.timers.push(setTimeout(() => {
-        if (leituraRef.current.id !== id) return;
-        estados[i] = okD && okL ? "ok" : "perdido";
-        setJanelas([...estados]);
-      }, (base + FIM_PAR + 0.08) * 1000));
-
-      if (i > 0) {
-        leituraRef.current.timers.push(setTimeout(() => {
-          if (leituraRef.current.id !== id) return;
-          saltarAlvo();
-        }, base * 1000));
-      }
+      agenda(base + INICIO_PAR * 1000, () => ouvir(d, i, "d"));
+      agenda(base + FIM_PAR * 1000, () => ouvir(l, i, "l"));
     });
 
-    leituraRef.current.timers.push(setTimeout(() => {
-      if (leituraRef.current.id !== id) return;
-      aoTerminar?.();
-    }, (PARES * JANELA + 0.4) * 1000));
+    agenda(LOOP * 1000, () => {
+      if (transmissaoRef.current.id !== id) return;
+      if (capturaRef.current.ok.every(Boolean)) return;
+      programarVolta(indice + 1);
+    });
   };
 
-  const iniciarLeitura = () => {
-    if (estadoRef.current !== "busca") return;
-    setEst("lendo");
-    setErro("");
-    setSel([]);
+  const iniciarTransmissao = () => {
+    pararTudo();
+    transmissaoRef.current.id += 1;
+    capturaRef.current = {
+      d: Array(PARES).fill(false),
+      l: Array(PARES).fill(false),
+      ok: Array(PARES).fill(false),
+    };
+    fimLeituraRef.current = false;
     setJanelas(vazio());
-    setRepetindo(false);
-    tocar(() => setEst("codigo"));
+    setSel([]);
+    setErro("");
+    setDentro(false);
+    setEst("lendo");
+    setVolta(1);
+    programarVolta(0);
   };
 
   // Monitor de faixa + ganhos do rádio.
@@ -440,32 +533,24 @@ export function Sintonia({ fase, onWin }) {
 
       // Em faixa o chiado NÃO some: só baixa um pouco e a onda fica calma.
       nos.gRuido.gain.setTargetAtTime(
-        naBanda ? 0.2 : 0.08 + 0.24 * prox ** 2,
+        naBanda ? 0.16 : 0.08 + 0.26 * prox ** 2,
         t,
         0.06
       );
       nos.banda.frequency.setTargetAtTime(600 + prox * 1800, t, 0.06);
-      nos.gEstalo.gain.setTargetAtTime(naBanda ? 0.06 : 0.1, t, 0.08);
+      nos.gEstalo.gain.setTargetAtTime(naBanda ? 0.05 : 0.1, t, 0.08);
       nos.gHum.gain.setTargetAtTime(naBanda ? 0.008 : 0.018, t, 0.08);
-      nos.gTom.gain.setTargetAtTime(naBanda ? 0.01 : 0, t, 0.05);
+      nos.gTom.gain.setTargetAtTime(naBanda ? 0.008 : 0, t, 0.05);
+      // A estação toca sempre; em faixa é que ela fica audível.
+      nos.gSinal.gain.setTargetAtTime(
+        naBanda && estadoRef.current === "lendo" ? 0.95 : 0,
+        t,
+        0.05
+      );
 
       if (naBanda !== naBandaRef.current) {
         naBandaRef.current = naBanda;
         setDentro(naBanda);
-      }
-
-      const agora = performance.now();
-      if (naBanda) {
-        if (!dentroDesdeRef.current) dentroDesdeRef.current = agora;
-        if (
-          estadoRef.current === "busca" &&
-          vozesRef.current &&
-          agora - dentroDesdeRef.current >= ESTABILIZA_MS
-        ) {
-          iniciarLeitura();
-        }
-      } else {
-        dentroDesdeRef.current = 0;
       }
     }, 110);
     return () => clearInterval(id);
@@ -474,7 +559,7 @@ export function Sintonia({ fase, onWin }) {
 
   // Deriva térmica leve: a caçada de 3 s já é o desafio principal.
   useEffect(() => {
-    if (estado !== "lendo") return undefined;
+    if (estado !== "lendo" || SEM_DERIVA_DEV) return undefined;
     const direcao = Math.random() < 0.5 ? -1 : 1;
     const id = setInterval(() => {
       setFreq((atual) => {
@@ -510,7 +595,7 @@ export function Sintonia({ fase, onWin }) {
       ctx.stroke();
 
       const d = Math.abs(freqRef.current - alvoRef.current);
-      const aceso = ligadoRef.current;
+      const aceso = ligadoRef.current && estadoRef.current === "lendo";
       const emFase = aceso && d <= BANDA;
       const prox = Math.max(0, 1 - d / PROX_RANGE);
       const ciclos = emFase ? 1.4 : 5 + d * 0.35;
@@ -555,8 +640,7 @@ export function Sintonia({ fase, onWin }) {
       return;
     }
 
-    pararLeitura();
-    setRepetindo(false);
+    pararTudo();
     setErro("");
     setEst("feito");
     setTimeout(() => {
@@ -573,34 +657,24 @@ export function Sintonia({ fase, onWin }) {
     setErro("");
   }
 
-  function reouvir() {
-    if (estado !== "codigo" || repetindo) return;
-    setRepetindo(true);
-    setSel([]);
-    setJanelas(vazio());
-    setErro("");
-    setEst("busca");
-  }
-
-  const ouvidos = janelas.filter((j) => j === "ok").length;
-  const perdidos = janelas.filter((j) => j === "perdido").length;
+  const capturados = janelas.filter((j) => j === "ok").length;
+  const parciais = janelas.filter((j) => j === "parcial").length;
 
   let leituraEstado = TEXTO[estado];
-  if (carregando) leituraEstado = "carregando voz…";
-  else if (estado === "busca" && dentro) leituraEstado = "portadora — estabilizando";
+  if (carregando) leituraEstado = "sintonizando o canal…";
   else if (estado === "lendo") {
-    leituraEstado = `recebendo ${ouvidos}/${seq.length} pares${perdidos ? ` · ${perdidos} perdido${perdidos > 1 ? "s" : ""}` : ""}`;
+    leituraEstado = `transmissão contínua ${capturados}/${seq.length}${parciais ? ` · ${parciais} em curso` : ""} · volta ${volta}`;
   } else if (estado === "codigo") {
-    leituraEstado = `leitura completa — ${sel.length}/${seq.length} no grid${perdidos ? ` · ${perdidos} perdido${perdidos > 1 ? "s" : ""}` : ""}`;
+    leituraEstado = `leitura completa — ${capturados}/${seq.length} pares`;
   }
 
-  const aceso = estado === "lendo" || estado === "codigo" || estado === "feito";
+  const aceso = estado !== "repouso";
   const disponivel = estado === "lendo" || estado === "codigo";
 
   return (
     <Moldura
       fase={fase}
-      dica="A portadora muda de lugar a cada 3 segundos. O chiado é sujo: mesmo em cima dela, a voz chega baixa e rasgada. Em cada janela de 3 s a voz lê um par; acompanhe o dial e clique o par no grid. Fora de fase, o par se perde — e o alvo já pulou."
+      dica="A estação não para: oito pares em sequência, em loop. Sintonizar só torna a voz audível — sair da faixa silencia, mas não reinicia nada. A portadora salta a cada 3 s. Em cada janela a voz lê um par; o que você ouvir inteiro fica preso no painel, em ordem. Faltando pares, a próxima volta os repete."
     >
       <div className="radio">
         <div className="radio__dial">
@@ -645,7 +719,7 @@ export function Sintonia({ fase, onWin }) {
           <div
             className="escuta escuta--pares"
             role="img"
-            aria-label={`pares ouvidos: ${ouvidos} de ${seq.length}; perdidos: ${perdidos}`}
+            aria-label={`pares capturados: ${capturados} de ${seq.length}; em curso: ${parciais}`}
           >
             {janelas.map((j, i) => (
               <i key={i} data-estado={j || "pendente"} />
@@ -656,17 +730,40 @@ export function Sintonia({ fase, onWin }) {
 
       <div className="onda">
         <canvas ref={ondaRef} width={460} height={90} aria-hidden="true" />
-        <span className="onda__tag" data-on={dentro}>
-          {dentro ? "em fase" : ligado ? "fora de fase" : "portadora em repouso"}
+        <span className="onda__tag" data-on={dentro && estado === "lendo"}>
+          {estado === "lendo"
+            ? dentro
+              ? "em fase"
+              : "fora de fase"
+            : ligado
+              ? "portadora em silêncio"
+              : "portadora em repouso"}
         </span>
+      </div>
+
+      <div className="captura" role="list" aria-label="sequência capturada, em ordem">
+        {seq.map((par, i) => {
+          const st = janelas[i] || "pendente";
+          return (
+            <span className="captura__c" data-estado={st} role="listitem" key={par}>
+              <b>{i + 1}</b>
+              <em>{st === "ok" ? par : st === "parcial" ? "··" : "·"}</em>
+            </span>
+          );
+        })}
       </div>
 
       {carregando ? <p className="inst__nota">carregando as amostras de voz…</p> : null}
       {erro ? <p className="inst__erro">{erro}</p> : null}
-      {estado === "codigo" && perdidos > 0 ? (
+      {estado === "lendo" ? (
         <p className="inst__nota">
-          {perdidos} par{perdidos > 1 ? "es" : ""} perdido{perdidos > 1 ? "s" : ""} — “tentar de novo” recomeça a caçada com a mesma sequência.
+          {parciais
+            ? `${parciais} par${parciais > 1 ? "es" : ""} com metade ouvida — a estação repete; o que já foi capturado fica.`
+            : "a estação não para: sair da faixa silencia a voz, mas a leitura continua. o que já foi capturado fica."}
         </p>
+      ) : null}
+      {estado === "codigo" ? (
+        <p className="inst__nota">a transmissão terminou. preencha o grid na ordem capturada.</p>
       ) : null}
 
       <form className="grade__form" onSubmit={conferir}>
@@ -717,11 +814,8 @@ export function Sintonia({ fase, onWin }) {
           <button className="btn btn--ghost btn--mini" type="button" onClick={() => setSel(sel.slice(0, -1))} disabled={!sel.length}>
             desfazer
           </button>
-          <button className="btn btn--mini" type="submit" disabled={estado !== "codigo" || sel.length !== seq.length || repetindo}>
+          <button className="btn btn--mini" type="submit" disabled={estado !== "codigo" || sel.length !== seq.length}>
             registrar
-          </button>
-          <button className="btn btn--ghost btn--mini" type="button" onClick={reouvir} disabled={estado !== "codigo" || repetindo}>
-            {repetindo ? "aguardando…" : "tentar de novo"}
           </button>
         </div>
       </form>
