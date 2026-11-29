@@ -78,7 +78,7 @@ export const PUZZLES = [
     brief:
       "O primeiro pensamento quando cheguei nesse local. O gravador tá sendo bem útil.",
     artifacts: [
-      { k: "text", label: "fita do gravador · morse", v: ". ..- -- --- .-. .-. .. / . ..- / -. .- --- / ... . .. / ... . / . ..- / . -. - . -. -.. .. / -- ..- .. - --- / -... . -- --- -. -.. . / . ..- / - --- / --.- ..- . / -.. --- .-. / -.. . / -.-. .- -... . -.-. .-" },
+      { k: "text", label: "fita do gravador", v: ". ..- -- --- .-. .-. .. / . ..- / -. .- --- / ... . .. / ... . / . ..- / . -. - . -. -.. .. / -- ..- .. - --- / -... . -- --- -. -.. . / . ..- / - --- / --.- ..- . / -.. --- .-. / -.. . / -.-. .- -... . -.-. .-" },
     ],
     fields: ["Quem sou eu?"],
     hints: [
@@ -95,7 +95,7 @@ export const PUZZLES = [
     artifacts: [
       {
         k: "morseAudio",
-        label: "captura do canal · morse",
+        label: "captura do canal",
         meta: "não baixável · gerado no navegador",
         phrase: "Não existe saída de um sonho.",
       },
@@ -113,7 +113,7 @@ export const PUZZLES = [
     brief:
       "Uma carta interceptada pela T.U.R. nas primeiras semanas da Sexta Expedição de testes, direcionada a um atual funcionário da T.U.R.",
     artifacts: [
-      { k: "text", label: "carta interceptada · césar", v: "Bv svyub,\n\nFrv dhr ibpê aãb erpror zhvgnf pnegnf zvaunf, znf ibpê fnor pbzb fbh qvsípvy pbz nf cnynienf. Pbzb ibpê rfgá? Grz pbzvqb orz? Rh ernyzragr rfcreb dhr fvz. Frv dhr qrir rfgne hz pbhpb cerbphcnqb, znf n tragr gá orz ndhv sben. É hz pbhpb fhwb r ibpê bqvnevn n pbzvqn dhr n tragr pbzr, znf rz treny rfgnzbf orz, ivh? \n\nBorqrpr orm n Tynqbf, bx? Ryn ren zvaun nzvtn dhnaqb rh genonyunin qr thneqn nv. Ryn é orz tragvy. Ibpê qrir rfgne sryvm dhr aãb grz nythéz chknaqb frh cé ntben, aãb é?\n\nNf pbvfnf dhr rh snevn cen gr noençne znvf hzn irm..." },
+      { k: "text", label: "carta interceptada", v: "Bv svyub,\n\nFrv dhr ibpê aãb erpror zhvgnf pnegnf zvaunf, znf ibpê fnor pbzb fbh qvsípvy pbz nf cnynienf. Pbzb ibpê rfgá? Grz pbzvqb orz? Rh ernyzragr rfcreb dhr fvz. Frv dhr qrir rfgne hz pbhpb cerbphcnqb, znf n tragr gá orz ndhv sben. É hz pbhpb fhwb r ibpê bqvnevn n pbzvqn dhr n tragr pbzr, znf rz treny rfgnzbf orz, ivh? \n\nBorqrpr orm n Tynqbf, bx? Ryn ren zvaun nzvtn dhnaqb rh genonyunin qr thneqn nv. Ryn é orz tragvy. Ibpê qrir rfgne sryvm dhr aãb grz nythéz chknaqb frh cé ntben, aãb é?\n\nNf pbvfnf dhr rh snevn cen gr noençne znvf hzn irm..." },
     ],
     fields: ["Quem escreveu essa carta?"],
     hints: [
@@ -158,7 +158,7 @@ export const PUZZLES = [
     brief:
       "Um arquivo morto achado no banco de dados do Kali Minerva. Parece importante.",
     artifacts: [
-      { k: "text", label: "arquivo morto · hexadecimal", v: "50656c6f2071756520657520656e74656e64692c206f20616e6461722035312066756e63696f6e6120636f6d6f20756d612064696d656e73c3a36f20646520626f6c736f2c206f75206d656c686f722c20756d612044696d656e73c3a36f205472616e736974c3b37269612e20456c6120706f737375692065737061c3a76f20696e66696e69746f206d6173206ec3a36f20c3a920636f6e736964657261646120756d612064696d656e73c3a36f20656d2073692c20c3a9206d61697320616c676f20706f7274c3a174696c2064656e74726f20646f73207365727669646f7265732e0a0a4361636574652e2e2e2045752073656d70726520766920717565206120542e552e522e20706f737375c3ad6120756d612073616c61206465207365727669646f726573207175c3a26e7469636f73206d6173206575206e756e63612070656e7365692071756520656c6573206775617264617269616d20756d6120636f697361206465737361732e20456c6573207573616d20756d2073697374656d61206465206469766973c3a36f2065206d756c7469706c696361c3a7c3a36f20706172612067756172646172206f73206461646f7320206e6f2062616e636f206465206461646f732064656c65732074616d62c3a96d2e2050656c6f206a6569746f2c206361646120696e666f726d61c3a7c3a36f20636f6c6f63616461206cc3a120c3a920646976696469646120656d2076c3a1726961732070657175656e6173207061727465732c2063726970746f677261666120636f6d20756d6120636861766520717565206170656e617320656c65732074656d206520656e74c3a36f206469766964696461206520656d626172616c6861646120706172612063616461207365727669646f72206465206361646120726566c3ba67696f20652074616d62c3a96d2070726120756d2062616e636f206465206461646f732071756520656c657320706f737375656d206e6f2065737061c3a76f2e204120696465696120c3a92071756520736520756d20726566c3ba67696f20636169722c206ec3a36f206174726170616c686120656d206e6164612e2045206573736120706f727261207365727665206174c3a9206465206c6f636f6d6fc3a7c3a36f2e20456c657320706f64656d207472616e736974617220656e74726520726566c3ba67696f7320636f6d206973736f2070656c6f206a6569746f2e204d6520696d7072657373696f6e61206ec3a36f20746572656d20757361646f20636f6d2061204472612e204361726d696e652e2e2e2e0a0a53652062656d207175652070656c6f207175652074617661206573637269746f206ec3a36f2074696e686120756d61206d656e736167656d206e612054555220717565206ec3a36f20666f73736520646520c3b364696f206120656c612e2054616c76657a206ec3a36f2074656e68616d20666569746f20656c61207065676172206f20c3b46e696275732070617261206d617461722c206d617320636f6d2063657274657a612066697a6572616d206973736f2070656c6120696e636f6e76656e69c3aa6e6369612e20452074616d62c3a96d20707261206576697461722071756520656c6120666963617373652074c3a36f206365646f20636f6d20656c65732e0a0a4f6b2e2e2e20457520706f73736f206d6f6e74617220616c676f20646f207469706f206e61206d696e686120626173652e2053656775696e646f20612066c3b3726d756c61205b43524950544f4752414641444f5d" },
+      { k: "text", label: "arquivo morto", v: "50656c6f2071756520657520656e74656e64692c206f20616e6461722035312066756e63696f6e6120636f6d6f20756d612064696d656e73c3a36f20646520626f6c736f2c206f75206d656c686f722c20756d612044696d656e73c3a36f205472616e736974c3b37269612e20456c6120706f737375692065737061c3a76f20696e66696e69746f206d6173206ec3a36f20c3a920636f6e736964657261646120756d612064696d656e73c3a36f20656d2073692c20c3a9206d61697320616c676f20706f7274c3a174696c2064656e74726f20646f73207365727669646f7265732e0a0a4361636574652e2e2e2045752073656d70726520766920717565206120542e552e522e20706f737375c3ad6120756d612073616c61206465207365727669646f726573207175c3a26e7469636f73206d6173206575206e756e63612070656e7365692071756520656c6573206775617264617269616d20756d6120636f697361206465737361732e20456c6573207573616d20756d2073697374656d61206465206469766973c3a36f2065206d756c7469706c696361c3a7c3a36f20706172612067756172646172206f73206461646f7320206e6f2062616e636f206465206461646f732064656c65732074616d62c3a96d2e2050656c6f206a6569746f2c206361646120696e666f726d61c3a7c3a36f20636f6c6f63616461206cc3a120c3a920646976696469646120656d2076c3a1726961732070657175656e6173207061727465732c2063726970746f677261666120636f6d20756d6120636861766520717565206170656e617320656c65732074656d206520656e74c3a36f206469766964696461206520656d626172616c6861646120706172612063616461207365727669646f72206465206361646120726566c3ba67696f20652074616d62c3a96d2070726120756d2062616e636f206465206461646f732071756520656c657320706f737375656d206e6f2065737061c3a76f2e204120696465696120c3a92071756520736520756d20726566c3ba67696f20636169722c206ec3a36f206174726170616c686120656d206e6164612e2045206573736120706f727261207365727665206174c3a9206465206c6f636f6d6fc3a7c3a36f2e20456c657320706f64656d207472616e736974617220656e74726520726566c3ba67696f7320636f6d206973736f2070656c6f206a6569746f2e204d6520696d7072657373696f6e61206ec3a36f20746572656d20757361646f20636f6d2061204472612e204361726d696e652e2e2e2e0a0a53652062656d207175652070656c6f207175652074617661206573637269746f206ec3a36f2074696e686120756d61206d656e736167656d206e612054555220717565206ec3a36f20666f73736520646520c3b364696f206120656c612e2054616c76657a206ec3a36f2074656e68616d20666569746f20656c61207065676172206f20c3b46e696275732070617261206d617461722c206d617320636f6d2063657274657a612066697a6572616d206973736f2070656c6120696e636f6e76656e69c3aa6e6369612e20452074616d62c3a96d20707261206576697461722071756520656c6120666963617373652074c3a36f206365646f20636f6d20656c65732e0a0a4f6b2e2e2e20457520706f73736f206d6f6e74617220616c676f20646f207469706f206e61206d696e686120626173652e2053656775696e646f20612066c3b3726d756c61205b43524950544f4752414641444f5d" },
     ],
     fields: ["Quem odiamos?"],
     hints: [
@@ -206,7 +206,7 @@ export const PUZZLES = [
   {
     id: "RAM-008", sector: 2, tier: 2, title: "Órgão emissor",
     brief:
-      "O carimbo do órgão saiu em hexadecimal. Quatro bytes, a sigla do programa que criou o Portão.",
+      "O carimbo do órgão saiu em quatro bytes, a sigla do programa que criou o Portão.",
     artifacts: [{ k: "text", label: "carimbo", v: "50 47 50 4D" }],
     fields: ["Sigla do programa"],
     hints: [
@@ -291,7 +291,7 @@ export const PUZZLES = [
   {
     id: "RAM-014", sector: 3, tier: 3, title: "Pulso 07",
     brief:
-      "Uma transmissão curta em CW — onda contínua interrompida. Duas palavras, separadas por um silêncio mais longo.",
+      "Uma transmissão curta, interrompida. Duas palavras, separadas por um silêncio mais longo.",
     artifacts: [
       { k: "audio", src: "/arquivos/pulso_07.wav", name: "pulso_07.wav", meta: "192 KB · WAV 16 kHz mono" },
     ],
@@ -428,7 +428,7 @@ export const PUZZLES = [
 
   },
   {
-    id: "RAM-023", sector: 4, tier: 5, title: "Bits menos significativos",
+    id: "RAM-023", sector: 4, tier: 5, title: "O que ninguém olha",
     brief:
       "A foto passou por quatro leitores diferentes e todos juraram que estava limpa. Está — visualmente. Nos bits que ninguém olha, há uma palavra.",
     artifacts: [
@@ -495,7 +495,7 @@ export const PUZZLES = [
   {
     id: "RAM-027", sector: 5, tier: 5, title: "Cifra do índice",
     brief:
-      "Vigenère. A chave é o sobrenome do diretor — o mesmo que assina o selo do setor 01. Sem a chave, o texto é ruído; com ela, é uma frase.",
+      "A chave é o sobrenome do diretor — o mesmo que assina o selo do setor 01. Sem a chave, o texto é ruído; com ela, é uma frase.",
     artifacts: [{ k: "text", label: "pacote 027", v: "AXNHIVOHWYXR" }],
     fields: ["Frase decodificada (sem espaços)"],
     hints: [
@@ -508,7 +508,7 @@ export const PUZZLES = [
   {
     id: "RAM-028", sector: 5, tier: 5, title: "Sem máscara",
     brief:
-      "Sete bytes em hexadecimal. Um único byte de chave foi aplicado a todos eles, com XOR. A chave não é dada — mas o texto resultante é uma palavra.",
+      "Sete bytes. Um único byte de chave foi aplicado a todos eles. A chave não é dada — mas o texto resultante é uma palavra.",
     artifacts: [{ k: "text", label: "bytes", v: "7C 63 6D 63 6B" }],
     fields: ["Palavra decodificada"],
     hints: [
@@ -521,7 +521,7 @@ export const PUZZLES = [
   {
     id: "RAM-029", sector: 5, tier: 5, title: "Selo numérico",
     brief:
-      "Um PIN de quatro dígitos foi passado por SHA-256 antes de ser arquivado. O digest sobreviveu; o número, não. São dez mil possibilidades.",
+      "Um PIN de quatro dígitos foi passado por um hash antes de ser arquivado. O digest sobreviveu; o número, não. São dez mil possibilidades.",
     artifacts: [{ k: "text", label: "digest", v: "b6f6b6715fae0829" }],
     fields: ["PIN de quatro dígitos"],
     hints: [
@@ -532,7 +532,7 @@ export const PUZZLES = [
 
   },
   {
-    id: "RAM-030", sector: 5, tier: 5, title: "Cifra de Bacon",
+    id: "RAM-030", sector: 5, tier: 5, title: "Duas letras",
     brief:
       "Cinco grupos de cinco letras. Só existem duas letras aqui — e elas não significam nada sozinhas. Significam em conjunto.",
     artifacts: [{ k: "text", label: "pacote 030", v: "ABAAA AAABB AAAAA AAABB AABAA" }],

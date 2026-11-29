@@ -147,7 +147,7 @@ export default function MorseAudio({ a }) {
 
       <div className="morse">
         <button className="btn btn--ghost btn--mini" type="button" onClick={tocar}>
-          {tocando ? "parar" : "tocar morse"}
+          {tocando ? "parar" : "ouvir"}
         </button>
         <span className="morse__nota">
           não há arquivo para baixar: o sinal é gerado no navegador.
