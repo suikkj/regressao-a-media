@@ -34,6 +34,20 @@ mostra o arquivo direto. O rail fica com os seis setores em `×`, o setor 01
 mostra `LACRADO` e todos os pacotes mostram `BLOQUEADO`. O build normal não
 define `VITE_TRAVA_SETORES`; nesse caso, `?demo=1` não cria sessão nenhuma.
 
+### Build local com todos os setores abertos
+
+Para revisar a navegação com os seis setores liberados, sem cooldown:
+
+```bash
+VITE_ABRE_SETORES=1 npm run build -- --outDir dist-aberto
+npx vite preview --outDir dist-aberto --port 4175
+```
+
+Abra `http://localhost:4175/?demo=1`. Os seis setores ficam abertos e qualquer
+pacote pode ser aberto. Essa build é **só local**: a Vercel compila com
+`npm run build` sem variável, então continua com o setor 01 aberto e os demais
+exigindo os seis pacotes do anterior + 1h30 desde o sexto selo.
+
 > **Abra por `localhost` ou `https`, nunca por `file://`.**
 > Login, selos e recompensas usam `crypto.subtle`, que só existe em contexto
 > seguro. Duplo clique no `dist/index.html` cai em "TERMINAL SEM SUPORTE

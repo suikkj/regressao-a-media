@@ -29,6 +29,9 @@ const ESQUEMA_PORTES = 1;
 const TRAVA_SETORES =
   typeof import.meta.env !== "undefined" &&
   import.meta.env.VITE_TRAVA_SETORES === "1";
+const ABRE_SETORES =
+  typeof import.meta.env !== "undefined" &&
+  import.meta.env.VITE_ABRE_SETORES === "1";
 
 /** Igual à de tools/selos.mjs. Mudar aqui exige regerar os selos. */
 export function normalizar(valor) {
@@ -141,6 +144,7 @@ export function marcarSetorConcluido(setor, quando = Date.now()) {
  * número de pacotes do setor anterior.
  */
 export function restanteSetor(solved, setor, agora = Date.now()) {
+  if (ABRE_SETORES) return 0;
   if (setor <= 1) return 0;
   if (!setorCompleto(resolvidosNoSetor(solved, setor - 1))) return 0;
   return restanteDePortao(lerPortoes().portoes[setor - 1], agora);
@@ -218,6 +222,7 @@ export function setorConcluido(solved, setor) {
  */
 export function setorLiberado(solved, setor, agora = Date.now()) {
   if (TRAVA_SETORES) return false;
+  if (ABRE_SETORES) return true;
   // atalho de desenvolvimento: ?tudo=1 abre os seis setores sem marcar nada
   if (import.meta.env.DEV && typeof location !== "undefined" &&
       new URLSearchParams(location.search).has("tudo")) return true;

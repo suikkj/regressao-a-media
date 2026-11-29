@@ -12,12 +12,13 @@ import "./styles/verificacoes.css";
 // progresso antigo, o cache e a sessão. Ver src/lib/reset.js.
 aplicarReset();
 
-// Só no build de inspeção (`VITE_TRAVA_SETORES=1`): `?demo=1` abre o arquivo
-// autenticado para revisar o estado "tudo lacrado" sem passar pelo login.
-if (
-  import.meta.env.VITE_TRAVA_SETORES === "1" &&
-  new URLSearchParams(location.search).has("demo")
-) {
+// Só nos builds de inspeção (`VITE_TRAVA_SETORES=1` ou `VITE_ABRE_SETORES=1`):
+// `?demo=1` abre o arquivo autenticado para revisar o estado sem passar pelo
+// login. No build normal, nenhuma das variáveis existe e o atalho não faz nada.
+const inspecao =
+  import.meta.env.VITE_TRAVA_SETORES === "1" ||
+  import.meta.env.VITE_ABRE_SETORES === "1";
+if (inspecao && new URLSearchParams(location.search).has("demo")) {
   startSession({ forcado: true });
 }
 
