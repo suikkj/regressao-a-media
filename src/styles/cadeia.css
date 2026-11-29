@@ -383,3 +383,23 @@
   text-transform: uppercase;
   color: var(--ink-3);
 }
+
+/* identificador recuperado na tela de login */
+.form__recuperado {
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--amber-line);
+  background: var(--amber-soft);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  padding: 9px 11px;
+  margin: 0 0 14px;
+  cursor: pointer;
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.form__recuperado b { color: var(--amber); font-weight: 500; }
+.form__recuperado:hover { color: var(--ink); border-color: var(--amber); }

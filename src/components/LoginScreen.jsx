@@ -3,6 +3,7 @@ import Dossier from "./Dossier.jsx";
 import useNow from "../hooks/useNow.js";
 import { LOGIN } from "../content/ram.js";
 import { now } from "../lib/time.js";
+import { lerCadeia } from "../lib/cadeia.js";
 import {
   cryptoAvailable,
   keyPreview,
@@ -40,6 +41,8 @@ export default function LoginScreen({ onAuthenticated }) {
   const [tries, setTries] = useState(0);
   const [lockUntil, setLockUntil] = useState(0);
   const [digest, setDigest] = useState("");
+  // Identificador recuperado na cadeia de acesso antecipado (fase 01).
+  const [recuperado] = useState(() => lerCadeia().usuario || "");
 
   const busy = phase === "checking" || phase === "granted";
   const locked = now() < lockUntil;
@@ -128,6 +131,16 @@ export default function LoginScreen({ onAuthenticated }) {
           <div className="terminal__body">
             <form className="form" onSubmit={submit} noValidate>
               <p className="form__hint">{LOGIN.hint}</p>
+
+              {recuperado ? (
+                <button
+                  type="button"
+                  className="form__recuperado"
+                  onClick={() => setId(recuperado)}
+                >
+                  identificador recuperado na cadeia: <b>{recuperado}</b> · usar
+                </button>
+              ) : null}
 
               <div className="field">
                 <div className="field__label">
