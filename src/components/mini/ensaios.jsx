@@ -220,14 +220,20 @@ const RODADAS = [
   { lado: 5, tamanho: 7, janela: 7000 },
 ];
 
+// Versão do save da fase 03. Subiu junto com a troca das grades: um save
+// antigo (5×5–8×8) não pode reabrir com uma sequência de 4 no lugar de 5–7.
+const ESQUEMA_ENSAIO3 = 2;
+
 export function Repeticao({ fase, onWin }) {
   const guardado = (() => {
     try {
       const d = JSON.parse(localStorage.getItem("ram.ensaio3.v1") || "null");
-      if (!d || !Array.isArray(d.seq) || d.seq.length === 0) return null;
+      if (!d || d.v !== ESQUEMA_ENSAIO3 || !Array.isArray(d.seq) || d.seq.length === 0) return null;
       const r = Math.min(RODADAS.length - 1, Math.max(0, Number(d.rodada) || 0));
-      const lado = RODADAS[r].lado;
-      return { rodada: r, seq: d.seq.filter((n) => n >= 0 && n < lado * lado) };
+      const cfg = RODADAS[r];
+      const seq = d.seq.filter((n) => n >= 0 && n < cfg.lado * cfg.lado);
+      if (seq.length !== cfg.tamanho) return null;
+      return { rodada: r, seq };
     } catch { return null; }
   })();
 
@@ -259,7 +265,7 @@ export function Repeticao({ fase, onWin }) {
     const cabe = fixa && fixa.length === cfg.tamanho && fixa.every((n) => n < cfg.lado * cfg.lado);
     const nova = cabe ? fixa : sortear(cfg.tamanho, cfg.lado);
     try {
-      localStorage.setItem("ram.ensaio3.v1", JSON.stringify({ rodada: i, seq: nova }));
+      localStorage.setItem("ram.ensaio3.v1", JSON.stringify({ v: ESQUEMA_ENSAIO3, rodada: i, seq: nova }));
     } catch { /* modo privado */ }
     setSeq(nova); setEntrada([]); entradaRef.current = [];
     setEstado("mostrando");
@@ -615,7 +621,8 @@ export function Deducao({ fase, onWin }) {
           <li key={i}>
             <span className="mono">{t.p.join(" ")}</span>
             <span className="cofre__fb" data-perto={t.exatos >= 4 ? "1" : "0"}>
-              {t.exatos} exato · {t.deslocados} deslocado
+              {t.exatos} {t.exatos === 1 ? "exato" : "exatos"} · {t.deslocados}{" "}
+              {t.deslocados === 1 ? "deslocado" : "deslocados"}
             </span>
           </li>
         ))}
