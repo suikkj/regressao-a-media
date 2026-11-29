@@ -270,13 +270,13 @@ export const PUZZLES = [
       {
         k: "text",
         label: "Armário 13",
-        v: "Rutherfórdio     Protactínio\nMendelévio       Rádio\nOganessônio      Dúbnio\nHólmio           Xenônio",
+        v: "Rutherfórdio\nMendelévio\nOganessônio\nHólmio",
       },
     ],
     fields: ["Qual efeito evitar no Protocolo?"],
     hints: [
-      "Compare o rótulo com o conteúdo: o número atômico de cima é sempre 13 maior que o de baixo.",
-      "Os quatro símbolos de baixo, na ordem do armário, formam uma palavra. O primeiro é Pa e o segundo é Ra.",
+      "O rótulo é o conteúdo mais 13: subtraia 13 do número atômico de cada nome do quadro.",
+      "Os quatro símbolos dos conteúdos que você descobrir, na ordem do quadro, formam uma palavra. O primeiro é Pa e o segundo é Ra.",
       "A palavra é o nome do efeito que o Protocolo precisa evitar. Em português, é uma palavra só.",
     ],
   },
