@@ -269,9 +269,8 @@ export const PUZZLES = [
     artifacts: [
       {
         k: "text",
-        label: "armário de amostras",
-        meta: "quadro de amostras",
-        v: "QUADRO DE AMOSTRAS\nRÓTULO          CONTEÚDO\nTl Tálio (81)       Er Érbio (68)\nSn Estanho (50)     Rb Rubídio (37)\nRf Rutherfórdio (104) Pa Protactínio (91)\nMd Mendelévio (101) Ra Rádio (88)\nOg Oganessônio (118) Db Dúbnio (105)\nHo Hólmio (67)      Xe Xenônio (54)",
+        label: "Armário 13",
+        v: "Tl Tálio (81)       Er Érbio (68)\nSn Estanho (50)     Rb Rubídio (37)\nRf Rutherfórdio (104) Pa Protactínio (91)\nMd Mendelévio (101) Ra Rádio (88)\nOg Oganessônio (118) Db Dúbnio (105)\nHo Hólmio (67)      Xe Xenônio (54)",
       },
     ],
     fields: ["Qual efeito evitar no Protocolo?"],
