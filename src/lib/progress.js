@@ -138,6 +138,9 @@ export function resolvidosNoSetor(solved, setor) {
 
 /** Setor 1 sempre aberto; os outros pedem 3 pacotes no setor anterior. */
 export function setorLiberado(solved, setor) {
+  // atalho de desenvolvimento: ?tudo=1 abre os seis setores sem marcar nada
+  if (import.meta.env.DEV && typeof location !== "undefined" &&
+      new URLSearchParams(location.search).has("tudo")) return true;
   if (setor <= 1) return true;
   return resolvidosNoSetor(solved, setor - 1) >= MINIMO_PARA_ABRIR;
 }
