@@ -323,9 +323,18 @@ const RODADAS = [
 ];
 
 export function Repeticao({ fase, onWin }) {
+  const guardado = (() => {
+    try {
+      const d = JSON.parse(localStorage.getItem("ram.ensaio3.v1") || "null");
+      if (!d || !Array.isArray(d.seq) || d.seq.length === 0) return null;
+      const r = Math.min(RODADAS.length - 1, Math.max(0, Number(d.rodada) || 0));
+      return { rodada: r, seq: d.seq.filter((n) => n >= 0 && n < 25) };
+    } catch { return null; }
+  })();
+
   const [estado, setEstado] = useState("pronto");
-  const [rodada, setRodada] = useState(0);
-  const [seq, setSeq] = useState([]);
+  const [rodada, setRodada] = useState(guardado ? guardado.rodada : 0);
+  const [seq, setSeq] = useState(guardado ? guardado.seq : []);
   const [entrada, setEntrada] = useState([]);
   const [brilho, setBrilho] = useState(null);
   const [restante, setRestante] = useState(0);
@@ -346,9 +355,12 @@ export function Repeticao({ fase, onWin }) {
     return s;
   };
 
-  const iniciar = (i) => {
+  const iniciar = (i, fixa) => {
     const cfg = RODADAS[i];
-    const nova = sortear(cfg.tamanho);
+    const nova = fixa && fixa.length === cfg.tamanho ? fixa : sortear(cfg.tamanho);
+    try {
+      localStorage.setItem("ram.ensaio3.v1", JSON.stringify({ rodada: i, seq: nova }));
+    } catch { /* modo privado */ }
     setSeq(nova); setEntrada([]); entradaRef.current = [];
     setEstado("mostrando");
     setBrilho(null);
@@ -381,7 +393,11 @@ export function Repeticao({ fase, onWin }) {
     const pos = atual.length - 1;
     if (atual[pos] !== seq[pos]) { setEstado("erro"); glitch(1.1); return; }
     if (atual.length === seq.length) {
-      if (rodada + 1 >= RODADAS.length) { setEstado("fim"); onWin(); }
+      if (rodada + 1 >= RODADAS.length) {
+        setEstado("fim");
+        try { localStorage.removeItem("ram.ensaio3.v1"); } catch { /* modo privado */ }
+        onWin();
+      }
       else {
         // Fecha a janela de input ANTES do intervalo entre rodadas: sem isso o
         // jogador podia clicar nos 700 ms de espera e derrubar a rodada que
@@ -420,7 +436,11 @@ export function Repeticao({ fase, onWin }) {
             {estado === "erro" && "recusado — clique para repetir a rodada"}
             {estado === "fim" && "SINCRONIA ACEITA"}
           </p>
-          {estado === "pronto" && <button className="btn btn--ghost" type="button" onClick={() => iniciar(0)}>Abrir handshake</button>}
+          {estado === "pronto" && (
+            <button className="btn btn--ghost" type="button" onClick={() => iniciar(rodada, seq)}>
+              {seq.length ? `Retomar rodada ${rodada + 1}/4` : "Abrir handshake"}
+            </button>
+          )}
           {estado === "erro" && <button className="btn btn--ghost" type="button" onClick={() => iniciar(rodada)}>Reiniciar rodada</button>}
         </div>
       </div>
