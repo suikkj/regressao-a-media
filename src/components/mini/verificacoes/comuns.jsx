@@ -1,4 +1,4 @@
-import { useCallback, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 
 /**
  * Peças comuns das verificações de pista.
@@ -28,13 +28,18 @@ export const ok = (msg) => <p className="ens__ok">{msg}</p>;
 /** Dispara onWin uma única vez, depois de um respiro para a UI mostrar o acerto. */
 export function useVitoria(onWin, atraso = 420) {
   const fim = useRef(false);
+  const timer = useRef(0);
   const ref = useRef(onWin);
   ref.current = onWin;
+
+  // Se a pessoa fechar o modal antes do respiro, o timeout não pode revelar a
+  // pista depois — o modal já não existe.
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
   return useCallback(() => {
     if (fim.current) return;
     fim.current = true;
-    window.setTimeout(() => ref.current?.(), atraso);
+    timer.current = window.setTimeout(() => ref.current?.(), atraso);
   }, [atraso]);
 }
 
