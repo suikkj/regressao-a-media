@@ -17,7 +17,7 @@ npm install
 npm run dev        # http://localhost:5173
 npm run build      # dist/
 npm run preview    # serve dist/ em http://localhost:4173
-npm test           # 358 asserções sobre os 36 enigmas e o portão de setor
+npm test           # 362 asserções sobre os 36 enigmas, os setores e o portão
 ```
 
 ### Laboratório local de minigames

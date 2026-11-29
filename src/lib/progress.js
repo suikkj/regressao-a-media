@@ -32,6 +32,11 @@ const TRAVA_SETORES =
 const ABRE_SETORES =
   typeof import.meta.env !== "undefined" &&
   import.meta.env.VITE_ABRE_SETORES === "1";
+const TUDO =
+  typeof import.meta.env !== "undefined" &&
+  import.meta.env.DEV &&
+  typeof location !== "undefined" &&
+  new URLSearchParams(location.search).has("tudo");
 
 /** Igual à de tools/selos.mjs. Mudar aqui exige regerar os selos. */
 export function normalizar(valor) {
@@ -215,19 +220,28 @@ export function setorConcluido(solved, setor) {
 }
 
 /**
+ * O setor já foi conquistado pelo conteúdo, mesmo que o cooldown ainda esteja
+ * correndo? É esta pergunta que decide se o nome do setor pode aparecer no
+ * índice. Setor 1 nasce desbloqueado; do 2 em diante, o anterior precisa ter
+ * os seis pacotes resolvidos. O cooldown não esconde o nome — ele só impede a
+ * entrada.
+ */
+export function setorDesbloqueado(solved, setor) {
+  if (TRAVA_SETORES) return false;
+  if (ABRE_SETORES || TUDO) return true;
+  if (setor <= 1) return true;
+  return setorConcluido(solved, setor - 1);
+}
+
+/**
  * Setor 1 sempre aberto. Do 2 em diante: o anterior precisa estar 100%
  * concluído E o cooldown de 1h30 desde o sexto selo precisa ter vencido.
  * `agora` é passado de fora para a UI poder contar ao vivo e para o override
  * de tempo do modo dev valer também aqui.
  */
 export function setorLiberado(solved, setor, agora = Date.now()) {
-  if (TRAVA_SETORES) return false;
-  if (ABRE_SETORES) return true;
-  // atalho de desenvolvimento: ?tudo=1 abre os seis setores sem marcar nada
-  if (import.meta.env.DEV && typeof location !== "undefined" &&
-      new URLSearchParams(location.search).has("tudo")) return true;
-  if (setor <= 1) return true;
-  if (!setorConcluido(solved, setor - 1)) return false;
+  if (!setorDesbloqueado(solved, setor)) return false;
+  if (setor <= 1 || ABRE_SETORES || TUDO) return true;
   return restanteSetor(solved, setor, agora) <= 0;
 }
 

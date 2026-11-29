@@ -18,6 +18,7 @@ import {
   salvarPistas,
   salvarResolvidos,
   setorConcluido,
+  setorDesbloqueado,
   setorLiberado,
 } from "../lib/progress.js";
 import { hhmmss } from "../lib/cadeia.js";
@@ -261,6 +262,7 @@ export default function Archive({ session, onLogout }) {
     const setor = SECTORS.find((s) => s.n === (view.n ?? 1)) ?? SECTORS[0];
     const lista = puzzlesOfSector(setor.n);
     const liberado = setorLiberado(resolvidos, setor.n, t);
+    const desbloqueado = setorDesbloqueado(resolvidos, setor.n);
     const feitos = resolvidosNoSetor(resolvidos, setor.n);
     const completo = setorConcluido(resolvidos, setor.n);
     const restante = restanteSetor(resolvidos, setor.n, t);
@@ -278,7 +280,9 @@ export default function Archive({ session, onLogout }) {
           </div>
 
           <div className="sec__titlebar">
-            <h2 className="sec__title">{setor.name}</h2>
+            <h2 className="sec__title">
+              {desbloqueado ? setor.name : "[CRIPTOGRAFADO]"}
+            </h2>
             <span
               className={
                 !liberado ||
@@ -404,6 +408,7 @@ export default function Archive({ session, onLogout }) {
         <nav className="crail__sectors" aria-label="Setores">
           {SECTORS.map((s) => {
             const liberado = setorLiberado(resolvidos, s.n, t);
+            const desbloqueado = setorDesbloqueado(resolvidos, s.n);
             const feitos = resolvidosNoSetor(resolvidos, s.n);
             const restante = restanteSetor(resolvidos, s.n, t);
             return (
@@ -422,7 +427,9 @@ export default function Archive({ session, onLogout }) {
               >
                 <span className="sitem__n mono">{String(s.n).padStart(2, "0")}</span>
                 <span className="sitem__body">
-                  <span className="sitem__name">{s.name}</span>
+                  <span className="sitem__name">
+                    {desbloqueado ? s.name : "[CRIPTOGRAFADO]"}
+                  </span>
                   <span className="sitem__bar">
                     <i style={{ width: `${(feitos / PACOTES_POR_SETOR) * 100}%` }} />
                   </span>
