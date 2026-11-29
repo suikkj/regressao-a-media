@@ -13,10 +13,14 @@ export default function App() {
   const [state, setState] = useState(() => {
     const session = readSession();
     if (session) return { view: "hub", session };
-    return {
-      view: isOpen(now()) || completa() ? "login" : "boot",
-      session: null,
-    };
+    if (isOpen(now()) || completa()) return { view: "login", session: null };
+    let lembrei = null;
+    try {
+      lembrei = sessionStorage.getItem("ram.view");
+    } catch {
+      /* modo privado */
+    }
+    return { view: lembrei === "cadeia" ? "cadeia" : "boot", session: null };
   });
 
   const handleUnlocked = useCallback(
@@ -32,10 +36,14 @@ export default function App() {
     setState({ view: "hub", session });
   }, []);
 
-  const handleCadeia = useCallback(
-    () => setState({ view: "cadeia", session: null }),
-    []
-  );
+  const handleCadeia = useCallback(() => {
+    try {
+      sessionStorage.setItem("ram.view", "cadeia");
+    } catch {
+      /* modo privado */
+    }
+    setState({ view: "cadeia", session: null });
+  }, []);
 
   const handleLiberado = useCallback(
     () => setState({ view: "login", session: null }),
@@ -57,7 +65,17 @@ export default function App() {
         <BootScreen onUnlocked={handleUnlocked} onCadeia={handleCadeia} />
       )}
       {state.view === "cadeia" && (
-        <Cadeia onVoltar={() => setState({ view: "boot", session: null })} onLiberado={handleLiberado} />
+        <Cadeia
+          onVoltar={() => {
+            try {
+              sessionStorage.removeItem("ram.view");
+            } catch {
+              /* modo privado */
+            }
+            setState({ view: "boot", session: null });
+          }}
+          onLiberado={handleLiberado}
+        />
       )}
       {state.view === "login" && (
         <LoginScreen onAuthenticated={handleAuthenticated} />

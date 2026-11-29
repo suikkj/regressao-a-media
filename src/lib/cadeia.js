@@ -26,7 +26,7 @@ export const FASES = [
   { n: 8, cod: "ENS-08", nome: "Sincronia", func: "quatro eixos em fase" },
 ];
 
-const vazio = { feitos: [], proximoEm: 0, usuario: "" };
+const vazio = { feitos: [], proximoEm: 0, usuario: "", atual: 0 };
 
 export function lerCadeia() {
   try {
@@ -37,6 +37,7 @@ export function lerCadeia() {
       feitos: Array.isArray(d?.feitos) ? d.feitos.filter((n) => n >= 1 && n <= TOTAL) : [],
       proximoEm: Number(d?.proximoEm) || 0,
       usuario: typeof d?.usuario === "string" ? d.usuario : "",
+      atual: Number(d?.atual) || 0,
     };
   } catch {
     return { ...vazio };
@@ -83,6 +84,7 @@ export function concluir(n, agora, extra = {}) {
     ...c,
     ...extra,
     feitos,
+    atual: 0,
     proximoEm: faltam <= 0 ? 0 : agora + portao,
   };
   return gravar(novo);
@@ -101,3 +103,23 @@ export const hhmmss = (ms) => {
   const s = String(t % 60).padStart(2, "0");
   return `${h}:${m}:${s}`;
 };
+
+/** Marca qual ensaio está aberto na tela, para sobreviver a um F5. */
+export function abrirEnsaio(n) {
+  const c = lerCadeia();
+  if (c.feitos.includes(n)) return c;
+  return gravar({ ...c, atual: n });
+}
+
+/**
+ * Qual ensaio deve reabrir ao carregar:
+ * 1. o último aberto, se ainda não foi concluído e o portão permite;
+ * 2. senão, o próximo da fila, se estiver liberado (primeiro uso cai aqui);
+ * 3. senão, nenhum — a tela mostra o portão contando.
+ */
+export function ensaioParaRetomar(c = lerCadeia(), agora = Date.now()) {
+  if (c.atual && !c.feitos.includes(c.atual) && liberada(c, c.atual, agora)) return c.atual;
+  const proximo = faseAtual(c);
+  if (proximo <= TOTAL && liberada(c, proximo, agora)) return proximo;
+  return 0;
+}

@@ -9,6 +9,8 @@ import {
   concluir,
   completa,
   hhmmss,
+  abrirEnsaio,
+  ensaioParaRetomar,
 } from "../lib/cadeia.js";
 import { ENSAIOS } from "./mini/ensaios.jsx";
 
@@ -21,7 +23,10 @@ import { ENSAIOS } from "./mini/ensaios.jsx";
 export default function Cadeia({ onVoltar, onLiberado }) {
   const [cadeia, setCadeia] = useState(() => lerCadeia());
   const [agora, setAgora] = useState(() => Date.now());
-  const [jogando, setJogando] = useState(() => (liberada(lerCadeia(), 1, Date.now()) ? 1 : null));
+  const [jogando, setJogando] = useState(() => {
+    const retomar = ensaioParaRetomar();
+    return retomar || null;
+  });
 
   useEffect(() => {
     const id = setInterval(() => setAgora(Date.now()), 1000);
@@ -83,7 +88,7 @@ export default function Cadeia({ onVoltar, onLiberado }) {
                     type="button"
                     className="cadeia__btn"
                     disabled={!aberta || feito}
-                    onClick={() => { setJogando(f.n); }}
+                    onClick={() => { setJogando(f.n); abrirEnsaio(f.n); }}
                   >
                     <span className="cadeia__n mono">{String(f.n).padStart(2, "0")}</span>
                     <span className="cadeia__nome">
@@ -120,7 +125,7 @@ export default function Cadeia({ onVoltar, onLiberado }) {
                   className="btn btn--ghost"
                   type="button"
                   disabled={!liberada(cadeia, atual, agora)}
-                  onClick={() => setJogando(atual)}
+                  onClick={() => { setJogando(atual); abrirEnsaio(atual); }}
                 >
                   {liberada(cadeia, atual, agora) ? `Abrir ${FASES[atual - 1]?.nome}` : "aguardando portão"}
                 </button>
