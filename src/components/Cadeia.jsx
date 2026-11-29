@@ -53,9 +53,10 @@ export default function Cadeia({ onVoltar, onLiberado }) {
     <div className="view view--cadeia">
       <div className="cadeia">
         <header className="cadeia__head">
-          <div className="sec__crumb">
-            <button type="button" className="pz__back" onClick={onVoltar}>← terminal</button>
-            <span className="sec__slash">/</span>
+          <div className="cadeia__topo">
+            <button type="button" className="cadeia__voltar" onClick={onVoltar}>
+              ← voltar ao terminal
+            </button>
             <span className="label">acesso antecipado</span>
           </div>
           <h1 className="cadeia__title">Cadeia</h1>
