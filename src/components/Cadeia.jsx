@@ -56,7 +56,7 @@ export default function Cadeia({ onVoltar, onLiberado }) {
           <h1 className="cadeia__title">Cadeia</h1>
           <p className="sec__intro">
             Oito ensaios antes da janela. O primeiro já está aberto; cada um libera o
-            seguinte depois de seis horas. Nenhum deles entrega a chave — a chave não
+            seguinte depois de trinta minutos. Nenhum deles entrega a chave — a chave não
             está aqui.
           </p>
           <div className="cadeia__meta">
@@ -113,7 +113,7 @@ export default function Cadeia({ onVoltar, onLiberado }) {
                 <span className="label">próximo ensaio</span>
                 <b className="mono">{hhmmss(restanteMs(cadeia, agora))}</b>
                 <p>
-                  O portão abre sozinho. Se você começou tarde, os seis horas encolhem
+                  O portão abre sozinho. Se você começou tarde, os trinta minutos encolhem
                   para a cadeia ainda terminar antes da janela.
                 </p>
                 <button
