@@ -150,6 +150,8 @@ export default function PuzzleView({
   onResolver,
   onAbrirDossie,
   onVoltar,
+  proximo,
+  onProximo,
 }) {
   const [valores, setValores] = useState(() => puzzle.fields.map(() => ""));
   const [estado, setEstado] = useState(resolvido ? "resolvido" : "idle");
@@ -219,9 +221,18 @@ export default function PuzzleView({
 
   return (
     <div className="pz">
-      <button type="button" className="linkback" onClick={onVoltar}>
-        ← setor {String(puzzle.sector).padStart(2, "0")}
-      </button>
+      <div className="pz__nav">
+        <button type="button" className="linkback" onClick={onVoltar}>
+          ← setor {String(puzzle.sector).padStart(2, "0")}
+        </button>
+        {proximo ? (
+          <button type="button" className="pz__next" onClick={onProximo}>
+            <span>{proximo.sector !== puzzle.sector ? "próximo setor" : "próximo"}</span>
+            <b>{proximo.id}</b>
+            <span aria-hidden="true">→</span>
+          </button>
+        ) : null}
+      </div>
 
       <header className="pz__head">
         <div className="pz__id">
@@ -250,6 +261,14 @@ export default function PuzzleView({
           <p className="reward__text">
             {recompensa ?? "decifrando recompensa…"}
           </p>
+          {proximo ? (
+            <div className="reward__foot">
+              <button type="button" className="btn btn--mini" onClick={onProximo}>
+                <span>{proximo.sector !== puzzle.sector ? "próximo setor" : "próximo pacote"} · {proximo.id}</span>
+                <span className="btn__arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          ) : null}
         </section>
       ) : (
         <form className="pz__form" onSubmit={enviar}>

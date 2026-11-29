@@ -2024,6 +2024,43 @@ input {
   border-bottom-color: var(--amber-line);
 }
 
+.pz__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.pz__next {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  padding: 0 0 2px;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  cursor: pointer;
+}
+
+.pz__next b {
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: var(--amber);
+}
+
+.pz__next:hover {
+  color: var(--amber);
+  border-bottom-color: var(--amber-line);
+}
+
 .pz__id {
   display: flex;
   align-items: center;
@@ -2390,6 +2427,17 @@ input {
   color: var(--ink);
   max-width: 66ch;
   white-space: pre-line;
+}
+
+.reward__foot {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 14px 14px;
+}
+
+.reward__foot .btn {
+  width: auto;
+  margin-top: 0;
 }
 
 /* ---------- dossiê --------------------------------------------------- */

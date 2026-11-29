@@ -165,6 +165,11 @@ O pacote **RAM-024** é a ficha de identificação obrigatória: cinco campos
 respondidos a partir do dossiê `d3` — **Aisha / Iselin / 2 / Deserto / 3**.
 O **RAM-036** fecha o jogo pedindo as seis chaves de setor.
 
+Cada pacote aberto tem **próximo** no topo (e um botão **próximo pacote** logo
+abaixo da recompensa): o jogador segue RAM a RAM sem voltar ao índice do setor.
+No último pacote do setor, o botão vira **próximo setor** quando o setor
+seguinte já está liberado.
+
 ### Onde mexer
 
 ```

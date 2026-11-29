@@ -180,6 +180,7 @@ export default function Archive({ session, onLogout }) {
   useEffect(() => {
     const raiz = mainRef.current;
     if (!raiz) return undefined;
+    raiz.scrollTop = 0;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
     const alvos = raiz.querySelectorAll(
       ".sec__head > *, .pac, .inst, .pz__head, .antena__head > *, .antena__tabs, .doc__head > *"
@@ -201,8 +202,15 @@ export default function Archive({ session, onLogout }) {
     if (view.kind === "puzzle") {
       const puzzle = PUZZLE_BY_ID[view.id];
       if (!puzzle) return null;
+      const irmaos = puzzlesOfSector(puzzle.sector);
+      const posicao = irmaos.findIndex((p) => p.id === puzzle.id);
+      let proximo = posicao >= 0 ? irmaos[posicao + 1] ?? null : null;
+      if (!proximo && puzzle.sector < SECTORS.length && setorLiberado(resolvidos, puzzle.sector + 1)) {
+        proximo = puzzlesOfSector(puzzle.sector + 1)[0] ?? null;
+      }
       return (
         <PuzzleView
+          key={puzzle.id}
           puzzle={puzzle}
           resolvido={resolvidos.has(puzzle.id)}
           pistasReveladas={pistas[puzzle.id] ?? 0}
@@ -210,6 +218,8 @@ export default function Archive({ session, onLogout }) {
           onResolver={resolver}
           onAbrirDossie={(id) => setView({ kind: "doc", id, n: puzzle.sector, voltarPara: puzzle.id })}
           onVoltar={() => setView({ kind: "setor", n: puzzle.sector })}
+          proximo={proximo}
+          onProximo={proximo ? () => setView({ kind: "puzzle", id: proximo.id, n: proximo.sector }) : undefined}
         />
       );
     }
