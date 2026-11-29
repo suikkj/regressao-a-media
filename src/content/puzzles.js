@@ -460,7 +460,7 @@ export const PUZZLES = [
   {
     id: "RAM-023", sector: 4, tier: 5, title: "A foto limpa",
     brief:
-      "A foto passou por quatro leitores diferentes e todos juraram que estava limpa. Está — visualmente.",
+      "A foto passou por quatro leitores diferentes e todos juraram que estava limpa.",
     artifacts: [
       { k: "image", src: "/arquivos/foto_arquivo.png", name: "foto_arquivo.png", meta: "955 KB · PNG" },
     ],
