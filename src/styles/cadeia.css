@@ -15,7 +15,10 @@
 
 .terminal__link:hover { color: var(--ink); }
 
-.view--cadeia { padding: clamp(18px, 3vw, 40px) var(--gut) 60px; }
+.view--cadeia {
+  grid-template-columns: minmax(0, 1fr);
+  padding: clamp(18px, 3vw, 40px) var(--gut) 60px;
+}
 
 .cadeia { max-width: 1060px; margin: 0 auto; }
 

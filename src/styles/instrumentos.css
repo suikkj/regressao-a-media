@@ -300,6 +300,76 @@
   color: var(--amber);
 }
 
+/* ───────────────────────── ENS-01 · escuta ───────────────────────── */
+
+.escuta {
+  display: flex;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.escuta i {
+  display: block;
+  width: 18px;
+  height: 6px;
+  background: var(--rule);
+  border: 1px solid var(--rule-2);
+}
+
+.escuta i[data-on="true"] {
+  background: var(--amber);
+  border-color: var(--amber);
+  box-shadow: 0 0 8px var(--amber-line);
+}
+
+.escuta__form {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+
+.escuta__form label {
+  display: grid;
+  gap: 6px;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.escuta__form input {
+  width: 10ch;
+  padding: 7px 8px 6px 14px;
+  border: 1px solid var(--rule-2);
+  background: var(--panel);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 22px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  outline: none;
+}
+
+.escuta__form input:focus {
+  border-color: var(--amber);
+  box-shadow: 0 0 0 1px var(--amber-line);
+}
+
+.escuta__form input::placeholder {
+  color: var(--rule-2);
+}
+
+.escuta__form .btn {
+  width: auto;
+  margin-top: 0;
+  flex: 0 0 auto;
+  padding: 9px 14px;
+}
+
 /* ───────────────────────── transmissão ───────────────────────── */
 
 .transmissao {

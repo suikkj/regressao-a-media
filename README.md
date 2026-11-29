@@ -67,6 +67,44 @@ Para mudar a data, troque a string. Para mudar o dia inteiro do ARG, é só isso
 
 ---
 
+## A cadeia de acesso antecipado
+
+Antes das 17h, o terminal oferece **oito ensaios** (tela "acesso antecipado").
+O primeiro nasce aberto; cada conclusão agenda o seguinte. Os ensaios 1 a 5 têm
+portão de três horas, comprimido quando falta pouco para a janela; do sexto em
+diante, o próximo abre na hora. Nenhum entrega a chave — o ensaio 01 entrega o
+**identificador** (`server-projeto-ram`), que o login reaproveita.
+
+### ENS-01 · Sintonia
+
+O receptor varre 87,5–108,0 MHz. A estática cresce perto da portadora (103,7
+MHz); dentro da faixa, o chiado abre e uma voz lê um código de cinco caracteres
+(dígito-letra-dígito-letra-dígito). O dial **deriva sozinho** durante a leitura:
+sair da faixa corta a voz, zera os cinco traços e a leitura recomeça. Ouvir
+inteiro libera o campo de registro; acertar o código revela o identificador.
+
+O som é pré-renderizado: `public/voz/{0..9,a..h}.wav`, 18 amostras curtas
+(mono, 24 kHz). O cliente só agenda buffers — nenhum modelo de TTS é baixado
+por quem visita o site. As letras são sintetizadas pelo **nome** em português
+(á, bê, cê…), não pela letra crua.
+
+```bash
+python3.12 -m pip install edge-tts   # só para regerar
+npm run vozes                        # precisa de ffmpeg no PATH
+```
+
+Os WAVs são versionados; regerar só é necessário se mudar a voz ou o ritmo.
+
+Atalhos de desenvolvimento (eliminados no build):
+
+```
+http://localhost:5173/?t=2026-11-29T10:00:00-03:00   # 7h antes da janela
+&codigo=5A4B8                                       # fixa a leitura do ENS-01
+&tudo=1                                             # abre os seis setores
+```
+
+---
+
 ## Os 36 enigmas
 
 Seis setores, seis pacotes cada, dificuldade de 1 a 5 **não decrescente dentro
