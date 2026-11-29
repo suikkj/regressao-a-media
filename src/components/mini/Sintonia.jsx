@@ -1,49 +1,69 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { glitch } from "../../lib/anim.js";
 
 /**
  * ENS-01 · SINTONIA
  *
- * A informação só existe enquanto o dial está na portadora. O jogador varre a
- * faixa, acha o chiado mais alto e, quando entra na banda, uma voz lê um código
- * de cinco caracteres. O receptor deriva sozinho enquanto lê: fora da faixa, a
- * leitura morre e volta do primeiro caractere. Ouvir inteiro destrava o campo
- * de registro; acertar o código revela o identificador.
+ * O receptor opera numa faixa de FM. A estática cresce perto da portadora; ao
+ * entrar na banda, uma voz lê OITO PARES (dígito + letra), com 1 s entre os
+ * dois caracteres do par e 2,5 s entre pares. O dial deriva durante a leitura —
+ * sair da faixa corta a voz, zera a seleção e a leitura recomeça.
  *
- * Por que clipes por caractere: nenhum TTS lê "5A4B8" como sequência — ele
- * tenta pronunciar como palavra. public/voz tem 18 amostras curtas (0–9, A–H) e
- * o cliente só agenda buffers, sem baixar modelo no navegador.
+ * O código é montado num GRID 8×8 (linhas 1–8, colunas A–H): o jogador clica
+ * os pares na ordem ouvida, inclusive durante os vãos entre pares. O canvas de
+ * ondas mostra o estado da portadora: fora de sintonia, onda curta e agitada;
+ * dentro, onda larga e calma. A frequência é sorteada por partida.
+ *
+ * A voz é pré-renderizada em public/voz (18 clipes), porque nenhum TTS lê
+ * "5A4B8C3D" como sequência — ele tenta pronunciar como palavra.
  */
 
 const FM_MIN = 87.5;
 const FM_MAX = 108.0;
-const FM_ALVO = 103.7;
 const BANDA = 0.35;          // meia-largura da portadora, em MHz
 const ESTABILIZA_MS = 650;   // tempo dentro da faixa antes de a voz começar
 const PERDE_MS = 550;        // tolerância fora da faixa antes de cortar a leitura
-const PAUSA_PAR = 1.0;       // entre os dois caracteres do par, em segundos
-const PAUSA_GRUPO = 2.5;     // entre um par e o próximo, em segundos
+const PAUSA_PAR = 1.0;       // entre o dígito e a letra do mesmo par
+const PAUSA_GRUPO = 2.5;     // entre um par e o próximo
 const DERIVA_MS = 400;
 const DERIVA_BASE = 0.036;   // deriva térmica por passo, em MHz
 const DERIVA_RUIDO = 0.012;
+const PARES = 8;             // oito pares = dezesseis caracteres falados
 const IDENTIFICADOR = "server-projeto-ram";
-
-const DIGITOS = "0123456789";
 const LETRAS = "ABCDEFGH";
+const NUMEROS = [1, 2, 3, 4, 5, 6, 7, 8];
 
-/** Padrão dígito-letra-dígito-letra-dígito: obriga as duas famílias de som. */
-function sortearCodigo() {
-  const d = () => DIGITOS[Math.floor(Math.random() * DIGITOS.length)];
-  const l = () => LETRAS[Math.floor(Math.random() * LETRAS.length)];
-  return [d(), l(), d(), l(), d()].join("");
+/** Sorteia PARES células únicas do grid 1–8 × A–H. */
+function sortearPares() {
+  const usados = new Set();
+  const out = [];
+  while (out.length < PARES) {
+    const n = 1 + Math.floor(Math.random() * 8);
+    const l = LETRAS[Math.floor(Math.random() * 8)];
+    const par = `${n}${l}`;
+    if (usados.has(par)) continue;
+    usados.add(par);
+    out.push(par);
+  }
+  return out;
 }
 
-// Atalho de desenvolvimento: ?codigo=5A4B8 fixa a leitura (eliminado no build).
+// Atalhos de desenvolvimento (o bloco some no build):
+// ?codigo=5A4B8C3D5E5F1G2H fixa os oito pares; ?freq=103.7 fixa a portadora.
 const CODIGO_DEV = (() => {
-  if (!import.meta.env.DEV || typeof location === "undefined") return "";
-  const cru = new URLSearchParams(location.search).get("codigo") || "";
-  const limpo = cru.toUpperCase().replace(/[^0-9A-H]/g, "").slice(0, 5);
-  return limpo.length === 5 ? limpo : "";
+  if (!import.meta.env.DEV || typeof location === "undefined") return null;
+  const cru = (new URLSearchParams(location.search).get("codigo") || "")
+    .toUpperCase()
+    .replace(/[^0-9A-H]/g, "");
+  if (cru.length !== PARES * 2) return null;
+  const pares = cru.match(/.{2}/g) || [];
+  return pares.every((p) => /^[1-8][A-H]$/.test(p)) ? pares : null;
+})();
+
+const FREQ_DEV = (() => {
+  if (!import.meta.env.DEV || typeof location === "undefined") return 0;
+  const q = Number(new URLSearchParams(location.search).get("freq"));
+  return Number.isFinite(q) && q >= FM_MIN && q <= FM_MAX ? Math.round(q * 10) / 10 : 0;
 })();
 
 const TEXTO = {
@@ -71,7 +91,8 @@ function Moldura({ fase, children, dica }) {
 }
 
 export function Sintonia({ fase, onWin }) {
-  const [seq] = useState(() => CODIGO_DEV || sortearCodigo());
+  const [seq] = useState(() => CODIGO_DEV || sortearPares());
+  const [alvo] = useState(() => FREQ_DEV || Math.round((92 + Math.random() * 14) * 10) / 10);
   const [ligado, setLigado] = useState(false);
   const [carregando, setCarregando] = useState(false);
   const [freq, setFreq] = useState(91.0);
@@ -79,7 +100,7 @@ export function Sintonia({ fase, onWin }) {
   const [dentro, setDentro] = useState(false);
   const [estado, setEstado] = useState("repouso");
   const [ouvidos, setOuvidos] = useState(0);
-  const [entrada, setEntrada] = useState("");
+  const [sel, setSel] = useState([]);
   const [erro, setErro] = useState("");
   const [repetindo, setRepetindo] = useState(false);
 
@@ -87,7 +108,9 @@ export function Sintonia({ fase, onWin }) {
   const nosRef = useRef(null);
   const vozesRef = useRef(null);
   const freqRef = useRef(freq);
+  const alvoRef = useRef(alvo);
   const estadoRef = useRef(estado);
+  const ligadoRef = useRef(ligado);
   const naBandaRef = useRef(false);
   const dentroDesdeRef = useRef(0);
   const foraDesdeRef = useRef(0);
@@ -95,17 +118,20 @@ export function Sintonia({ fase, onWin }) {
   const winRef = useRef(onWin);
   const fimRef = useRef(false);
   const vivoRef = useRef(true);
+  const ondaRef = useRef(null);
 
   freqRef.current = freq;
+  alvoRef.current = alvo;
   estadoRef.current = estado;
+  ligadoRef.current = ligado;
   winRef.current = onWin;
 
-  const setEst = useCallback((novo) => {
+  const setEst = (novo) => {
     estadoRef.current = novo;
     setEstado(novo);
-  }, []);
+  };
 
-  const pararLeitura = useCallback(() => {
+  const pararLeitura = () => {
     leituraRef.current.id += 1;
     leituraRef.current.timers.forEach(clearTimeout);
     leituraRef.current.timers = [];
@@ -113,9 +139,9 @@ export function Sintonia({ fase, onWin }) {
       try { fonte.stop(); } catch { /* já parada */ }
     });
     leituraRef.current.fontes = [];
-  }, []);
+  };
 
-  const desligar = useCallback(() => {
+  const desligar = () => {
     pararLeitura();
     const nos = nosRef.current;
     const ctx = ctxRef.current;
@@ -141,10 +167,10 @@ export function Sintonia({ fase, onWin }) {
     setCarregando(false);
     setDentro(false);
     setOuvidos(0);
-    setEntrada("");
+    setSel([]);
     setRepetindo(false);
     setEst("repouso");
-  }, [pararLeitura, setEst]);
+  };
 
   useEffect(() => {
     vivoRef.current = true;
@@ -152,7 +178,8 @@ export function Sintonia({ fase, onWin }) {
       vivoRef.current = false;
       desligar();
     };
-  }, [desligar]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   async function ligar() {
     if (ctxRef.current) return;
@@ -160,11 +187,8 @@ export function Sintonia({ fase, onWin }) {
       const Ctx = window.AudioContext || window.webkitAudioContext;
       const ctx = new Ctx();
       ctxRef.current = ctx;
-      // Não esperar a promessa: se o navegador bloquear o áudio, o ensaio
-      // ainda precisa montar a tela em vez de ficar mudo e travado.
       ctx.resume().catch(() => {});
 
-      // ruído branco em loop: é o chiado que guia a busca
       const buf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
       const dados = buf.getChannelData(0);
       for (let i = 0; i < dados.length; i += 1) dados[i] = Math.random() * 2 - 1;
@@ -185,7 +209,6 @@ export function Sintonia({ fase, onWin }) {
       const gTom = ctx.createGain();
       gTom.gain.value = 0;
 
-      // canal da voz: cada clipe entra aqui, com corte de rádio
       const voz = ctx.createGain();
       voz.gain.value = 1;
       const hp = ctx.createBiquadFilter();
@@ -218,8 +241,7 @@ export function Sintonia({ fase, onWin }) {
       setErro("");
       setCarregando(true);
 
-      // só as amostras do código desta sessão (5 arquivos, ~30 kB)
-      const chars = [...new Set(seq.split(""))];
+      const chars = [...new Set(seq.join("").split(""))];
       const mapa = new Map();
       await Promise.all(chars.map(async (ch) => {
         const resp = await fetch(`${import.meta.env.BASE_URL}voz/${ch.toLowerCase()}.wav`);
@@ -237,8 +259,8 @@ export function Sintonia({ fase, onWin }) {
     }
   }
 
-  /** Agenda a leitura inteira; o monitor de banda pode cortar no meio. */
-  const tocar = useCallback((aoTerminar, exigirBanda = true) => {
+  /** Agenda os dezesseis clipes; o monitor de banda pode cortar no meio. */
+  const tocar = (aoTerminar, exigirBanda = true) => {
     const ctx = ctxRef.current;
     const nos = nosRef.current;
     const vozes = vozesRef.current;
@@ -247,55 +269,51 @@ export function Sintonia({ fase, onWin }) {
     const id = ++leituraRef.current.id;
     leituraRef.current.timers.forEach(clearTimeout);
     leituraRef.current.timers = [];
+    setOuvidos(0);
 
+    const chars = seq.flatMap((par) => [par[0], par[1]]);
     let at = 0.08;
-    seq.split("").forEach((ch, i) => {
+    chars.forEach((ch, i) => {
       const buf = vozes.get(ch);
       if (!buf) return;
       const quando = at;
       leituraRef.current.timers.push(setTimeout(() => {
         if (leituraRef.current.id !== id) return;
-        if (exigirBanda && Math.abs(freqRef.current - FM_ALVO) > BANDA) return;
+        if (exigirBanda && Math.abs(freqRef.current - alvoRef.current) > BANDA) return;
         const fonte = ctx.createBufferSource();
         fonte.buffer = buf;
         fonte.connect(nos.voz);
         fonte.start();
         leituraRef.current.fontes.push(fonte);
-        setOuvidos(i + 1);
+        if (i % 2 === 1) setOuvidos((i + 1) / 2);
       }, quando * 1000));
       at += buf.duration;
-      // A leitura é em pares (dígito-letra): 1 s dentro do par, 2,5 s entre
-      // pares. O vão entre pares é a janela para corrigir a deriva.
-      if (i < seq.length - 1) at += i % 2 === 0 ? PAUSA_PAR : PAUSA_GRUPO;
+      if (i < chars.length - 1) at += i % 2 === 0 ? PAUSA_PAR : PAUSA_GRUPO;
     });
 
     leituraRef.current.timers.push(setTimeout(() => {
       if (leituraRef.current.id !== id) return;
       aoTerminar?.();
     }, (at + 0.35) * 1000));
-  }, [seq]);
+  };
 
-  const iniciarLeitura = useCallback(() => {
+  const iniciarLeitura = () => {
     if (estadoRef.current !== "busca" && estadoRef.current !== "perdido") return;
     setEst("lendo");
-    setEntrada("");
     setErro("");
     setOuvidos(0);
-    tocar(() => {
-      setEst("codigo");
-      setEntrada("");
-    });
-  }, [tocar, setEst]);
+    setSel([]);
+    tocar(() => setEst("codigo"));
+  };
 
-  const abortar = useCallback(() => {
+  const abortar = () => {
     pararLeitura();
     setOuvidos(0);
-    setEntrada("");
+    setSel([]);
     setEst("perdido");
-  }, [pararLeitura, setEst]);
+  };
 
-  // Monitor de faixa + ganhos do rádio. Um intervalo só, lendo refs, para não
-  // recriar timeouts a cada re-render do dial.
+  // Monitor de faixa + ganhos do rádio.
   useEffect(() => {
     if (!ligado) return undefined;
     const id = setInterval(() => {
@@ -303,14 +321,12 @@ export function Sintonia({ fase, onWin }) {
       const nos = nosRef.current;
       if (!ctx || !nos) return;
 
-      const d = Math.abs(freqRef.current - FM_ALVO);
+      const d = Math.abs(freqRef.current - alvoRef.current);
       const prox = Math.max(0, 1 - d / 9);
       const naBanda = d <= BANDA;
       const t = ctx.currentTime;
 
       setForca(Math.round(prox * 100));
-      // A estática cresce perto da portadora (pedido do autor); dentro da
-      // banda ela vira cama baixa para a voz passar por cima.
       nos.gRuido.gain.setTargetAtTime(
         naBanda ? 0.022 : 0.012 + 0.16 * prox ** 2,
         t,
@@ -346,35 +362,89 @@ export function Sintonia({ fase, onWin }) {
       }
     }, 110);
     return () => clearInterval(id);
-  }, [ligado, iniciarLeitura, abortar]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ligado]);
 
-  // Deriva térmica: só existe enquanto a leitura está acontecendo. Sem isso,
-  // "segurar a portadora" seria deixar o slider parado — não é enigma.
+  // Deriva térmica: só durante a leitura. Os vãos de 2,5 s são a janela para
+  // corrigir o dial sem perder o par que acabou de tocar.
   useEffect(() => {
     if (estado !== "lendo") return undefined;
     const direcao = Math.random() < 0.5 ? -1 : 1;
     const id = setInterval(() => {
       setFreq((atual) => {
         const passo = direcao * DERIVA_BASE + (Math.random() - 0.5) * DERIVA_RUIDO * 2;
-        const alvo = Math.min(FM_MAX, Math.max(FM_MIN, atual + passo));
-        return Math.round(alvo * 1000) / 1000;
+        const novo = Math.min(FM_MAX, Math.max(FM_MIN, atual + passo));
+        return Math.round(novo * 1000) / 1000;
       });
     }, DERIVA_MS);
     return () => clearInterval(id);
   }, [estado]);
 
+  // Ondas: fora da portadora, alta frequência e amplitude baixa; em fase,
+  // um seno largo e calmo. Desenhado em rAF, fora do ciclo do React.
+  useEffect(() => {
+    const c = ondaRef.current;
+    if (!c) return undefined;
+    const ctx = c.getContext("2d");
+    let raf = 0;
+
+    const desenhar = (agora) => {
+      const w = c.width;
+      const h = c.height;
+      const t = agora / 1000;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "#0a0c0a";
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = "rgba(237, 234, 227, 0.08)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, h / 2);
+      ctx.lineTo(w, h / 2);
+      ctx.stroke();
+
+      const d = Math.abs(freqRef.current - alvoRef.current);
+      const aceso = ligadoRef.current;
+      const emFase = aceso && d <= BANDA;
+      const prox = Math.max(0, 1 - d / 10);
+      const ciclos = emFase ? 1.4 : 6 + d * 2.0;
+      const amp = aceso ? (emFase ? 28 : 5 + 10 * prox) : 0;
+
+      ctx.beginPath();
+      for (let x = 0; x <= w; x += 2) {
+        const env = Math.sin((x / w) * Math.PI);
+        const ruido = emFase ? 0 : (Math.random() - 0.5) * 9;
+        const y = h / 2 +
+          Math.sin((x / w) * Math.PI * 2 * ciclos + t * (emFase ? 2.2 : 7)) * amp * env +
+          ruido * env;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = emFase ? "#d9a54a" : "#c0553c";
+      ctx.lineWidth = emFase ? 2.2 : 1.2;
+      ctx.shadowBlur = emFase ? 14 : 0;
+      ctx.shadowColor = "#d9a54a";
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      raf = requestAnimationFrame(desenhar);
+    };
+
+    raf = requestAnimationFrame(desenhar);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
   function conferir(evento) {
     evento.preventDefault();
     if (estado !== "codigo") return;
 
-    const tentativa = entrada.toUpperCase().replace(/[^0-9A-H]/g, "");
-    if (tentativa.length !== seq.length) {
-      setErro("o registro exige os cinco caracteres");
+    if (sel.length !== seq.length) {
+      setErro("selecione os oito pares no grid");
       return;
     }
-    if (tentativa !== seq) {
+    if (sel.join("") !== seq.join("")) {
       setErro("código não confere — o registro exige a sequência exata");
-      setEntrada("");
+      setSel([]);
       glitch(0.9);
       return;
     }
@@ -383,7 +453,6 @@ export function Sintonia({ fase, onWin }) {
     setRepetindo(false);
     setErro("");
     setEst("feito");
-    // Deixa o identificador na tela antes de a cadeia desmontar o ensaio.
     setTimeout(() => {
       if (fimRef.current) return;
       fimRef.current = true;
@@ -391,24 +460,32 @@ export function Sintonia({ fase, onWin }) {
     }, 3000);
   }
 
+  function escolher(par) {
+    if (estado !== "lendo" && estado !== "codigo") return;
+    if (sel.includes(par) || sel.length >= seq.length) return;
+    setSel([...sel, par]);
+    setErro("");
+  }
+
   function reouvir() {
     if (estado !== "codigo" || repetindo) return;
     setRepetindo(true);
-    setOuvidos(0);
     tocar(() => setRepetindo(false), false);
   }
 
   let leituraEstado = TEXTO[estado];
   if (carregando) leituraEstado = "carregando voz…";
   else if (estado === "busca" && dentro) leituraEstado = "portadora — estabilizando";
-  else if (estado === "lendo") leituraEstado = `recebendo ${ouvidos}/${seq.length}`;
+  else if (estado === "lendo") leituraEstado = `recebendo ${ouvidos}/${seq.length} pares`;
+  else if (estado === "codigo") leituraEstado = `leitura completa — ${sel.length}/${seq.length} no grid`;
 
   const aceso = estado === "lendo" || estado === "codigo" || estado === "feito";
+  const disponivel = estado === "lendo" || estado === "codigo";
 
   return (
     <Moldura
       fase={fase}
-      dica="A estática cresce perto da portadora. Quando ela abrir, uma voz lê um código de cinco caracteres, em pares — e o dial escorrega sozinho. Fora da faixa, a leitura morre e volta do começo."
+      dica="A estática cresce perto da portadora. Quando ela abrir, a voz lê oito pares — e o dial escorrega sozinho. Selecione os pares no grid enquanto ouve; fora da faixa, a leitura morre e a seleção zera."
     >
       <div className="radio">
         <div className="radio__dial">
@@ -450,16 +527,19 @@ export function Sintonia({ fase, onWin }) {
           <p className="radio__estado" data-on={aceso}>
             {leituraEstado}
           </p>
-          <div
-            className="escuta"
-            role="img"
-            aria-label={`caracteres recebidos: ${ouvidos} de ${seq.length}`}
-          >
+          <div className="escuta escuta--pares" role="img" aria-label={`pares recebidos: ${ouvidos} de ${seq.length}`}>
             {Array.from({ length: seq.length }, (_, i) => (
-              <i key={i} data-on={i < ouvidos} data-fim-par={i === 1 || i === 3} />
+              <i key={i} data-on={i < ouvidos} />
             ))}
           </div>
         </div>
+      </div>
+
+      <div className="onda">
+        <canvas ref={ondaRef} width={460} height={90} aria-hidden="true" />
+        <span className="onda__tag" data-on={dentro}>
+          {dentro ? "em fase" : ligado ? "fora de fase" : "portadora em repouso"}
+        </span>
       </div>
 
       {carregando ? <p className="inst__nota">carregando as amostras de voz…</p> : null}
@@ -468,47 +548,62 @@ export function Sintonia({ fase, onWin }) {
         <p className="inst__erro">sinal perdido — a leitura recomeça quando a portadora voltar.</p>
       ) : null}
 
-      {estado === "codigo" ? (
-        <form className="escuta__form" onSubmit={conferir}>
-          <label htmlFor="ram-codigo">
-            código de escuta
-            <input
-              id="ram-codigo"
-              value={entrada}
-              onChange={(evento) => {
-                const limpo = evento.target.value
-                  .toUpperCase()
-                  .replace(/[^0-9A-H]/g, "")
-                  .slice(0, seq.length);
-                setEntrada(limpo);
-                setErro("");
-              }}
-              maxLength={seq.length}
-              autoComplete="off"
-              autoCapitalize="characters"
-              spellCheck={false}
-              placeholder="•••••"
-              /* eslint-disable-next-line jsx-a11y/no-autofocus */
-              autoFocus
-            />
-          </label>
-          <button
-            className="btn btn--mini"
-            type="submit"
-            disabled={entrada.length !== seq.length || repetindo}
-          >
+      <form className="grade__form" onSubmit={conferir}>
+        <div className="grade" role="group" aria-label="grid de seleção 1 a 8 por A a H">
+          <div className="grade__linha grade__linha--head">
+            <span className="grade__canto" />
+            {LETRAS.split("").map((l) => (
+              <span key={l} className="grade__col">{l}</span>
+            ))}
+          </div>
+          {NUMEROS.map((n) => (
+            <div key={n} className="grade__linha">
+              <span className="grade__row">{n}</span>
+              {LETRAS.split("").map((l) => {
+                const par = `${n}${l}`;
+                const idx = sel.indexOf(par);
+                return (
+                  <button
+                    key={par}
+                    type="button"
+                    className="grade__c"
+                    data-sel={idx >= 0}
+                    disabled={!disponivel || estado === "feito"}
+                    onClick={() => escolher(par)}
+                    aria-label={`célula ${par}`}
+                  >
+                    {idx >= 0 ? (
+                      <>
+                        <b>{idx + 1}</b>
+                        <span>{par}</span>
+                      </>
+                    ) : (
+                      par
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          ))}
+        </div>
+
+        <div className="grade__acoes">
+          <span>selecionados <b>{sel.length}/{seq.length}</b></span>
+          <span className="inst__nota">clique na ordem ouvida</span>
+          <button className="btn btn--ghost btn--mini" type="button" onClick={() => setSel([])} disabled={!sel.length}>
+            limpar
+          </button>
+          <button className="btn btn--ghost btn--mini" type="button" onClick={() => setSel(sel.slice(0, -1))} disabled={!sel.length}>
+            desfazer
+          </button>
+          <button className="btn btn--mini" type="submit" disabled={estado !== "codigo" || sel.length !== seq.length || repetindo}>
             registrar
           </button>
-          <button
-            className="btn btn--ghost btn--mini"
-            type="button"
-            onClick={reouvir}
-            disabled={repetindo}
-          >
+          <button className="btn btn--ghost btn--mini" type="button" onClick={reouvir} disabled={estado !== "codigo" || repetindo}>
             {repetindo ? "repetindo…" : "ouvir de novo"}
           </button>
-        </form>
-      ) : null}
+        </div>
+      </form>
 
       {estado === "feito" ? (
         <div className="transmissao">

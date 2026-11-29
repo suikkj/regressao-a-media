@@ -326,6 +326,10 @@
   margin-right: 6px;
 }
 
+.escuta--pares i {
+  width: 14px;
+}
+
 .escuta__form {
   display: flex;
   align-items: flex-end;
@@ -372,6 +376,146 @@
   margin-top: 0;
   flex: 0 0 auto;
   padding: 9px 14px;
+}
+
+/* ───────────────────────── ENS-01 · onda e grid ───────────────────────── */
+
+.onda {
+  position: relative;
+  margin-top: 14px;
+  border: 1px solid var(--rule);
+  background: #0a0c0a;
+  overflow: hidden;
+}
+
+.onda canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.onda__tag {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.onda__tag[data-on="true"] {
+  color: var(--amber);
+}
+
+.grade__form {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+
+.grade {
+  display: grid;
+  gap: 4px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.grade__linha {
+  display: grid;
+  grid-template-columns: 18px repeat(8, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.grade__linha--head {
+  margin-bottom: 2px;
+}
+
+.grade__canto {
+  display: block;
+}
+
+.grade__col,
+.grade__row {
+  display: grid;
+  place-items: center;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--ink-3);
+}
+
+.grade__c {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  aspect-ratio: 1;
+  border: 1px solid var(--rule-2);
+  background: var(--panel);
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: 10px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.grade__c b {
+  font-size: 12px;
+  line-height: 1;
+}
+
+.grade__c span {
+  font-size: 7px;
+  line-height: 1;
+  margin-top: 1px;
+  opacity: 0.8;
+}
+
+.grade__c:hover:not(:disabled) {
+  border-color: var(--ink-3);
+  color: var(--ink);
+}
+
+.grade__c:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.grade__c[data-sel="true"] {
+  background: var(--amber);
+  color: var(--bg);
+  border-color: var(--amber);
+  font-weight: 600;
+}
+
+.grade__acoes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.grade__acoes > span:first-child {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.grade__acoes b {
+  color: var(--ink);
+}
+
+.grade__acoes .inst__nota {
+  margin: 0;
+}
+
+.grade__acoes .btn {
+  width: auto;
+  margin-top: 0;
+  flex: 0 0 auto;
+  padding: 8px 12px;
 }
 
 /* ───────────────────────── transmissão ───────────────────────── */

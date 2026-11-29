@@ -77,13 +77,17 @@ diante, o próximo abre na hora. Nenhum entrega a chave — o ensaio 01 entrega 
 
 ### ENS-01 · Sintonia
 
-O receptor varre 87,5–108,0 MHz. A estática cresce perto da portadora (103,7
-MHz); dentro da faixa, o chiado abre e uma voz lê um código de cinco caracteres
-(dígito-letra-dígito-letra-dígito), em pares: **1 s entre os dois caracteres do
-par e 2,5 s entre um par e o próximo**. O dial **deriva sozinho** durante a
-leitura: sair da faixa corta a voz, zera os cinco traços e a leitura recomeça.
-Ouvir inteiro libera o campo de registro; acertar o código revela o
-identificador.
+O receptor varre 87,5–108,0 MHz e a portadora é **sorteada a cada partida**. A
+estática cresce perto dela; dentro da faixa, o chiado abre e uma voz lê **oito
+pares** (dezesseis caracteres), com **1 s entre o dígito e a letra** e **2,5 s
+entre pares**. O dial **deriva sozinho** durante a leitura: sair da faixa corta
+a voz, zera a seleção e a leitura recomeça.
+
+O código é montado num **grid 8×8** (linhas 1–8, colunas A–H): clique os pares
+na ordem ouvida, inclusive durante os vãos de 2,5 s. Um **canvas de ondas**
+mostra o estado da portadora — fora de sintonia, onda curta e agitada; em fase,
+onda larga e calma. Ouvir inteiro libera o registro; acertar os oito pares
+revela o identificador.
 
 O som é pré-renderizado: `public/voz/{0..9,a..h}.wav`, 18 amostras curtas
 (mono, 24 kHz). O cliente só agenda buffers — nenhum modelo de TTS é baixado
@@ -116,7 +120,8 @@ Atalhos de desenvolvimento (eliminados no build):
 
 ```
 http://localhost:5173/?t=2026-11-29T10:00:00-03:00   # 7h antes da janela
-&codigo=5A4B8                                       # fixa a leitura do ENS-01
+&codigo=5A4B8C3D5E5F1G2H                             # fixa os oito pares do ENS-01
+&freq=103.7                                          # fixa a portadora do ENS-01
 &tudo=1                                             # abre os seis setores
 ```
 
