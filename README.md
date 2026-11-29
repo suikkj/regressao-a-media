@@ -361,6 +361,7 @@ A escada foi montada com o que se aprende estudando os ARGs longos:
   padronizadas, cada uma com ferramenta pública.
 - **Regra que guiou tudo**: o artefato nunca entrega a resposta, entrega o
   caminho. E todo enigma tem três pistas escalonadas, para ninguém ficar preso
-  para sempre. Cada pista é liberada por uma verificação jogável — malha 6×6,
-  cofre de cinco discos ou eixos sincronizados — então pedir pista custa uma
-  partida curta, mas não exige sair do enigma.
+  para sempre. Cada pista é liberada por uma verificação jogável — cabo cruzado,
+  porta lógica, interferência, firewall, pilha de pacotes, CRC, handshake triplo
+  ou compilador cego — então pedir pista custa uma partida curta, mas não exige
+  sair do enigma.

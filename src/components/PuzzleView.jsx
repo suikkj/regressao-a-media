@@ -3,7 +3,7 @@ import QuebraCabeca from "./mini/QuebraCabeca.jsx";
 import MorseAudio from "./mini/MorseAudio.jsx";
 import Disco from "./mini/Disco.jsx";
 import { Sintonia } from "./mini/Sintonia.jsx";
-import { Deducao, Roteador, Sincronia } from "./mini/ensaios.jsx";
+import { VERIFICACOES, verificacaoPara } from "./mini/verificacoes/index.js";
 import { conferir, lerRespostas } from "../lib/progress.js";
 import { abrirRecompensa } from "../lib/reward.js";
 import { DOSSIE_BY_ID } from "../content/dossies.js";
@@ -142,16 +142,11 @@ function Artefato({ a, onAbrirDossie }) {
 
 /* ───────────────────────── pistas ───────────────────────── */
 
-const VERIFICACOES = [
-  { Comp: Roteador, func: "MALHA DE VERIFICAÇÃO" },
-  { Comp: Deducao, func: "COFRE DE VERIFICAÇÃO" },
-  { Comp: Sincronia, func: "EIXOS DE VERIFICAÇÃO" },
-];
-
-function DesafioPista({ n, onWin, onFechar }) {
+function DesafioPista({ n, puzzle, onWin, onFechar }) {
   const [resolvido, setResolvido] = useState(false);
-  const { Comp, func } = VERIFICACOES[n - 1] ?? VERIFICACOES[0];
-  const fase = { cod: `PST-0${n}`, func, nome: `Pista ${n}` };
+  const numero = Number(String(puzzle.id).replace(/\D/g, "")) || 1;
+  const { Comp, nome, func } = verificacaoPara(numero, n) ?? VERIFICACOES[0];
+  const fase = { cod: `PST-0${n}`, func, nome };
 
   useEffect(() => {
     const anterior = document.body.style.overflow;
@@ -239,6 +234,7 @@ function Pistas({ puzzle, reveladas, onPedir }) {
       {desafio ? (
         <DesafioPista
           n={desafio}
+          puzzle={puzzle}
           onWin={() => {
             onPedir(desafio);
             setDesafio(null);

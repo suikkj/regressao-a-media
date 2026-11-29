@@ -5,6 +5,7 @@ import { aplicarReset } from "./lib/reset.js";
 import "./styles/global.css";
 import "./styles/instrumentos.css";
 import "./styles/cadeia.css";
+import "./styles/verificacoes.css";
 
 // Antes de qualquer componente ler localStorage: se a epoch mudou, apaga o
 // progresso antigo, o cache e a sessão. Ver src/lib/reset.js.
