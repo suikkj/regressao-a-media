@@ -18,11 +18,11 @@ export const SECTORS = [
   {
     n: 1,
     code: "SETOR 01",
-    name: "Correspondência",
+    name: "Mensagens perdidas",
     tier: [1, 2],
     state: "recuperado",
     intro:
-      "O lote apreendido no portão do Refúgio Cigarra. Nada aqui chegou ao destinatário. Dentro do sonho estas cartas continuam sendo escritas — e continuam sendo interceptadas.",
+      "Seis mensagens que não chegaram. O lote foi apreendido no portão do Refúgio Cigarra — cartas, fitas e um disco que continua tocando. Dentro do sonho, estas mensagens continuam sendo escritas e interceptadas.",
   },
   {
     n: 2,
@@ -74,85 +74,125 @@ export const SECTORS = [
 export const PUZZLES = [
   /* ─────────────── SETOR 01 ─────────────── */
   {
-    id: "RAM-001", sector: 1, tier: 1, title: "Selo postal",
+    id: "RAM-001", sector: 1, tier: 1, title: "Eu… morri?",
     brief:
-      "O primeiro envelope do lote veio com as letras deslocadas. O carteiro usou o método mais antigo que existe — o mesmo que Júlio César usava para não ser lido.",
-    artifacts: [{ k: "text", label: "carimbo do envelope", v: "HQWUHJD GDV FDUWDV" }],
-    fields: ["O que o envelope pedia?"],
-    hints: [
-      "O alfabeto foi empurrado, não trocado. Todas as letras andaram o mesmo número de casas.",
-      "O deslocamento é 3, para a esquerda.",
-      "H→E, Q→N, W→T. A primeira palavra tem sete letras.",
-    ],
-
-  },
-  {
-    id: "RAM-002", sector: 1, tier: 1, title: "Lacre espelhado",
-    brief:
-      "Quatro letras gravadas no lacre de cera. O alfabeto está refletido: cada letra virou a sua oposta, do outro lado do meio.",
-    artifacts: [{ k: "text", label: "gravação no lacre", v: "LGGL" }],
-    fields: ["Quem assinou o lacre?"],
-    hints: [
-      "A↔Z, B↔Y, C↔X. O alfabeto se dobra ao meio.",
-      "A letra L está no lugar do O. G está no lugar do T.",
-      "O nome tem quatro letras e aparece em quase todo o setor.",
-    ],
-
-  },
-  {
-    id: "RAM-003", sector: 1, tier: 1, title: "Telegrama em base64",
-    brief:
-      "Três letras maiúsculas, um símbolo, dois sinais de igual. Não é cifra: é texto comum vestido de outra coisa.",
-    artifacts: [{ k: "text", label: "corpo do telegrama", v: "Q0xBSVJF" }],
-    fields: ["Nome da remetente"],
-    hints: [
-      "Termina com “=”. Isso é assinatura de base64.",
-      "O terminal tem decodificador de base64 na aba FERRAMENTAS.",
-      "Seis letras. Começa com C e termina com E.",
-    ],
-
-  },
-  {
-    id: "RAM-004", sector: 1, tier: 1, title: "Operador em código",
-    brief:
-      "Um único operador respondeu pela rede de comunicadores durante toda a Quarta Expedição. O registro chegou em pontos e traços.",
-    artifacts: [{ k: "text", label: "registro do comunicador", v: "-.- .- .-.. .." }],
-    fields: ["Identificador do operador"],
-    hints: [
-      "Um traço longo, três curtos. Ponto = curto, traço = longo.",
-      "O primeiro grupo (-.-) é K. O segundo (.-) é A.",
-      "Termina em -.. .. que é L I.",
-    ],
-
-  },
-  {
-    id: "RAM-005", sector: 1, tier: 1, title: "Contagem do lote",
-    brief:
-      "Uma etiqueta binária no fundo da caixa. O índice só aceita número decimal na ficha.",
+      "O primeiro pensamento quando cheguei nesse local. O gravador tá sendo bem útil.",
     artifacts: [
-      { k: "text", label: "etiqueta", v: "101101" },
-      { k: "doc", id: "d13" },
+      { k: "text", label: "fita do gravador · morse", v: ". ..- -- --- .-. .-. .. / . ..- / -. .- --- / ... . .. / ... . / . ..- / . -. - . -. -.. .. / -- ..- .. - --- / -... . -- --- -. -.. . / . ..- / - --- / --.- ..- . / -.. --- .-. / -.. . / -.-. .- -... . -.-. .-" },
     ],
-    fields: ["Número da etiqueta em decimal"],
+    fields: ["Quem sou eu?"],
     hints: [
-      "Binário tem base 2: cada posição vale o dobro da anterior, da direita para a esquerda.",
-      "Da esquerda: 32 + 8 + 4 + 1.",
-      "O resultado está entre 40 e 50.",
+      "A fita está em Morse: pontos e traços. O terminal auxiliar tem a família Morse.",
+      "A primeira palavra é EU; a última é CABEÇA.",
+      "A pessoa não sabe onde está, mas sabe quem é. O nome tem quatro letras.",
     ],
-
   },
-  {
-    id: "RAM-006", sector: 1, tier: 1, title: "Selo de treze",
-    brief:
-      "O selo do diretor do índice. As letras rodaram meio alfabeto — treze casas. Esse número vai voltar.",
-    artifacts: [{ k: "text", label: "selo do diretor", v: "ZVAREIN" }],
-    fields: ["Sobrenome do diretor do índice"],
-    hints: [
-      "Treze casas é exatamente metade do alfabeto: quem usa esse deslocamento cifra e decifra com a mesma operação.",
-      "Rode treze casas. M volta a ser M? Não — Z volta a ser M.",
-      "Termina em “ERVA”.",
-    ],
 
+  {
+    id: "RAM-002", sector: 1, tier: 1, title: "Esse som…",
+    brief:
+      "Eu to escutando um negócio lá longe. S...A...I...D...A? Sério..? Podia ser menos óbvio.",
+    artifacts: [
+      {
+        k: "morseAudio",
+        label: "captura do canal · morse",
+        meta: "não baixável · gerado no navegador",
+        phrase: "Não existe saída de um sonho.",
+      },
+    ],
+    fields: ["Onde ele está?"],
+    hints: [
+      "Não é voz: são bipes em Morse. Escute os grupos e anote.",
+      "A frase começa com NÃO EXISTE.",
+      "O lugar não tem porta. A última palavra da frase é a resposta.",
+    ],
+  },
+
+  {
+    id: "RAM-003", sector: 1, tier: 1, title: "Carta rejeitada",
+    brief:
+      "Uma carta interceptada pela T.U.R. nas primeiras semanas da Sexta Expedição de testes, direcionada a um atual funcionário da T.U.R.",
+    artifacts: [
+      { k: "text", label: "carta interceptada · césar +13", v: "Bv svyub,\n\nFrv dhr ibpê aãb erpror zhvgnf pnegnf zvaunf, znf ibpê fnor pbzb fbh qvsípvy pbz nf cnynienf. Pbzb ibpê rfgá? Grz pbzvqb orz? Rh ernyzragr rfcreb dhr fvz. Frv dhr qrir rfgne hz cbhpb cerbphcnqb, znf n tragr gá orz ndhv sben. É hz cbhpb fhwb r ibpê bqvnevn n pbzvqn dhr n tragr pbzr, znf rz treny rfgnzbf orz, ivh? \n\nBorqrpr orz n Tynqbf, bx? Ryn ren zvaun nzvtn dhnaqb rh genonyunin qr thneqn nv. Ryn é orz tragvy. Ibpê qrir rfgne sryvm dhr aãb grz nythéz chknaqb frh cé ntben, aãb é?\n\nNf pbvfnf dhr rh snevn cen gr noençne znvf hzn irm..." },
+    ],
+    fields: ["Quem escreveu essa carta?"],
+    hints: [
+      "Uma pessoa rígida mas amorosa.",
+      "Mulher.",
+      "Tente usar +13 no texto inteiro — o terminal tem ROT13 e César.",
+    ],
+  },
+
+  {
+    id: "RAM-004", sector: 1, tier: 1, title: "Disco de vinil",
+    brief:
+      "Essas músicas... Elas tocam sem parar em todo lugar que eu vou. Tá começando a me irritar.",
+    artifacts: [
+      {
+        k: "songs",
+        label: "disco de vinil · duas faixas",
+        tracks: [
+          {
+            name: "Still Life",
+            meta: "faixa 01 · 00:32",
+            src: "/arquivos/still_life.mp3",
+            spec: "/arquivos/still_life_spec.png",
+            zoom: "/arquivos/still_life_zoom.png",
+            alt: "espectrograma da faixa Still Life",
+          },
+          {
+            name: "Floral Frequencies",
+            meta: "faixa 02 · 00:35",
+            src: "/arquivos/floral_frequencies.mp3",
+            spec: "/arquivos/floral_frequencies_spec.png",
+            zoom: "/arquivos/floral_frequencies_zoom.png",
+            alt: "espectrograma da faixa Floral Frequencies",
+          },
+        ],
+      },
+    ],
+    fields: ["Quem estava gravando?"],
+    hints: [
+      "As duas faixas têm um recado escondido no espectrograma, não na letra.",
+      "O recado de Still Life fala de alguém atrás de você; o de Floral Frequencies, de uma câmera na mão.",
+      "Quem carrega a câmera de mão no corredor? O nome tem sete letras.",
+    ],
+  },
+
+  {
+    id: "RAM-005", sector: 1, tier: 1, title: "Andar 51",
+    brief:
+      "Um arquivo morto achado no banco de dados do Kali Minerva. Parece importante.",
+    artifacts: [
+      { k: "text", label: "arquivo morto · hexadecimal", v: "50656c6f2071756520657520656e74656e64692c206f20616e6461722035312066756e63696f6e6120636f6d6f20756d612064696d656e73c3a36f20646520626f6c736f2c206f75206d656c686f722c20756d612044696d656e73c3a36f205472616e736974c3b37269612e20456c6120706f737375692065737061c3a76f20696e66696e69746f206d6173206ec3a36f20c3a920636f6e736964657261646120756d612064696d656e73c3a36f20656d2073692c20c3a9206d61697320616c676f20706f7274c3a174696c2064656e74726f20646f73207365727669646f7265732e0a0a4361636574652e2e2e2045752073656d70726520766920717565206120542e552e522e20706f737375c3ad6120756d612073616c61206465207365727669646f726573207175c3a26e7469636f73206d6173206575206e756e63612070656e7365692071756520656c6573206775617264617269616d20756d6120636f697361206465737361732e20456c6573207573616d20756d2073697374656d61206465206469766973c3a36f2065206d756c7469706c696361c3a7c3a36f20706172612067756172646172206f73206461646f7320206e6f2062616e636f206465206461646f732064656c65732074616d62c3a96d2e2050656c6f206a6569746f2c206361646120696e666f726d61c3a7c3a36f20636f6c6f63616461206cc3a120c3a920646976696469646120656d2076c3a1726961732070657175656e6173207061727465732c2063726970746f677261666120636f6d20756d6120636861766520717565206170656e617320656c65732074656d206520656e74c3a36f206469766964696461206520656d626172616c6861646120706172612063616461207365727669646f72206465206361646120726566c3ba67696f20652074616d62c3a96d2070726120756d2062616e636f206465206461646f732071756520656c657320706f737375656d206e6f2065737061c3a76f2e204120696465696120c3a92071756520736520756d20726566c3ba67696f20636169722c206ec3a36f206174726170616c686120656d206e6164612e2045206573736120706f727261207365727665206174c3a9206465206c6f636f6d6fc3a7c3a36f2e20456c657320706f64656d207472616e736974617220656e74726520726566c3ba67696f7320636f6d206973736f2070656c6f206a6569746f2e204d6520696d7072657373696f6e61206ec3a36f20746572656d20757361646f20636f6d2061204472612e204361726d696e652e2e2e2e0a0a53652062656d207175652070656c6f207175652074617661206573637269746f206ec3a36f2074696e686120756d61206d656e736167656d206e612054555220717565206ec3a36f20666f73736520646520c3b364696f206120656c612e2054616c76657a206ec3a36f2074656e68616d20666569746f20656c61207065676172206f20c3b46e696275732070617261206d617461722c206d617320636f6d2063657274657a612066697a6572616d206973736f2070656c6120696e636f6e76656e69c3aa6e6369612e20452074616d62c3a96d20707261206576697461722071756520656c6120666963617373652074c3a36f206365646f20636f6d20656c65732e0a0a4f6b2e2e2e20457520706f73736f206d6f6e74617220616c676f20646f207469706f206e61206d696e686120626173652e2053656775696e646f20612066c3b3726d756c61205b43524950544f4752414641444f5d" },
+    ],
+    fields: ["Quem odiamos?"],
+    hints: [
+      "Crie baseado no que sabe sobre Violetta Carmine.",
+      "O texto está em hexadecimal; o terminal auxiliar decodifica.",
+      "A T.U.R. não odeia o que teme — odeia o que a obriga a lembrar. O nome aparece no fim do arquivo.",
+    ],
+  },
+
+  {
+    id: "RAM-006", sector: 1, tier: 1, title: "O protocolo",
+    brief: "Eu entendi...",
+    artifacts: [
+      {
+        k: "image",
+        label: "fotografia recuperada · 24×24",
+        name: "RAM006",
+        meta: "reorganize a imagem",
+        src: "/arquivos/ram006.png",
+        organizer: 24,
+      },
+    ],
+    fields: ["Quem sou eu?"],
+    hints: [
+      "A imagem é uma folha de caderno: as peças com texto formam o recado.",
+      "As peças pretas são todas iguais. Encaixe primeiro as linhas de texto.",
+      "O recado fala de Kali 1. Quem escreveu é o outro. A resposta tem um número.",
+    ],
   },
 
   /* ─────────────── SETOR 02 ─────────────── */
@@ -598,7 +638,7 @@ export const PUZZLES = [
     ],
     hints: [
       "Cada chave é a resposta que abriu o pacote mais importante do setor: 001, 009, 015, 022, 026, 031.",
-      "Setor 01: o que o envelope pedia. Setor 02: o ano de nascimento. Setor 03: o ramal.",
+      "Setor 01: quem acordou no gravador. Setor 02: o ano de nascimento. Setor 03: o ramal.",
       "Setor 04: o código do QR (022). Setor 05: o código do manuscrito. Setor 06: o intervalo em anos.",
     ],
 

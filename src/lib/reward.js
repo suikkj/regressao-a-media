@@ -1,8 +1,8 @@
 /**
  * Recompensas cifradas.
  *
- * O bundle leva só o ciphertext (AES-GCM). A chave é SHA-256("RAM::REW::" +
- * resposta normalizada) — ou seja, a própria solução. Quem resolveu decifra;
+ * O bundle leva só os ciphertexts (AES-GCM), um por resposta aceita. A chave é
+ * SHA-256("RAM::REW::" + resposta normalizada) — ou seja, a própria solução.
  * quem abrir o DevTools e procurar a resposta no bundle não encontra nada além
  * de bytes.
  *
@@ -20,8 +20,8 @@ const b64ParaBytes = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))
 export async function abrirRecompensa(id, resposta) {
   if (cache.has(id)) return cache.get(id);
 
-  const cifrada = RECOMPENSAS[id];
-  if (!cifrada || !resposta?.trim()) return null;
+  const lista = RECOMPENSAS[id];
+  if (!lista || !resposta?.trim()) return null;
   if (typeof crypto === "undefined" || !crypto.subtle) return null;
 
   try {
@@ -32,14 +32,22 @@ export async function abrirRecompensa(id, resposta) {
     const chave = await crypto.subtle.importKey("raw", bruto, "AES-GCM", false, [
       "decrypt",
     ]);
-    const claro = await crypto.subtle.decrypt(
-      { name: "AES-GCM", iv: b64ParaBytes(cifrada.iv) },
-      chave,
-      b64ParaBytes(cifrada.ct)
-    );
-    const texto = new TextDecoder().decode(claro);
-    cache.set(id, texto);
-    return texto;
+    // Cada resposta aceita tem a sua própria cifra; tenta todas até abrir.
+    for (const cifrada of Array.isArray(lista) ? lista : [lista]) {
+      try {
+        const claro = await crypto.subtle.decrypt(
+          { name: "AES-GCM", iv: b64ParaBytes(cifrada.iv) },
+          chave,
+          b64ParaBytes(cifrada.ct)
+        );
+        const texto = new TextDecoder().decode(claro);
+        cache.set(id, texto);
+        return texto;
+      } catch {
+        /* variante não é esta; tenta a próxima */
+      }
+    }
+    return null;
   } catch {
     return null;
   }

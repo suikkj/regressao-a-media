@@ -1,4 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import QuebraCabeca from "./mini/QuebraCabeca.jsx";
+import MorseAudio from "./mini/MorseAudio.jsx";
+import Disco from "./mini/Disco.jsx";
 import { conferir, lerRespostas } from "../lib/progress.js";
 import { abrirRecompensa } from "../lib/reward.js";
 import { DOSSIE_BY_ID } from "../content/dossies.js";
@@ -38,6 +41,7 @@ function Audio({ a }) {
 }
 
 function Imagem({ a }) {
+  if (a.organizer) return <QuebraCabeca a={a} />;
   return (
     <figure className="artifact artifact--img">
       <div className="artifact__bar">
@@ -95,6 +99,8 @@ function Documento({ a, onAbrir }) {
 function Artefato({ a, onAbrirDossie }) {
   if (a.k === "text") return <Texto a={a} />;
   if (a.k === "audio") return <Audio a={a} />;
+  if (a.k === "morseAudio") return <MorseAudio a={a} />;
+  if (a.k === "songs") return <Disco a={a} />;
   if (a.k === "image") return <Imagem a={a} />;
   if (a.k === "file") return <Arquivo a={a} />;
   if (a.k === "doc") return <Documento a={a} onAbrir={onAbrirDossie} />;
@@ -150,6 +156,7 @@ export default function PuzzleView({
   const [erros, setErros] = useState([]);
   const [tentativas, setTentativas] = useState(0);
   const [recompensa, setRecompensa] = useState(null);
+  const gracaRef = useRef(false);
 
   // A recompensa é cifrada com a própria resposta: só abre com a chave certa.
   useEffect(() => {
@@ -163,6 +170,26 @@ export default function PuzzleView({
       vivo = false;
     };
   }, [resolvido, puzzle.id, valores, recompensa]);
+
+  // RAM-006: Amazing Grace (versão horror) uma única vez, a 45%.
+  // O sessionStorage evita que a música volte quando o jogador reabre o pacote.
+  useEffect(() => {
+    if (puzzle.id !== "RAM-006" || !resolvido || gracaRef.current) return undefined;
+    try {
+      if (sessionStorage.getItem("ram.graca.tocada")) return undefined;
+      sessionStorage.setItem("ram.graca.tocada", "1");
+    } catch {
+      /* modo privado: toca mesmo assim, uma vez por montagem */
+    }
+    gracaRef.current = true;
+    const audio = new Audio(`${import.meta.env.BASE_URL}arquivos/amazing_grace_horror.mp3`);
+    audio.volume = 0.45;
+    audio.loop = false;
+    audio.play().catch(() => {});
+    return () => {
+      audio.pause();
+    };
+  }, [puzzle.id, resolvido]);
 
   const ocupado = estado === "checando";
 

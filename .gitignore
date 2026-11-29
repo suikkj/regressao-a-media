@@ -13,3 +13,6 @@ dist-ssr/
 
 # material de trabalho: lore extraída dos documentos e imagens de verificação
 _lore/
+
+# artefatos de sintese locais
+tools/__pycache__/

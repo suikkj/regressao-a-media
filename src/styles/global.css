@@ -2389,6 +2389,7 @@ input {
   line-height: 1.75;
   color: var(--ink);
   max-width: 66ch;
+  white-space: pre-line;
 }
 
 /* ---------- dossiê --------------------------------------------------- */
@@ -2894,6 +2895,179 @@ input {
 
   .pz__actions .btn {
     flex: 1 1 100%;
+  }
+}
+
+/* ---------- organizador 24×24 (RAM-006) ------------------------------ */
+
+.quebra {
+  padding: 0;
+}
+
+.quebra__grid {
+  display: grid;
+  gap: 1px;
+  max-width: 560px;
+  aspect-ratio: 1;
+  margin: 12px auto 0;
+  background: #050505;
+  border: 1px solid var(--rule-2);
+}
+
+.quebra__peca {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  aspect-ratio: 1;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+
+.quebra__peca[data-sel="true"] {
+  outline: 2px solid var(--amber);
+  outline-offset: -2px;
+  z-index: 1;
+}
+
+.quebra__peca:disabled {
+  cursor: default;
+}
+
+.quebra__acoes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.quebra__acoes .inst__nota {
+  margin: 0;
+}
+
+.quebra__ok {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+/* ---------- morse gerado no navegador (RAM-002) ----------------------- */
+
+.morse {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  border: 1px solid var(--rule);
+  background: var(--panel);
+}
+
+.morse__nota {
+  flex: 1 1 200px;
+  font-size: 10px;
+  line-height: 1.4;
+  color: var(--ink-3);
+}
+
+.morse__barra {
+  flex: 1 1 100%;
+  height: 3px;
+  background: var(--rule-2);
+  overflow: hidden;
+}
+
+.morse__barra i {
+  display: block;
+  height: 100%;
+  background: var(--amber);
+  transition: width 0.1s linear;
+}
+
+/* ---------- disco de vinil / espectrogramas (RAM-004) ----------------- */
+
+.disco {
+  padding: 14px;
+}
+
+.disco__faixa {
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.disco__faixa:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.disco__head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.disco__n {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--amber);
+}
+
+.disco__nome {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.disco__meta {
+  margin-left: auto;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.disco__specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.disco__spec {
+  margin: 0;
+  border: 1px solid var(--rule);
+  background: #0a0c0a;
+}
+
+.disco__spec img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.disco__spec figcaption {
+  padding: 5px 7px;
+  border-top: 1px solid var(--rule);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+@media (max-width: 640px) {
+  .disco__specs {
+    grid-template-columns: 1fr;
+  }
+
+  .disco__head {
+    flex-wrap: wrap;
+  }
+
+  .disco__meta {
+    margin-left: 0;
+    flex-basis: 100%;
   }
 }
 

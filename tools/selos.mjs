@@ -78,11 +78,11 @@ const recompensas = JSON.parse(
   readFileSync(join(root, "_gabarito", "rewards.json"), "utf8")
 );
 
-function primeiraResposta(id) {
+function respostasDoPrimeiroCampo(id) {
   const valor = respostas[id];
   const campos = Array.isArray(valor[0]) ? valor : [valor];
   const primeiro = campos[0];
-  return Array.isArray(primeiro) ? primeiro[0] : primeiro;
+  return Array.isArray(primeiro) ? primeiro : [primeiro];
 }
 
 async function cifrar(texto, chave) {
@@ -104,8 +104,14 @@ async function cifrar(texto, chave) {
 
 const linhasRec = [];
 for (const [id, texto] of Object.entries(recompensas)) {
-  const cifrado = await cifrar(texto, primeiraResposta(id));
-  linhasRec.push(`  "${id}": { iv: "${cifrado.iv}", ct: "${cifrado.ct}" },`);
+  const cifrados = [];
+  // Uma cifra por resposta aceita: o jogador pode digitar qualquer variante e
+  // ainda abrir a recompensa com a própria resposta como chave.
+  for (const resposta of respostasDoPrimeiroCampo(id)) {
+    const cifrado = await cifrar(texto, resposta);
+    cifrados.push(`{ iv: "${cifrado.iv}", ct: "${cifrado.ct}" }`);
+  }
+  linhasRec.push(`  "${id}": [${cifrados.join(", ")}],`);
 }
 
 writeFileSync(
@@ -113,7 +119,7 @@ writeFileSync(
   `// GERADO POR tools/selos.mjs — não edite à mão.
 // Cada recompensa é AES-GCM cifrada com a própria resposta como chave
 // (RAM::REW::<resposta>. A chave não está no bundle: quem não resolveu não lê.
-// ${linhasRec.length} recompensas.
+// ${linhasRec.length} recompensas; cada uma aceita todas as respostas do primeiro campo.
 
 export const RECOMPENSAS = {
 ${linhasRec.join("\n")}
