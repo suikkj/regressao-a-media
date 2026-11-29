@@ -1,15 +1,15 @@
 /**
  * DISCO DE VINIL — as duas faixas do RAM-004.
  *
- * Cada faixa tem o player e o espectrograma. O recado está no espectro, não na
- * letra; o zoom do trecho existe para o jogador conseguir ler a frase.
+ * Só o áudio: o recado está no espectro e o jogador precisa gerar o
+ * espectrograma. Nenhuma imagem pronta — o zoom do espectro entregava a resposta.
  */
 export default function Disco({ a }) {
   return (
     <div className="disco artifact">
       <div className="artifact__bar">
         <span className="label">{a.label}</span>
-        <span className="artifact__hint">duas faixas · espectrograma</span>
+        <span className="artifact__hint">duas faixas · áudio</span>
       </div>
 
       {a.tracks.map((t, i) => (
@@ -25,22 +25,9 @@ export default function Disco({ a }) {
             Seu navegador não toca áudio.
           </audio>
 
-          <div className="disco__specs">
-            <figure className="disco__spec">
-              <img src={t.spec} alt={t.alt} loading="lazy" />
-              <figcaption>espectrograma da faixa inteira</figcaption>
-            </figure>
-            {t.zoom ? (
-              <figure className="disco__spec disco__spec--zoom">
-                <img
-                  src={t.zoom}
-                  alt={`detalhe do espectrograma de ${t.name}`}
-                  loading="lazy"
-                />
-                <figcaption>detalhe do trecho do recado</figcaption>
-              </figure>
-            ) : null}
-          </div>
+          <a className="disco__down" href={t.src} download>
+            baixar faixa
+          </a>
         </section>
       ))}
     </div>

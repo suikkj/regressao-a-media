@@ -3076,39 +3076,27 @@ input {
   color: var(--ink-3);
 }
 
-.disco__specs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-top: 10px;
-}
-
-.disco__spec {
-  margin: 0;
-  border: 1px solid var(--rule);
-  background: #0a0c0a;
-}
-
-.disco__spec img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.disco__spec figcaption {
-  padding: 5px 7px;
-  border-top: 1px solid var(--rule);
+.disco__down {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--rule-2);
+  font-family: var(--mono);
   font-size: 9px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-3);
+  text-decoration: none;
+}
+
+.disco__down:hover {
+  color: var(--amber);
+  border-bottom-color: var(--amber-line);
 }
 
 @media (max-width: 640px) {
-  .disco__specs {
-    grid-template-columns: 1fr;
-  }
-
   .disco__head {
     flex-wrap: wrap;
   }

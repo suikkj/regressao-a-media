@@ -11,6 +11,10 @@ linha de frequência), a mesma técnica de canal_09.wav. As faixas são originai
 não são as gravações de Kane Parson nem de Echo Flora; são camas ambientes
 inspiradas nos títulos, para o ARG não depender de áudio de terceiros.
 
+As imagens do espectro NÃO são publicadas: vão para _gabarito/espectros/ só
+para conferência do autor. O site entrega apenas o áudio; o jogador gera o
+espectrograma (Audacity, Sonic Visualiser etc.).
+
 Rodar:  python3.12 tools/gerar_discos.py
 """
 
@@ -24,7 +28,9 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "public", "arquivos")
+SPEC_OUT = os.path.join(ROOT, "_gabarito", "espectros")
 os.makedirs(OUT, exist_ok=True)
+os.makedirs(SPEC_OUT, exist_ok=True)
 FS = 22050
 FONT_BOLD = r"C:\Windows\Fonts\ariblk.ttf"
 FONT_REG = r"C:\Windows\Fonts\arial.ttf"
@@ -197,9 +203,9 @@ def make_disco(name, dur, chords, melody, phrase, text_at, text_dur, seed):
     mp3 = os.path.join(OUT, f"{name}.mp3")
     save_wav(wav, mix, fs)
     to_mp3(wav, mp3)
-    stft_image(mix, fs, os.path.join(OUT, f"{name}_spec.png"))
+    stft_image(mix, fs, os.path.join(SPEC_OUT, f"{name}_spec.png"))
     # detalhe do trecho do recado: é nele que a frase fica legível
-    stft_image(mix[start:end], fs, os.path.join(OUT, f"{name}_zoom.png"), w=760, h=240)
+    stft_image(mix[start:end], fs, os.path.join(SPEC_OUT, f"{name}_zoom.png"), w=760, h=240)
     return mix
 
 
