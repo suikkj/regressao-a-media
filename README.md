@@ -79,9 +79,11 @@ diante, o próximo abre na hora. Nenhum entrega a chave — o ensaio 01 entrega 
 
 O receptor varre 87,5–108,0 MHz. A estática cresce perto da portadora (103,7
 MHz); dentro da faixa, o chiado abre e uma voz lê um código de cinco caracteres
-(dígito-letra-dígito-letra-dígito). O dial **deriva sozinho** durante a leitura:
-sair da faixa corta a voz, zera os cinco traços e a leitura recomeça. Ouvir
-inteiro libera o campo de registro; acertar o código revela o identificador.
+(dígito-letra-dígito-letra-dígito), em pares: **1 s entre os dois caracteres do
+par e 2,5 s entre um par e o próximo**. O dial **deriva sozinho** durante a
+leitura: sair da faixa corta a voz, zera os cinco traços e a leitura recomeça.
+Ouvir inteiro libera o campo de registro; acertar o código revela o
+identificador.
 
 O som é pré-renderizado: `public/voz/{0..9,a..h}.wav`, 18 amostras curtas
 (mono, 24 kHz). O cliente só agenda buffers — nenhum modelo de TTS é baixado

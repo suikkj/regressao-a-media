@@ -21,7 +21,8 @@ const FM_ALVO = 103.7;
 const BANDA = 0.35;          // meia-largura da portadora, em MHz
 const ESTABILIZA_MS = 650;   // tempo dentro da faixa antes de a voz começar
 const PERDE_MS = 550;        // tolerância fora da faixa antes de cortar a leitura
-const PAUSA = 0.18;          // respiro entre caracteres, em segundos
+const PAUSA_PAR = 1.0;       // entre os dois caracteres do par, em segundos
+const PAUSA_GRUPO = 2.5;     // entre um par e o próximo, em segundos
 const DERIVA_MS = 400;
 const DERIVA_BASE = 0.036;   // deriva térmica por passo, em MHz
 const DERIVA_RUIDO = 0.012;
@@ -262,7 +263,10 @@ export function Sintonia({ fase, onWin }) {
         leituraRef.current.fontes.push(fonte);
         setOuvidos(i + 1);
       }, quando * 1000));
-      at += buf.duration + PAUSA;
+      at += buf.duration;
+      // A leitura é em pares (dígito-letra): 1 s dentro do par, 2,5 s entre
+      // pares. O vão entre pares é a janela para corrigir a deriva.
+      if (i < seq.length - 1) at += i % 2 === 0 ? PAUSA_PAR : PAUSA_GRUPO;
     });
 
     leituraRef.current.timers.push(setTimeout(() => {
@@ -404,7 +408,7 @@ export function Sintonia({ fase, onWin }) {
   return (
     <Moldura
       fase={fase}
-      dica="A estática cresce perto da portadora. Quando ela abrir, uma voz lê um código de cinco caracteres — e o dial escorrega sozinho. Fora da faixa, a leitura morre e volta do começo."
+      dica="A estática cresce perto da portadora. Quando ela abrir, uma voz lê um código de cinco caracteres, em pares — e o dial escorrega sozinho. Fora da faixa, a leitura morre e volta do começo."
     >
       <div className="radio">
         <div className="radio__dial">
@@ -452,7 +456,7 @@ export function Sintonia({ fase, onWin }) {
             aria-label={`caracteres recebidos: ${ouvidos} de ${seq.length}`}
           >
             {Array.from({ length: seq.length }, (_, i) => (
-              <i key={i} data-on={i < ouvidos} />
+              <i key={i} data-on={i < ouvidos} data-fim-par={i === 1 || i === 3} />
             ))}
           </div>
         </div>

@@ -322,6 +322,10 @@
   box-shadow: 0 0 8px var(--amber-line);
 }
 
+.escuta i[data-fim-par="true"] {
+  margin-right: 6px;
+}
+
 .escuta__form {
   display: flex;
   align-items: flex-end;
