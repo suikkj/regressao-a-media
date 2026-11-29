@@ -698,29 +698,33 @@ export function Sincronia({ fase, onWin }) {
     if (fim) return undefined;
     let raf = 0;
     let ultimo = performance.now();
-    let preso = 0;
-    let nivelAnterior = -1;
+    const travado = [false, false, false, false];
+    let contados = 0;
+    const tolerancia = 9;
 
     const passo = (agora) => {
       const dt = Math.min(0.05, (agora - ultimo) / 1000);
       ultimo = agora;
 
-      const proximos = angRef.current.map((v, i) => (v + CANAIS[i].vel * 60 * dt) % 360);
+      // Cada eixo TRAVA quando passa pela marca e para de girar. Sem isso os
+      // quatro nunca coincidem ao mesmo tempo e a fase é impossível.
+      const proximos = angRef.current.map((v, k) => {
+        if (travado[k]) return v;
+        const prox = (v + CANAIS[k].vel * 60 * dt) % 360;
+        const d = (((prox + ajusteRef.current[k]) % 360) + 360) % 360;
+        if (d < tolerancia || d > 360 - tolerancia) {
+          travado[k] = true;
+          contados += 1;
+          setTrava(contados);
+          return prox;
+        }
+        return prox;
+      });
+
       angRef.current = proximos;
       setAngulos(proximos);
 
-      const alinhado = proximos.every((v, i) => {
-        const d = (((v + ajusteRef.current[i]) % 360) + 360) % 360;
-        return d < 7 || d > 353;
-      });
-
-      preso = alinhado ? preso + dt : 0;
-      const nivel = Math.min(4, Math.floor(preso / 0.45));
-      if (nivel !== nivelAnterior) {
-        nivelAnterior = nivel;
-        setTrava(nivel);
-      }
-      if (preso >= 1.8 && !fimRef.current) {
+      if (contados >= 4 && !fimRef.current) {
         fimRef.current = true;
         setFim(true);
         winRef.current();
@@ -760,7 +764,7 @@ export function Sincronia({ fase, onWin }) {
       </div>
       <div className="ens__linha">
         <span>trava <b>{trava}/4</b></span>
-        <span>{trava >= 4 ? "em fase" : "fora de fase"}</span>
+        <span>{trava >= 4 ? "todos travados" : "girando — pare cada eixo na marca"}</span>
       </div>
       {fim ? ok("quatro eixos em fase — acesso antecipado concedido") : null}
     </Moldura>
