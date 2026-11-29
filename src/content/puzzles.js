@@ -265,12 +265,12 @@ export const PUZZLES = [
   {
     id: "RAM-011", sector: 2, tier: 4, title: "Se a Eris estivesse aqui...",
     brief:
-      "Achei uma sala nova... Agora parece ter várias coisas de química. A sala tava cheia de frascos, mas quando eu verifiquei, o líquido dentro era diferente do rótulo. Não to entendendo nada.... Tem um quadro com umas anotações escritas. Vou tentar ver o que é depois.",
+      "Achei uma sala nova... Agora parece ter várias coisas de química. A sala tava cheia de frascos, mas quando eu verifiquei, o líquido dentro era diferente do rótulo. No rótulo do Tálio, tinha Erbio. Na do Estanho, tinha Rubídio. Não to entendendo nada.... Tem um quadro com umas fórmulas escritas. Vou tentar ver o que é depois",
     artifacts: [
       {
         k: "text",
         label: "Armário 13",
-        v: "Tl Tálio (81)       Er Érbio (68)\nSn Estanho (50)     Rb Rubídio (37)\nRf Rutherfórdio (104) Pa Protactínio (91)\nMd Mendelévio (101) Ra Rádio (88)\nOg Oganessônio (118) Db Dúbnio (105)\nHo Hólmio (67)      Xe Xenônio (54)",
+        v: "Rutherfórdio     Protactínio\nMendelévio       Rádio\nOganessônio      Dúbnio\nHólmio           Xenônio",
       },
     ],
     fields: ["Qual efeito evitar no Protocolo?"],
