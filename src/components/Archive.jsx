@@ -137,7 +137,7 @@ export default function Archive({ session, onLogout }) {
       const proximo = new Set(antes);
       proximo.add(id);
       salvarResolvidos(proximo);
-      // Sexto pacote do setor: carimba o início do cooldown de 1h30.
+      // Sexto pacote do setor: carimba o início do cooldown de 3 horas.
       if (puzzle && resolvidosNoSetor(proximo, puzzle.sector) >= PACOTES_POR_SETOR) {
         marcarSetorConcluido(puzzle.sector, now());
       }

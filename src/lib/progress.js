@@ -235,7 +235,7 @@ export function setorDesbloqueado(solved, setor) {
 
 /**
  * Setor 1 sempre aberto. Do 2 em diante: o anterior precisa estar 100%
- * concluído E o cooldown de 1h30 desde o sexto selo precisa ter vencido.
+ * concluído E o cooldown de 3 horas desde o sexto selo precisa ter vencido.
  * `agora` é passado de fora para a UI poder contar ao vivo e para o override
  * de tempo do modo dev valer também aqui.
  */

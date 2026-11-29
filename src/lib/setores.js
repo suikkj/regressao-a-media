@@ -2,23 +2,23 @@
  * PORTÃO ENTRE SETORES
  *
  * Um setor só abre o seguinte quando os seis pacotes dele foram resolvidos
- * E o cooldown de 1h30 terminou. O tempo é contado do sexto selo, não do
- * primeiro — quem resolveu os seis em cinco minutos espera os 90 minutos
+ * E o cooldown de 3 horas terminou. O tempo é contado do sexto selo, não do
+ * primeiro — quem resolveu os seis em cinco minutos espera os 180 minutos
  * inteiros; quem demorou três dias entra na hora.
  *
  * Este arquivo é PURO (sem Vite, sem localStorage) para a suíte de testes
  * conseguir provar a aritmética do portão. O estado persistido fica em
  * `progress.js` (`ram.setores.v1`), no formato:
  *
- *   { v: 1, portoes: { "1": { concluidoEm: 1795…, gateMs: 5400000 } } }
+ *   { v: 1, portoes: { "1": { concluidoEm: 1795…, gateMs: 10800000 } } }
  *
  * `concluidoEm` é a ENTRADA (quando o sexto pacote caiu) e `gateMs` é a regra
  * usada naquele dia. A leitura recalcula com a constante ATUAL: se o cooldown
- * mudar de 1h30 para outra coisa, ninguém fica preso ao prazo antigo.
+ * mudar de 3 horas para outra coisa, ninguém fica preso ao prazo antigo.
  */
 
 export const PACOTES_POR_SETOR = 6;
-export const GATE_SETOR_MS = 90 * 60 * 1000; // 1 hora e 30 minutos
+export const GATE_SETOR_MS = 3 * 60 * 60 * 1000; // 3 horas
 
 /** Quanto falta do portão. Sem carimbo, não bloqueia (fallback honesto). */
 export function restanteDePortao(portao, agora = Date.now()) {

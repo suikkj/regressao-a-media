@@ -59,7 +59,7 @@ npx vite preview --outDir dist-aberto --port 4175
 Abra `http://localhost:4175/?demo=1`. Os seis setores ficam abertos e qualquer
 pacote pode ser aberto. Essa build é **só local**: a Vercel compila com
 `npm run build` sem variável, então continua com o setor 01 aberto e os demais
-exigindo os seis pacotes do anterior + 1h30 desde o sexto selo.
+exigindo os seis pacotes do anterior + 3h desde o sexto selo.
 
 > **Abra por `localhost` ou `https`, nunca por `file://`.**
 > Login, selos e recompensas usam `crypto.subtle`, que só existe em contexto
@@ -197,7 +197,7 @@ http://localhost:5173/?t=2026-11-29T10:00:00-03:00   # 7h antes da janela
 
 Seis setores, seis pacotes cada, dificuldade de 1 a 5 **não decrescente dentro
 do setor** (o teste automatizado garante). Cada setor exige os **seis pacotes**
-do anterior **e** o cooldown de 1h30 desde o sexto selo.
+do anterior **e** o cooldown de 3h desde o sexto selo.
 
 | Setor | Tema | Nível | Mecânicas |
 |---|---|---|---|
@@ -218,11 +218,11 @@ O **RAM-036** fecha o jogo pedindo as seis chaves de setor — a chave do setor 
 O sexto pacote de um setor carimba o instante em `ram.setores.v1`:
 
 ```js
-{ v: 1, portoes: { "1": { concluidoEm: 1795…, gateMs: 5400000 } } }
+{ v: 1, portoes: { "1": { concluidoEm: 1795…, gateMs: 10800000 } } }
 ```
 
-O setor seguinte só abre quando `concluidoEm + 90 min` passa **e** o anterior
-está 6/6. `src/lib/setores.js` guarda a aritmética pura (testada: 1h30 exatos);
+O setor seguinte só abre quando `concluidoEm + 3h` passa **e** o anterior
+está 6/6. `src/lib/setores.js` guarda a aritmética pura (testada: 3h exatas);
 `src/lib/progress.js` lê o estado e recalcula com a **constante atual**, não com
 o `gateMs` gravado — mudar o cooldown no código vale inclusive para quem já
 tinha concluído. O rail mostra o contador regressivo no lugar do `0/6`, e o
