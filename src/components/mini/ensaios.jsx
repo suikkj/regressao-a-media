@@ -191,7 +191,7 @@ function Malha({ n, inicial, bloqueado, onWin, anima }) {
 
 export function Roteador({ fase, onWin }) {
   return (
-    <Moldura fase={fase} dica="Seis por seis. Não precisa programar: ache o único caminho até a saída que produza o bit exigido — cada célula transforma o sinal.">
+    <Moldura fase={fase} dica="Seis por seis. Não precisa programar: ache um caminho até a saída que produza o bit exigido — cada célula transforma o sinal.">
       <Malha n={6} inicial={1} bloqueado={-1} onWin={onWin} />
     </Moldura>
   );
