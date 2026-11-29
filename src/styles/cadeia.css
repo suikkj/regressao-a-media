@@ -330,3 +330,28 @@
   .sinc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .filtro__ctrl label { grid-template-columns: 70px 40px minmax(0, 1fr); }
 }
+
+/* ensaio 03 — grade ampla: o tabuleiro ocupa a largura toda, painel embaixo */
+.sat--amplo {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.sat--amplo .sat__grid {
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+  gap: 8px;
+}
+
+.sat--amplo .sat__painel {
+  border-left: 0;
+  border-top: 1px solid var(--rule);
+  padding-left: 0;
+  padding-top: 14px;
+  gap: 8px;
+}
+
+@media (max-width: 640px) {
+  .sat--amplo .sat__grid { max-width: none; gap: 5px; }
+}

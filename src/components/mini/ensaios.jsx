@@ -391,7 +391,7 @@ export function Repeticao({ fase, onWin }) {
 
   return (
     <Moldura fase={fase} dica="O nó repete um padrão e não espera. Quatro rodadas, cada uma mais longa e com menos tempo.">
-      <div className="sat">
+      <div className="sat sat--amplo">
         <div className="sat__grid">
           {Array.from({ length: 25 }, (_, i) => (
             <button key={i} type="button" className="sat__cell"
