@@ -8,7 +8,7 @@ import { clockBRT, isOpen, progress, remainingMs } from "../lib/time.js";
 
 const HANDOFF_MS = 2800;
 
-export default function BootScreen({ onUnlocked }) {
+export default function BootScreen({ onUnlocked, onCadeia }) {
   const t = useNow(500);
   const open = isOpen(t);
   const [shown, setShown] = useState(0);
@@ -138,7 +138,9 @@ export default function BootScreen({ onUnlocked }) {
           </div>
 
           <div className="terminal__foot">
-            <span>Sem credencial</span>
+            <button type="button" className="terminal__link" onClick={onCadeia}>
+              acesso antecipado ›
+            </button>
             <span>RAM-01</span>
           </div>
         </div>

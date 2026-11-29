@@ -4,14 +4,19 @@ import Ambient from "./components/Ambient.jsx";
 import BootScreen from "./components/BootScreen.jsx";
 import LoginScreen from "./components/LoginScreen.jsx";
 import Archive from "./components/Archive.jsx";
+import Cadeia from "./components/Cadeia.jsx";
 import { endSession, readSession, startSession } from "./lib/auth.js";
 import { isOpen, now } from "./lib/time.js";
+import { completa } from "./lib/cadeia.js";
 
 export default function App() {
   const [state, setState] = useState(() => {
     const session = readSession();
     if (session) return { view: "hub", session };
-    return { view: isOpen(now()) ? "login" : "boot", session: null };
+    return {
+      view: isOpen(now()) || completa() ? "login" : "boot",
+      session: null,
+    };
   });
 
   const handleUnlocked = useCallback(
@@ -27,10 +32,20 @@ export default function App() {
     setState({ view: "hub", session });
   }, []);
 
+  const handleCadeia = useCallback(
+    () => setState({ view: "cadeia", session: null }),
+    []
+  );
+
+  const handleLiberado = useCallback(
+    () => setState({ view: "login", session: null }),
+    []
+  );
+
   const handleLogout = useCallback(() => {
     endSession();
     setState({
-      view: isOpen(now()) ? "login" : "boot",
+      view: isOpen(now()) || completa() ? "login" : "boot",
       session: null,
     });
   }, []);
@@ -38,7 +53,12 @@ export default function App() {
   return (
     <Shell>
       <Ambient />
-      {state.view === "boot" && <BootScreen onUnlocked={handleUnlocked} />}
+      {state.view === "boot" && (
+        <BootScreen onUnlocked={handleUnlocked} onCadeia={handleCadeia} />
+      )}
+      {state.view === "cadeia" && (
+        <Cadeia onVoltar={() => setState({ view: "boot", session: null })} onLiberado={handleLiberado} />
+      )}
       {state.view === "login" && (
         <LoginScreen onAuthenticated={handleAuthenticated} />
       )}
