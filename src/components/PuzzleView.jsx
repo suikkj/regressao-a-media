@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import QuebraCabeca from "./mini/QuebraCabeca.jsx";
 import MorseAudio from "./mini/MorseAudio.jsx";
 import Disco from "./mini/Disco.jsx";
+import { Deducao, Roteador, Sincronia } from "./mini/ensaios.jsx";
 import { conferir, lerRespostas } from "../lib/progress.js";
 import { abrirRecompensa } from "../lib/reward.js";
 import { DOSSIE_BY_ID } from "../content/dossies.js";
@@ -109,7 +110,73 @@ function Artefato({ a, onAbrirDossie }) {
 
 /* ───────────────────────── pistas ───────────────────────── */
 
+const VERIFICACOES = [
+  { Comp: Roteador, func: "MALHA DE VERIFICAÇÃO" },
+  { Comp: Deducao, func: "COFRE DE VERIFICAÇÃO" },
+  { Comp: Sincronia, func: "EIXOS DE VERIFICAÇÃO" },
+];
+
+function DesafioPista({ n, onWin, onFechar }) {
+  const [resolvido, setResolvido] = useState(false);
+  const { Comp, func } = VERIFICACOES[n - 1] ?? VERIFICACOES[0];
+  const fase = { cod: `PST-0${n}`, func, nome: `Pista ${n}` };
+
+  useEffect(() => {
+    const anterior = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const aoTeclar = (evento) => {
+      if (evento.key === "Escape" && !resolvido) onFechar();
+    };
+    window.addEventListener("keydown", aoTeclar);
+    return () => {
+      document.body.style.overflow = anterior;
+      window.removeEventListener("keydown", aoTeclar);
+    };
+  }, [onFechar, resolvido]);
+
+  function venceu() {
+    if (resolvido) return;
+    setResolvido(true);
+    setTimeout(onWin, 650);
+  }
+
+  return (
+    <div
+      className="desafio"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="desafio-tag"
+      onClick={(evento) => {
+        if (evento.target === evento.currentTarget && !resolvido) onFechar();
+      }}
+    >
+      <div className="desafio__caixa">
+        <div className="desafio__head">
+          <span className="desafio__tag" id="desafio-tag">
+            verificação de acesso · pista {n}
+          </span>
+          <button
+            type="button"
+            className="btn btn--ghost btn--mini"
+            onClick={onFechar}
+            disabled={resolvido}
+            autoFocus
+          >
+            fechar
+          </button>
+        </div>
+        <p className="desafio__nota">
+          resolva a verificação para liberar a pista {n}. a pista não aparece antes disso.
+        </p>
+        <Comp fase={fase} onWin={venceu} />
+        {resolvido ? <p className="desafio__ok">acesso liberado — pista {n} desbloqueada.</p> : null}
+      </div>
+    </div>
+  );
+}
+
 function Pistas({ puzzle, reveladas, onPedir }) {
+  const [desafio, setDesafio] = useState(null);
   const proxima = reveladas + 1;
   return (
     <section className="hints" aria-label="Pistas">
@@ -128,7 +195,7 @@ function Pistas({ puzzle, reveladas, onPedir }) {
       ))}
 
       {reveladas < puzzle.hints.length ? (
-        <button type="button" className="hints__btn" onClick={() => onPedir(proxima)}>
+        <button type="button" className="hints__btn" onClick={() => setDesafio(proxima)}>
           {reveladas === 0
             ? "pedir primeira pista"
             : `pedir pista ${proxima} de ${puzzle.hints.length}`}
@@ -136,6 +203,17 @@ function Pistas({ puzzle, reveladas, onPedir }) {
       ) : (
         <p className="hints__end">sem mais pistas. o arquivo considera que você já tem o bastante.</p>
       )}
+
+      {desafio ? (
+        <DesafioPista
+          n={desafio}
+          onWin={() => {
+            onPedir(desafio);
+            setDesafio(null);
+          }}
+          onFechar={() => setDesafio(null)}
+        />
+      ) : null}
     </section>
   );
 }
