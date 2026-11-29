@@ -22,8 +22,22 @@ if (inspecao && new URLSearchParams(location.search).has("demo")) {
   startSession({ forcado: true });
 }
 
-createRoot(document.getElementById("root")).render(
-  <StrictMode>
-    <App />
-  </StrictMode>
-);
+const raiz = createRoot(document.getElementById("root"));
+const laboratorio =
+  import.meta.env.DEV && new URLSearchParams(location.search).has("lab");
+
+if (laboratorio) {
+  import("./components/Laboratorio.jsx").then(({ default: Laboratorio }) => {
+    raiz.render(
+      <StrictMode>
+        <Laboratorio />
+      </StrictMode>
+    );
+  });
+} else {
+  raiz.render(
+    <StrictMode>
+      <App />
+    </StrictMode>
+  );
+}

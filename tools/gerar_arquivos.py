@@ -175,8 +175,8 @@ def dtmf(digits, fs=FS, tone=0.13, pause=0.07, amp=0.45):
     return np.concatenate(parts)
 
 
-print("[3] ramal_13.wav — dtmf")
-save_wav(os.path.join(OUT, "ramal_13.wav"), dtmf("4512"))
+print("[3] sequencia_13.wav — dtmf")
+save_wav(os.path.join(OUT, "sequencia_13.wav"), dtmf("4512"))
 
 # ─────────────────────────────────────────────────────────────
 # 4. Portadora: três tons, um intruso
@@ -265,7 +265,7 @@ for n in ("captura_a.png", "captura_b.png"):
 # 7. LSB: mensagem nos bits menos significativos
 # ─────────────────────────────────────────────────────────────
 
-print("[7] foto_lsb.png — LSB")
+print("[7] foto_arquivo.png — LSB")
 lsb_img = base_photo(seed=9).convert("RGB")
 arr = np.array(lsb_img).copy()
 payload = b"PROFANIDADE\x00"
@@ -273,8 +273,8 @@ bits = np.unpackbits(np.frombuffer(payload, dtype=np.uint8))
 flat = arr.reshape(-1)
 flat[: bits.size] = (flat[: bits.size] & 0xFE) | bits
 arr = flat.reshape(arr.shape)
-Image.fromarray(arr).save(os.path.join(OUT, "foto_lsb.png"))
-print(f"  foto_lsb.png  {os.path.getsize(os.path.join(OUT,'foto_lsb.png'))/1024:.0f} KB")
+Image.fromarray(arr).save(os.path.join(OUT, "foto_arquivo.png"))
+print(f"  foto_arquivo.png  {os.path.getsize(os.path.join(OUT,'foto_arquivo.png'))/1024:.0f} KB")
 
 # ─────────────────────────────────────────────────────────────
 # 8. QR partido em quatro

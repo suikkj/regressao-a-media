@@ -61,8 +61,8 @@ for tag in (0x010F, 0x0110, 0x0131, 0x013B, 0x0132, 0x010E, 0x9286):
     print(f"   0x{tag:04X}: {ex.get(tag)}")
 
 print()
-print("3) LSB — foto_lsb.png")
-arr = np.array(Image.open(os.path.join(A, "foto_lsb.png")).convert("RGB"))
+print("3) LSB — foto_arquivo.png")
+arr = np.array(Image.open(os.path.join(A, "foto_arquivo.png")).convert("RGB"))
 flat = arr.reshape(-1)
 bits = flat[: 8 * 16] & 1
 raw = np.packbits(bits.astype(np.uint8)).tobytes()
@@ -132,8 +132,8 @@ if letters:
 print("   unidade:", round(unit / fs * 1000), "ms | decodificado:", " ".join(words))
 
 print()
-print("6) DTMF — ramal_13.wav")
-sig, fs = read_wav("ramal_13.wav")
+print("6) DTMF — sequencia_13.wav")
+sig, fs = read_wav("sequencia_13.wav")
 win = 2048
 for i in range(0, min(len(sig), int(fs * 2.5)), int(fs * 0.2)):
     chunk = sig[i : i + win]

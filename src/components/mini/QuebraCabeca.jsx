@@ -155,7 +155,7 @@ export default function QuebraCabeca({ a }) {
             >
               embaralhar
             </button>
-            {resolvido ? <span className="quebra__ok">imagem remontada — leia o recado</span> : null}
+            {resolvido ? <span className="quebra__ok">imagem remontada</span> : null}
           </div>
         </>
       ) : null}

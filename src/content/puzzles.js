@@ -31,7 +31,7 @@ export const SECTORS = [
     tier: [2, 5],
     state: "recuperado",
     intro:
-      "O outro lado do labirinto. Carlito, Desi, Eris e o Protocolo — e a pergunta que o índice não responde: onde nós estamos? O que se recupera aqui não é registro civil: é o que sobrou de alguém que talvez nunca tenha estado vivo.",
+      "O outro lado do labirinto. A pergunta que o índice não responde: onde nós estamos? O que se recupera aqui não é registro civil: é o que sobrou de alguém que talvez nunca tenha estado vivo.",
   },
   {
     n: 3,
@@ -40,7 +40,7 @@ export const SECTORS = [
     tier: [3, 4],
     state: "corrompido",
     intro:
-      "Áudio recuperado do corredor norte. Este setor sobreviveu pela metade: o que se ouve não é o que está gravado. O receptor do abrigo ainda pega o canal — mas ninguém sabe em que frequência a voz está.",
+      "Áudio recuperado do corredor norte.",
   },
   {
     n: 4,
@@ -49,7 +49,7 @@ export const SECTORS = [
     tier: [3, 5],
     state: "ausente",
     intro:
-      "Nunca chegou ao núcleo. Não há índice deste setor — só fragmentos que outras pessoas deixaram em outros lugares. O sonho também tem buracos, e os buracos têm forma.",
+      "Nunca chegou ao núcleo. Não há índice deste setor — só fragmentos que outras pessoas deixaram em outros lugares.",
   },
   {
     n: 5,
@@ -58,7 +58,7 @@ export const SECTORS = [
     tier: [4, 5],
     state: "recuperado",
     intro:
-      "O que restou depois que o índice desistiu de indexar. Camadas dentro de camadas: cada pacote aqui tem um pacote dentro — e cada camada custa um pedaço de corredor.",
+      "O que restou depois que o índice desistiu de indexar.",
   },
   {
     n: 6,
@@ -67,7 +67,7 @@ export const SECTORS = [
     tier: [5, 5],
     state: "selado",
     intro:
-      "Os seis marcos, a média e o que sempre retorna. Este setor não esconde nada novo: ele cobra o que você já viu. É aqui que o sonho admite, sem pudor, que está repetindo.",
+      "Os marcos e o que sempre retorna. Este setor não esconde nada novo: ele cobra o que você já viu. É aqui que o sonho admite, sem pudor, que está repetindo.",
   },
 ];
 
@@ -76,7 +76,7 @@ export const PUZZLES = [
   {
     id: "RAM-001", sector: 1, tier: 1, title: "Eu… morri?",
     brief:
-      "O primeiro pensamento quando cheguei nesse local. O gravador tá sendo bem útil.",
+      "O primeiro pensamento quando cheguei nesse local.",
     artifacts: [
       { k: "text", label: "fita do gravador", v: ". ..- -- --- .-. .-. .. / . ..- / -. .- --- / ... . .. / ... . / . ..- / . -. - . -. -.. .. / -- ..- .. - --- / -... . -- --- -. -.. . / . ..- / - --- / --.- ..- . / -.. --- .-. / -.. . / -.-. .- -... . -.-. .-" },
     ],
@@ -91,7 +91,7 @@ export const PUZZLES = [
   {
     id: "RAM-002", sector: 1, tier: 1, title: "Esse som…",
     brief:
-      "Eu to escutando um negócio lá longe. S...A...I...D...A? Sério..? Podia ser menos óbvio.",
+      "Eu to escutando um negócio lá longe.",
     artifacts: [
       {
         k: "morseAudio",
@@ -138,9 +138,9 @@ export const PUZZLES = [
             src: "/arquivos/still_life.mp3",
           },
           {
-            name: "Floral Frequencies",
+            name: "Floral",
             meta: "faixa 02 · 00:35",
-            src: "/arquivos/floral_frequencies.mp3",
+            src: "/arquivos/floral.mp3",
           },
         ],
       },
@@ -176,7 +176,7 @@ export const PUZZLES = [
         k: "image",
         label: "fotografia recuperada · 12×12",
         name: "RAM006",
-        meta: "reorganize a imagem",
+        meta: "fotografia recuperada",
         src: "/arquivos/ram006.png",
         organizer: 12,
       },
@@ -198,7 +198,7 @@ export const PUZZLES = [
       {
         k: "morseAudio",
         label: "gravação",
-        meta: "um sinal, não uma voz",
+        meta: "sinal recebido",
         phrase: "VaobccêdteafmgbhéimjtkálpmenrodpiqdrosntéuPvrwaxzyezraCbacrdleiftgohEiujtkelnmhnoorpoqdrasdtouavqwuxiypzoarbacndoesfegnhaidjakÉlbmonmovpeqrrusmtnuovvwoxryozsatbocPdoedfegmheiajjkuldmanroEpuqtrasvtauevmwuxmyazcaabscadeenfogrhmiejaknltmensodpaqqrusitUumvawpxeyrzgaubnctdaevfogchêicjoknlhmencoepDqerssit",
       },
     ],
@@ -217,7 +217,7 @@ export const PUZZLES = [
       {
         k: "text",
         label: "sinal capturado",
-        meta: "transcreva — não dá para copiar",
+        meta: "não copiável",
         copiavel: false,
         v: "++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++.[-]+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++.[-]+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++.[-]+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++.[-]+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++.[-]++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++.[-]+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++.[-]++++++++++++++++++++++++++++++++++++++++++++++.[-]++++++++++++++++++++++++++++++++.[-]++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++.[-]+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++.[-]+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++.[-]++++++++++++++++++++++++++++++++.[-]++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++.[-]+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++.[-]++++++++++++++++++++++++++++++++.[-]+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++.[-]+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++.[-]+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++.[-]++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++.[-]+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++.[-]++++++++++++++++++++++++++++++++++++++++++++++.[-]",
       },
@@ -234,7 +234,7 @@ export const PUZZLES = [
     brief:
       "Achei uma sala onde tinha várias pinturas. Algumas eram famosas até. Outras... eu nunca ouvi falar. Tinha uma no meio que me chamou a atenção pela ironia. Espero saber algo dela depois.",
     artifacts: [
-      { k: "image", label: "pintura", name: "RAM009.jpg", meta: "a imagem inteira", src: "/arquivos/RAM009.jpg" },
+      { k: "image", label: "pintura", name: "RAM009.jpg", meta: "acervo", src: "/arquivos/RAM009.jpg" },
     ],
     fields: ["Qual é o centro?"],
     hints: [
@@ -246,12 +246,12 @@ export const PUZZLES = [
   {
     id: "RAM-010", sector: 2, tier: 4, title: "Novo sinal",
     brief:
-      "Recebi um sinal criptografado da antena. Essa é nova. É o primeiro sinal que eu recebo desde que vim pra cá. Vou deixar ele sendo gravado enquanto exploro aquela casa denovo. Quando chegar eu tento descriptografar.",
+      "Recebi um sinal da antena. Essa é nova. É o primeiro sinal que eu recebo desde que vim pra cá. Vou deixar ele sendo gravado enquanto exploro aquela casa de novo. Quando chegar eu tento entender.",
     artifacts: [
       {
         k: "sinal",
         label: "receptor",
-        meta: "sintonize para liberar a gravação",
+        meta: "captura bruta",
         hex: "44 65 74 65 63 74 61 64 6f 3a 20 4d 6f 76 69 6d 65 6e 74 6f 20 64 61 20 42 61 73 65 20 65 6d 20 31 20 6d 65 74 72 6f 2e 0a 53 69 6e 61 69 73 20 56 69 74 61 69 73 3a 20 44 65 73 61 70 61 72 65 63 69 64 6f 0a 4c 6f 63 61 6c 69 7a 61 c3 a7 c3 a3 6f 3a 20 44 69 6d 65 6e 73 c3 a3 6f 20 44 65 73 63 6f 6e 68 65 63 69 64 61 0a 49 44 20 64 61 20 53 65 73 73 c3 a3 6f 3a 20 4d 69 6e 33 72 76 34",
       },
     ],
@@ -265,13 +265,13 @@ export const PUZZLES = [
   {
     id: "RAM-011", sector: 2, tier: 4, title: "Se a Eris estivesse aqui...",
     brief:
-      "Achei uma sala nova... Agora parece ter várias coisas de química. A sala tava cheia de frascos, mas quando eu verifiquei, o líquido dentro era diferente do rótulo. No rótulo do Tálio, tinha Erbio. Na do Estanho, tinha Rubídio. Não to entendendo nada.... Tem um quadro com umas fórmulas escritas. Vou tentar ver o que é depois.",
+      "Achei uma sala nova... Agora parece ter várias coisas de química. A sala tava cheia de frascos, mas quando eu verifiquei, o líquido dentro era diferente do rótulo. Não to entendendo nada.... Tem um quadro com umas anotações escritas. Vou tentar ver o que é depois.",
     artifacts: [
       {
         k: "text",
-        label: "armário 13",
-        meta: "quadro de elementos",
-        v: "QUADRO DE AMOSTRAS — ARMÁRIO 13\nRÓTULO (Z)          CONTEÚDO (Z)\nTl Tálio (81)       Er Érbio (68)\nSn Estanho (50)     Rb Rubídio (37)\nRf Rutherfórdio (104) Pa Protactínio (91)\nMd Mendelévio (101) Ra Rádio (88)\nOg Oganessônio (118) Db Dúbnio (105)\nHo Hólmio (67)      Xe Xenônio (54)\n\n— o rótulo mente por 13. o conteúdo é o que vale.\n— quatro símbolos, na ordem do armário, formam a palavra.",
+        label: "armário de amostras",
+        meta: "quadro de amostras",
+        v: "QUADRO DE AMOSTRAS\nRÓTULO          CONTEÚDO\nTl Tálio (81)       Er Érbio (68)\nSn Estanho (50)     Rb Rubídio (37)\nRf Rutherfórdio (104) Pa Protactínio (91)\nMd Mendelévio (101) Ra Rádio (88)\nOg Oganessônio (118) Db Dúbnio (105)\nHo Hólmio (67)      Xe Xenônio (54)",
       },
     ],
     fields: ["Qual efeito evitar no Protocolo?"],
@@ -282,7 +282,7 @@ export const PUZZLES = [
     ],
   },
   {
-    id: "RAM-012", sector: 2, tier: 5, title: "Efeito Droste",
+    id: "RAM-012", sector: 2, tier: 5, title: "A última foto",
     brief:
       "Eu recebi uma notificação de uma mensagem recebida pela antena. Me surpreendeu mais o Carlito saber alguma coisa de tecnologia do que realmente receber uma mensagem. Era só uma foto. Pensei que ele tava tentando se comunicar de alguma forma mas ele não respondeu depois. Que cara estranho.... Se for mesmo um cara e não o senhor vazio que te mata e foda-se.",
     artifacts: [
@@ -290,7 +290,7 @@ export const PUZZLES = [
         k: "image",
         label: "fotografia",
         name: "ram012.jpg",
-        meta: "baixe · renomeie para .zip · 5 fotos",
+        meta: "JPEG",
         src: "/arquivos/ram012.jpg",
       },
     ],
@@ -306,11 +306,11 @@ export const PUZZLES = [
   {
     id: "RAM-013", sector: 3, tier: 3, title: "Canal 09",
     brief:
-      "Um trecho de nove segundos do canal 09. Ninguém fala. Ainda assim, há uma palavra inteira dentro do arquivo — desenhada em frequência.",
+      "Um trecho de nove segundos do canal 09.",
     artifacts: [
       { k: "audio", src: "/arquivos/canal_09.wav", name: "canal_09.wav", meta: "281 KB · WAV 16 kHz mono · 9 s" },
     ],
-    fields: ["Nome que aparece no espectro"],
+    fields: ["Nome decodificado"],
     hints: [
       "Não é para ouvir. É para ver: espectrograma do arquivo.",
       "Use escala de frequência LINEAR, não logarítmica — em logarítmica a palavra entorta.",
@@ -321,7 +321,7 @@ export const PUZZLES = [
   {
     id: "RAM-014", sector: 3, tier: 3, title: "Pulso 07",
     brief:
-      "Uma transmissão curta, interrompida. Duas palavras, separadas por um silêncio mais longo.",
+      "Uma transmissão curta, interrompida.",
     artifacts: [
       { k: "audio", src: "/arquivos/pulso_07.wav", name: "pulso_07.wav", meta: "192 KB · WAV 16 kHz mono" },
     ],
@@ -334,11 +334,11 @@ export const PUZZLES = [
 
   },
   {
-    id: "RAM-015", sector: 3, tier: 3, title: "Ramal 13",
+    id: "RAM-015", sector: 3, tier: 3, title: "Sequência 13",
     brief:
-      "Quatro tons duplos, do tipo que um telefone analógico faz antes de completar a chamada. Aqui viraram número.",
+      "Quatro tons em sequência. Aqui viraram número.",
     artifacts: [
-      { k: "audio", src: "/arquivos/ramal_13.wav", name: "ramal_13.wav", meta: "25 KB · WAV 16 kHz mono" },
+      { k: "audio", src: "/arquivos/sequencia_13.wav", name: "sequencia_13.wav", meta: "25 KB · WAV 16 kHz mono" },
     ],
     fields: ["Sequência de quatro dígitos"],
     hints: [
@@ -351,7 +351,7 @@ export const PUZZLES = [
   {
     id: "RAM-016", sector: 3, tier: 4, title: "Portadora",
     brief:
-      "Três tons puros em sequência. Dois são o mesmo. O do meio não é — e é esse que importa.",
+      "Três tons puros em sequência.",
     artifacts: [
       { k: "audio", src: "/arquivos/portadora.wav", name: "portadora.wav", meta: "143 KB · WAV 16 kHz mono" },
       { k: "doc", id: "d15" },
@@ -378,11 +378,11 @@ export const PUZZLES = [
 
   },
   {
-    id: "RAM-018", sector: 3, tier: 4, title: "As bordas",
+    id: "RAM-018", sector: 3, tier: 4, title: "Transcrição 09",
     brief:
-      "Sete linhas transcritas do áudio 09. O operador deixou uma nota na margem: não leia as frases, leia as bordas.",
+      "Sete linhas transcritas do áudio 09.",
     artifacts: [{ k: "doc", id: "d6" }],
-    fields: ["Palavra formada pelas bordas"],
+    fields: ["Palavra decodificada"],
     hints: [
       "Borda, em texto, é a primeira letra de cada linha.",
       "C, E, N, S, U, R...",
@@ -395,7 +395,7 @@ export const PUZZLES = [
   {
     id: "RAM-019", sector: 4, tier: 3, title: "O campo que falta",
     brief:
-      "Cinco campos de um registro de setor. Um deles foi comido pela corrupção — mas a soma declarada no rodapé sobreviveu.",
+      "Cinco campos de um registro de setor. Um deles foi comido pela corrupção.",
     artifacts: [
       { k: "text", label: "registro de setor", v: "01 · 07 · 13 · ██ · 04\\nsoma declarada: 30" },
     ],
@@ -410,11 +410,11 @@ export const PUZZLES = [
   {
     id: "RAM-020", sector: 4, tier: 3, title: "Foto de registro",
     brief:
-      "Uma fotografia de arquivo, digitalizada em 5871. A imagem não mostra nada de útil. O arquivo, sim.",
+      "Uma fotografia de arquivo, digitalizada em 5871.",
     artifacts: [
       { k: "image", src: "/arquivos/registro_07.jpg", name: "registro_07.jpg", meta: "193 KB · JPEG · 900×620" },
     ],
-    fields: ["Chave de indexação gravada nos metadados"],
+    fields: ["Chave de indexação"],
     hints: [
       "Não olhe a foto. Olhe o que a foto carrega: EXIF.",
       "exiftool, Aperi'Solve, ou Propriedades → Detalhes no Windows.",
@@ -425,13 +425,13 @@ export const PUZZLES = [
   {
     id: "RAM-021", sector: 4, tier: 4, title: "Captura A / Captura B",
     brief:
-      "Duas capturas do mesmo corredor, feitas com segundos de diferença. A princípio são idênticas. O que mudou continua lá, esperando alguém aumentar o contraste.",
+      "Duas capturas do mesmo corredor, feitas com segundos de diferença. A princípio são idênticas.",
     artifacts: [
       { k: "image", src: "/arquivos/captura_a.png", name: "captura_a.png", meta: "919 KB · PNG" },
       { k: "image", src: "/arquivos/captura_b.png", name: "captura_b.png", meta: "926 KB · PNG" },
       { k: "doc", id: "d16" },
     ],
-    fields: ["Quantos moradores a diferença revela?"],
+    fields: ["Quantos moradores?"],
     hints: [
       "Subtraia uma da outra, ou apenas estique os níveis da segunda.",
       "A diferença está no canal vermelho e no azul, no mesmo lugar.",
@@ -442,7 +442,7 @@ export const PUZZLES = [
   {
     id: "RAM-022", sector: 4, tier: 4, title: "Quatro fragmentos",
     brief:
-      "O leitor óptico do arquivo morreu. Sobraram quatro pedaços do mesmo código, em ordem embaralhada. Remonte e leia.",
+      "O leitor óptico do arquivo morreu. Sobraram quatro pedaços do mesmo código, em ordem embaralhada.",
     artifacts: [
       { k: "image", src: "/arquivos/qr_1.png", name: "qr_1.png", meta: "480×240" },
       { k: "image", src: "/arquivos/qr_2.png", name: "qr_2.png", meta: "480×240" },
@@ -458,13 +458,13 @@ export const PUZZLES = [
 
   },
   {
-    id: "RAM-023", sector: 4, tier: 5, title: "O que ninguém olha",
+    id: "RAM-023", sector: 4, tier: 5, title: "A foto limpa",
     brief:
-      "A foto passou por quatro leitores diferentes e todos juraram que estava limpa. Está — visualmente. Nos bits que ninguém olha, há uma palavra.",
+      "A foto passou por quatro leitores diferentes e todos juraram que estava limpa. Está — visualmente.",
     artifacts: [
-      { k: "image", src: "/arquivos/foto_lsb.png", name: "foto_lsb.png", meta: "955 KB · PNG" },
+      { k: "image", src: "/arquivos/foto_arquivo.png", name: "foto_arquivo.png", meta: "955 KB · PNG" },
     ],
-    fields: ["Palavra escondida nos bits menos significativos"],
+    fields: ["Palavra escondida"],
     hints: [
       "LSB: o último bit de cada byte de cor. Alterá-lo muda o pixel em 1 de 255 — invisível.",
       "Extraia o bit 0 do canal vermelho, um byte por pixel, em ordem de leitura. Termina em 0x00.",
@@ -475,7 +475,7 @@ export const PUZZLES = [
   {
     id: "RAM-024", sector: 4, tier: 5, title: "Ficha de identificação",
     brief:
-      "Uma estrutura fala. O terminal de levantamento abriu cinco campos e espera que você responda por ela. Tudo o que você precisa está na ficha de campo 04.",
+      "Uma estrutura fala. O terminal de levantamento abriu cinco campos e espera que você responda por ela.",
     artifacts: [{ k: "doc", id: "d3" }],
     fields: [
       "Quem eu sou?",
@@ -494,9 +494,9 @@ export const PUZZLES = [
 
   /* ─────────────── SETOR 05 ─────────────── */
   {
-    id: "RAM-025", sector: 5, tier: 4, title: "Duas camadas",
+    id: "RAM-025", sector: 5, tier: 4, title: "O pacote",
     brief:
-      "O arquivo foi codificado uma vez. Depois, codificado de novo, com a mesma ferramenta. Quem parar na primeira camada vai ler lixo.",
+      "Um pacote recuperado do arquivo.",
     artifacts: [{ k: "text", label: "pacote", v: "UTBsSFFWSlNRUT09" }],
     fields: ["Nome do refúgio"],
     hints: [
@@ -509,7 +509,7 @@ export const PUZZLES = [
   {
     id: "RAM-026", sector: 5, tier: 5, title: "Lacre rompido",
     brief:
-      "Um PNG de 551 KB que abre normalmente. Ele também é outra coisa: procure depois do fim da imagem.",
+      "Um PNG de 551 KB que abre normalmente.",
     artifacts: [
       { k: "file", src: "/arquivos/lacre.png", name: "lacre.png", meta: "551 KB · PNG" },
       { k: "doc", id: "d17" },
@@ -523,9 +523,9 @@ export const PUZZLES = [
 
   },
   {
-    id: "RAM-027", sector: 5, tier: 5, title: "Cifra do índice",
+    id: "RAM-027", sector: 5, tier: 5, title: "O texto do índice",
     brief:
-      "A chave é o sobrenome do diretor — o mesmo que assina o selo do setor 01. Sem a chave, o texto é ruído; com ela, é uma frase.",
+      "Um texto curto recuperado do índice.",
     artifacts: [{ k: "text", label: "pacote 027", v: "AXNHIVOHWYXR" }],
     fields: ["Frase decodificada (sem espaços)"],
     hints: [
@@ -536,9 +536,9 @@ export const PUZZLES = [
 
   },
   {
-    id: "RAM-028", sector: 5, tier: 5, title: "Sem máscara",
+    id: "RAM-028", sector: 5, tier: 5, title: "Os bytes",
     brief:
-      "Sete bytes. Um único byte de chave foi aplicado a todos eles. A chave não é dada — mas o texto resultante é uma palavra.",
+      "Sete bytes recuperados de um pacote.",
     artifacts: [{ k: "text", label: "bytes", v: "7C 63 6D 63 6B" }],
     fields: ["Palavra decodificada"],
     hints: [
@@ -551,8 +551,8 @@ export const PUZZLES = [
   {
     id: "RAM-029", sector: 5, tier: 5, title: "Selo numérico",
     brief:
-      "Um PIN de quatro dígitos foi passado por um hash antes de ser arquivado. O digest sobreviveu; o número, não. São dez mil possibilidades.",
-    artifacts: [{ k: "text", label: "digest", v: "b6f6b6715fae0829" }],
+      "Um PIN de quatro dígitos foi arquivado. O número não sobreviveu.",
+    artifacts: [{ k: "text", label: "resíduo", v: "b6f6b6715fae0829" }],
     fields: ["PIN de quatro dígitos"],
     hints: [
       "São só 10.000 combinações — um laço de dois segundos resolve.",
@@ -562,9 +562,9 @@ export const PUZZLES = [
 
   },
   {
-    id: "RAM-030", sector: 5, tier: 5, title: "Duas letras",
+    id: "RAM-030", sector: 5, tier: 5, title: "Cinco grupos",
     brief:
-      "Cinco grupos de cinco letras. Só existem duas letras aqui — e elas não significam nada sozinhas. Significam em conjunto.",
+      "Cinco grupos de cinco letras.",
     artifacts: [{ k: "text", label: "pacote 030", v: "ABAAA AAABB AAAAA AAABB AABAA" }],
     fields: ["Palavra decodificada"],
     hints: [
@@ -592,7 +592,7 @@ export const PUZZLES = [
   {
     id: "RAM-032", sector: 6, tier: 5, title: "A média",
     brief:
-      "Seis números recuperados de seis pacotes diferentes. O índice não quer a soma. Quer a média — é o único número que ele respeita.",
+      "Seis números recuperados de seis pacotes diferentes. O índice quer um número só.",
     artifacts: [
       { k: "text", label: "amostras", v: "12 · 44 · 07 · 91 · 23 · 18" },
       { k: "doc", id: "d11" },
@@ -621,7 +621,7 @@ export const PUZZLES = [
   {
     id: "RAM-034", sector: 6, tier: 5, title: "A carta 87",
     brief:
-      "O lote tem 86 cartas. A pergunta é sobre a 87ª: quem guardou todas as outras e nunca entregou nenhuma?",
+      "O lote tem 86 cartas. A pergunta é sobre a 87ª.",
     artifacts: [{ k: "doc", id: "d7" }],
     fields: ["Responsável pela apreensão"],
     hints: [
@@ -634,7 +634,7 @@ export const PUZZLES = [
   {
     id: "RAM-035", sector: 6, tier: 5, title: "Dias fora",
     brief:
-      "Dois sobreviventes, dois números diferentes. O índice quer a soma dos dias que os dois passaram fora do Refúgio.",
+      "Dois sobreviventes, dois números diferentes.",
     artifacts: [{ k: "doc", id: "d1" }],
     fields: ["Soma dos dias"],
     hints: [

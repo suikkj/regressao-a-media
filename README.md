@@ -20,6 +20,19 @@ npm run preview    # serve dist/ em http://localhost:4173
 npm test           # 358 asserções sobre os 36 enigmas e o portão de setor
 ```
 
+### Laboratório local de minigames
+
+Só existe no servidor de desenvolvimento:
+
+```bash
+npm run dev
+# abra http://localhost:5173/?lab=1
+```
+
+As oito verificações aparecem em cards independentes; vencer ali não grava
+progresso, não abre pista e não altera o arquivo. O laboratório não entra no
+build de produção (`import.meta.env.DEV`).
+
 ### Build com todos os setores lacrados
 
 Para revisar o estado em que nenhum setor foi liberado — inclusive o 01:
@@ -291,11 +304,11 @@ validação normaliza caixa, acento, espaço e pontuação antes de hashear, ent
 |---|---|
 | `canal_09.wav` | "AISHA" desenhado no espectrograma (escala linear) |
 | `pulso_07.wav` | morse "OTTO KALI" (ponto 75 ms, traço 225 ms, palavra 7 unidades) |
-| `ramal_13.wav` | DTMF 4-5-1-2 |
+| `sequencia_13.wav` | DTMF 4-5-1-2 |
 | `portadora.wav` | três tons: 1000 / 1313 / 1000 Hz |
 | `registro_07.jpg` | EXIF com `UserComment = "chave de indexacao 5889"` |
 | `captura_a.png` / `captura_b.png` | diferença de ±0,075 no texto (revela com níveis) |
-| `foto_lsb.png` | "PROFANIDADE" na LSB do canal vermelho, terminado em 0x00 |
+| `foto_arquivo.png` | "PROFANIDADE" na LSB do canal vermelho, terminado em 0x00 |
 | `qr_1..4.png` | QR `TUR://ARQUIVO/7714` cortado em quatro |
 | `lacre.png` | PNG com ZIP colado depois do IEND (`MARFIM-09`) |
 

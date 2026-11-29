@@ -121,7 +121,7 @@ function Sinal({ a }) {
       ) : null}
       {aberto ? (
         <p className="inst__nota">
-          O receptor liberou a gravação. Passe os pulsos para texto e depois os pares para ASCII.
+          O receptor liberou a gravação.
         </p>
       ) : null}
     </div>

@@ -121,7 +121,6 @@ export const DOSSIES = [
           "Ainda assim, alguém anotou a hora.",
         ].join("\n"),
       },
-      { t: "p", v: "O operador que transcreveu deixou uma nota na margem: “não leia as frases. Leia as bordas.”" },
     ],
   },
   {
@@ -150,14 +149,7 @@ export const DOSSIES = [
       { t: "p", v: "O índice não pede adivinhação. Cada pacote traz um artefato: um texto cifrado, um arquivo, um trecho de áudio, uma imagem. O trabalho é extrair o que está escondido e digitar o que sobra." },
       { t: "p", v: "Respostas são uma palavra ou um número. O terminal normaliza caixa, acento e espaço — não é preciso acertar a formatação." },
       { t: "h", v: "Ferramentas" },
-      { t: "list", v: [
-        "O próprio terminal tem decodificador: base64, hexadecimal, binário, César, Atbash, ROT13, Morse, A1Z26, Vigenère, Bacon e Brainfuck.",
-        "Metadados de imagem: qualquer leitor de EXIF serve (exiftool, Aperi'Solve, ou as propriedades do arquivo).",
-        "Áudio: Audacity em modo espectrograma, com escala de frequência linear. Vale também Sonic Visualiser.",
-        "O rack de instrumentos do abrigo (Antena) tem receptor, uplink de satélite e espectrógrafo. O receptor abre o uplink; o uplink abre o analisador.",
-        "Bytes escondidos: um editor hexadecimal e um descompactador resolvem quase tudo.",
-        "Papel e caneta. O caderno do terminal guarda o que você descobrir, e você vai precisar dele.",
-      ]},
+      { t: "p", v: "O terminal auxiliar e o rack de instrumentos existem, mas não são um manual de solução: o que cada pacote esconde só aparece no artefato — ou na pista correspondente." },
       { t: "h", v: "Sobre a dificuldade" },
       { t: "p", v: "Os setores abrem em ordem. Cada um exige os seis pacotes do anterior — e o índice cobra uma hora e meia antes de liberar o seguinte. Do setor 03 em diante, o artefato não entrega a resposta sozinho: ele entrega o caminho." },
       { t: "quote", v: "Se o padrão se repetir, não conserte. Só anote a hora." },

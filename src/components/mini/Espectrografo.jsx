@@ -10,10 +10,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
  */
 
 const ARQUIVOS = [
-  { id: "canal_09.wav", rotulo: "CANAL 09 · varredura" },
-  { id: "pulso_07.wav", rotulo: "PULSO 07 · telegrafia" },
-  { id: "ramal_13.wav", rotulo: "RAMAL 13 · toques" },
-  { id: "portadora.wav", rotulo: "PORTADORA · três tons" },
+  { id: "canal_09.wav", rotulo: "CANAL 09" },
+  { id: "pulso_07.wav", rotulo: "PULSO 07" },
+  { id: "sequencia_13.wav", rotulo: "SEQUÊNCIA 13" },
+  { id: "portadora.wav", rotulo: "PORTADORA" },
 ];
 
 const JANELA = 1024;

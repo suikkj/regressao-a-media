@@ -1,0 +1,175 @@
+/* =====================================================================
+   LABORATÓRIO LOCAL — só em `npm run dev` com ?lab=1.
+   Fora do fluxo do arquivo: nenhum progresso, sessão ou pista é tocado.
+   ===================================================================== */
+
+.lab {
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+  padding: clamp(20px, 4vw, 52px) var(--gut) 56px;
+}
+
+.lab__head {
+  max-width: 1400px;
+  margin: 0 auto 30px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.lab__eyebrow {
+  margin: 0 0 12px;
+  font-size: var(--fs-label);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.lab__title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(38px, 5vw, 62px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+}
+
+.lab__intro {
+  max-width: 72ch;
+  margin: 16px 0 0;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.lab__acoes {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.lab__contador {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.lab__contador b {
+  color: var(--ink);
+}
+
+.lab__voltar {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule-2);
+  padding-bottom: 2px;
+}
+
+.lab__voltar:hover {
+  color: var(--ink);
+  border-color: var(--amber-line);
+}
+
+.lab__ultima {
+  margin: 14px 0 0;
+  color: var(--amber);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.lab__ultima b {
+  font-weight: 500;
+}
+
+.lab__grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+  gap: 22px;
+  max-width: 1500px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.lab__card {
+  min-width: 0;
+  border: 1px solid var(--rule);
+  background: var(--panel);
+  padding: 18px;
+}
+
+.lab__card .inst {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+
+.lab__card .inst__head {
+  margin-bottom: 14px;
+}
+
+.lab__card .inst__title {
+  font-size: clamp(22px, 2.2vw, 30px);
+}
+
+.lab__card-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.lab__num {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--ink-3);
+}
+
+.lab__estado {
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.lab__estado[data-ok="1"] {
+  color: var(--amber);
+}
+
+.lab__pe {
+  max-width: 1400px;
+  margin: 34px auto 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+  color: var(--ink-3);
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+
+.lab__pe p {
+  margin: 0;
+  max-width: 90ch;
+}
+
+@media (max-width: 620px) {
+  .lab {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .lab__grade {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .lab__card {
+    padding: 14px;
+  }
+}

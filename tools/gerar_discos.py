@@ -3,7 +3,7 @@
 Gera os áudios do setor 01:
 
   still_life.mp3 / .wav        — faixa ambiente com "TÃO ME SEGUINDO" no espectro
-  floral_frequencies.mp3/.wav  — faixa ambiente com "ELE TA COM UMA CAMERA NA MAO"
+  floral.mp3/.wav  — faixa ambiente com "ELE TA COM UMA CAMERA NA MAO"
   amazing_grace_horror.mp3     — música de caixinha desafinada, uma vez, 45%
 
 O texto no espectro é sintetizado de verdade (máscara de letras → senoides por
@@ -277,9 +277,9 @@ if __name__ == "__main__":
         "TAO ME SEGUINDO",
         12.0, 8.0, 3,
     )
-    print("[2] Floral Frequencies")
+    print("[2] Floral")
     make_disco(
-        "floral_frequencies",
+        "floral",
         35.0,
         [[146.83, 185.0, 220.0], [123.47, 146.83, 185.0], [98.0, 123.47, 146.83], [110.0, 138.59, 164.81]],
         [

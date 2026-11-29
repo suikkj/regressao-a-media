@@ -176,7 +176,7 @@ própria resposta como chave. Os três em negrito são os fechos de fase.
 > OTTO KALI. O nome dele e o meu no mesmo pulso. Alguém tava mandando os dois juntos. Faz tempo.
 
 
-**RAM-015 · Ramal 13**
+**RAM-015 · Sequência 13**
 
 > 4512. O ramal do corredor norte. Eu liguei. Quem atendeu não falou nada. Só ficou respirando até eu desligar.
 
