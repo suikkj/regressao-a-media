@@ -174,11 +174,11 @@ export const PUZZLES = [
     artifacts: [
       {
         k: "image",
-        label: "fotografia recuperada · 24×24",
+        label: "fotografia recuperada · 12×12",
         name: "RAM006",
         meta: "reorganize a imagem",
         src: "/arquivos/ram006.png",
-        organizer: 24,
+        organizer: 12,
       },
     ],
     fields: ["Quem sou eu?"],

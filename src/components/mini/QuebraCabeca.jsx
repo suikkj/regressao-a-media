@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 
 /**
- * QUEBRA-CABEÇA 24×24 — o organizador do RAM-006.
+ * QUEBRA-CABEÇA 12×12 — o organizador do RAM-006.
  *
- * A imagem é fatiada em 24×24. O jogador troca duas peças por vez (clique,
- * clique). As peças pretas são todas iguais, então o índice de vitória só
- * considera as peças que têm texto: quando cada uma volta ao lugar, o recado
- * fica legível e o jogador pode responder.
+ * A fotografia do RAM-006 é fatiada em 12×12 (144 peças). A grade vem de
+ * `a.organizer`; o jogador troca duas peças por vez (clique, clique). As peças
+ * pretas são todas iguais, então o índice de vitória só considera as peças que
+ * têm texto: quando cada uma volta ao lugar, o recado fica legível e o jogador
+ * pode responder.
  */
 
 function embaralhar(n) {
@@ -19,7 +20,7 @@ function embaralhar(n) {
 }
 
 export default function QuebraCabeca({ a }) {
-  const grid = a.grid ?? 24;
+  const grid = a.organizer ?? a.grid ?? 24;
   const total = grid * grid;
   const [ordem, setOrdem] = useState([]);
   const [sel, setSel] = useState(null);
