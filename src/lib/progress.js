@@ -50,6 +50,13 @@ export function normalizar(valor) {
     .trim();
 }
 
+/** Senha de entrada do setor 03. Fica fora das descrições: é uma porta, não uma pista. */
+export const SENHA_SETOR3 = "Fase Eletrônica";
+
+export function senhaSetor3Valida(valor) {
+  return normalizar(valor) === normalizar(SENHA_SETOR3);
+}
+
 export async function digest(valor) {
   const bytes = new TextEncoder().encode("RAM::ANS::" + normalizar(valor));
   const buffer = await crypto.subtle.digest("SHA-256", bytes);
@@ -171,6 +178,16 @@ export function lerNotas() {
 
 export function salvarNotas(notas) {
   escrever(CHAVE_NOTAS, notas);
+}
+
+const CHAVE_ACESSO_SETOR3 = "ram.acesso.setor3.v1";
+
+export function lerAcessoSetor3() {
+  return ler(CHAVE_ACESSO_SETOR3, false) === true;
+}
+
+export function salvarAcessoSetor3() {
+  escrever(CHAVE_ACESSO_SETOR3, true);
 }
 
 const CHAVE_LOG = "ram.log.v1";

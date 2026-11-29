@@ -17,7 +17,7 @@ npm install
 npm run dev        # http://localhost:5173
 npm run build      # dist/
 npm run preview    # serve dist/ em http://localhost:4173
-npm test           # 362 asserções sobre os 36 enigmas, os setores e o portão
+npm test           # 365 asserções sobre os 36 enigmas, os setores e o portão
 ```
 
 ### Laboratório local de minigames
@@ -212,6 +212,8 @@ O pacote **RAM-024** é a ficha de identificação obrigatória: cinco campos
 respondidos a partir do dossiê `d3` — **Aisha / Iselin / 2 / Deserto / 3**.
 O **RAM-036** fecha o jogo pedindo as seis chaves de setor — a chave do setor 02
 é **Heraclião** (a resposta do RAM-009), não o antigo `5863`.
+
+O setor 03 exige a senha **`Fase Eletrônica`** antes de listar os pacotes.
 
 ### Cooldown entre setores
 

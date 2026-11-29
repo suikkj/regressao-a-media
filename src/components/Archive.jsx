@@ -8,10 +8,12 @@ import {
   lerLog,
   lerNotas,
   lerPistas,
+  lerAcessoSetor3,
   lerResolvidos,
   marcarSetorConcluido,
   resolvidosNoSetor,
   restanteSetor,
+  salvarAcessoSetor3,
   salvarLog,
   salvarNotas,
   salvarRespostas,
@@ -26,6 +28,7 @@ import { clockBRT, dateBRT, now } from "../lib/time.js";
 import useNow from "../hooks/useNow.js";
 import PuzzleView from "./PuzzleView.jsx";
 import DossieView from "./DossieView.jsx";
+import AcessoSetor from "./AcessoSetor.jsx";
 import Toolkit from "./Toolkit.jsx";
 import Antena from "./Antena.jsx";
 
@@ -124,6 +127,7 @@ export default function Archive({ session, onLogout }) {
   const [log, setLog] = useState(() => lerLog());
   const [notas, setNotas] = useState(() => lerNotas());
   const [pistas, setPistas] = useState(() => lerPistas());
+  const [acesso3, setAcesso3] = useState(() => lerAcessoSetor3());
   const [view, setView] = useState({ kind: "setor", n: 1 });
   const [aviso, setAviso] = useState("");
   const t = useNow(1000);
@@ -161,6 +165,11 @@ export default function Archive({ session, onLogout }) {
   const salvarNotasAgora = useCallback((valor) => {
     setNotas(valor);
     salvarNotas(valor);
+  }, []);
+
+  const liberarSetor3 = useCallback(() => {
+    setAcesso3(true);
+    salvarAcessoSetor3();
   }, []);
 
   function avisoLacrado(n) {
@@ -263,6 +272,7 @@ export default function Archive({ session, onLogout }) {
     const lista = puzzlesOfSector(setor.n);
     const liberado = setorLiberado(resolvidos, setor.n, t);
     const desbloqueado = setorDesbloqueado(resolvidos, setor.n);
+    const protegido = setor.n === 3 && liberado && !acesso3;
     const feitos = resolvidosNoSetor(resolvidos, setor.n);
     const completo = setorConcluido(resolvidos, setor.n);
     const restante = restanteSetor(resolvidos, setor.n, t);
@@ -286,6 +296,7 @@ export default function Archive({ session, onLogout }) {
             <span
               className={
                 !liberado ||
+                protegido ||
                 setor.state === "corrompido" ||
                 setor.state === "ausente"
                   ? "chip chip--deny"
@@ -293,7 +304,7 @@ export default function Archive({ session, onLogout }) {
               }
             >
               <span className="dot" aria-hidden="true" />
-              {!liberado ? "lacrado" : setor.state}
+              {!liberado ? "lacrado" : protegido ? "protegido" : setor.state}
             </span>
           </div>
 
@@ -321,6 +332,10 @@ export default function Archive({ session, onLogout }) {
           </div>
         </header>
 
+        {protegido ? (
+          <AcessoSetor onLiberar={liberarSetor3} />
+        ) : (
+          <>
         {!liberado && (
           <div className="banner">
             <b aria-hidden="true">▲</b>
@@ -385,9 +400,11 @@ export default function Archive({ session, onLogout }) {
             />
           ))}
         </div>
+          </>
+        )}
       </div>
     );
-  }, [view, resolvidos, pistas, notas, aviso, setorAtual, pedirPista, resolver, salvarNotasAgora, t]);
+  }, [view, resolvidos, pistas, notas, aviso, setorAtual, pedirPista, resolver, salvarNotasAgora, acesso3, liberarSetor3, t]);
 
   return (
     <div className="console">
