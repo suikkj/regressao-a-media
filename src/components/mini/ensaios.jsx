@@ -382,7 +382,15 @@ export function Repeticao({ fase, onWin }) {
     if (atual[pos] !== seq[pos]) { setEstado("erro"); glitch(1.1); return; }
     if (atual.length === seq.length) {
       if (rodada + 1 >= RODADAS.length) { setEstado("fim"); onWin(); }
-      else { const p = rodada + 1; setRodada(p); setTimeout(() => iniciar(p), 700); }
+      else {
+        // Fecha a janela de input ANTES do intervalo entre rodadas: sem isso o
+        // jogador podia clicar nos 700 ms de espera e derrubar a rodada que
+        // acabou de acertar.
+        setEstado("transicao");
+        const p = rodada + 1;
+        setRodada(p);
+        timers.current.push(setTimeout(() => iniciar(p), 700));
+      }
     }
   };
 
@@ -408,6 +416,7 @@ export function Repeticao({ fase, onWin }) {
             {estado === "pronto" && "aguardando conexão"}
             {estado === "mostrando" && "recebendo padrão…"}
             {estado === "aguardando" && "repita agora"}
+            {estado === "transicao" && "aceito — próxima rodada"}
             {estado === "erro" && "recusado — clique para repetir a rodada"}
             {estado === "fim" && "SINCRONIA ACEITA"}
           </p>
