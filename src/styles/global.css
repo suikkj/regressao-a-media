@@ -2954,6 +2954,7 @@ input {
 
 .quebra__grid {
   display: grid;
+  width: 100%;
   gap: 1px;
   max-width: 560px;
   aspect-ratio: 1;
