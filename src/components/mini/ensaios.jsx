@@ -675,61 +675,39 @@ export function Deducao({ fase, onWin }) {
 /* ═════════════════════ 08 · SINCRONIA (tempo real) ═════════════════════ */
 
 const CANAIS = [
-  { nome: "eixo A", vel: 0.9 },
-  { nome: "eixo B", vel: 1.3 },
-  { nome: "eixo C", vel: 0.6 },
-  { nome: "eixo D", vel: 1.7 },
+  { nome: "eixo A", vel: 40 },
+  { nome: "eixo B", vel: 57 },
+  { nome: "eixo C", vel: 74 },
+  { nome: "eixo D", vel: 91 },
 ];
 
+const TOL = 12; // janela de acerto, em graus
+
 export function Sincronia({ fase, onWin }) {
-  const [angulos, setAngulos] = useState([120, 200, 300, 60]);
-  const [ajuste, setAjuste] = useState([0, 0, 0, 0]);
-  const [trava, setTrava] = useState(0);
+  const [angulos, setAngulos] = useState([0, 90, 180, 270]);
+  const [travados, setTravados] = useState([false, false, false, false]);
+  const [erro, setErro] = useState("");
   const [fim, setFim] = useState(false);
 
   const angRef = useRef(angulos);
-  const ajusteRef = useRef(ajuste);
+  const travRef = useRef([false, false, false, false]);
   const winRef = useRef(onWin);
   const fimRef = useRef(false);
-  ajusteRef.current = ajuste;
   winRef.current = onWin;
 
   useEffect(() => {
     if (fim) return undefined;
     let raf = 0;
     let ultimo = performance.now();
-    const travado = [false, false, false, false];
-    let contados = 0;
-    const tolerancia = 9;
 
     const passo = (agora) => {
       const dt = Math.min(0.05, (agora - ultimo) / 1000);
       ultimo = agora;
-
-      // Cada eixo TRAVA quando passa pela marca e para de girar. Sem isso os
-      // quatro nunca coincidem ao mesmo tempo e a fase é impossível.
-      const proximos = angRef.current.map((v, k) => {
-        if (travado[k]) return v;
-        const prox = (v + CANAIS[k].vel * 60 * dt) % 360;
-        const d = (((prox + ajusteRef.current[k]) % 360) + 360) % 360;
-        if (d < tolerancia || d > 360 - tolerancia) {
-          travado[k] = true;
-          contados += 1;
-          setTrava(contados);
-          return prox;
-        }
-        return prox;
-      });
-
+      const proximos = angRef.current.map((v, k) =>
+        travRef.current[k] ? v : (v + CANAIS[k].vel * dt) % 360
+      );
       angRef.current = proximos;
       setAngulos(proximos);
-
-      if (contados >= 4 && !fimRef.current) {
-        fimRef.current = true;
-        setFim(true);
-        winRef.current();
-        return;
-      }
       raf = requestAnimationFrame(passo);
     };
 
@@ -737,34 +715,57 @@ export function Sincronia({ fase, onWin }) {
     return () => cancelAnimationFrame(raf);
   }, [fim]);
 
+  const tentar = (k) => {
+    if (fimRef.current || travRef.current[k]) return;
+    const ang = angRef.current[k];
+    const dentro = ang < TOL || ang > 360 - TOL;
+    if (!dentro) {
+      setErro(`${CANAIS[k].nome} passou fora da marca`);
+      glitch(0.5);
+      return;
+    }
+    travRef.current[k] = true;
+    const total = travRef.current.filter(Boolean).length;
+    setTravados([...travRef.current]);
+    setErro("");
+    if (total >= 4) {
+      fimRef.current = true;
+      setFim(true);
+      winRef.current();
+    }
+  };
+
+  const presos = travados.filter(Boolean).length;
+
   return (
-    <Moldura fase={fase} dica="Quatro eixos giram em velocidades diferentes. Traga todos para a marca ao mesmo tempo e segure — o ajuste é seu, a deriva é deles.">
+    <Moldura fase={fase} dica="Cada eixo gira na sua própria velocidade. Clique no mostrador quando o ponteiro estiver na marca do topo para travá-lo — os quatro, e a fase abre.">
       <div className="sinc">
-        {CANAIS.map((c, i) => {
-          const ang = ((angulos[i] + ajuste[i]) % 360 + 360) % 360;
-          const perto = ang < 7 || ang > 353;
+        {CANAIS.map((c, k) => {
+          const ang = angulos[k];
+          const perto = ang < TOL || ang > 360 - TOL;
           return (
             <div key={c.nome} className="sinc__eixo">
-              <div className="sinc__mostrador" data-perto={perto}>
+              <button
+                type="button"
+                className="sinc__mostrador"
+                data-perto={perto}
+                data-preso={travados[k]}
+                onClick={() => tentar(k)}
+                aria-label={`travar ${c.nome}`}
+                disabled={travados[k] || fim}
+              >
                 <i style={{ transform: `rotate(${ang}deg)` }} />
                 <b />
-              </div>
+              </button>
               <span className="label">{c.nome}</span>
-              <input
-                type="range" min="-180" max="180" step="1" value={ajuste[i]}
-                onChange={(e) => {
-                  const v = Number(e.target.value);
-                  setAjuste((a) => a.map((x, k) => (k === i ? v : x)));
-                }}
-                aria-label={`ajuste do ${c.nome}`}
-              />
+              <span className="sinc__st">{travados[k] ? "travado" : `${Math.round(c.vel)}°/s`}</span>
             </div>
           );
         })}
       </div>
       <div className="ens__linha">
-        <span>trava <b>{trava}/4</b></span>
-        <span>{trava >= 4 ? "todos travados" : "girando — pare cada eixo na marca"}</span>
+        <span>travados <b>{presos}/4</b></span>
+        <span>{erro || (fim ? "em fase" : "clique na marca")}</span>
       </div>
       {fim ? ok("quatro eixos em fase — acesso antecipado concedido") : null}
     </Moldura>

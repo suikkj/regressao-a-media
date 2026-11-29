@@ -355,3 +355,31 @@
 @media (max-width: 640px) {
   .sat--amplo .sat__grid { max-width: none; gap: 5px; }
 }
+
+/* ensaio 08 — mostrador clicável */
+.sinc__mostrador {
+  appearance: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: border-color 120ms ease, background 120ms ease;
+}
+
+.sinc__mostrador:disabled { cursor: default; }
+
+.sinc__mostrador[data-preso="true"] {
+  border-color: var(--amber);
+  background: var(--amber-soft);
+}
+
+.sinc__mostrador[data-preso="true"] i {
+  background: var(--amber);
+  box-shadow: 0 0 10px var(--amber);
+}
+
+.sinc__st {
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
