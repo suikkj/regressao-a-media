@@ -214,10 +214,10 @@ export function RoteadorII({ fase, onWin }) {
 /* ═════════════════════ 03 · REPETIÇÃO (sequência) ═════════════════════ */
 
 const RODADAS = [
-  { lado: 5, tamanho: 6, janela: 11000 },
-  { lado: 6, tamanho: 6, janela: 9500 },
-  { lado: 7, tamanho: 7, janela: 8000 },
-  { lado: 8, tamanho: 8, janela: 7000 },
+  { lado: 2, tamanho: 4, janela: 11000 },
+  { lado: 3, tamanho: 5, janela: 9500 },
+  { lado: 4, tamanho: 6, janela: 8000 },
+  { lado: 5, tamanho: 7, janela: 7000 },
 ];
 
 export function Repeticao({ fase, onWin }) {
@@ -314,7 +314,7 @@ export function Repeticao({ fase, onWin }) {
   const pct = cfg ? (restante / cfg.janela) * 100 : 0;
 
   return (
-    <Moldura fase={fase} dica="Grade fechada: 5×5 com 6 pulsos na primeira rodada, até 8×8 com 8 na última. O nó não espera.">
+    <Moldura fase={fase} dica="Grade fechada: 2×2 com 4 pulsos na primeira rodada, até 5×5 com 7 na última. O nó não espera.">
       <div className="sat sat--amplo">
         <div className="sat__grid" style={{ gridTemplateColumns: `repeat(${cfg.lado}, minmax(0, 1fr))` }}>
           {Array.from({ length: cfg.lado * cfg.lado }, (_, i) => (

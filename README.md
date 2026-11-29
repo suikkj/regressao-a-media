@@ -163,7 +163,7 @@ volta no próximo carregamento.
 | Ensaio | Mecânica |
 |---|---|
 | 02 Roteador | malha lógica **6×6**, um caminho que produz o bit exigido |
-| 03 Repetição | quatro rodadas em grade fechada: **5×5/6 pulsos, 6×6/6, 7×7/7, 8×8/8**; janela de 11 s a 7 s |
+| 03 Repetição | quatro rodadas em grade fechada: **2×2/4 pulsos, 3×3/5, 4×4/6, 5×5/7**; janela de 11 s a 7 s |
 | 04 Filtro | **alvo móvel**: a frase só fica nítida perto de um ajuste que orbita; sustente 3 s |
 | 05 Sonar | **saída sempre visível**, paredes só aparecem quando a sonda bate; caminho garantido, 30 sondas |
 | 06 Dedução | cofre de cinco discos, seis símbolos, sete tentativas |
