@@ -12,6 +12,7 @@ import { UNLOCK_AT } from "./time.js";
  */
 
 export const CHAVE = "ram.cadeia.v1";
+const ESQUEMA = 2;
 export const GATE_MS = 30 * 60 * 1000;
 export const TOTAL = 8;
 
@@ -26,22 +27,51 @@ export const FASES = [
   { n: 8, cod: "ENS-08", nome: "Sincronia", func: "quatro eixos em fase" },
 ];
 
-const vazio = { feitos: [], proximoEm: 0, usuario: "", atual: 0 };
+const vazio = { feitos: [], proximoEm: 0, usuario: "", atual: 0, concluidoEm: 0, gateMs: 0, v: ESQUEMA };
 
 export function lerCadeia() {
+  let d = null;
   try {
     const cru = localStorage.getItem(CHAVE);
-    if (!cru) return { ...vazio };
-    const d = JSON.parse(cru);
-    return {
-      feitos: Array.isArray(d?.feitos) ? d.feitos.filter((n) => n >= 1 && n <= TOTAL) : [],
-      proximoEm: Number(d?.proximoEm) || 0,
-      usuario: typeof d?.usuario === "string" ? d.usuario : "",
-      atual: Number(d?.atual) || 0,
-    };
+    if (!cru) return { ...vazio, v: ESQUEMA };
+    d = JSON.parse(cru);
   } catch {
-    return { ...vazio };
+    return { ...vazio, v: ESQUEMA };
   }
+
+  const c = {
+    feitos: Array.isArray(d?.feitos) ? d.feitos.filter((n) => n >= 1 && n <= TOTAL) : [],
+    proximoEm: Number(d?.proximoEm) || 0,
+    usuario: typeof d?.usuario === "string" ? d.usuario : "",
+    atual: Number(d?.atual) || 0,
+    concluidoEm: Number(d?.concluidoEm) || 0,
+    gateMs: Number(d?.gateMs) || 0,
+    v: Number(d?.v) || 0,
+  };
+
+  // ── migrações ────────────────────────────────────────────────────────
+  // O prazo fica GRAVADO no navegador quando a fase é concluída. Se a regra
+  // do portão muda depois, quem já jogou continuaria cumprindo o prazo velho.
+  // Estas duas linhas reescrevem o prazo de quem veio de antes.
+  let mudou = false;
+  const agora = Date.now();
+
+  if (c.gateMs && c.gateMs !== GATE_MS && c.concluidoEm) {
+    c.proximoEm = c.concluidoEm + GATE_MS;   // regra do portão mudou
+    c.gateMs = GATE_MS;
+    mudou = true;
+  }
+
+  if (c.v !== ESQUEMA) {
+    const teto = agora + GATE_MS;
+    if (c.proximoEm > teto) c.proximoEm = teto;   // estado legado: nunca mais que um portão
+    c.v = ESQUEMA;
+    mudou = true;
+  }
+  if (mudou) {
+    try { localStorage.setItem(CHAVE, JSON.stringify(c)); } catch { /* modo privado */ }
+  }
+  return c;
 }
 
 export function gravar(c) {
@@ -85,6 +115,9 @@ export function concluir(n, agora, extra = {}) {
     ...extra,
     feitos,
     atual: 0,
+    concluidoEm: agora,
+    gateMs: portao,
+    v: ESQUEMA,
     proximoEm: faltam <= 0 ? 0 : agora + portao,
   };
   return gravar(novo);
