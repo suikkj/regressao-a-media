@@ -59,7 +59,7 @@ export const BOOT = {
 export const LOGIN = {
   eyebrow: "TERMINAL DE AUTENTICAÇÃO",
   hint:
-    "Credenciais emitidas antes do sonho começar. Sem elas, o índice não abre a sala do terceiro patamar.",
+    "Credenciais emitidas antes do sonho começar. Sem elas, o índice abre pelo trabalho: o acesso forçado cobra os oito ensaios.",
   idLabel: "IDENTIFICADOR",
   idPlaceholder: "server-…",
   keyLabel: "CHAVE DE ACESSO",
@@ -68,6 +68,10 @@ export const LOGIN = {
   submitting: "VALIDANDO…",
   granted: "ACESSO CONCEDIDO",
   digestLabel: "DIGEST LOCAL",
+  forcadoLink: "não sabe o identificador e a chave?",
+  forcadoNome: "acesso forçado",
+  forcadoOk: "acesso forçado concluído —",
+  forcadoEntrar: "entrar sem credenciais",
   errors: {
     id: "IDENTIFICADOR NÃO CONSTA NO ÍNDICE DE OPERADORES.",
     key: "CHAVE REJEITADA — DIVERGÊNCIA NO DIGEST.",

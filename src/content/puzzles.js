@@ -257,7 +257,7 @@ export const PUZZLES = [
     ],
     fields: ["Qual o ID da Sessão?"],
     hints: [
-      "O receptor é o mesmo do acesso antecipado: oito pares, uma faixa estreita. Sintonize e mantenha.",
+      "O receptor é o mesmo do acesso forçado: oito pares, uma faixa estreita. Sintonize e mantenha.",
       "O que sai depois é um sinal de pulsos. Ele não está em texto — está em pares de dígitos.",
       "O último campo do relatório é o ID. Ele tem letra e número.",
     ],

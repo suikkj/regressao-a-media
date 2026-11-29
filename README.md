@@ -17,7 +17,7 @@ npm install
 npm run dev        # http://localhost:5173
 npm run build      # dist/
 npm run preview    # serve dist/ em http://localhost:4173
-npm test           # 352 asserções sobre os 36 enigmas
+npm test           # 358 asserções sobre os 36 enigmas e o portão de setor
 ```
 
 > **Abra por `localhost` ou `https`, nunca por `file://`.**
@@ -67,13 +67,19 @@ Para mudar a data, troque a string. Para mudar o dia inteiro do ARG, é só isso
 
 ---
 
-## A cadeia de acesso antecipado
+## A cadeia de acesso forçado
 
-Antes das 17h, o terminal oferece **oito ensaios** (tela "acesso antecipado").
-O primeiro nasce aberto; cada conclusão agenda o seguinte. Os ensaios 1 a 5 têm
-portão de três horas, comprimido quando falta pouco para a janela; do sexto em
-diante, o próximo abre na hora. Nenhum entrega a chave — o ensaio 01 entrega o
-**identificador** (`server-projeto-ram`), que o login reaproveita.
+O terminal oferece **oito ensaios** (tela "Acesso Forçado"), tanto na tela de
+boot quanto na de login. Quem não tem o identificador nem a chave entra por
+aqui: o primeiro ensaio nasce aberto, cada conclusão libera o seguinte **na
+hora** (sem portão, sem cooldown) e o oitavo entrega a sessão. Nenhum ensaio
+entrega a chave — o ensaio 01 recupera o **identificador**
+(`server-projeto-ram`) como flavor; a entrada vem da cadeia inteira.
+
+Com a cadeia completa, o login mostra **"acesso forçado concluído — entrar sem
+credenciais"** e a sessão fica marcada (`f: 1`): o console exibe
+`origem: acesso forçado` no bloco de sessão. Encerrar a sessão não apaga a
+cadeia; o botão de entrada forçada continua ali.
 
 ### ENS-01 · Sintonia
 
@@ -149,8 +155,8 @@ http://localhost:5173/?t=2026-11-29T10:00:00-03:00   # 7h antes da janela
 ## Os 36 enigmas
 
 Seis setores, seis pacotes cada, dificuldade de 1 a 5 **não decrescente dentro
-do setor** (o teste automatizado garante). Cada setor abre com **3 pacotes
-resolvidos** no anterior.
+do setor** (o teste automatizado garante). Cada setor exige os **seis pacotes**
+do anterior **e** o cooldown de 1h30 desde o sexto selo.
 
 | Setor | Tema | Nível | Mecânicas |
 |---|---|---|---|
@@ -165,6 +171,29 @@ O pacote **RAM-024** é a ficha de identificação obrigatória: cinco campos
 respondidos a partir do dossiê `d3` — **Aisha / Iselin / 2 / Deserto / 3**.
 O **RAM-036** fecha o jogo pedindo as seis chaves de setor — a chave do setor 02
 é **Heraclião** (a resposta do RAM-009), não o antigo `5863`.
+
+### Cooldown entre setores
+
+O sexto pacote de um setor carimba o instante em `ram.setores.v1`:
+
+```js
+{ v: 1, portoes: { "1": { concluidoEm: 1795…, gateMs: 5400000 } } }
+```
+
+O setor seguinte só abre quando `concluidoEm + 90 min` passa **e** o anterior
+está 6/6. `src/lib/setores.js` guarda a aritmética pura (testada: 1h30 exatos);
+`src/lib/progress.js` lê o estado e recalcula com a **constante atual**, não com
+o `gateMs` gravado — mudar o cooldown no código vale inclusive para quem já
+tinha concluído. O rail mostra o contador regressivo no lugar do `0/6`, e o
+clique no setor lacrado devolve o tempo restante.
+
+### Reset de progresso
+
+`src/lib/reset.js` guarda uma **epoch** (`ram.epoch.v1`). Quando a epoch do
+navegador não bate com a constante `EPOCH`, o app — antes do React montar —
+apaga todas as chaves `ram.*` (sessão, pacotes, pistas, caderno, cadeia), limpa
+o Cache Storage e regrava a epoch. Foi assim que o Setor 02 novo zerou todo
+mundo e deslogou geral em 29/11/2026. Para forçar outro reset, troque `EPOCH`.
 
 Cada pacote aberto tem **próximo** no topo (e um botão **próximo pacote** logo
 abaixo da recompensa): o jogador segue RAM a RAM sem voltar ao índice do setor.

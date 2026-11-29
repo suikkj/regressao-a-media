@@ -3,7 +3,7 @@ import Dossier from "./Dossier.jsx";
 import useNow from "../hooks/useNow.js";
 import { LOGIN } from "../content/ram.js";
 import { now } from "../lib/time.js";
-import { lerCadeia } from "../lib/cadeia.js";
+import { completa, lerCadeia, TOTAL } from "../lib/cadeia.js";
 import {
   cryptoAvailable,
   keyPreview,
@@ -32,7 +32,7 @@ function LockNote({ until, onExpire }) {
   );
 }
 
-export default function LoginScreen({ onAuthenticated }) {
+export default function LoginScreen({ onAuthenticated, onCadeia, onForcado }) {
   const [id, setId] = useState("");
   const [key, setKey] = useState("");
   const [reveal, setReveal] = useState(false);
@@ -41,8 +41,11 @@ export default function LoginScreen({ onAuthenticated }) {
   const [tries, setTries] = useState(0);
   const [lockUntil, setLockUntil] = useState(0);
   const [digest, setDigest] = useState("");
-  // Identificador recuperado na cadeia de acesso antecipado (fase 01).
-  const [recuperado] = useState(() => lerCadeia().usuario || "");
+  // Identificador e progresso do acesso forçado (fase 01 e ensaios).
+  const [cadeia] = useState(() => lerCadeia());
+  const recuperado = cadeia.usuario || "";
+  const feitos = cadeia.feitos.length;
+  const forcadoCompleto = completa(cadeia);
 
   const busy = phase === "checking" || phase === "granted";
   const locked = now() < lockUntil;
@@ -225,6 +228,24 @@ export default function LoginScreen({ onAuthenticated }) {
                   {phase === "granted" ? "✓" : "→"}
                 </span>
               </button>
+
+              {forcadoCompleto ? (
+                <button
+                  type="button"
+                  className="form__forcado form__forcado--ok"
+                  onClick={onForcado}
+                >
+                  {LOGIN.forcadoOk} <b>{LOGIN.forcadoEntrar}</b> ›
+                </button>
+              ) : (
+                <button type="button" className="form__forcado" onClick={onCadeia}>
+                  {LOGIN.forcadoLink} <b>{LOGIN.forcadoNome}</b>
+                  {feitos > 0 ? (
+                    <span className="mono"> · {feitos}/{TOTAL}</span>
+                  ) : null}{" "}
+                  ›
+                </button>
+              )}
 
               <div className="form__foot">
                 <span>{LOGIN.sessionNote}</span>

@@ -1,26 +1,20 @@
 import { UNLOCK_AT } from "./time.js";
 
 /**
- * CADEIA DE ACESSO ANTECIPADO
+ * CADEIA DE ACESSO FORÇADO
  *
- * Oito ensaios. A fase 1 já nasce aberta; cada fase seguinte abre depois de um
- * portão contado da conclusão da anterior (hoje zero: encadeia direto).
+ * Oito ensaios. A fase 1 já nasce aberta; cada fase seguinte abre assim que a
+ * anterior é concluída — sem portão, sem cooldown, sem espera. Quem não tem o
+ * identificador nem a chave entra por aqui: o terminal cede ao trabalho.
  *
- * O portão é comprimido quando falta pouco para o evento: se o jogador começar
- * tarde, a cadeia inteira ainda termina antes das 17h. Assim a promessa
- * ("desbloquear o site antes do horário") nunca vira mentira.
+ * O código do portão continua existindo (GATE_FASES/GATE_MS) para o dia em que
+ * a regra voltar, mas hoje todos os valores são zero.
  */
 
 export const CHAVE = "ram.cadeia.v1";
-const ESQUEMA = 2;
-// Espera depois de concluir cada ensaio. As fases 1 a 5 têm portão de 3h;
-// da 6 em diante não há espera.
-export const GATE_FASES = {
-  1: 3 * 60 * 60 * 1000,
-  2: 3 * 60 * 60 * 1000,
-  3: 3 * 60 * 60 * 1000,
-  4: 3 * 60 * 60 * 1000,
-};
+const ESQUEMA = 3;
+// Sem espera entre os ensaios do acesso forçado.
+export const GATE_FASES = {};
 export const GATE_MS = 0;
 
 /** Portão aplicável depois de concluir o ensaio n. */
@@ -122,8 +116,8 @@ export function concluir(n, agora, extra = {}) {
   const feitos = [...c.feitos, n].sort((a, b) => a - b);
   const faltam = TOTAL - feitos.length;
   const ateEvento = Math.max(0, UNLOCK_AT - agora);
-  // Soma dos portões que ainda faltam. Só comprime se essa soma não couber
-  // no tempo até a janela — assim as 3h valem cheias quando há folga.
+  // Soma dos portões que ainda faltam. Com GATE_FASES vazio a soma é zero e
+  // cada ensaio abre na hora; a fórmula fica para quando houver portão.
   let soma = 0;
   for (let k = n; k < TOTAL; k += 1) soma += portaoDe(k);
   const base = portaoDe(n);

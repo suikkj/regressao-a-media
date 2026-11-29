@@ -31,15 +31,19 @@ export default function Antena() {
     const reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const alvo = document.querySelectorAll(".antena .inst, .antena .antena__head > *");
     if (reduz || !alvo.length) return undefined;
-    const tw = gsap.from(alvo, {
-      y: 12,
-      autoAlpha: 0,
-      duration: 0.45,
-      stagger: 0.05,
-      ease: "power2.out",
-      clearProps: "all",
-      overwrite: true,
-    });
+    const tw = gsap.fromTo(
+      alvo,
+      { y: 12, autoAlpha: 0 },
+      {
+        y: 0,
+        autoAlpha: 1,
+        duration: 0.45,
+        stagger: 0.05,
+        ease: "power2.out",
+        clearProps: "all",
+        overwrite: true,
+      }
+    );
     return () => tw.kill();
   }, [aba]);
 

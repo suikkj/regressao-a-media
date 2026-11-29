@@ -3,21 +3,25 @@ import gsap from "gsap";
 import { SECTORS, puzzlesOfSector, PUZZLE_BY_ID, PUZZLES } from "../content/puzzles.js";
 import { PROJECT } from "../content/ram.js";
 import {
-  MINIMO_PARA_ABRIR,
+  PACOTES_POR_SETOR,
   TOTAL_PACOTES,
   lerLog,
   lerNotas,
   lerPistas,
   lerResolvidos,
+  marcarSetorConcluido,
   resolvidosNoSetor,
+  restanteSetor,
   salvarLog,
   salvarNotas,
   salvarRespostas,
   salvarPistas,
   salvarResolvidos,
+  setorConcluido,
   setorLiberado,
 } from "../lib/progress.js";
-import { clockBRT, dateBRT } from "../lib/time.js";
+import { hhmmss } from "../lib/cadeia.js";
+import { clockBRT, dateBRT, now } from "../lib/time.js";
 import useNow from "../hooks/useNow.js";
 import PuzzleView from "./PuzzleView.jsx";
 import DossieView from "./DossieView.jsx";
@@ -119,15 +123,21 @@ export default function Archive({ session, onLogout }) {
   const [pistas, setPistas] = useState(() => lerPistas());
   const [view, setView] = useState({ kind: "setor", n: 1 });
   const [aviso, setAviso] = useState("");
+  const t = useNow(1000);
 
   const setorAtual = view.kind === "setor" || view.kind === "puzzle" ? view.n ?? 1 : null;
 
   const resolver = useCallback((id, valores) => {
     if (Array.isArray(valores)) salvarRespostas(id, valores);
+    const puzzle = PUZZLE_BY_ID[id];
     setResolvidos((antes) => {
       const proximo = new Set(antes);
       proximo.add(id);
       salvarResolvidos(proximo);
+      // Sexto pacote do setor: carimba o início do cooldown de 1h30.
+      if (puzzle && resolvidosNoSetor(proximo, puzzle.sector) >= PACOTES_POR_SETOR) {
+        marcarSetorConcluido(puzzle.sector, now());
+      }
       return proximo;
     });
     setLog((antes) => {
@@ -150,11 +160,18 @@ export default function Archive({ session, onLogout }) {
     salvarNotas(valor);
   }, []);
 
+  function avisoLacrado(n) {
+    const cod = String(n).padStart(2, "0");
+    const restante = restanteSetor(resolvidos, n, t);
+    if (restante > 0) {
+      return `setor ${cod} lacrado — o índice libera em ${hhmmss(restante)}.`;
+    }
+    return `setor ${cod} lacrado — conclua os ${PACOTES_POR_SETOR} pacotes do setor ${String(n - 1).padStart(2, "0")}.`;
+  }
+
   function abrirPacote(puzzle, estado) {
     if (estado === "bloqueado") {
-      setAviso(
-        `setor ${String(puzzle.sector).padStart(2, "0")} ainda lacrado — resolva ${MINIMO_PARA_ABRIR} pacotes no setor anterior.`
-      );
+      setAviso(avisoLacrado(puzzle.sector));
       return;
     }
     setAviso("");
@@ -162,10 +179,8 @@ export default function Archive({ session, onLogout }) {
   }
 
   function irParaSetor(n) {
-    if (!setorLiberado(resolvidos, n)) {
-      setAviso(
-        `setor ${String(n).padStart(2, "0")} lacrado — resolva ${MINIMO_PARA_ABRIR} pacotes no setor ${String(n - 1).padStart(2, "0")} para abrir.`
-      );
+    if (!setorLiberado(resolvidos, n, t)) {
+      setAviso(avisoLacrado(n));
       return;
     }
     setAviso("");
@@ -186,15 +201,19 @@ export default function Archive({ session, onLogout }) {
       ".sec__head > *, .pac, .inst, .pz__head, .antena__head > *, .antena__tabs, .doc__head > *"
     );
     if (!alvos.length) return undefined;
-    const tw = gsap.from(alvos, {
-      y: 12,
-      autoAlpha: 0,
-      duration: 0.46,
-      stagger: 0.028,
-      ease: "power2.out",
-      clearProps: "all",
-      overwrite: true,
-    });
+    const tw = gsap.fromTo(
+      alvos,
+      { y: 12, autoAlpha: 0 },
+      {
+        y: 0,
+        autoAlpha: 1,
+        duration: 0.46,
+        stagger: 0.028,
+        ease: "power2.out",
+        clearProps: "all",
+        overwrite: true,
+      }
+    );
     return () => tw.kill();
   }, [view]);
 
@@ -205,7 +224,7 @@ export default function Archive({ session, onLogout }) {
       const irmaos = puzzlesOfSector(puzzle.sector);
       const posicao = irmaos.findIndex((p) => p.id === puzzle.id);
       let proximo = posicao >= 0 ? irmaos[posicao + 1] ?? null : null;
-      if (!proximo && puzzle.sector < SECTORS.length && setorLiberado(resolvidos, puzzle.sector + 1)) {
+      if (!proximo && puzzle.sector < SECTORS.length && setorLiberado(resolvidos, puzzle.sector + 1, t)) {
         proximo = puzzlesOfSector(puzzle.sector + 1)[0] ?? null;
       }
       return (
@@ -239,8 +258,12 @@ export default function Archive({ session, onLogout }) {
 
     const setor = SECTORS.find((s) => s.n === (view.n ?? 1)) ?? SECTORS[0];
     const lista = puzzlesOfSector(setor.n);
-    const liberado = setorLiberado(resolvidos, setor.n);
+    const liberado = setorLiberado(resolvidos, setor.n, t);
     const feitos = resolvidosNoSetor(resolvidos, setor.n);
+    const completo = setorConcluido(resolvidos, setor.n);
+    const restante = restanteSetor(resolvidos, setor.n, t);
+    const proximoRestante =
+      setor.n < SECTORS.length ? restanteSetor(resolvidos, setor.n + 1, t) : 0;
     const proximoId = lista.find((p) => !resolvidos.has(p.id))?.id ?? null;
 
     return (
@@ -274,7 +297,7 @@ export default function Archive({ session, onLogout }) {
             <div className="sec__stat">
               <span className="label">pacotes</span>
               <b className="mono">
-                {feitos} <i>/ 6</i>
+                {feitos} <i>/ {PACOTES_POR_SETOR}</i>
               </b>
             </div>
             <div className="sec__stat">
@@ -286,7 +309,7 @@ export default function Archive({ session, onLogout }) {
             <div className="sec__stat sec__stat--wide">
               <span className="label">reconstrução do setor</span>
               <span className="sec__meter">
-                <i style={{ width: `${(feitos / 6) * 100}%` }} />
+                <i style={{ width: `${(feitos / PACOTES_POR_SETOR) * 100}%` }} />
               </span>
             </div>
           </div>
@@ -296,8 +319,37 @@ export default function Archive({ session, onLogout }) {
           <div className="banner">
             <b aria-hidden="true">▲</b>
             <span>
-              Setor lacrado. Resolva {MINIMO_PARA_ABRIR} pacotes no setor{" "}
-              {String(setor.n - 1).padStart(2, "0")} para que o índice libere este.
+              {restante > 0 ? (
+                <>
+                  Setor lacrado — o índice libera em{" "}
+                  <b className="mono">{hhmmss(restante)}</b>.
+                </>
+              ) : (
+                <>
+                  Setor lacrado. Conclua os {PACOTES_POR_SETOR} pacotes do setor{" "}
+                  {String(setor.n - 1).padStart(2, "0")} para que o índice libere
+                  este.
+                </>
+              )}
+            </span>
+          </div>
+        )}
+
+        {liberado && completo && setor.n < SECTORS.length && (
+          <div className="banner banner--ok">
+            <b aria-hidden="true">✓</b>
+            <span>
+              Setor concluído.{" "}
+              {proximoRestante > 0 ? (
+                <>
+                  O setor {String(setor.n + 1).padStart(2, "0")} abre em{" "}
+                  <b className="mono">{hhmmss(proximoRestante)}</b>.
+                </>
+              ) : (
+                <>
+                  O setor {String(setor.n + 1).padStart(2, "0")} já está aberto.
+                </>
+              )}
             </span>
           </div>
         )}
@@ -327,7 +379,7 @@ export default function Archive({ session, onLogout }) {
         </div>
       </div>
     );
-  }, [view, resolvidos, pistas, notas, aviso, setorAtual, pedirPista, resolver, salvarNotasAgora]);
+  }, [view, resolvidos, pistas, notas, aviso, setorAtual, pedirPista, resolver, salvarNotasAgora, t]);
 
   return (
     <div className="console">
@@ -347,14 +399,16 @@ export default function Archive({ session, onLogout }) {
 
         <nav className="crail__sectors" aria-label="Setores">
           {SECTORS.map((s) => {
-            const liberado = setorLiberado(resolvidos, s.n);
+            const liberado = setorLiberado(resolvidos, s.n, t);
             const feitos = resolvidosNoSetor(resolvidos, s.n);
+            const restante = restanteSetor(resolvidos, s.n, t);
             return (
               <button
                 key={s.n}
                 type="button"
                 className="sitem"
                 data-locked={liberado ? "0" : "1"}
+                data-espera={restante > 0 ? "1" : "0"}
                 aria-current={
                   (view.kind === "setor" || view.kind === "puzzle") && setorAtual === s.n
                     ? "true"
@@ -366,11 +420,15 @@ export default function Archive({ session, onLogout }) {
                 <span className="sitem__body">
                   <span className="sitem__name">{s.name}</span>
                   <span className="sitem__bar">
-                    <i style={{ width: `${(feitos / 6) * 100}%` }} />
+                    <i style={{ width: `${(feitos / PACOTES_POR_SETOR) * 100}%` }} />
                   </span>
                 </span>
                 <span className="sitem__n2 mono">
-                  {liberado ? `${feitos}/6` : "··"}
+                  {liberado
+                    ? `${feitos}/${PACOTES_POR_SETOR}`
+                    : restante > 0
+                      ? hhmmss(restante)
+                      : "··"}
                 </span>
               </button>
             );
@@ -417,6 +475,9 @@ export default function Archive({ session, onLogout }) {
         <div className="ctel__block">
           <span className="label">sessão</span>
           <code className="ctel__code">{session?.n ?? "—"}</code>
+          {session?.f ? (
+            <span className="ctel__small">origem: acesso forçado</span>
+          ) : null}
           <Relogio />
         </div>
 
@@ -424,7 +485,7 @@ export default function Archive({ session, onLogout }) {
           <span className="label">índice reconstruído</span>
           <div className="ctel__big mono">{pct}%</div>
           <span className="ctel__small">
-            {total} de {TOTAL_PACOTES} pacotes · {SECTORS.filter((s) => setorLiberado(resolvidos, s.n)).length} de 6 setores
+            {total} de {TOTAL_PACOTES} pacotes · {SECTORS.filter((s) => setorLiberado(resolvidos, s.n, t)).length} de {SECTORS.length} setores
           </span>
         </div>
 

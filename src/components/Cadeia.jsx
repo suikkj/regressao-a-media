@@ -15,10 +15,11 @@ import {
 import { ENSAIOS } from "./mini/ensaios.jsx";
 
 /**
- * CADEIA — oito ensaios que abrem o terminal antes da hora.
+ * CADEIA — oito ensaios do acesso forçado.
  *
- * A fase 1 nasce aberta. Cada conclusão agenda a próxima; o portão é de seis
- * horas, comprimido se o jogador começou tarde (ver lib/cadeia.js).
+ * A fase 1 nasce aberta e cada conclusão libera a seguinte na hora: não há
+ * portão nem espera. Completar os oito ensaios entra no terminal sem
+ * identificador e sem chave.
  */
 export default function Cadeia({ onVoltar, onLiberado }) {
   const [cadeia, setCadeia] = useState(() => lerCadeia());
@@ -57,13 +58,13 @@ export default function Cadeia({ onVoltar, onLiberado }) {
             <button type="button" className="cadeia__voltar" onClick={onVoltar}>
               ← voltar ao terminal
             </button>
-            <span className="label">acesso antecipado</span>
+            <span className="label">acesso forçado</span>
           </div>
-          <h1 className="cadeia__title">Cadeia</h1>
+          <h1 className="cadeia__title">Acesso Forçado</h1>
           <p className="sec__intro">
-            Oito ensaios antes da janela. O primeiro já está aberto; cada um libera o
-            seguinte na hora. Nenhum deles entrega a chave — a chave não
-            está aqui.
+            Oito ensaios. Sem identificador e sem chave, o terminal só abre pelo
+            trabalho: cada ensaio vence o seguinte na hora, e o oitavo entrega a
+            entrada. Nenhum deles revela a chave — a chave não está aqui.
           </p>
           <div className="cadeia__meta">
             <span className="label">ensaios</span>
@@ -108,9 +109,9 @@ export default function Cadeia({ onVoltar, onLiberado }) {
           <div className="cadeia__palco">
             {fim ? (
               <div className="transmissao">
-                <span className="transmissao__tag">CADEIA COMPLETA</span>
-                <p>Acesso antecipado concedido. O terminal não espera mais a janela.</p>
-                <button className="btn" type="button" onClick={onLiberado}>Abrir terminal</button>
+                <span className="transmissao__tag">ACESSO FORÇADO CONCEDIDO</span>
+                <p>Oito ensaios vencidos. O terminal abre sem identificador e sem chave.</p>
+                <button className="btn" type="button" onClick={onLiberado}>Entrar no terminal</button>
               </div>
             ) : Comp ? (
               <Comp fase={fase} onWin={vencer} />
@@ -121,8 +122,8 @@ export default function Cadeia({ onVoltar, onLiberado }) {
                   {restanteMs(cadeia, agora) > 0 ? hhmmss(restanteMs(cadeia, agora)) : "SEM ESPERA"}
                 </b>
                 <p>
-                  Ensaios 1 a 5 têm portão de três horas. Do sexto em diante, o
-                  seguinte abre na hora.
+                  Sem espera entre os ensaios. O próximo abre assim que o anterior
+                  fecha.
                 </p>
                 <button
                   className="btn btn--ghost"

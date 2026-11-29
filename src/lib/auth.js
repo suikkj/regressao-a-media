@@ -22,6 +22,8 @@ const KEY_DIGEST =
 
 const SESSION_KEY = "ram.session.v1";
 const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
+// v2 invalida sessões emitidas antes do reset de 29/11/2026 (Setor 02 novo).
+const SESSION_SCHEMA = 2;
 
 export const cryptoAvailable = () =>
   typeof crypto !== "undefined" && !!crypto.subtle && !!crypto.subtle.digest;
@@ -90,8 +92,13 @@ function randomHex(bytes = 6) {
     .join("");
 }
 
-export function startSession() {
-  const token = { v: 1, t: Date.now(), n: randomHex(6) };
+export function startSession(meta = {}) {
+  const token = {
+    v: SESSION_SCHEMA,
+    t: Date.now(),
+    n: randomHex(6),
+    ...(meta?.forcado ? { f: 1 } : {}),
+  };
   try {
     localStorage.setItem(SESSION_KEY, JSON.stringify(token));
   } catch {
@@ -105,7 +112,10 @@ export function readSession() {
     const raw = localStorage.getItem(SESSION_KEY);
     if (!raw) return null;
     const token = JSON.parse(raw);
-    if (!token || token.v !== 1) return null;
+    if (!token || token.v !== SESSION_SCHEMA) {
+      localStorage.removeItem(SESSION_KEY);
+      return null;
+    }
     if (!Number.isFinite(token.t) || Date.now() - token.t > SESSION_TTL_MS) {
       localStorage.removeItem(SESSION_KEY);
       return null;

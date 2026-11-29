@@ -8,10 +8,20 @@
 
 import { SELOS } from "../content/selos.js";
 import { PUZZLES } from "../content/puzzles.js";
+import {
+  GATE_SETOR_MS,
+  PACOTES_POR_SETOR,
+  restanteDePortao,
+  setorCompleto,
+} from "./setores.js";
+
+export { GATE_SETOR_MS, PACOTES_POR_SETOR };
 
 const CHAVE_RESOLVIDOS = "ram.solved.v3";
 const CHAVE_NOTAS = "ram.caderno.v1";
 const CHAVE_PISTAS = "ram.pistas.v1";
+const CHAVE_PORTES = "ram.setores.v1";
+const ESQUEMA_PORTES = 1;
 
 /** Igual à de tools/selos.mjs. Mudar aqui exige regerar os selos. */
 export function normalizar(valor) {
@@ -76,6 +86,59 @@ function escrever(chave, valor) {
   }
 }
 
+/* ---------------- portões entre setores ---------------- */
+
+/**
+ * Carimbos de conclusão por setor. O `gateMs` gravado é histórico; a leitura
+ * recalcula sempre com GATE_SETOR_MS (regra atual), então mudar o cooldown no
+ * código vale para todo mundo — inclusive para quem já tinha concluído.
+ */
+export function lerPortoes() {
+  const bruto = ler(CHAVE_PORTES, null);
+  const fonte =
+    bruto && typeof bruto === "object" && bruto.portoes && typeof bruto.portoes === "object"
+      ? bruto.portoes
+      : {};
+  const portoes = {};
+  for (const [chave, valor] of Object.entries(fonte)) {
+    const n = Number(chave);
+    if (!Number.isInteger(n) || n < 1 || n > 6) continue;
+    const concluidoEm = Number(valor?.concluidoEm) || 0;
+    if (!concluidoEm) continue;
+    portoes[n] = {
+      concluidoEm,
+      gateMs: GATE_SETOR_MS,
+      v: ESQUEMA_PORTES,
+    };
+  }
+  return { v: ESQUEMA_PORTES, portoes };
+}
+
+/** Marca o instante do sexto selo. Idempotente: o primeiro carimbo vence. */
+export function marcarSetorConcluido(setor, quando = Date.now()) {
+  const estado = lerPortoes();
+  if (estado.portoes[setor]) return estado;
+  estado.portoes[setor] = {
+    concluidoEm: quando,
+    gateMs: GATE_SETOR_MS,
+    v: ESQUEMA_PORTES,
+  };
+  escrever(CHAVE_PORTES, estado);
+  return estado;
+}
+
+/**
+ * Quanto falta para o setor `setor` abrir. Devolve 0 quando o portão não se
+ * aplica (setor 1, setor anterior incompleto ou portão já vencido) — quem
+ * chama distingue "lacrado por conteúdo" de "lacrado por tempo" olhando o
+ * número de pacotes do setor anterior.
+ */
+export function restanteSetor(solved, setor, agora = Date.now()) {
+  if (setor <= 1) return 0;
+  if (!setorCompleto(resolvidosNoSetor(solved, setor - 1))) return 0;
+  return restanteDePortao(lerPortoes().portoes[setor - 1], agora);
+}
+
 export function lerResolvidos() {
   const lista = ler(CHAVE_RESOLVIDOS, []);
   return new Set(Array.isArray(lista) ? lista : []);
@@ -130,19 +193,29 @@ export function salvarPistas(pistas) {
 /* ---------------- regras do arquivo ---------------- */
 
 export const PISTAS_POR_PACOTE = 3;
-export const MINIMO_PARA_ABRIR = 3;
 
 export function resolvidosNoSetor(solved, setor) {
   return PUZZLES.filter((p) => p.sector === setor && solved.has(p.id)).length;
 }
 
-/** Setor 1 sempre aberto; os outros pedem 3 pacotes no setor anterior. */
-export function setorLiberado(solved, setor) {
+/** O setor anterior foi até o fim? (seis de seis) */
+export function setorConcluido(solved, setor) {
+  return setorCompleto(resolvidosNoSetor(solved, setor));
+}
+
+/**
+ * Setor 1 sempre aberto. Do 2 em diante: o anterior precisa estar 100%
+ * concluído E o cooldown de 1h30 desde o sexto selo precisa ter vencido.
+ * `agora` é passado de fora para a UI poder contar ao vivo e para o override
+ * de tempo do modo dev valer também aqui.
+ */
+export function setorLiberado(solved, setor, agora = Date.now()) {
   // atalho de desenvolvimento: ?tudo=1 abre os seis setores sem marcar nada
   if (import.meta.env.DEV && typeof location !== "undefined" &&
       new URLSearchParams(location.search).has("tudo")) return true;
   if (setor <= 1) return true;
-  return resolvidosNoSetor(solved, setor - 1) >= MINIMO_PARA_ABRIR;
+  if (!setorConcluido(solved, setor - 1)) return false;
+  return restanteSetor(solved, setor, agora) <= 0;
 }
 
 export function progressoTotal(solved) {

@@ -159,7 +159,7 @@ export const DOSSIES = [
         "Papel e caneta. O caderno do terminal guarda o que você descobrir, e você vai precisar dele.",
       ]},
       { t: "h", v: "Sobre a dificuldade" },
-      { t: "p", v: "Os setores abrem em ordem. Cada um exige três pacotes resolvidos no anterior. Do setor 03 em diante, o artefato não entrega a resposta sozinho: ele entrega o caminho." },
+      { t: "p", v: "Os setores abrem em ordem. Cada um exige os seis pacotes do anterior — e o índice cobra uma hora e meia antes de liberar o seguinte. Do setor 03 em diante, o artefato não entrega a resposta sozinho: ele entrega o caminho." },
       { t: "quote", v: "Se o padrão se repetir, não conserte. Só anote a hora." },
     ],
   },

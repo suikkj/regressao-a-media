@@ -139,7 +139,7 @@ export default function BootScreen({ onUnlocked, onCadeia }) {
 
           <div className="terminal__foot">
             <button type="button" className="terminal__link" onClick={onCadeia}>
-              acesso antecipado ›
+              acesso forçado ›
             </button>
             <span>RAM-01</span>
           </div>

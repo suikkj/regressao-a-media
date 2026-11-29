@@ -963,6 +963,38 @@ input {
   color: var(--ink-3);
 }
 
+.form__forcado {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px 0 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+  background: none;
+  color: var(--ink-3);
+  font: inherit;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  line-height: 1.6;
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+
+.form__forcado b {
+  color: var(--amber);
+  font-weight: 500;
+}
+
+.form__forcado:hover,
+.form__forcado:focus-visible {
+  color: var(--ink);
+}
+
+.form__forcado--ok {
+  border-top-color: var(--amber);
+}
+
 /* ---------- hub ----------------------------------------------------- */
 
 .hub {
@@ -1103,6 +1135,15 @@ input {
 .banner b {
   color: var(--oxide);
   font-weight: 500;
+}
+
+.banner--ok {
+  border-left-color: var(--amber);
+  background: var(--amber-soft);
+}
+
+.banner--ok b {
+  color: var(--amber);
 }
 
 /* ---------- pacotes ------------------------------------------------- */
@@ -1583,6 +1624,15 @@ input {
   opacity: 0.45;
 }
 
+/* Portão de tempo: o setor está lacrado, mas o contador precisa ser lido. */
+.sitem[data-espera="1"] {
+  opacity: 0.82;
+}
+
+.sitem[data-espera="1"] .sitem__n2 {
+  color: var(--amber);
+}
+
 .sitem__n {
   font-size: 10px;
   color: var(--ink-3);
@@ -1635,6 +1685,8 @@ input {
   font-size: 9.5px;
   color: var(--ink-2);
   letter-spacing: 0.06em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .crail__foot {

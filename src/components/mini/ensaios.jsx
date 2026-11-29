@@ -765,7 +765,7 @@ export function Sincronia({ fase, onWin }) {
         <span>travados <b>{presos}/4</b></span>
         <span>{erro || (fim ? "em fase" : "clique na marca")}</span>
       </div>
-      {fim ? ok("quatro eixos em fase — acesso antecipado concedido") : null}
+      {fim ? ok("quatro eixos em fase — acesso forçado concedido") : null}
     </Moldura>
   );
 }
