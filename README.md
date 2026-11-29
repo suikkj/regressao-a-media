@@ -77,17 +77,21 @@ diante, o próximo abre na hora. Nenhum entrega a chave — o ensaio 01 entrega 
 
 ### ENS-01 · Sintonia
 
-O receptor varre 87,5–108,0 MHz e a portadora é **sorteada a cada partida**. A
-estática cresce perto dela; dentro da faixa, o chiado abre e uma voz lê **oito
-pares** (dezesseis caracteres), com **1 s entre o dígito e a letra** e **2,5 s
-entre pares**. O dial **deriva sozinho** durante a leitura: sair da faixa corta
-a voz, zera a seleção e a leitura recomeça.
+O receptor varre **97–220 MHz**. A portadora é sorteada e **muda de lugar a
+cada 3 segundos** — salta 3–10 MHz, refletindo nas bordas. O chiado é
+propositalmente **sujo**: ruído largo, estalo e hum de rede, e continua alto em
+cima da portadora; a voz chega baixa, filtrada e levemente distorcida, para não
+ser inteligível de graça.
 
-O código é montado num **grid 8×8** (linhas 1–8, colunas A–H): clique os pares
-na ordem ouvida, inclusive durante os vãos de 2,5 s. Um **canvas de ondas**
-mostra o estado da portadora — fora de sintonia, onda curta e agitada; em fase,
-onda larga e calma. Ouvir inteiro libera o registro; acertar os oito pares
-revela o identificador.
+A leitura tem **oito janelas de 3 s**. Em cada janela a voz lê **um par**
+(dígito + letra, **1 s** entre os dois); o jogador tem **1,2 s** para
+reencontrar o alvo, ouve o par e o clica no **grid 8×8** (linhas 1–8, colunas
+A–H). Par fora de fase fica **vermelho** e não conta; “tentar de novo” recomeça
+a caçada com a mesma sequência. O dial ainda deriva um pouco.
+
+O **canvas de ondas** mostra a portadora: fora de sintonia, onda curta e
+agitada; em fase, onda larga e calma. A onda é só a bússola — quem entrega o
+código é a voz, por cima do chiado.
 
 O som é pré-renderizado: `public/voz/{0..9,a..h}.wav`, 18 amostras curtas
 (mono, 24 kHz). O cliente só agenda buffers — nenhum modelo de TTS é baixado
@@ -121,7 +125,8 @@ Atalhos de desenvolvimento (eliminados no build):
 ```
 http://localhost:5173/?t=2026-11-29T10:00:00-03:00   # 7h antes da janela
 &codigo=5A4B8C3D5E5F1G2H                             # fixa os oito pares do ENS-01
-&freq=103.7                                          # fixa a portadora do ENS-01
+&freq=103.7                                          # fixa a portadora inicial
+&fixo=1                                              # congela a portadora (sem saltos)
 &tudo=1                                             # abre os seis setores
 ```
 

@@ -330,6 +330,16 @@
   width: 14px;
 }
 
+.escuta i[data-estado="ok"] {
+  background: var(--amber);
+  border-color: var(--amber);
+}
+
+.escuta i[data-estado="perdido"] {
+  background: var(--oxide);
+  border-color: var(--oxide);
+}
+
 .escuta__form {
   display: flex;
   align-items: flex-end;
