@@ -107,6 +107,10 @@ O som é pré-renderizado: `public/voz/{0..9,a..h}.wav`, 18 amostras curtas
 por quem visita o site. As letras são sintetizadas pelo **nome** em português
 (á, bê, cê…), não pela letra crua.
 
+O painel tem **volume ajustável** (0–100%), aplicado depois do compressor para
+não mexer no equilíbrio chiado/voz; o valor fica em `ram.sintonia.volume` e
+volta no próximo carregamento.
+
 ### ENS-02 a ENS-08
 
 | Ensaio | Mecânica |

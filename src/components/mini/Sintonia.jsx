@@ -41,9 +41,23 @@ const DERIVA_RUIDO = 0.006;
 const PARES = 8;
 const SALTO_MIN = 3;
 const SALTO_MAX = 10;
+const VOLUME_INICIAL = 0.8;
+const VOLUME_CHAVE = "ram.sintonia.volume";
 const IDENTIFICADOR = "server-projeto-ram";
 const LETRAS = "ABCDEFGH";
 const NUMEROS = [1, 2, 3, 4, 5, 6, 7, 8];
+
+/** Lê o volume salvo (0–1); qualquer coisa estranha cai no padrão. */
+function lerVolume() {
+  try {
+    const bruto = typeof localStorage === "undefined" ? null : localStorage.getItem(VOLUME_CHAVE);
+    if (bruto !== null) {
+      const v = Number(bruto);
+      if (Number.isFinite(v) && v >= 0 && v <= 1) return v;
+    }
+  } catch { /* storage bloqueado */ }
+  return VOLUME_INICIAL;
+}
 
 /** Sorteia PARES células únicas do grid 1–8 × A–H. */
 function sortearPares() {
@@ -121,11 +135,13 @@ export function Sintonia({ fase, onWin }) {
   const [sel, setSel] = useState([]);
   const [janelas, setJanelas] = useState(() => Array(PARES).fill(""));
   const [volta, setVolta] = useState(0);
+  const [volume, setVolume] = useState(() => lerVolume());
   const [erro, setErro] = useState("");
 
   const ctxRef = useRef(null);
   const nosRef = useRef(null);
   const vozesRef = useRef(null);
+  const volumeRef = useRef(volume);
   const freqRef = useRef(freq);
   const alvoRef = useRef(FREQ_DEV || Math.round((FM_MIN + Math.random() * (FM_MAX - FM_MIN)) * 10) / 10);
   const estadoRef = useRef(estado);
@@ -147,6 +163,7 @@ export function Sintonia({ fase, onWin }) {
   freqRef.current = freq;
   estadoRef.current = estado;
   ligadoRef.current = ligado;
+  volumeRef.current = volume;
   winRef.current = onWin;
 
   const setEst = (novo) => {
@@ -248,6 +265,7 @@ export function Sintonia({ fase, onWin }) {
       emBanda: () => Math.abs(freqRef.current - alvoRef.current) <= BANDA,
       sinal: () => nosRef.current?.gSinal.gain.value ?? 0,
       ctxState: () => ctxRef.current?.state ?? "sem-ctx",
+      volume: () => nosRef.current?.gVolume.gain.value ?? volumeRef.current,
       rmsVoz: () => {
         const a = nosRef.current?.analisador;
         if (!a) return 0;
@@ -353,6 +371,11 @@ export function Sintonia({ fase, onWin }) {
       comp.attack.value = 0.004;
       comp.release.value = 0.2;
 
+      // Volume do jogador: depois do compressor, para o slider ser o volume
+      // de saída e não mexer no equilíbrio chiado/voz.
+      const gVolume = ctx.createGain();
+      gVolume.gain.value = volumeRef.current;
+
       ruido.connect(banda).connect(gRuido).connect(master);
       estalo.connect(hpEstalo).connect(gEstalo).connect(master);
       hum.connect(lpHum).connect(gHum).connect(master);
@@ -360,14 +383,14 @@ export function Sintonia({ fase, onWin }) {
       voz.connect(hp).connect(lp).connect(shaper).connect(gSinal);
       gSinal.connect(analisador);
       gSinal.connect(master);
-      master.connect(comp).connect(ctx.destination);
+      master.connect(comp).connect(gVolume).connect(ctx.destination);
       ruido.start();
       estalo.start();
       hum.start();
       tom.start();
       master.gain.linearRampToValueAtTime(0.6, ctx.currentTime + 0.35);
 
-      nosRef.current = { ruido, banda, gRuido, estalo, gEstalo, hum, gHum, tom, gTom, voz, gSinal, analisador, master };
+      nosRef.current = { ruido, banda, gRuido, estalo, gEstalo, hum, gHum, tom, gTom, voz, gSinal, analisador, gVolume, master };
       capturaRef.current = {
         d: Array(PARES).fill(false),
         l: Array(PARES).fill(false),
@@ -515,6 +538,18 @@ export function Sintonia({ fase, onWin }) {
     setVolta(1);
     programarVolta(0);
   };
+
+  function ajustarVolume(novo) {
+    const v = Math.min(1, Math.max(0, novo));
+    volumeRef.current = v;
+    setVolume(v);
+    try { localStorage.setItem(VOLUME_CHAVE, String(v)); } catch { /* storage bloqueado */ }
+    const ctx = ctxRef.current;
+    const nos = nosRef.current;
+    if (ctx && nos?.gVolume) {
+      try { nos.gVolume.gain.setTargetAtTime(v, ctx.currentTime, 0.03); } catch { /* contexto morto */ }
+    }
+  }
 
   // Monitor de faixa + ganhos do rádio.
   useEffect(() => {
@@ -716,6 +751,19 @@ export function Sintonia({ fase, onWin }) {
           <p className="radio__estado" data-on={aceso}>
             {leituraEstado}
           </p>
+          <label className="radio__vol">
+            <span>volume</span>
+            <input
+              type="range"
+              min={0}
+              max={100}
+              step={1}
+              value={Math.round(volume * 100)}
+              onChange={(evento) => ajustarVolume(Number(evento.target.value) / 100)}
+              aria-label="Volume do receptor"
+            />
+            <b>{Math.round(volume * 100)}%</b>
+          </label>
           <div
             className="escuta escuta--pares"
             role="img"
