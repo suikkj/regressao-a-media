@@ -4,7 +4,7 @@ import { UNLOCK_AT } from "./time.js";
  * CADEIA DE ACESSO ANTECIPADO
  *
  * Oito ensaios. A fase 1 já nasce aberta; cada fase seguinte abre depois de um
- * portão de 30 min contado da conclusão da anterior.
+ * portão contado da conclusão da anterior (hoje zero: encadeia direto).
  *
  * O portão é comprimido quando falta pouco para o evento: se o jogador começar
  * tarde, a cadeia inteira ainda termina antes das 17h. Assim a promessa
@@ -13,7 +13,7 @@ import { UNLOCK_AT } from "./time.js";
 
 export const CHAVE = "ram.cadeia.v1";
 const ESQUEMA = 2;
-export const GATE_MS = 30 * 60 * 1000;
+export const GATE_MS = 0; // sem espera entre ensaios: o acesso antecipado é livre
 export const TOTAL = 8;
 
 export const FASES = [
