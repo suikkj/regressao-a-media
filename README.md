@@ -20,6 +20,20 @@ npm run preview    # serve dist/ em http://localhost:4173
 npm test           # 358 asserções sobre os 36 enigmas e o portão de setor
 ```
 
+### Build com todos os setores lacrados
+
+Para revisar o estado em que nenhum setor foi liberado — inclusive o 01:
+
+```bash
+VITE_TRAVA_SETORES=1 npm run build -- --outDir dist-lacrado
+npx vite preview --outDir dist-lacrado --port 4174
+```
+
+Abra `http://localhost:4174/?demo=1`: o atalho de inspeção cria a sessão e
+mostra o arquivo direto. O rail fica com os seis setores em `×`, o setor 01
+mostra `LACRADO` e todos os pacotes mostram `BLOQUEADO`. O build normal não
+define `VITE_TRAVA_SETORES`; nesse caso, `?demo=1` não cria sessão nenhuma.
+
 > **Abra por `localhost` ou `https`, nunca por `file://`.**
 > Login, selos e recompensas usam `crypto.subtle`, que só existe em contexto
 > seguro. Duplo clique no `dist/index.html` cai em "TERMINAL SEM SUPORTE

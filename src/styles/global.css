@@ -1624,6 +1624,16 @@ input {
   opacity: 0.45;
 }
 
+/* Selecionado e lacrado: não pode parecer disponível. */
+.sitem[data-locked="1"][aria-current="true"] {
+  background: transparent;
+  border-left-color: var(--rule-2);
+}
+
+.sitem[data-locked="1"][aria-current="true"]:not([data-espera="1"]) {
+  opacity: 0.62;
+}
+
 /* Portão de tempo: o setor está lacrado, mas o contador precisa ser lido. */
 .sitem[data-espera="1"] {
   opacity: 0.82;
@@ -1897,7 +1907,7 @@ input {
 }
 
 .pac[data-state="bloqueado"] {
-  opacity: 0.4;
+  opacity: 0.5;
   cursor: not-allowed;
 }
 

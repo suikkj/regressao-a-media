@@ -78,7 +78,9 @@ function Pacote({ puzzle, estado, proximo, onAbrir }) {
       <span className="pac__title">{puzzle.title}</span>
       <span className="pac__foot">
         <span>{rotulo}</span>
-        <span aria-hidden="true">{estado === "resolvido" ? "●" : "→"}</span>
+        <span aria-hidden="true">
+          {estado === "resolvido" ? "●" : estado === "bloqueado" ? "×" : "→"}
+        </span>
       </span>
     </button>
   );
@@ -279,15 +281,15 @@ export default function Archive({ session, onLogout }) {
             <h2 className="sec__title">{setor.name}</h2>
             <span
               className={
-                setor.state === "corrompido"
+                !liberado ||
+                setor.state === "corrompido" ||
+                setor.state === "ausente"
                   ? "chip chip--deny"
-                  : setor.state === "ausente"
-                    ? "chip chip--deny"
-                    : "chip chip--open"
+                  : "chip chip--open"
               }
             >
               <span className="dot" aria-hidden="true" />
-              {setor.state}
+              {!liberado ? "lacrado" : setor.state}
             </span>
           </div>
 
@@ -319,7 +321,9 @@ export default function Archive({ session, onLogout }) {
           <div className="banner">
             <b aria-hidden="true">▲</b>
             <span>
-              {restante > 0 ? (
+              {setor.n === 1 ? (
+                <>Setor lacrado — o índice ainda não liberou nenhum setor.</>
+              ) : restante > 0 ? (
                 <>
                   Setor lacrado — o índice libera em{" "}
                   <b className="mono">{hhmmss(restante)}</b>.
@@ -428,7 +432,7 @@ export default function Archive({ session, onLogout }) {
                     ? `${feitos}/${PACOTES_POR_SETOR}`
                     : restante > 0
                       ? hhmmss(restante)
-                      : "··"}
+                      : "×"}
                 </span>
               </button>
             );

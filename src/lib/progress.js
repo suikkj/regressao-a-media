@@ -23,6 +23,13 @@ const CHAVE_PISTAS = "ram.pistas.v1";
 const CHAVE_PORTES = "ram.setores.v1";
 const ESQUEMA_PORTES = 1;
 
+// Build de inspeção: `VITE_TRAVA_SETORES=1 npm run build` fecha os seis
+// setores, inclusive o 01, para revisar o estado "tudo lacrado". O build
+// normal não define a variável e nada muda.
+const TRAVA_SETORES =
+  typeof import.meta.env !== "undefined" &&
+  import.meta.env.VITE_TRAVA_SETORES === "1";
+
 /** Igual à de tools/selos.mjs. Mudar aqui exige regerar os selos. */
 export function normalizar(valor) {
   return String(valor ?? "")
@@ -210,6 +217,7 @@ export function setorConcluido(solved, setor) {
  * de tempo do modo dev valer também aqui.
  */
 export function setorLiberado(solved, setor, agora = Date.now()) {
+  if (TRAVA_SETORES) return false;
   // atalho de desenvolvimento: ?tudo=1 abre os seis setores sem marcar nada
   if (import.meta.env.DEV && typeof location !== "undefined" &&
       new URLSearchParams(location.search).has("tudo")) return true;
