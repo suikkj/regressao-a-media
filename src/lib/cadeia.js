@@ -13,7 +13,18 @@ import { UNLOCK_AT } from "./time.js";
 
 export const CHAVE = "ram.cadeia.v1";
 const ESQUEMA = 2;
-export const GATE_MS = 0; // sem espera entre ensaios: o acesso antecipado é livre
+// Espera depois de concluir cada ensaio. As fases 1 a 5 têm portão de 3h;
+// da 6 em diante não há espera.
+export const GATE_FASES = {
+  1: 3 * 60 * 60 * 1000,
+  2: 3 * 60 * 60 * 1000,
+  3: 3 * 60 * 60 * 1000,
+  4: 3 * 60 * 60 * 1000,
+};
+export const GATE_MS = 0;
+
+/** Portão aplicável depois de concluir o ensaio n. */
+export const portaoDe = (n) => (GATE_FASES[n] ?? GATE_MS);
 export const TOTAL = 8;
 
 export const FASES = [
@@ -56,9 +67,11 @@ export function lerCadeia() {
   let mudou = false;
   const agora = Date.now();
 
-  if (c.gateMs && c.gateMs !== GATE_MS && c.concluidoEm) {
-    c.proximoEm = c.concluidoEm + GATE_MS;   // regra do portão mudou
-    c.gateMs = GATE_MS;
+  const ultima = c.feitos.length ? Math.max(...c.feitos) : 0;
+  const esperado = portaoDe(ultima);
+  if (c.gateMs !== esperado && c.concluidoEm) {
+    c.proximoEm = c.concluidoEm + esperado;   // regra do portão mudou
+    c.gateMs = esperado;
     mudou = true;
   }
 
@@ -109,7 +122,15 @@ export function concluir(n, agora, extra = {}) {
   const feitos = [...c.feitos, n].sort((a, b) => a - b);
   const faltam = TOTAL - feitos.length;
   const ateEvento = Math.max(0, UNLOCK_AT - agora);
-  const portao = faltam <= 0 ? 0 : Math.min(GATE_MS, ateEvento / faltam);
+  // Soma dos portões que ainda faltam. Só comprime se essa soma não couber
+  // no tempo até a janela — assim as 3h valem cheias quando há folga.
+  let soma = 0;
+  for (let k = n; k < TOTAL; k += 1) soma += portaoDe(k);
+  const base = portaoDe(n);
+  let portao = 0;
+  if (faltam > 0 && soma > 0) {
+    portao = soma <= ateEvento ? base : base * (ateEvento / soma);
+  }
   const novo = {
     ...c,
     ...extra,

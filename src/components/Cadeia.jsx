@@ -121,8 +121,8 @@ export default function Cadeia({ onVoltar, onLiberado }) {
                   {restanteMs(cadeia, agora) > 0 ? hhmmss(restanteMs(cadeia, agora)) : "SEM ESPERA"}
                 </b>
                 <p>
-                  Os oito ensaios estão encadeados sem pausa. Termine um e o seguinte
-                  abre na hora.
+                  Ensaios 1 a 5 têm portão de três horas. Do sexto em diante, o
+                  seguinte abre na hora.
                 </p>
                 <button
                   className="btn btn--ghost"
