@@ -55,6 +55,13 @@ export function deHex(texto) {
   return new TextDecoder("utf-8", { fatal: false }).decode(Uint8Array.from(bytes));
 }
 
+/** Texto → hex UTF-8, em pares separados por espaço. */
+export function paraHex(texto) {
+  return [...new TextEncoder().encode(String(texto))]
+    .map((byte) => byte.toString(16).padStart(2, "0").toUpperCase())
+    .join(" ");
+}
+
 export function deBinario(texto) {
   const limpo = String(texto).replace(/[^01]/g, "");
   if (limpo.length < 8) return null;

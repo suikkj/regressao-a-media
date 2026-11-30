@@ -2994,6 +2994,35 @@ input {
   max-width: 260px;
 }
 
+.tool__hexmodo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tool__hexmodo button {
+  background: transparent;
+  border: 1px solid var(--rule-2);
+  padding: 5px 9px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  cursor: pointer;
+}
+
+.tool__hexmodo button:hover {
+  color: var(--amber);
+  border-color: var(--amber-line);
+}
+
+.tool__hexmodo button[aria-pressed="true"] {
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-color: var(--amber-line);
+}
+
 .tool__out {
   border: 1px solid var(--rule);
   background: rgba(237, 234, 227, 0.012);

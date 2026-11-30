@@ -11,13 +11,14 @@ import {
   deMorse,
   iniciaisDeLinhas,
   paraBase64,
+  paraHex,
   rot13,
   vigenere,
 } from "../lib/decoders.js";
 
 const TIPOS = [
+  { id: "hex", nome: "Hexcode", dica: "hex ↔ texto" },
   { id: "b64", nome: "Base64", dica: "texto comum vestido de texto" },
-  { id: "hex", nome: "Hexadecimal", dica: "pares de 00 a FF" },
   { id: "bin", nome: "Binário", dica: "grupos de 8 bits" },
   { id: "cesar", nome: "César", dica: "deslocamento fixo — mostra os 25" },
   { id: "atbash", nome: "Atbash", dica: "alfabeto espelhado" },
@@ -31,10 +32,11 @@ const TIPOS = [
 ];
 
 export default function Toolkit() {
-  const [tipo, setTipo] = useState("b64");
+  const [tipo, setTipo] = useState("hex");
   const [texto, setTexto] = useState("");
   const [chave, setChave] = useState("MINERVA");
   const [copiado, setCopiado] = useState(false);
+  const [hexModo, setHexModo] = useState("decodificar");
 
   const saida = useMemo(() => {
     if (!texto.trim()) return { vazio: true };
@@ -42,7 +44,9 @@ export default function Toolkit() {
       case "b64":
         return { valor: deBase64(texto), extra: paraBase64(texto) };
       case "hex":
-        return { valor: deHex(texto) };
+        return {
+          valor: hexModo === "decodificar" ? deHex(texto) : paraHex(texto),
+        };
       case "bin":
         return { valor: deBinario(texto) };
       case "cesar":
@@ -66,7 +70,7 @@ export default function Toolkit() {
       default:
         return { valor: null };
     }
-  }, [tipo, texto, chave]);
+  }, [tipo, texto, chave, hexModo]);
 
   const ativo = TIPOS.find((t) => t.id === tipo);
 
@@ -118,9 +122,34 @@ export default function Toolkit() {
               onChange={(e) => setTexto(e.target.value)}
               rows={6}
               spellCheck={false}
-              placeholder={ativo?.dica}
+              placeholder={
+                tipo === "hex"
+                  ? hexModo === "decodificar"
+                    ? "48 65 6C 6C 6F"
+                    : "digite o texto"
+                  : ativo?.dica
+              }
             />
           </label>
+
+          {tipo === "hex" && (
+            <div className="tool__hexmodo" role="group" aria-label="Sentido da conversão">
+              <button
+                type="button"
+                aria-pressed={hexModo === "decodificar"}
+                onClick={() => setHexModo("decodificar")}
+              >
+                HEX → TEXTO
+              </button>
+              <button
+                type="button"
+                aria-pressed={hexModo === "codificar"}
+                onClick={() => setHexModo("codificar")}
+              >
+                TEXTO → HEX
+              </button>
+            </div>
+          )}
 
           {tipo === "vig" && (
             <label className="tool__field tool__field--chave">
