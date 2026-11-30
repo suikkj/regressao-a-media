@@ -4,6 +4,8 @@
  * Só o áudio: o recado está no espectro e o jogador precisa gerar o
  * espectrograma. Nenhuma imagem pronta — o zoom do espectro entregava a resposta.
  */
+import AudioPlayer from "../AudioPlayer.jsx";
+
 export default function Disco({ a }) {
   return (
     <div className="disco artifact">
@@ -20,10 +22,7 @@ export default function Disco({ a }) {
             <span className="disco__meta">{t.meta}</span>
           </header>
 
-          {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
-          <audio className="artifact__audio" controls preload="metadata" src={t.src}>
-            Seu navegador não toca áudio.
-          </audio>
+          <AudioPlayer src={t.src} rotulo={t.name} />
 
           <a className="disco__down" href={t.src} download>
             baixar faixa

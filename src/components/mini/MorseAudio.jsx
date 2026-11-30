@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { formatarTempo } from "../../lib/tempo.js";
 
 /**
  * MORSE ÁUDIO — o "captura do canal" do RAM-002.
@@ -57,8 +58,17 @@ function passos(codigo) {
 }
 
 export default function MorseAudio({ a }) {
+  const chaveInicio = `ram.audio.pos.morse.${a.label}`;
   const [tocando, setTocando] = useState(false);
   const [progresso, setProgresso] = useState(0);
+  const [inicio, setInicio] = useState(() => {
+    try {
+      const n = Number(localStorage.getItem(chaveInicio));
+      return Number.isFinite(n) && n > 0 ? n : 0;
+    } catch {
+      return 0;
+    }
+  });
   const ctxRef = useRef(null);
   const timerRef = useRef([]);
   const relogioRef = useRef(0);
@@ -66,6 +76,8 @@ export default function MorseAudio({ a }) {
 
   const codigo = codificar(a.phrase);
   const seq = passos(codigo);
+  const duracao = seq.reduce((soma, passo) => soma + passo.dur, 0);
+  const inicioSeguro = Math.min(inicio, duracao);
 
   function parar() {
     timerRef.current.forEach(clearTimeout);
@@ -103,16 +115,22 @@ export default function MorseAudio({ a }) {
     master.gain.value = 0.18;
     master.connect(ctx.destination);
 
-    const inicio = ctx.currentTime + 0.08;
+    const inicioCtx = ctx.currentTime + 0.08;
+    const offset = Math.min(inicioSeguro, Math.max(0, duracao - 0.05));
     let at = 0;
     for (const passo of seq) {
+      const fimPasso = at + passo.dur;
+      if (fimPasso <= offset) {
+        at = fimPasso;
+        continue;
+      }
       if (passo.som) {
         const osc = ctx.createOscillator();
         const g = ctx.createGain();
         osc.type = "sine";
         osc.frequency.value = FREQ;
-        const t0 = inicio + at;
-        const t1 = t0 + passo.dur;
+        const t0 = inicioCtx + Math.max(0, at - offset);
+        const t1 = inicioCtx + (fimPasso - offset);
         g.gain.setValueAtTime(0, t0);
         g.gain.linearRampToValueAtTime(1, t0 + 0.006);
         g.gain.setValueAtTime(1, Math.max(t0 + 0.007, t1 - 0.006));
@@ -121,14 +139,17 @@ export default function MorseAudio({ a }) {
         osc.start(t0);
         osc.stop(t1 + 0.02);
       }
-      at += passo.dur;
+      at = fimPasso;
     }
     duracaoRef.current = at;
+    const restante = Math.max(0, duracao - offset);
     setTocando(true);
     setProgresso(0);
     const t0 = performance.now();
     relogioRef.current = setInterval(() => {
-      const pct = Math.min(100, ((performance.now() - t0) / (at * 1000)) * 100);
+      const pct = restante > 0
+        ? Math.min(100, ((performance.now() - t0) / (restante * 1000)) * 100)
+        : 100;
       setProgresso(pct);
       if (pct >= 100) {
         clearInterval(relogioRef.current);
@@ -136,6 +157,17 @@ export default function MorseAudio({ a }) {
         setTocando(false);
       }
     }, 100);
+  }
+
+  function escolherInicio(evento) {
+    const valor = Math.max(0, Math.min(Number(evento.target.value) || 0, duracao));
+    parar();
+    setInicio(valor);
+    try {
+      localStorage.setItem(chaveInicio, String(valor));
+    } catch {
+      /* modo privado */
+    }
   }
 
   return (
@@ -155,6 +187,20 @@ export default function MorseAudio({ a }) {
         <div className="morse__barra" aria-hidden="true">
           <i style={{ width: `${progresso}%` }} />
         </div>
+        <label className="audio-seek morse__seek">
+          <span className="label">iniciar em</span>
+          <input
+            type="range"
+            min="0"
+            max={duracao}
+            step="0.01"
+            value={inicioSeguro}
+            onChange={escolherInicio}
+            disabled={!duracao}
+            aria-label="iniciar o sinal em"
+          />
+          <output>{formatarTempo(inicioSeguro)}</output>
+        </label>
       </div>
     </div>
   );

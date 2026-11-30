@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import QuebraCabeca from "./mini/QuebraCabeca.jsx";
 import MorseAudio from "./mini/MorseAudio.jsx";
 import Disco from "./mini/Disco.jsx";
+import AudioPlayer from "./AudioPlayer.jsx";
 import { Sintonia } from "./mini/Sintonia.jsx";
 import { VERIFICACOES, verificacaoPara } from "./mini/verificacoes/index.js";
 import { conferir, lerRespostas } from "../lib/progress.js";
@@ -40,10 +41,7 @@ function Audio({ a }) {
           </a>
         </span>
       </div>
-      {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
-      <audio className="artifact__audio" controls preload="metadata" src={a.src}>
-        Seu navegador não toca áudio.
-      </audio>
+      <AudioPlayer src={a.src} rotulo={a.name} />
     </div>
   );
 }
