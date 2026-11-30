@@ -104,7 +104,7 @@ export const PUZZLES = [
     hints: [
       "Não é voz: são bipes em Morse. Escute os grupos e anote.",
       "A frase começa com NÃO EXISTE.",
-      "O lugar não tem porta. A última palavra da frase é a resposta.",
+      "O lugar não tem porta nem chão. É um estado, não um endereço.",
     ],
   },
 
@@ -148,7 +148,7 @@ export const PUZZLES = [
     fields: ["Quem estava gravando?"],
     hints: [
       "As duas faixas têm um recado escondido no espectrograma, não na letra.",
-      "O recado de Still Life fala de alguém atrás de você; o de Floral Frequencies, de uma câmera na mão.",
+      "O recado de Still Life fala de alguém atrás de você; o de Floral, de uma câmera na mão.",
       "Quem carrega a câmera de mão no corredor? O nome tem sete letras.",
     ],
   },
@@ -162,7 +162,7 @@ export const PUZZLES = [
     ],
     fields: ["Quem odiamos?"],
     hints: [
-      "Crie baseado no que sabe sobre Violetta Carmine.",
+      "O arquivo fala de uma pesquisadora que a T.U.R. prefere não nomear. Você já cruzou com o trabalho dela.",
       "O texto está em hexadecimal; o terminal auxiliar decodifica.",
       "A T.U.R. não odeia o que teme — odeia o que a obriga a lembrar. O nome aparece no fim do arquivo.",
     ],
@@ -185,7 +185,7 @@ export const PUZZLES = [
     hints: [
       "A imagem é uma folha de caderno: as peças com texto formam o recado.",
       "As peças pretas são todas iguais. Encaixe primeiro as linhas de texto.",
-      "O recado fala de Kali 1. Quem escreveu é o outro. A resposta tem um número.",
+      "O recado é uma conversa entre duas versões da mesma pessoa. Quem escreve não é a versão que aparece no texto.",
     ],
   },
 
@@ -206,7 +206,7 @@ export const PUZZLES = [
     hints: [
       "O som não é fala: são pulsos curtos e longos. Grave e reduza a velocidade se precisar.",
       "Depois de ler os pulsos, sobra uma letra extra entre cada letra da frase. O alfabeto entra em ordem e recomeça no fim.",
-      "A resposta é um nome próprio. O primeiro nome é Desi.",
+      "A resposta é um nome próprio que já apareceu no arquivo. Não é o nome de quem está falando.",
     ],
   },
   {
@@ -226,7 +226,7 @@ export const PUZZLES = [
     hints: [
       "Não é texto comum: são oito comandos que mexem numa fita de memória. O terminal auxiliar agora aceita essa família.",
       "Transcreva o código e rode no decodificador. O resultado é uma frase curta.",
-      "A frase começa com “Desista”. O resto é o que não existe.",
+      "O resultado é uma ordem curta em português, seguida de uma negativa. Não é um nome nem um código.",
     ],
   },
   {
@@ -239,8 +239,8 @@ export const PUZZLES = [
     fields: ["Qual é o centro?"],
     hints: [
       "A tela mostra o labirinto de Creta. O fio de Ariadne está ali, mas o centro não é o minotauro.",
-      "O labirinto fica na ilha de Creta. O centro administrativo da ilha tem um nome que vem de Héracles.",
-      "A resposta é uma cidade. Começa com H e tem acento no ão.",
+      "O labirinto fica em Creta. O centro que você procura é a capital administrativa da ilha, não o palácio do mito.",
+      "A resposta é uma cidade portuária. O nome em português não é o mesmo que aparece no mapa em inglês.",
     ],
   },
   {
@@ -276,8 +276,8 @@ export const PUZZLES = [
     fields: ["Qual efeito evitar no Protocolo?"],
     hints: [
       "O rótulo é o conteúdo mais 13: subtraia 13 do número atômico de cada nome do quadro.",
-      "Os quatro símbolos dos conteúdos que você descobrir, na ordem do quadro, formam uma palavra. O primeiro é Pa e o segundo é Ra.",
-      "A palavra é o nome do efeito que o Protocolo precisa evitar. Em português, é uma palavra só.",
+      "Os quatro símbolos dos conteúdos que você descobrir, na ordem do quadro, formam uma palavra. Não use os símbolos dos rótulos originais.",
+      "O resultado não é um elemento químico: é o nome de uma falha lógica que o Protocolo tenta impedir.",
     ],
   },
   {
