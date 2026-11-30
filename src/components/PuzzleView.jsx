@@ -102,18 +102,37 @@ function Documento({ a, onAbrir }) {
   );
 }
 
-function Sinal({ a }) {
-  const [aberto, setAberto] = useState(false);
+function Sinal({ a, puzzleId = "RAM-010" }) {
+  const chave = `ram.sinal.${puzzleId}`;
+  const [aberto, setAberto] = useState(() => {
+    try {
+      return localStorage.getItem(chave) === "1";
+    } catch {
+      return false;
+    }
+  });
+
+  function liberar() {
+    setAberto(true);
+    try {
+      localStorage.setItem(chave, "1");
+    } catch {
+      /* modo privado */
+    }
+  }
+
   return (
     <div className="artifact artifact--sinal">
       <div className="artifact__bar">
         <span className="label">{a.label}</span>
         <span className="artifact__hint">{a.meta}</span>
       </div>
-      <Sintonia
-        fase={{ cod: "RAM-010", func: "RECEPTOR", nome: "Novo sinal" }}
-        onWin={() => setAberto(true)}
-      />
+      {aberto ? null : (
+        <Sintonia
+          fase={{ cod: "RAM-010", func: "RECEPTOR", nome: "Novo sinal" }}
+          onWin={liberar}
+        />
+      )}
       {aberto ? (
         <MorseAudio a={{ label: "gravação liberada", meta: "pulsos", phrase: a.hex }} />
       ) : null}
@@ -126,7 +145,7 @@ function Sinal({ a }) {
   );
 }
 
-function Artefato({ a, onAbrirDossie }) {
+function Artefato({ a, onAbrirDossie, puzzleId }) {
   if (a.k === "text") return <Texto a={a} />;
   if (a.k === "audio") return <Audio a={a} />;
   if (a.k === "morseAudio") return <MorseAudio a={a} />;
@@ -134,7 +153,7 @@ function Artefato({ a, onAbrirDossie }) {
   if (a.k === "image") return <Imagem a={a} />;
   if (a.k === "file") return <Arquivo a={a} />;
   if (a.k === "doc") return <Documento a={a} onAbrir={onAbrirDossie} />;
-  if (a.k === "sinal") return <Sinal a={a} />;
+  if (a.k === "sinal") return <Sinal a={a} puzzleId={puzzleId} />;
   return null;
 }
 
@@ -351,7 +370,12 @@ export default function PuzzleView({
       {(puzzle.artifacts ?? []).length > 0 && (
         <section className="pz__artifacts" aria-label="Artefatos">
           {puzzle.artifacts.map((a, i) => (
-            <Artefato key={`${puzzle.id}-a-${i}`} a={a} onAbrirDossie={onAbrirDossie} />
+            <Artefato
+              key={`${puzzle.id}-a-${i}`}
+              a={a}
+              puzzleId={puzzle.id}
+              onAbrirDossie={onAbrirDossie}
+            />
           ))}
         </section>
       )}

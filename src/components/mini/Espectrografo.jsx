@@ -231,6 +231,9 @@ export default function Espectrografo() {
           <span>
             {meta ? `${meta.taxa} Hz · ${meta.canais} canal(is) · FFT ${JANELA}` : "aguardando decodificação"}
           </span>
+          <a className="artifact__dl esp__down" href={`/arquivos/${arquivo}`} download>
+            baixar áudio
+          </a>
           <button className="btn btn--ghost btn--mini" type="button" onClick={salvar} disabled={estado !== "ok"}>
             Salvar imagem
           </button>

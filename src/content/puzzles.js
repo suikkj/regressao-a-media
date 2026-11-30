@@ -96,7 +96,7 @@ export const PUZZLES = [
       {
         k: "morseAudio",
         label: "captura do canal",
-        meta: "não baixável · gerado no navegador",
+        meta: "gerado no navegador · WAV",
         phrase: "Não existe saída de um sonho.",
       },
     ],

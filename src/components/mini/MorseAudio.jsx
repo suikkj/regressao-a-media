@@ -4,8 +4,8 @@ import { formatarTempo } from "../../lib/tempo.js";
 /**
  * MORSE ÁUDIO — o "captura do canal" do RAM-002.
  *
- * Não existe arquivo: o sinal é sintetizado no navegador, então não há link de
- * download. O jogador ouve os bipes (ou grava com o celular) e decodifica.
+ * O sinal é sintetizado no navegador, mas agora também é materializado em WAV
+ * para poder ser baixado, como os demais áudios do arquivo.
  */
 
 const MORSE = {
@@ -57,6 +57,51 @@ function passos(codigo) {
   return seq;
 }
 
+/** Materializa a sequência em um WAV PCM 16-bit mono para download. */
+function criarWav(seq, freq = FREQ, taxa = 44100) {
+  if (typeof URL === "undefined" || typeof Blob === "undefined") return "";
+  const total = seq.reduce((soma, passo) => soma + passo.dur, 0);
+  const amostras = Math.ceil(total * taxa);
+  const pcm = new Int16Array(amostras);
+  let pos = 0;
+  for (const passo of seq) {
+    const n = Math.round(passo.dur * taxa);
+    if (passo.som) {
+      for (let i = 0; i < n && pos + i < amostras; i += 1) {
+        const fade = Math.min(1, i / (0.006 * taxa), (n - i) / (0.006 * taxa));
+        pcm[pos + i] = Math.round(
+          Math.sin((2 * Math.PI * freq * i) / taxa) * fade * 0.18 * 32767
+        );
+      }
+    }
+    pos += n;
+    if (pos >= amostras) break;
+  }
+
+  const buffer = new ArrayBuffer(44 + pcm.length * 2);
+  const view = new DataView(buffer);
+  const texto = (offset, valor) => {
+    for (let i = 0; i < valor.length; i += 1) view.setUint8(offset + i, valor.charCodeAt(i));
+  };
+
+  texto(0, "RIFF");
+  view.setUint32(4, 36 + pcm.length * 2, true);
+  texto(8, "WAVE");
+  texto(12, "fmt ");
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, 1, true);
+  view.setUint32(24, taxa, true);
+  view.setUint32(28, taxa * 2, true);
+  view.setUint16(32, 2, true);
+  view.setUint16(34, 16, true);
+  texto(36, "data");
+  view.setUint32(40, pcm.length * 2, true);
+  for (let i = 0; i < pcm.length; i += 1) view.setInt16(44 + i * 2, pcm[i], true);
+
+  return URL.createObjectURL(new Blob([buffer], { type: "audio/wav" }));
+}
+
 export default function MorseAudio({ a }) {
   const chaveInicio = `ram.audio.pos.morse.${a.label}`;
   const [tocando, setTocando] = useState(false);
@@ -78,6 +123,22 @@ export default function MorseAudio({ a }) {
   const seq = passos(codigo);
   const duracao = seq.reduce((soma, passo) => soma + passo.dur, 0);
   const inicioSeguro = Math.min(inicio, duracao);
+  const [download, setDownload] = useState("");
+
+  useEffect(() => {
+    const url = criarWav(seq, FREQ);
+    setDownload(url);
+    return () => {
+      if (url) URL.revokeObjectURL(url);
+    };
+    // a sequência é derivada da frase; refazer o WAV quando ela muda
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [a.phrase]);
+
+  const nomeDownload = `morse-${semAcento(a.label || "sinal")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "") || "sinal"}.wav`;
 
   function parar() {
     timerRef.current.forEach(clearTimeout);
@@ -182,8 +243,17 @@ export default function MorseAudio({ a }) {
           {tocando ? "parar" : "ouvir"}
         </button>
         <span className="morse__nota">
-          não há arquivo para baixar: o sinal é gerado no navegador.
+          o sinal é gerado no navegador; baixe o WAV abaixo.
         </span>
+        {download ? (
+          <a
+            className="artifact__dl morse__down"
+            href={download}
+            download={nomeDownload}
+          >
+            baixar WAV
+          </a>
+        ) : null}
         <div className="morse__barra" aria-hidden="true">
           <i style={{ width: `${progresso}%` }} />
         </div>

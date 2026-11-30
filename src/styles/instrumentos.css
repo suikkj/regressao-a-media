@@ -903,6 +903,11 @@
   font-size: 10.5px;
   color: var(--ink-3);
   letter-spacing: 0.08em;
+  flex-wrap: wrap;
+}
+
+.esp__down {
+  margin-left: 0;
 }
 
 .btn--mini {
