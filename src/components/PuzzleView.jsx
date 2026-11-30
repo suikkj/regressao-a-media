@@ -265,6 +265,54 @@ function Pistas({ puzzle, reveladas, onPedir }) {
 
 /* ───────────────────────── terminal do pacote ───────────────────────── */
 
+const URL_RECOMPENSA = /https?:\/\/[^\s]+/;
+
+function idYoutube(url) {
+  const achado = String(url).match(
+    /(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/
+  );
+  return achado ? achado[1] : "";
+}
+
+/** Recompensa em texto; se houver link, também vira um cartão clicável. */
+function Recompensa({ texto }) {
+  if (!texto) {
+    return <p className="reward__text">decifrando recompensa…</p>;
+  }
+
+  const url = texto.match(URL_RECOMPENSA)?.[0] ?? "";
+  const titulo = (url ? texto.replace(url, "") : texto).trim();
+  const video = idYoutube(url);
+
+  return (
+    <>
+      {titulo ? <p className="reward__text">{titulo}</p> : null}
+      {video ? (
+        <div className="reward__video">
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${video}`}
+            title={titulo || "Vídeo da recompensa"}
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+        </div>
+      ) : null}
+      {url ? (
+        <a
+          className="artifact__dl reward__link"
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          abrir no YouTube
+        </a>
+      ) : null}
+    </>
+  );
+}
+
 export default function PuzzleView({
   puzzle,
   resolvido,
@@ -386,9 +434,7 @@ export default function PuzzleView({
             <span className="label">selo rompido</span>
             <span className="reward__id">{puzzle.id}</span>
           </div>
-          <p className="reward__text">
-            {recompensa ?? "decifrando recompensa…"}
-          </p>
+          <Recompensa texto={recompensa} />
           {proximo ? (
             <div className="reward__foot">
               <button type="button" className="btn btn--mini" onClick={onProximo}>
