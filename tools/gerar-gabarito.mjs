@@ -29,14 +29,14 @@ const MECANICA = {
   "RAM-008": "Hexadecimal → ASCII",
   "RAM-009": "Aritmética de data (dossiê d1)",
   "RAM-010": "Leitura de tabela (d7)",
-  "RAM-011": "Leitura (d2)",
+  "RAM-011": "Número atômico − 13 + iniciais dos elementos",
   "RAM-012": "Soma (d7)",
-  "RAM-013": "Espectrograma (escala linear)",
-  "RAM-014": "Morse em áudio",
-  "RAM-015": "DTMF",
-  "RAM-016": "Análise de espectro / FFT",
-  "RAM-017": "Aritmética de tempo (d4)",
-  "RAM-018": "Acróstico (d6)",
+  "RAM-013": "OSINT: timestamp Unix + reportagens do G1",
+  "RAM-014": "Áudio estéreo: três trechos, três códigos de país",
+  "RAM-015": "Quebra-cabeça 12×12 + esteganografia OutGuess (PPM)",
+  "RAM-016": "Morse invertido + citação bíblica",
+  "RAM-017": "Sequência de oito provas (sem pergunta)",
+  "RAM-018": "Código de barras BC412 + cadeia externa",
   "RAM-019": "Aritmética simples",
   "RAM-020": "EXIF",
   "RAM-021": "Diferença de imagens / níveis",
@@ -73,14 +73,17 @@ for (const setor of SECTORS) {
   linhas.push(`## ${setor.code} — ${setor.name}`, "", `*${setor.intro}*`, "");
   for (const p of puzzlesOfSector(setor.n)) {
     const gab = respostas[p.id];
-    const campos = Array.isArray(gab[0]) ? gab : [gab];
+    const semPergunta = !Array.isArray(gab) || gab.length === 0;
+    const campos = semPergunta ? [] : Array.isArray(gab[0]) ? gab : [gab];
     linhas.push(`### ${p.id} · ${p.title} — nível ${p.tier}`);
     linhas.push("");
     linhas.push(`**Mecânica:** ${MECANICA[p.id] ?? "—"}`);
     linhas.push("");
     linhas.push(`**Artefato:** ${(p.artifacts ?? []).map((a) => a.name ?? a.label ?? a.id).join(" · ") || "nenhum"}`);
     linhas.push("");
-    if (campos.length === 1) {
+    if (semPergunta) {
+      linhas.push("**Resposta:** — (pacote sem pergunta; concluir a sequência de provas)");
+    } else if (campos.length === 1) {
       const aceitas = Array.isArray(campos[0]) ? campos[0] : [campos[0]];
       linhas.push(`**Resposta:** \`${aceitas[0]}\`${aceitas.length > 1 ? ` (aceita também: ${aceitas.slice(1).map((a) => `\`${a}\``).join(", ")})` : ""}`);
     } else {
@@ -97,7 +100,8 @@ for (const setor of SECTORS) {
     linhas.push("");
     linhas.push("**Recompensa (o que o jogador lê ao acertar):**");
     linhas.push("");
-    linhas.push(`> ${(recompensas[p.id] ?? "").replace(/\n/g, " ")}`);
+    const recompensa = (recompensas[p.id] ?? "").replace(/\n/g, " ");
+    linhas.push(recompensa ? `> ${recompensa}` : "> — (sem recompensa anexada)");
     linhas.push("");
   }
 }

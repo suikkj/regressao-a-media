@@ -26,8 +26,8 @@ function semAcento(texto) {
     .toUpperCase();
 }
 
-function codificar(frase) {
-  return semAcento(frase)
+function codificar(frase, inverter = false) {
+  const codigo = semAcento(frase)
     .split(/\s+/)
     .map((palavra) =>
       [...palavra]
@@ -37,6 +37,9 @@ function codificar(frase) {
     )
     .filter(Boolean)
     .join(" / ");
+  return inverter
+    ? codigo.replace(/[.-]/g, (sinal) => (sinal === "." ? "-" : "."))
+    : codigo;
 }
 
 function passos(codigo) {
@@ -119,7 +122,7 @@ export default function MorseAudio({ a }) {
   const relogioRef = useRef(0);
   const duracaoRef = useRef(0);
 
-  const codigo = codificar(a.phrase);
+  const codigo = codificar(a.phrase, a.inverter);
   const seq = passos(codigo);
   const duracao = seq.reduce((soma, passo) => soma + passo.dur, 0);
   const inicioSeguro = Math.min(inicio, duracao);
@@ -133,12 +136,12 @@ export default function MorseAudio({ a }) {
     };
     // a sequência é derivada da frase; refazer o WAV quando ela muda
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [a.phrase]);
+  }, [a.phrase, a.inverter]);
 
-  const nomeDownload = `morse-${semAcento(a.label || "sinal")
+  const nomeDownload = `sinal-${semAcento(a.label || "captura")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "") || "sinal"}.wav`;
+    .replace(/^-|-$/g, "") || "captura"}.wav`;
 
   function parar() {
     timerRef.current.forEach(clearTimeout);

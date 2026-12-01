@@ -22,7 +22,9 @@ export function normalizar(valor) {
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .replace(/[.,;:!?'"()]/g, "")
+    .replace(/(^|[^\w])-(?=\d)/g, "$1\u2212")
     .replace(/[-_/\\]/g, " ")
+    .replace(/\u2212/g, "-")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -40,6 +42,12 @@ let totalCampos = 0;
 
 for (const [id, valor] of Object.entries(respostas)) {
   if (id.startsWith("_")) continue;
+
+  // Pacotes sem pergunta não têm campos nem digests; a vitória é o artefato.
+  if (!Array.isArray(valor) || valor.length === 0) {
+    linhas.push(`  "${id}": [],`);
+    continue;
+  }
 
   // Formato de saída é SEMPRE aninhado: lista de campos, cada campo é a lista
   // de digests aceitos. Um enigma de um campo com três respostas possíveis é
@@ -104,10 +112,12 @@ async function cifrar(texto, chave) {
 
 const linhasRec = [];
 for (const [id, texto] of Object.entries(recompensas)) {
+  const respostasCampo = respostasDoPrimeiroCampo(id);
+  if (!respostasCampo.length) continue;
   const cifrados = [];
   // Uma cifra por resposta aceita: o jogador pode digitar qualquer variante e
   // ainda abrir a recompensa com a própria resposta como chave.
-  for (const resposta of respostasDoPrimeiroCampo(id)) {
+  for (const resposta of respostasCampo) {
     const cifrado = await cifrar(texto, resposta);
     cifrados.push(`{ iv: "${cifrado.iv}", ct: "${cifrado.ct}" }`);
   }

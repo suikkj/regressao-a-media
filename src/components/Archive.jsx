@@ -11,6 +11,8 @@ import {
   lerAcessoSetor3,
   lerResolvidos,
   marcarSetorConcluido,
+  pacoteAnterior,
+  pacoteDesbloqueado,
   resolvidosNoSetor,
   restanteSetor,
   salvarAcessoSetor3,
@@ -183,7 +185,12 @@ export default function Archive({ session, onLogout }) {
 
   function abrirPacote(puzzle, estado) {
     if (estado === "bloqueado") {
-      setAviso(avisoLacrado(puzzle.sector));
+      const anterior = pacoteAnterior(puzzle);
+      if (anterior && !resolvidos.has(anterior.id)) {
+        setAviso(`${puzzle.id} lacrado — conclua o ${anterior.id} primeiro.`);
+      } else {
+        setAviso(avisoLacrado(puzzle.sector));
+      }
       return;
     }
     setAviso("");
@@ -392,7 +399,7 @@ export default function Archive({ session, onLogout }) {
               estado={
                 resolvidos.has(p.id)
                   ? "resolvido"
-                  : liberado
+                  : liberado && pacoteDesbloqueado(resolvidos, p)
                     ? "aberto"
                     : "bloqueado"
               }

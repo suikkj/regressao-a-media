@@ -36,11 +36,11 @@ export const SECTORS = [
   {
     n: 3,
     code: "SETOR 03",
-    name: "Transcrições",
+    name: "Antigas Gravações, Novas Histórias",
     tier: [3, 4],
     state: "corrompido",
     intro:
-      "Áudio recuperado do corredor norte.",
+      "O corredor norte guardou mais do que áudio: livros, sinais e mensagens que não chegaram inteiras. Cada uma exige uma leitura diferente — e nenhuma entrega a resposta de graça.",
   },
   {
     n: 4,
@@ -82,9 +82,9 @@ export const PUZZLES = [
     ],
     fields: ["Quem sou eu?"],
     hints: [
-      "A fita está em Morse: pontos e traços. O terminal auxiliar tem a família Morse.",
-      "A primeira palavra é EU; a última é CABEÇA.",
-      "A pessoa não sabe onde está, mas sabe quem é. O nome tem quatro letras.",
+      "A fita não foi feita para ser ouvida; ela marca um ritmo.",
+      "Separe os grupos e leia cada padrão como uma letra; o espaço é pontuação.",
+      "Use a família Morse do terminal auxiliar; o resultado é um nome.",
     ],
   },
 
@@ -102,9 +102,9 @@ export const PUZZLES = [
     ],
     fields: ["Onde ele está?"],
     hints: [
-      "Não é voz: são bipes em Morse. Escute os grupos e anote.",
-      "A frase começa com NÃO EXISTE.",
-      "O lugar não tem porta nem chão. É um estado, não um endereço.",
+      "O som não é fala: é uma sequência de pulsos.",
+      "Cada grupo de pulsos forma uma letra; o espaçamento separa palavras.",
+      "Transcreva com a família Morse e leia o lugar que a frase descreve.",
     ],
   },
 
@@ -117,9 +117,9 @@ export const PUZZLES = [
     ],
     fields: ["Quem escreveu essa carta?"],
     hints: [
-      "Uma pessoa rígida mas amorosa.",
-      "Mulher.",
-      "Tente usar +13 no texto inteiro — o terminal tem ROT13 e César.",
+      "A fita está protegida por uma troca de letras, não por números.",
+      "O deslocamento é pequeno e simétrico; o texto inteiro passou pela mesma máquina.",
+      "Use ROT13 ou César no terminal e leia a descrição como uma pessoa.",
     ],
   },
 
@@ -147,9 +147,9 @@ export const PUZZLES = [
     ],
     fields: ["Quem estava gravando?"],
     hints: [
-      "As duas faixas têm um recado escondido no espectrograma, não na letra.",
-      "O recado de Still Life fala de alguém atrás de você; o de Floral, de uma câmera na mão.",
-      "Quem carrega a câmera de mão no corredor? O nome tem sete letras.",
+      "Não é a letra que importa: o desenho das frequências.",
+      "Cada faixa carrega uma frase diferente; uma fala de quem segue, outra de quem filma.",
+      "Abra o espectrograma das duas faixas e cruze as duas descrições.",
     ],
   },
 
@@ -162,9 +162,9 @@ export const PUZZLES = [
     ],
     fields: ["Quem odiamos?"],
     hints: [
-      "O arquivo fala de uma pesquisadora que a T.U.R. prefere não nomear. Você já cruzou com o trabalho dela.",
-      "O texto está em hexadecimal; o terminal auxiliar decodifica.",
-      "A T.U.R. não odeia o que teme — odeia o que a obriga a lembrar. O nome aparece no fim do arquivo.",
+      "O texto não está em letras; está em pares.",
+      "O arquivo esconde um nome no fim, e o começo explica por que a T.U.R. o evita.",
+      "Decodifique o hexadecimal no terminal e leia o fim do arquivo.",
     ],
   },
 
@@ -183,9 +183,9 @@ export const PUZZLES = [
     ],
     fields: ["Quem sou eu?"],
     hints: [
-      "A imagem é uma folha de caderno: as peças com texto formam o recado.",
-      "As peças pretas são todas iguais. Encaixe primeiro as linhas de texto.",
-      "O recado é uma conversa entre duas versões da mesma pessoa. Quem escreve não é a versão que aparece no texto.",
+      "A folha foi cortada; as peças com texto contam a história.",
+      "As peças pretas são intercambiáveis; monte primeiro as linhas escritas.",
+      "Quando a conversa fizer sentido, observe quem responde — não quem começa.",
     ],
   },
 
@@ -204,9 +204,9 @@ export const PUZZLES = [
     ],
     fields: ["Quem ele procura?"],
     hints: [
-      "O som não é fala: são pulsos curtos e longos. Grave e reduza a velocidade se precisar.",
-      "Depois de ler os pulsos, sobra uma letra extra entre cada letra da frase. O alfabeto entra em ordem e recomeça no fim.",
-      "A resposta é um nome próprio que já apareceu no arquivo. Não é o nome de quem está falando.",
+      "O áudio não é voz: é uma sequência de pulsos curtos e longos.",
+      "Depois de transcrever, sobra uma letra entre cada letra; o alfabeto anda em ordem.",
+      "Leia os pulsos, remova o preenchimento e procure o nome próprio que já apareceu no arquivo.",
     ],
   },
   {
@@ -224,9 +224,9 @@ export const PUZZLES = [
     ],
     fields: ["O que a antena captou?"],
     hints: [
-      "Não é texto comum: são oito comandos que mexem numa fita de memória. O terminal auxiliar agora aceita essa família.",
-      "Transcreva o código e rode no decodificador. O resultado é uma frase curta.",
-      "O resultado é uma ordem curta em português, seguida de uma negativa. Não é um nome nem um código.",
+      "Oito comandos mexem numa fita; o resultado não é um nome.",
+      "Transcreva o código e execute no decodificador; a saída é uma ordem curta.",
+      "A ordem é uma negativa em português; leia a frase inteira.",
     ],
   },
   {
@@ -238,9 +238,9 @@ export const PUZZLES = [
     ],
     fields: ["Qual é o centro?"],
     hints: [
-      "A tela mostra o labirinto de Creta. O fio de Ariadne está ali, mas o centro não é o minotauro.",
-      "O labirinto fica em Creta. O centro que você procura é a capital administrativa da ilha, não o palácio do mito.",
-      "A resposta é uma cidade portuária. O nome em português não é o mesmo que aparece no mapa em inglês.",
+      "A tela mostra um labirinto, mas o centro não é o monstro.",
+      "O fio de Ariadne leva a uma cidade, não a um palácio.",
+      "Procure a capital administrativa de Creta; o nome em português difere do mapa em inglês.",
     ],
   },
   {
@@ -257,9 +257,9 @@ export const PUZZLES = [
     ],
     fields: ["Qual o ID da Sessão?"],
     hints: [
-      "O receptor é o mesmo do acesso forçado: oito pares, uma faixa estreita. Sintonize e mantenha.",
-      "O que sai depois é um sinal de pulsos. Ele não está em texto — está em pares de dígitos.",
-      "O último campo do relatório é o ID. Ele tem letra e número.",
+      "O receptor é o mesmo do acesso forçado; oito pares, uma faixa estreita.",
+      "O que sai depois são pares de dígitos, não uma frase.",
+      "O último campo do relatório é o ID; ele mistura letra e número.",
     ],
   },
   {
@@ -270,14 +270,14 @@ export const PUZZLES = [
       {
         k: "text",
         label: "Armário 13",
-        v: "Rutherfórdio\nMendelévio\nOganessônio\nHólmio",
+        v: "Neodímio\nNobélio\nMendelévio\nGálio\nOganessônio\nEscândio\nHólmio\nActínio",
       },
     ],
     fields: ["Qual efeito evitar no Protocolo?"],
     hints: [
-      "O rótulo é o conteúdo mais 13: subtraia 13 do número atômico de cada nome do quadro.",
-      "Os quatro símbolos dos conteúdos que você descobrir, na ordem do quadro, formam uma palavra. Não use os símbolos dos rótulos originais.",
-      "O resultado não é um elemento químico: é o nome de uma falha lógica que o Protocolo tenta impedir.",
+      "O armário tem oito nomes; o número dele lembra a operação que transformou os frascos.",
+      "Subtraia 13 do número atômico de cada nome; o resultado é outro elemento.",
+      "Leia a primeira letra do nome de cada elemento resultante, na ordem do armário; elas formam o efeito.",
     ],
   },
   {
@@ -295,99 +295,122 @@ export const PUZZLES = [
     ],
     fields: ["Onde nós estamos?"],
     hints: [
-      "A imagem é maior do que parece. O fim do arquivo não é o fim da imagem.",
-      "Renomeie para .zip e abra. Dentro há uma pasta com cinco fotos e nomes estranhos.",
-      "Ordene pelas fotos pelo nome. O metadado “Artist” de cada uma tem uma frase. A última fecha o diagnóstico.",
+      "A imagem é maior do que o arquivo mostra.",
+      "O fim do arquivo esconde outra coisa; renomeie e abra como arquivo compactado.",
+      "Dentro há fotos com nomes estranhos; ordene e leia o metadado Artist de cada uma.",
     ],
   },
 
   /* ─────────────── SETOR 03 ─────────────── */
   {
-    id: "RAM-013", sector: 3, tier: 3, title: "Canal 09",
+    id: "RAM-013", sector: 3, tier: 3, title: "Novo interlocutor",
     brief:
-      "Um trecho de nove segundos do canal 09.",
+      "Opa! Achei essa conexão perdida por aqui então vou usar esse chat pra anotar umas coisas que achei aqui, fecho? Cara, basicamente, eu to bem fudido KKKKKKKKKK falando sério, não tenho ideia de onde eu tô e depois de umas coisas bizarras que eu passei ainda to tentando me recuperar, mas a gente vai superando né não? Levei um tempo até me reacostumar a tocar na grama mas, basicamente, eu to andando por ai faz um tempo e não achei nada demais no primeiro andar. O segundo parece ter vários livros diferentes mas quando eu abro todos eles tão vazios. Bom, praticamente.\n\nTodos os livros que eu abro sempre com um código esquisito e algo como uma linha para se escrever algo.\n\n\nO livro 1316629740, lançado em 21 de Setembro de 2011 às 18:29, pedia 3 coisas:\n\nUma porcentagem, \nQuantos milhões era a aposta,\nQuantos hospitais tinha.\n\nNo começo eu não entendi nada, mas depois de procurar em alguns jornais, eu entendi que\nA porcentagem era 3,75%\nA aposta era 31 milhões\nE tinham 6 hospitais.\n\nDepois que descobri como procurar, ficou bem fácil. Precisei voltar um pouco pra essa época mas entendi. Pera, eu vi alguém. Um cara com o rosto manchado. Deixa eu ir lá falar com ele.",
     artifacts: [
-      { k: "audio", src: "/arquivos/canal_09.wav", name: "canal_09.wav", meta: "281 KB · WAV 16 kHz mono · 9 s" },
+      { k: "text", label: "livro 1316629740 · carimbo", v: "G1=1378061220" },
     ],
-    fields: ["Nome decodificado"],
+    fields: ["Nome completo do avô de Carlito"],
     hints: [
-      "Não é para ouvir. É para ver: espectrograma do arquivo.",
-      "Use escala de frequência LINEAR, não logarítmica — em logarítmica a palavra entorta.",
-      "Cinco letras. É o nome que responde quando você chama.",
+      "O livro não pede uma senha; pede três números de uma mesma história.",
+      "O carimbo não é um código qualquer. Ele marca um instante — e o G1 guarda o que foi publicado naquele instante.",
+      "Converta o número para data, procure as reportagens do G1 daquele dia e cruze os três dados; o nome completo aparece na soma.",
     ],
-
+    semRecompensa: true,
   },
   {
-    id: "RAM-014", sector: 3, tier: 3, title: "Pulso 07",
+    id: "RAM-014", sector: 3, tier: 3, title: "Sinal estranho",
     brief:
-      "Uma transmissão curta, interrompida.",
+      "Depois que eu perdi o cara manchada de vista, eu tentei usar meu tablet pra me conectar com alguma coisa aqui. Eu tava sem muita esperança de que ia dar certo até eu entrar no aplicativo de rádio e detectar uma frequência estranha. Eu coloquei meu fone pra escutar, mas eu não conseguia entender o que tava sendo falado. Os dois lados do fone eram diferentes. Eu gravei o áudio pra resolver depois.",
     artifacts: [
-      { k: "audio", src: "/arquivos/pulso_07.wav", name: "pulso_07.wav", meta: "192 KB · WAV 16 kHz mono" },
+      { k: "audio", src: "/arquivos/RAM-014.wav", name: "EscutetucsE", meta: "1.5 MB · WAV 44.1 kHz estéreo · 8 s" },
     ],
-    fields: ["As duas palavras decodificadas"],
+    fields: ["Coordenadas"],
     hints: [
-      "É morse. Ponto curto, traço longo — o pulso mais curto do arquivo é a unidade.",
-      "A primeira palavra tem quatro letras, a segunda também.",
-      "O primeiro e o último caractere da primeira palavra são iguais.",
+      "O arquivo não foi feito para ser ouvido no centro. Separe os canais e escute cada lado.",
+      "São três trechos em línguas diferentes. O metadado do arquivo aponta os países, mas não diz o que fazer com eles.",
+      "Use os códigos +63, +86 e +39 para identificar as línguas; cada trecho entrega um eixo e um valor. Monte X, Y e Z.",
     ],
-
   },
   {
-    id: "RAM-015", sector: 3, tier: 3, title: "Sequência 13",
+    id: "RAM-015", sector: 3, tier: 3, title: "Adivinhe fora",
     brief:
-      "Quatro tons em sequência. Aqui viraram número.",
+      "Ok, alguma coisa com certeza não tá certa. Eu fico recebendo vários alertas no meu tablet e eu nem sei da onde vem. Alguns deles tentaram me enviar fotos mas o meu tablet negou falando que era vírus. (???????) Eu não ligo muito pra perder as coisas que eu tenho salvo nele então eu aceitei uma e... não tinha PORRA NENHUMA. Me avisando atoa essa merda. Vou até mandar. Vai que a porra do cara manchada ve a imagem e sabe o que é. Parece ter um quadradinhos estranhos nela.",
     artifacts: [
-      { k: "audio", src: "/arquivos/sequencia_13.wav", name: "sequencia_13.wav", meta: "25 KB · WAV 16 kHz mono" },
+      {
+        k: "image",
+        src: "/arquivos/RAM-015.png",
+        name: "RAM-015.png",
+        meta: "943×944 · PNG · 12×12",
+        organizer: 12,
+        download: "/arquivos/RAM-015.ppm",
+        downloadName: "RAM-015.ppm",
+      },
     ],
-    fields: ["Sequência de quatro dígitos"],
+    fields: ["O que causa?"],
     hints: [
-      "Cada dígito é a soma de duas frequências: uma da linha, uma da coluna.",
-      "É DTMF, o mesmo padrão do teclado de telefone. Qualquer detector de tons decodifica.",
-      "Começa com 4 e não tem dígito repetido.",
+      "A imagem não está pronta. O conteúdo importante só aparece quando as peças que não são pretas voltam ao lugar.",
+      "Depois de montar, o arquivo liberado ainda esconde uma segunda camada. Não é uma legenda e não está na imagem.",
+      "A segunda camada é OutGuess; extraia o texto do PPM baixado e leia o que ele diz.",
     ],
-
+    semRecompensa: true,
   },
   {
-    id: "RAM-016", sector: 3, tier: 4, title: "Portadora",
+    id: "RAM-016", sector: 3, tier: 4, title: "Ponto risco ponto risco",
     brief:
-      "Três tons puros em sequência.",
+      "Porra mas só tem sinal de antena nessa merda? Eu queria pelo menos gravar uma coisa resenha mas tudo que eu recebo é umas coisa e um \"Kali\". Quero saber de você não filhote desgruda filho. Mandando aúdio ainda o carentão. Nem vou baixar. Deve tá tocando até agora essa merda",
     artifacts: [
-      { k: "audio", src: "/arquivos/portadora.wav", name: "portadora.wav", meta: "143 KB · WAV 16 kHz mono" },
-      { k: "doc", id: "d15" },
+      {
+        k: "sinal",
+        label: "Sinal Intermitente",
+        meta: "captura bruta",
+        sintoniaNova: true,
+        phrase:
+          "Vi estas mia martelo kaj mia glavo; per vi mi frakasos naciojn kaj detruos multajn regnojn.",
+        inverter: true,
+      },
     ],
-    fields: ["Frequência do tom intruso, em Hz"],
+    fields: ["Código"],
     hints: [
-      "Um analisador de espectro (ou o próprio Audacity em Analyse → Plot Spectrum) mostra três picos.",
-      "Os dois iguais estão em 1000 Hz. O do meio está acima disso, abaixo de 1500.",
-      "É 1313 — o mesmo número do ano em que o Vazio apareceu no mundo.",
+      "O áudio não está dizendo um número; está citando uma frase.",
+      "Os pontos e traços foram invertidos, e a frase não está em português. Identifique a língua e a citação.",
+      "A frase é uma citação de Jeremias; procure o capítulo e o versículo e junte os dois números.",
     ],
-
   },
   {
-    id: "RAM-017", sector: 3, tier: 4, title: "Cronologia do colapso",
+    id: "RAM-017", sector: 3, tier: 4, title: "Desbloqueando",
     brief:
-      "O log do PGPM 07 marca tudo em tempo relativo ao início do protocolo. Do primeiro pedido ao último ping, quantos minutos a instalação levou para deixar de existir?",
-    artifacts: [{ k: "doc", id: "d4" }],
-    fields: ["Duração em minutos, arredondada para baixo"],
-    hints: [
-      "Primeiro evento: T+00:02:33. Último: T+00:19:40.",
-      "19:40 menos 02:33 dá 17 minutos e 7 segundos.",
-      "A pergunta pede o minuto inteiro: 17.",
+      "Oito provas. Nenhuma pergunta. A última porta não abre com resposta — abre com trabalho.",
+    artifacts: [
+      { k: "provas", label: "sequência de desbloqueio", meta: "8 provas · sem transcrição" },
     ],
-
+    fields: [],
+    hints: [
+      "Não há resposta para digitar. Há uma sequência para concluir.",
+      "A ordem não é a do índice: cada prova fecha a anterior e abre a seguinte.",
+      "Quando as oito fecharem, o pacote se resolve sozinho e o próximo abre.",
+    ],
+    semResposta: true,
+    semRecompensa: true,
   },
   {
-    id: "RAM-018", sector: 3, tier: 4, title: "Transcrição 09",
+    id: "RAM-018", sector: 3, tier: 4, title: "Corrompido",
     brief:
-      "Sete linhas transcritas do áudio 09.",
-    artifacts: [{ k: "doc", id: "d6" }],
-    fields: ["Palavra decodificada"],
-    hints: [
-      "Borda, em texto, é a primeira letra de cada linha.",
-      "C, E, N, S, U, R...",
-      "É o que a T.U.R. faz com tudo o que não lhe convém.",
+      "PERA PERA PERA PERA. PELO JEITO TEM COMO SE COMUNICAR COM O LADO DE FORA. OI LADO DE FORA. É POUCO CARACTER ENTÃO VOU ENVIAR UMA IMAGEM COM UMA MENSAGEM MAIOR. https://imgur.com/a/[CORROMPIDO]",
+    artifacts: [
+      {
+        k: "image",
+        src: "/arquivos/ram018_suporte.png",
+        name: "ram018_suporte.png",
+        meta: "1440×900 · PNG · suporte óptico",
+      },
     ],
-
+    fields: ["O que eu me tornei?"],
+    hints: [
+      "A imagem não é para ser lida como texto. O conteúdo está no código, e o código não se anuncia.",
+      "É um código industrial, não um QR. Leitores comuns não reconhecem o padrão.",
+      "Identifique a simbologia BC412, leia o valor e use-o no endereço do álbum do Imgur. O resto do caminho está fora do arquivo.",
+    ],
+    semRecompensa: true,
   },
 
   /* ─────────────── SETOR 04 ─────────────── */
@@ -400,9 +423,9 @@ export const PUZZLES = [
     ],
     fields: ["Valor do campo ausente"],
     hints: [
-      "Soma conhecida: 1 + 7 + 13 + 4.",
-      "Isso dá 25. Faltam 5 para chegar a 30.",
-      "É um número de um dígito.",
+      "A ficha tem uma soma que não fecha; o espaço vazio é uma incógnita.",
+      "Os números visíveis já estão na ficha; falta descobrir o total que ela declara.",
+      "Monte a igualdade e devolva o número que falta, sem contar os espaços.",
     ],
 
   },
@@ -415,9 +438,9 @@ export const PUZZLES = [
     ],
     fields: ["Chave de indexação"],
     hints: [
-      "Não olhe a foto. Olhe o que a foto carrega: EXIF.",
-      "exiftool, Aperi'Solve, ou Propriedades → Detalhes no Windows.",
-      "O campo UserComment diz “chave de indexacao” e um ano de quatro dígitos.",
+      "A foto está limpa; o que importa é o que ela carrega.",
+      "Abra os metadados, não o editor de imagem.",
+      "Procure o campo de comentário do usuário: ele nomeia a chave e guarda a data que você procura.",
     ],
 
   },
@@ -432,9 +455,9 @@ export const PUZZLES = [
     ],
     fields: ["Quantos moradores?"],
     hints: [
-      "Subtraia uma da outra, ou apenas estique os níveis da segunda.",
-      "A diferença está no canal vermelho e no azul, no mesmo lugar.",
-      "A imagem diz um nome e um número. O número é o que se pede.",
+      "As imagens parecem iguais; a diferença é de cor, não de forma.",
+      "Compare os canais de cor no mesmo ponto.",
+      "O que você procura está escrito na diferença entre as camadas.",
     ],
 
   },
@@ -450,9 +473,9 @@ export const PUZZLES = [
     ],
     fields: ["Código do arquivo (quatro dígitos)"],
     hints: [
-      "Um QR tem três quadrados grandes de canto. Eles dizem qual pedaço vai onde.",
-      "Cole os quatro em um editor de imagem, 2×2, sem espaço entre eles.",
-      "O resultado abre como TUR://ARQUIVO/XXXX.",
+      "O QR foi cortado; os quadrados grandes de canto dizem como remontar.",
+      "Junte os pedaços numa grade, sem sobrepor; o desenho completo vira um endereço.",
+      "Abra o QR remontado e leia o código depois da barra; ele tem quatro dígitos.",
     ],
 
   },
@@ -465,9 +488,9 @@ export const PUZZLES = [
     ],
     fields: ["Palavra escondida"],
     hints: [
-      "LSB: o último bit de cada byte de cor. Alterá-lo muda o pixel em 1 de 255 — invisível.",
-      "Extraia o bit 0 do canal vermelho, um byte por pixel, em ordem de leitura. Termina em 0x00.",
-      "Onze letras. É a entidade que o mundo de Atheosis prefere não nomear.",
+      "A imagem não muda de forma; o segredo está no último bit de cada cor.",
+      "Extraia o bit menos significativo de um canal, um byte por pixel, até o terminador.",
+      "Leia a sequência como texto; o resultado é o nome que o mundo evita.",
     ],
 
   },
@@ -484,9 +507,9 @@ export const PUZZLES = [
       "Quantos giram?",
     ],
     hints: [
-      "As respostas estão todas no mesmo documento — mas nenhuma aparece na ordem em que é perguntada.",
-      "MORADORES: a construtora e a casa. GIRAM: conte os anéis.",
-      "São cinco respostas: um nome, um nome, um número, um lugar, um número.",
+      "As respostas estão no mesmo documento, mas fora da ordem em que são pedidas.",
+      "Separe o que é nome, o que é número e o que é lugar antes de preencher.",
+      "A ficha do setor é a chave: releia os campos e distribua as informações.",
     ],
 
   },
@@ -499,9 +522,9 @@ export const PUZZLES = [
     artifacts: [{ k: "text", label: "pacote", v: "UTBsSFFWSlNRUT09" }],
     fields: ["Nome do refúgio"],
     hints: [
-      "Base64 não termina necessariamente em “=”. Decodifique e veja o que sai.",
-      "O que sai ainda é base64. Decodifique de novo.",
-      "Sete letras. É o refúgio dos portões e das expedições.",
+      "O texto parece cortado, mas está codificado em camadas.",
+      "A primeira decodificação ainda deixa texto codificado; repita o processo.",
+      "O resultado é um lugar; procure o refúgio dos portões e das expedições.",
     ],
 
   },
@@ -515,9 +538,9 @@ export const PUZZLES = [
     ],
     fields: ["Código do manuscrito"],
     hints: [
-      "Um arquivo pode ser dois formatos ao mesmo tempo. O PNG termina em IEND; o que vem depois não é imagem.",
-      "Rode binwalk, ou simplesmente tente descompactar o PNG com unzip/7-Zip.",
-      "Dentro há um manuscrito com uma linha em maiúsculas: MARFIM-09.",
+      "O arquivo é dois formatos ao mesmo tempo; o fim do PNG não é o fim.",
+      "Depois do marcador final da imagem há outro arquivo; tente abrir o PNG como compactado.",
+      "Dentro há um manuscrito com uma linha em maiúsculas; leia o código.",
     ],
 
   },
@@ -528,9 +551,9 @@ export const PUZZLES = [
     artifacts: [{ k: "text", label: "pacote 027", v: "AXNHIVOHWYXR" }],
     fields: ["Frase decodificada (sem espaços)"],
     hints: [
-      "A chave tem sete letras e é um nome próprio.",
-      "Vigenère: some a letra do texto com a letra da chave, repetindo a chave.",
-      "Decodifica para “O PADRAO VOLTA”. O terminal aceita com ou sem espaço.",
+      "A chave é um nome próprio de sete letras.",
+      "A cifra soma letras; o nome da chave já apareceu no arquivo.",
+      "Use Vigenère no terminal e leia a frase que fala de repetição.",
     ],
 
   },
@@ -541,9 +564,9 @@ export const PUZZLES = [
     artifacts: [{ k: "text", label: "bytes", v: "7C 63 6D 63 6B" }],
     fields: ["Palavra decodificada"],
     hints: [
-      "XOR com um byte só: teste 0x00 a 0xFF até sair texto legível.",
-      "O resultado tem cinco letras e todas são alfabéticas.",
-      "A chave é 0x2A (42). O resultado é quem anda sob o Vazio sem se alimentar.",
+      "O arquivo foi embaralhado com um único byte; teste o intervalo inteiro.",
+      "Quando o texto ficar legível, você achou a chave.",
+      "A chave é 42; o resultado é quem caminha sob o Vazio.",
     ],
 
   },
@@ -554,9 +577,9 @@ export const PUZZLES = [
     artifacts: [{ k: "text", label: "resíduo", v: "b6f6b6715fae0829" }],
     fields: ["PIN de quatro dígitos"],
     hints: [
-      "São só 10.000 combinações — um laço de dois segundos resolve.",
-      "O digest completo é o SHA-256 do PIN em texto, sem sal, sem espaço.",
-      "Começa com 7 e termina com 4.",
+      "São dez mil possibilidades; um laço resolve.",
+      "O hash é do PIN em texto, sem sal e sem espaço.",
+      "Compare o digest e leia o número; não confie no primeiro palpite.",
     ],
 
   },
@@ -567,9 +590,9 @@ export const PUZZLES = [
     artifacts: [{ k: "text", label: "pacote 030", v: "ABAAA AAABB AAAAA AAABB AABAA" }],
     fields: ["Palavra decodificada"],
     hints: [
-      "Cifra de Bacon: cada letra é um padrão de cinco A/B.",
-      "ABAAA = I. AAABB = D. AAAAA = A.",
-      "Cinco letras. É o que a RAM não consegue medir.",
+      "Cada letra é um padrão de cinco sinais; não é Morse.",
+      "Agrupe em cinco e traduza os sinais para o alfabeto.",
+      "A palavra é o que a RAM não consegue medir.",
     ],
 
   },
@@ -582,9 +605,9 @@ export const PUZZLES = [
     artifacts: [{ k: "doc", id: "d5" }],
     fields: ["Intervalo em anos"],
     hints: [
-      "Descoberta em 3131. Ano corrente do índice: 5913.",
-      "5913 menos 3131.",
-      "Está entre 2700 e 2800.",
+      "O índice dá duas datas; a pergunta é a diferença.",
+      "Subtraia a descoberta do ano corrente.",
+      "O resultado é um intervalo de anos com quatro dígitos.",
     ],
 
   },
@@ -598,9 +621,9 @@ export const PUZZLES = [
     ],
     fields: ["Média aritmética"],
     hints: [
-      "Some os seis e divida por seis.",
-      "A soma é 195.",
-      "Não é um número inteiro. Use ponto ou vírgula.",
+      "São vários valores; o resultado não é inteiro.",
+      "Some tudo e divida pela quantidade.",
+      "A soma já foi feita; o resto é aritmética.",
     ],
 
   },
@@ -611,9 +634,9 @@ export const PUZZLES = [
     artifacts: [{ k: "doc", id: "d1" }],
     fields: ["Sobrenome do investigador"],
     hints: [
-      "Está assinado no rodapé do relatório.",
-      "Minadiel ______.",
-      "Oito letras, começa com C.",
+      "A resposta está no rodapé, não no corpo.",
+      "O relatório é assinado por Minadiel ______.",
+      "O sobrenome tem oito letras e começa com a mesma letra de câmera.",
     ],
 
   },
@@ -624,9 +647,9 @@ export const PUZZLES = [
     artifacts: [{ k: "doc", id: "d7" }],
     fields: ["Responsável pela apreensão"],
     hints: [
-      "A resposta está na tabela, na última linha.",
-      "São três letras e um ponto em cada.",
-      "A organização que construiu os refúgios.",
+      "A resposta está na última linha da tabela.",
+      "São três letras, com pontos entre elas.",
+      "É a sigla da organização que construiu os refúgios.",
     ],
 
   },
@@ -637,9 +660,9 @@ export const PUZZLES = [
     artifacts: [{ k: "doc", id: "d1" }],
     fields: ["Soma dos dias"],
     hints: [
-      "Otto sobreviveu 49 dias. Claire, 13.",
-      "Some os dois valores.",
-      "Está entre 60 e 65.",
+      "Dois sobreviventes, dois tempos; some.",
+      "Otto viveu 49 dias; Claire, 13.",
+      "O total está entre 60 e 65.",
     ],
 
   },
@@ -660,9 +683,9 @@ export const PUZZLES = [
       "Chave do setor 06",
     ],
     hints: [
-      "Cada chave é a resposta que abriu o pacote mais importante do setor: 001, 009, 015, 022, 026, 031.",
-      "Setor 01: quem acordou no gravador. Setor 02: o centro do labirinto. Setor 03: o ramal.",
-      "Setor 04: o código do QR (022). Setor 05: o código do manuscrito. Setor 06: o intervalo em anos.",
+      "Cada campo é uma resposta que abriu um pacote importante do setor.",
+      "Os seis campos vêm de setores diferentes; releia os selos, não as pistas.",
+      "Use as respostas dos pacotes 001, 009, 015, 022, 026 e 031; a ordem é a do índice.",
     ],
 
   },

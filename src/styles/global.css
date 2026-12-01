@@ -2261,6 +2261,7 @@ input {
   line-height: 1.75;
   color: var(--ink-2);
   text-wrap: pretty;
+  white-space: pre-line;
 }
 
 .pz__artifacts {
@@ -2328,6 +2329,156 @@ input {
 .artifact--sinal .artifact {
   border: 0;
   border-top: 1px solid var(--rule);
+}
+
+/* RAM-017: sequência de oito provas */
+.provas__trilha {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--rule);
+}
+
+.provas__etapa {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  min-width: 0;
+  padding: 8px 9px;
+  background: var(--bg);
+  color: var(--ink-3);
+  font-size: 9px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.provas__etapa b {
+  color: var(--ink-3);
+  font-size: 9px;
+}
+
+.provas__etapa i {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-style: normal;
+}
+
+.provas__etapa[data-atual="1"] {
+  background: rgba(201, 162, 39, 0.08);
+  color: var(--ink);
+}
+
+.provas__etapa[data-atual="1"] b {
+  color: var(--amber);
+}
+
+.provas__etapa[data-feito="1"] {
+  color: var(--ink-2);
+}
+
+.provas__etapa[data-feito="1"] b {
+  color: var(--amber);
+}
+
+@media (max-width: 620px) {
+  .provas__trilha {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* RAM-017 / nova sintonia: grade 6×6, oito pulsos */
+.sintonia6 {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+}
+
+.sintonia6__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sintonia6__grade {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.sintonia6__celula {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  padding: 8px 4px;
+  border: 1px solid var(--rule);
+  background: rgba(237, 234, 227, 0.015);
+  color: var(--ink-3);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.sintonia6__celula b {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--ink-2);
+}
+
+.sintonia6__celula i {
+  overflow: hidden;
+  color: var(--ink-3);
+  font-family: var(--mono);
+  font-size: 8px;
+  font-style: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sintonia6__celula[data-escolhido="1"] {
+  border-color: var(--amber-line);
+  color: var(--amber);
+}
+
+.sintonia6__celula[data-escolhido="1"] b {
+  color: var(--amber);
+}
+
+.sintonia6__celula[data-brilho="1"] {
+  border-color: var(--amber);
+  background: var(--amber-soft);
+  color: var(--ink);
+  box-shadow: 0 0 18px rgba(201, 162, 39, 0.18);
+}
+
+.sintonia6__celula:disabled {
+  cursor: default;
+  opacity: 0.72;
+}
+
+.sintonia6__acoes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 620px) {
+  .sintonia6__grade {
+    gap: 2px;
+  }
+
+  .sintonia6__celula {
+    padding: 6px 2px;
+  }
+
+  .sintonia6__celula i {
+    display: none;
+  }
 }
 
 .artifact__audio {

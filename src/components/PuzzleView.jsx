@@ -4,7 +4,9 @@ import MorseAudio from "./mini/MorseAudio.jsx";
 import Disco from "./mini/Disco.jsx";
 import AudioPlayer from "./AudioPlayer.jsx";
 import { Sintonia } from "./mini/Sintonia.jsx";
+import { SintoniaProva } from "./mini/SintoniaProva.jsx";
 import { VERIFICACOES, verificacaoPara } from "./mini/verificacoes/index.js";
+import ProvasRam017 from "./mini/ProvasRam017.jsx";
 import { conferir, lerRespostas } from "../lib/progress.js";
 import { abrirRecompensa } from "../lib/reward.js";
 import { DOSSIE_BY_ID } from "../content/dossies.js";
@@ -121,6 +123,7 @@ function Sinal({ a, puzzleId = "RAM-010" }) {
     }
   }
 
+  const Calibragem = a.sintoniaNova ? SintoniaProva : Sintonia;
   return (
     <div className="artifact artifact--sinal">
       <div className="artifact__bar">
@@ -128,24 +131,29 @@ function Sinal({ a, puzzleId = "RAM-010" }) {
         <span className="artifact__hint">{a.meta}</span>
       </div>
       {aberto ? null : (
-        <Sintonia
-          fase={{ cod: "RAM-010", func: "RECEPTOR", nome: "Novo sinal" }}
+        <Calibragem
+          fase={{ cod: puzzleId, func: "RECEPTOR", nome: "Sinal Intermitente" }}
           onWin={liberar}
         />
       )}
       {aberto ? (
-        <MorseAudio a={{ label: "gravação liberada", meta: "pulsos", phrase: a.hex }} />
+        <MorseAudio
+          a={{
+            label: "sinal intermitente",
+            meta: a.meta ?? "captura",
+            phrase: a.phrase ?? a.hex,
+            inverter: a.inverter,
+          }}
+        />
       ) : null}
       {aberto ? (
-        <p className="inst__nota">
-          O receptor liberou a gravação.
-        </p>
+        <p className="inst__nota">O receptor liberou o sinal. Nada mais foi recebido.</p>
       ) : null}
     </div>
   );
 }
 
-function Artefato({ a, onAbrirDossie, puzzleId }) {
+function Artefato({ a, onAbrirDossie, puzzleId, onResolver }) {
   if (a.k === "text") return <Texto a={a} />;
   if (a.k === "audio") return <Audio a={a} />;
   if (a.k === "morseAudio") return <MorseAudio a={a} />;
@@ -154,6 +162,8 @@ function Artefato({ a, onAbrirDossie, puzzleId }) {
   if (a.k === "file") return <Arquivo a={a} />;
   if (a.k === "doc") return <Documento a={a} onAbrir={onAbrirDossie} />;
   if (a.k === "sinal") return <Sinal a={a} puzzleId={puzzleId} />;
+  if (a.k === "provas")
+    return <ProvasRam017 onWin={() => onResolver?.(puzzleId, [])} />;
   return null;
 }
 
@@ -423,6 +433,7 @@ export default function PuzzleView({
               a={a}
               puzzleId={puzzle.id}
               onAbrirDossie={onAbrirDossie}
+              onResolver={onResolver}
             />
           ))}
         </section>
@@ -434,7 +445,11 @@ export default function PuzzleView({
             <span className="label">selo rompido</span>
             <span className="reward__id">{puzzle.id}</span>
           </div>
-          <Recompensa texto={recompensa} />
+          {puzzle.semRecompensa ? (
+            <p className="inst__nota">sem recompensa anexada a este pacote.</p>
+          ) : (
+            <Recompensa texto={recompensa} />
+          )}
           {proximo ? (
             <div className="reward__foot">
               <button type="button" className="btn btn--mini" onClick={onProximo}>
@@ -444,6 +459,11 @@ export default function PuzzleView({
             </div>
           ) : null}
         </section>
+      ) : puzzle.fields.length === 0 ? (
+        <p className="inst__nota">
+          Este pacote não tem pergunta: conclua a sequência de provas para
+          liberá-lo.
+        </p>
       ) : (
         <form className="pz__form" onSubmit={enviar}>
           {puzzle.fields.map((rotulo, i) => (

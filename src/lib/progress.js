@@ -45,7 +45,9 @@ export function normalizar(valor) {
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .replace(/[.,;:!?'"()]/g, "")
+    .replace(/(^|[^\w])-(?=\d)/g, "$1\u2212")
     .replace(/[-_/\\]/g, " ")
+    .replace(/\u2212/g, "-")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -85,6 +87,24 @@ export async function conferir(id, respostas) {
     erros: resultado.map((v, i) => (v ? null : i)).filter((v) => v !== null),
     acertos: resultado.filter(Boolean).length,
   };
+}
+
+/**
+ * Pacote anterior na ordem interna do setor. A cadeia é numérica: RAM-003
+ * só abre depois de RAM-002, e assim por diante. O primeiro pacote de cada
+ * setor nasce aberto quando o setor é liberado.
+ */
+export function pacoteAnterior(puzzle) {
+  const lista = PUZZLES.filter((p) => p.sector === puzzle.sector).sort((a, b) =>
+    a.id.localeCompare(b.id)
+  );
+  const indice = lista.findIndex((p) => p.id === puzzle.id);
+  return indice > 0 ? lista[indice - 1] : null;
+}
+
+export function pacoteDesbloqueado(resolvidos, puzzle) {
+  const anterior = pacoteAnterior(puzzle);
+  return !anterior || resolvidos.has(anterior.id);
 }
 
 /* ---------------- persistência ---------------- */

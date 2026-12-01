@@ -156,6 +156,15 @@ export default function QuebraCabeca({ a }) {
               embaralhar
             </button>
             {resolvido ? <span className="quebra__ok">imagem remontada</span> : null}
+            {resolvido && a.download ? (
+              <a
+                className="btn btn--ghost btn--mini"
+                href={a.download}
+                download={a.downloadName || "RAM-015.ppm"}
+              >
+                baixar {a.downloadName || "RAM-015.ppm"}
+              </a>
+            ) : null}
           </div>
         </>
       ) : null}
