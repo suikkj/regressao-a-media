@@ -396,7 +396,7 @@ não é o efeito fotoelétrico. A regra de leitura está na Parte VIII.
   o número que a fórmula prevê que não se repete. Fica proposto, não implementado
   nesta rodada: mudar a resposta exigiria regerar o selo e o gabarito.
 - A Parte VIII vira a fonte de continuidade de `d4` (PGPM 07), `d10` (Eris) e da
-  senha do Setor 03 (`Fase Eletrônica`). Nenhuma dessas peças altera as contas
+  senha do Setor 03 (`Hildebrando Pascoal`). Nenhuma dessas peças altera as contas
   das Partes III–V; elas apenas fixam o vocabulário da ficção.
 
 ---
@@ -587,8 +587,9 @@ que o ocupa:
 2. **Eris é a condição de contorno.** O dossiê `d10` já diz isso: ela não está
    dentro do sonho; é o ponto no futuro que o sonho precisa satisfazer para
    continuar sendo sonho e não colapso.
-3. **A senha do Setor 03 é `Fase Eletrônica`.** Não é uma grandeza física: é o
-   nome do código FE e o fio que liga o setor à ficha dela.
+3. **A senha do Setor 03 é `Hildebrando Pascoal`.** Não é uma grandeza física: é
+   uma porta narrativa. O código FE continua sendo **Fase Eletrônica**, e é ele
+   que liga o setor à ficha da Eris.
 4. **O preço continua sendo medida apagada.** A PGPM chama o combustível de
    mana; as contas chamam o custo de ramos que deixam de contar. São vocabulários
    diferentes para a mesma economia narrativa — e apenas o segundo está no

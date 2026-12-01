@@ -51,7 +51,7 @@ export function normalizar(valor) {
 }
 
 /** Senha de entrada do setor 03. Fica fora das descrições: é uma porta, não uma pista. */
-export const SENHA_SETOR3 = "Fase Eletrônica";
+export const SENHA_SETOR3 = "Hildebrando Pascoal";
 
 export function senhaSetor3Valida(valor) {
   return normalizar(valor) === normalizar(SENHA_SETOR3);
@@ -180,7 +180,7 @@ export function salvarNotas(notas) {
   escrever(CHAVE_NOTAS, notas);
 }
 
-const CHAVE_ACESSO_SETOR3 = "ram.acesso.setor3.v1";
+const CHAVE_ACESSO_SETOR3 = "ram.acesso.setor3.v2";
 
 export function lerAcessoSetor3() {
   return ler(CHAVE_ACESSO_SETOR3, false) === true;
