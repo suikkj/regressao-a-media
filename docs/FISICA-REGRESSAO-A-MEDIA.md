@@ -7,6 +7,12 @@ fechada no tempo são **não-lineares** e, justamente por isso, podem violar a
 não-sinalização. A revisão troca essa peça por decoerência, que é mais forte,
 mais moderna e explica melhor o que a ficção precisa.
 
+> **Camadas do documento.** As Partes I–VI são a camada física: as peças reais,
+> as contas internas e as objeções. A Parte VII é implementação. A Parte VIII é
+> **canon ficcional** — PGPM e Eris Fortuna — e existe para o site, os dossiês e
+> a ficha da personagem não se contradizerem; ela não deve ser citada como
+> física.
+
 ---
 
 ## Parte I — Explicação sem equação
@@ -33,6 +39,13 @@ O sonho do Kali é o único lugar onde isso funciona, e por um motivo técnico: 
 há ambiente registrando, o passado ainda está mole. Eris não está dentro do sonho;
 ela é a condição de contorno aplicada de fora.
 
+Na cronologia do site, essa condição de contorno tem ficha: **Eris Fortuna**, o
+caso **FE-009** da PGPM. A PGPM é uma instituição ficcional; ela não é a
+explicação física do protocolo. O que a ficha dela fornece é a biografia e o
+vocabulário de uma pessoa treinada para impor uma leitura a um campo e esperar
+que o resto se reorganize — que é a mesma operação narrativa do protocolo, não
+uma peça das contas. A Parte VIII separa as duas camadas.
+
 ---
 
 ## Parte II — Status epistemológico (o que é o quê)
@@ -45,6 +58,9 @@ ela é a condição de contorno aplicada de fora.
 | Integral de caminho (Feynman) | **estabelecida** | fase de desvio calculada |
 | Autoconsistência (Novikov) | **postulado** de modelos de CTC | consequências calculadas no modelo de Deutsch |
 | CTC quântica (Deutsch; Lloyd) | **modelo teórico**, não observado | condição de consistência resolvida |
+| PGPM / Portão / mana | **invenção ficcional** | vocabulário de canon; não entra nas contas |
+| Caso FE-009 / Fase Eletrônica | **invenção ficcional** | âncora narrativa da condição de contorno |
+| Decaimento do falso vácuo (DFC) | **conceito real; incidente ficcional** | citado como risco narrativo; não calculado |
 | "O protocolo pode ser construído" | **invenção** | não é demonstrável; é o postulado da ficção |
 
 Nenhuma conta abaixo prova viagem no tempo. O que elas provam é **consistência
@@ -341,6 +357,12 @@ ABL, weak values, integral de caminho, regressão à média) são reais e medida
 laboratório. A montagem é ficção — e o site diz isso ao jogador, na boca do
 personagem que assina o anexo.
 
+**"Então a PGPM explica a física."** Não. A PGPM é uma instituição ficcional e
+a ficha da Eris é literatura de mundo; ela não substitui nenhuma das peças reais
+acima. O que ela faz é dar nome e biografia à condição de contorno. **Mana** não
+é uma grandeza deste documento; **Portão** não é anatomia; **Fase Eletrônica**
+não é o efeito fotoelétrico. A regra de leitura está na Parte VIII.
+
 ---
 
 ## Parte VI — Bibliografia
@@ -373,3 +395,265 @@ personagem que assina o anexo.
   jogador calcula a média dos seis marcos e depois diz **qual desvio regride** —
   o número que a fórmula prevê que não se repete. Fica proposto, não implementado
   nesta rodada: mudar a resposta exigiria regerar o selo e o gabarito.
+- A Parte VIII vira a fonte de continuidade de `d4` (PGPM 07), `d10` (Eris) e da
+  senha do Setor 03 (`Fase Eletrônica`). Nenhuma dessas peças altera as contas
+  das Partes III–V; elas apenas fixam o vocabulário da ficção.
+
+---
+
+## Parte VIII — Anexo de canon: PGPM e Eris Fortuna
+
+Este anexo **não é uma teoria física**. Ele fixa o vocabulário, a cronologia e os
+limites da ficção para que o site, os dossiês e a ficha da Eris não se
+contradigam. As contas das Partes III–V não usam mana, Portão nem Fase
+Eletrônica; usam estados quânticos, decoerência e probabilidades.
+
+### VIII.1 — O programa
+
+**PGPM — Programa Geracional de Pesquisas Mágicas.** Criado pelo governo em
+**5860**, com um objetivo declarado: criar, melhorar e explorar a capacidade
+mágica máxima de um corpo por métodos não ortodoxos. A lógica institucional está
+resumida no próprio documento: melhorar o que for possível, ignorar os problemas
+e corrigi-los depois — se o teste sobreviver o suficiente para isso.
+
+O programa não é uma universidade nem uma escola. É uma estrutura de pesquisa
+sobre corpos, com pacientes, protocolos, metas e relatórios. O vocabulário é
+clínico quando convém e militar quando é preciso. Essa ambiguidade é deliberada:
+a PGPM trata pessoas como **ativos** e chama isso de pesquisa.
+
+### VIII.2 — O Portão
+
+A PGPM chama de **Portão** o "causador do controle mágico". A localização
+proposta é o **diencéfalo**, ao lado do tálamo — a região que o documento
+descreve como a principal via entre o cérebro e o controle do corpo. A hipótese
+é que o tálamo funciona como extensão do sinal do córtex e o hipotálamo regula
+funções vitais; o Portão ficaria escondido atrás dessa atividade, confundido com
+o funcionamento normal do corpo.
+
+A primeira linha de pesquisa que tomou forma foi a **Rede intracraniana Neuronal
+ao Portão** — o programa que localizou o Portão e depois tentou desenvolvá-lo.
+
+O método de descoberta foi invasivo:
+
+- anestesia geral para reduzir drasticamente a atividade do tálamo;
+- sonda elétrica induzindo corrente no hipocampo e no córtex pré-frontal;
+- **Detector Ativo de Mana** para verificar qualquer uso mínimo de mana;
+- mapeamento dos neurônios ativados, reduzindo a área de busca a cada resposta;
+- **56 dias** de busca até encontrar o Portão ao lado do tálamo.
+
+Com o Portão localizado, começou a fase 2: forçá-lo a se desenvolver e aumentar
+o máximo de mana gasto em uma magia. Tentaram correntes fracas, padrões de
+estimulação e formulações químicas que agiriam diretamente no Portão; quase tudo
+falhou ou produziu mudanças pequenas. A exceção foi a criação de **bainha de
+mielina do tálamo ao Portão**, produzindo um caminho forçado até o córtex
+cerebral. O procedimento multiplicava a força disponível, mas tinha alto risco de
+morte e exigia que o cérebro se adaptasse a uma ligação que não deveria existir.
+
+A ligação também fazia o Portão disparar junto com movimentos e pensamentos: ao
+mover um braço, o neurônio motor podia ativar o Portão. Cada paciente passava por
+uma bateria de testes e aprendizado para separar as partes motoras e de pensamento
+do Portão.
+
+Os pacientes tinham entre **1 e 14 anos**. A lógica declarada era uma evolução
+progressiva do cérebro junto com o uso do Portão; a consequência foi uma
+população de crianças com poderes grandes demais e controle pequeno demais. O
+documento não tenta esconder isso: o descontrole era provável, e aconteceu.
+
+### VIII.3 — Os códigos de poder
+
+Cada manifestação recebia um código. Os casos citados no documento da PGPM são:
+
+| Código | Nome | Observação de canon |
+|---|---|---|
+| **FE** | Fase Eletrônica | Controle ligado ao elétron; é o código do caso FE-009. |
+| **GI** | Gravitação Intermitente | Poder alto, com perda de controle. |
+| **TM** | Teletransporte Material | Transporte de matéria; risco operacional. |
+| **DFC** | Decaimento do Falso Vácuo | Antigo **LM** (Ligação Molecular); o caso mais perigoso. |
+
+O **DFC** podia destruir molecularmente qualquer ligação química dentro do seu
+raio e, em tese, iniciar uma reação em cadeia. Em um incidente de descontrole,
+dois operadores morreram. Não há equação disso neste documento: é um risco
+narrativo, não uma conta de física.
+
+### VIII.4 — FE-009
+
+**FE-009** foi uma das primeiras levas do teste de criação de bainha de mielina
+do tálamo ao Portão. O córtex se ligou ao Portão de forma forte e passou a
+tratá-lo como um **novo sentido**: em vez de o córtex enviar sinal ao Portão, o
+Portão era ativado pelo córtex para o córtex receber os sinais do Portão. Os dois
+passaram a trabalhar em conjunto, e a força do Portão subiu centenas de
+magnitudes acima do normal.
+
+O cérebro não conseguia filtrar o ruído. O treinamento introduzido foi
+brutalmente simples: FE-009 entrava numa sala com vários aparelhos eletrônicos
+ligados, gerando ruído intenso nos sentidos através do Portão, e precisava ler
+uma folha de papel com informações. Cada erro a fazia recomeçar do zero. A
+eficácia veio com um custo: depois de um dia de treino, o usuário precisava de
+cerca de **uma semana de descanso**; reduzir esse tempo podia danificar a ligação
+córtex–Portão.
+
+A potência registrada:
+
+- **100 teslas** em condições normais;
+- até **1000 teslas** em casos extremos de adrenalina, medo, desespero, raiva ou
+  descargas por seringa.
+
+Com esse campo, o documento afirma que era fisicamente possível a dissociação
+completa da matéria. Em um dos casos extremos, foi observada a separação ativa da
+matéria e sua transformação em **plasma à temperatura ambiente**. Quando o poder
+foi desativado por sedação, a matéria recolapsou, liberando um gás extremamente
+quente; se a sala tivesse oxigênio, a recombinação atômica com hidrogênio poderia
+causar uma explosão. A sala foi preenchida com **nitrogênio**, a paciente recebeu
+máscara de oxigênio e uma porta de chumbo foi fechada antes da sedação. A
+recombinação liberou raios X e radiação ultravioleta; a porta serviu de proteção.
+
+O documento sugere que, pela dualidade onda-partícula, FE-009 talvez pudesse
+controlar os próprios raios X e a radiação ultravioleta, mas isso não foi
+confirmado — as portas de chumbo foram instaladas por precaução.
+
+> **Nota de continuidade.** O documento da PGPM não escreve o nome "Eris" ao lado
+> de "FE-009". A ficha da Eris descreve a mesma assinatura — controle de
+> subpartículas com ênfase no elétron — e o dossiê da T.U.R. a coloca na coluna
+> de sobreviventes do caso PGPM. Este anexo adota FE-009 como o código dela; se a
+> intenção for preservar a ambiguidade, o site deve tratar a equivalência como
+> leitura, não como certidão.
+
+### VIII.5 — Eris Fortuna
+
+**Ficha civil.** Eris Fortuna nasceu em **5864**. É pesquisadora-chefe no
+laboratório de **Física Quântica Foto-Eletrônica**. O arquivo psicológico foi
+aberto em **5889** por obrigatoriedade de tratamento psicológico no programa
+especial do laboratório. Os registros governamentais mostram uma **criação
+documental em 5879**, quando ela tinha 15 anos: antes disso, o passado entra em
+instabilidade, como se uma parte — ou o todo — estivesse faltando da memória. As
+explicações disponíveis são hipóteses: abandono, fuga, orfandade, terrorismo.
+Nenhuma é comprovada.
+
+**Avaliação.** Nas provas individuais, tirou **94/100**, contra uma média de
+**41/100** dos participantes. Falou da própria habilidade só no fim da entrevista,
+quando a chance de aceitação já era baixa; o controle das subpartículas do elétron
+foi descrito como uma das melhores habilidades já documentadas. A ficha afirma
+que ela esconde o que a habilidade é capaz de fazer — por medo, trauma ou
+controle. Também registra excelência em hardware, programação e criptografia, com
+"pressentimentos" impossíveis para pessoas comuns, como saber qual transistor de
+uma CPU está com defeito — outra face da mesma percepção de subpartículas.
+
+**Vínculo.** O dossiê `d10` registra que Eris e Kali Minerva dividiram o mesmo
+endereço por seis anos; chama isso de convivência e censura a linha que dá outro
+nome ao vínculo. Não é necessário rotular o relacionamento para a física; é
+necessário saber que o sonho de Kali tem, do lado de fora, uma pessoa que o
+conhece — e que essa pessoa é a voz que responde na antena.
+
+**Saúde e controle.** A recomendação psiquiátrica era um antidepressivo fraco.
+Eris recusou, com a justificativa de que "está no controle total, caso queira".
+A ficha lê a frase como tentativa de controle, não como prova. Em um incidente,
+um funcionário a viu sentada na beirada de um prédio, subiu para "impedi-la" e
+foi desacordado por ela; Eris sentou de novo para "apreciar a vista". Foi
+suspensa por sete dias e invadiu os laboratórios durante a suspensão para
+continuar o trabalho — algo descoberto meses depois, quando ela mesma contou.
+
+**Desaparecimento.** O arquivo registra três semanas sem sessão; a unidade de
+busca não encontrou rastro. Eris sabia esconder os próprios rastros. Os novos
+cientistas tentam continuar as pesquisas dela:
+
+- "Efeito fotoelétrico em partículas de vazio";
+- "A destruição de materiais proporcional à velocidade rotacional da última
+  camada eletrônica";
+- "Controle rotacional das probabilidades quânticas do orbital atômico".
+
+São linhas de pesquisa **da ficção**. Nenhuma delas é uma afirmação deste
+documento físico; os nomes soam plausíveis porque tomam emprestado vocabulário
+real de efeito fotoelétrico, momento angular e orbitais.
+
+**As gravações.** A página da Eris reúne transcrições pessoais, gravadas fora do
+laboratório. Elas mostram uma mulher que alterna ironia, medo e afeto, e que
+descreve o próprio hábito de falar com um gravador como uma forma de falar
+livremente. Em uma das gravações, aparece um erro de acesso:
+
+> `{Usuário 1: Acesso negado. Credencial PGPM não encontrada}`
+
+O detalhe é importante: o erro de acesso sugere que Eris não é uma operadora
+indexada — o sistema procura uma credencial PGPM que ela não tem. O dossiê da
+T.U.R. chama isso de "coluna de sobreviventes".
+
+### VIII.6 — O que a PGPM explica no protocolo
+
+A PGPM não explica por que o protocolo funciona. Ela explica **quem** é a pessoa
+que o ocupa:
+
+1. **FE-009 foi treinada a filtrar ruído e impor uma leitura ao Portão.** O
+   protocolo é a mesma operação em outra escala: impor uma condição no futuro e
+   deixar o passado se reorganizar para ser compatível com ela.
+2. **Eris é a condição de contorno.** O dossiê `d10` já diz isso: ela não está
+   dentro do sonho; é o ponto no futuro que o sonho precisa satisfazer para
+   continuar sendo sonho e não colapso.
+3. **A senha do Setor 03 é `Fase Eletrônica`.** Não é uma grandeza física: é o
+   nome do código FE e o fio que liga o setor à ficha dela.
+4. **O preço continua sendo medida apagada.** A PGPM chama o combustível de
+   mana; as contas chamam o custo de ramos que deixam de contar. São vocabulários
+   diferentes para a mesma economia narrativa — e apenas o segundo está no
+   modelo.
+
+**O log PGPM 07.** O dossiê `d4` registra 80 T, depois 250 T, ruptura das amarras
+e o último ping em menos de vinte minutos. O log não nomeia a paciente. A escala
+é compatível com FE-009, mas a identidade não é afirmada; a ambiguidade deve
+continuar. O que o log fixa é o tom: a instalação não foi destruída por um
+monstro, foi destruída por um protocolo que continuou subindo quando deveria
+parar.
+
+**O DFC e o falso vácuo.** O "Decaimento do Falso Vácuo" da PGPM toma o nome de
+um conceito real — a possibilidade de o vácuo não ser o estado de energia mais
+baixo — e o transforma em poder de ficção. Não há cálculo de decaimento de vácuo
+neste documento e não se deve usar o DFC como prova de nada. Ele é o exemplo
+extremo do que a PGPM fazia: dava um nome científico a um risco que não sabia
+controlar.
+
+### VIII.7 — Cronologia de continuidade
+
+| Ano | Marco |
+|---:|---|
+| **5860** | Criação da PGPM. |
+| **5864** | Nascimento de Eris Fortuna. |
+| **5871** | Quarta Expedição do Refúgio Cigarra; abandono de Kali (dossiê `d5`). |
+| **5879** | Criação documental de Eris, aos 15 anos. |
+| **5889** | Abertura do arquivo psicológico de Eris; o arquivo registra três semanas sem sessão. |
+| **5912** | Expedição secundária à superfície de Asttär (dossiê `d5`). |
+| **5913** | Ano corrente do índice. |
+
+O ano do colapso do PGPM 07 **não** aparece no log; não datar esse evento sem uma
+fonte. Da mesma forma, a ficha da Eris não fixa a idade em que ela entrou no
+programa: a faixa de 1–14 anos e o registro documental aos 15 deixam essa lacuna
+de propósito.
+
+### VIII.8 — Regras de leitura
+
+1. **A PGPM é uma fonte institucional, não onisciente.** O documento é escrito
+   por quem trata pacientes como ativos; ele usa eufemismos e omite.
+2. **A ficha da Eris é um arquivo psicológico, não uma certidão.** Memória
+   faltando é um dado da personagem, não um buraco a preencher com invenção.
+3. **Mana, Portão e Fase Eletrônica não são física.** São vocabulário de mundo.
+   As contas reais são as das Partes III–V.
+4. **Datas são da cronologia de Atheosis.** Não converta 5860 ou 5889 em anos do
+   calendário real.
+5. **A ligação FE-009 ↔ Eris é canônica por assinatura, não por carimbo.** A
+   ficha não escreve o código; o site pode manter a leitura como inferência.
+6. **Contradições entre "voluntária" e "paciente" são diegéticas.** O dossiê da
+   T.U.R. diz que Eris entrou como voluntária; o documento da PGPM trata os casos
+   como pacientes de 1–14 anos. Não reconciliar: o encobrimento é parte do
+   programa.
+
+### VIII.9 — Fontes de canon
+
+- `PGPM.docx` — documento interno de mundo, sem autor ou data de publicação. É a
+  fonte principal para o Portão, a fase 2, os códigos FE/GI/TM/DFC e o caso
+  FE-009.
+- **TOYHOUSE**, verbete "Eris Fortuna", `https://toyhou.se/38635229.eris-fortuna`
+  (acesso em 1 dez. 2026). É a fonte para a ficha civil, a avaliação, o
+  desaparecimento e as gravações pessoais.
+- `src/content/dossies.js`, dossiês `d4` (PGPM 07 / colapso), `d5` (linha do
+  tempo) e `d10` (Eris Fortuna) — usados para conferir continuidade com o site.
+- `docs/RELATORIO-ENIGMAS.md` — premissa e ligação entre Eris, Kali e a condição
+  de contorno.
+
+As fontes de canon não entram na bibliografia científica da Parte VI. A física
+citada ali é real; a PGPM é literatura de mundo.
