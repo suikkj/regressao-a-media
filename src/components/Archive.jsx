@@ -34,6 +34,7 @@ import DossieView from "./DossieView.jsx";
 import AcessoSetor from "./AcessoSetor.jsx";
 import Toolkit from "./Toolkit.jsx";
 import Antena from "./Antena.jsx";
+import Labirinto from "./Labirinto.jsx";
 
 /* ───────────────────────── relógio ───────────────────────── */
 
@@ -274,6 +275,9 @@ export default function Archive({ session, onLogout }) {
 
     if (view.kind === "tools") return <Toolkit />;
     if (view.kind === "antena") return <Antena />;
+    if (view.kind === "labirinto") {
+      return <Labirinto onVoltar={() => setView({ kind: "setor", n: 4 })} />;
+    }
     if (view.kind === "notas") return <Caderno notas={notas} onSalvar={salvarNotasAgora} />;
 
     const setor = SECTORS.find((s) => s.n === (view.n ?? 1)) ?? SECTORS[0];
@@ -389,6 +393,22 @@ export default function Archive({ session, onLogout }) {
           <p className="msg msg--deny" role="status">
             {aviso}
           </p>
+        )}
+
+        {setor.n === 4 && liberado && (
+          <div className="labirinto-cta">
+            <div>
+              <span className="label">registro de campo / jogo</span>
+              <b>O Labirinto de Carlito</b>
+              <p>
+                Seis provas escondidas no subsolo. Encontre as respostas e traga-as de volta
+                para os pacotes deste setor.
+              </p>
+            </div>
+            <button type="button" className="btn-labirinto" onClick={() => setView({ kind: "labirinto" })}>
+              ABRIR O LABIRINTO →
+            </button>
+          </div>
         )}
 
         <div className="cards">

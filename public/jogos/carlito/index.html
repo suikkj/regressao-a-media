@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#080706" />
+    <title>O Labirinto de Carlito — Arquivo 04</title>
+    <link rel="stylesheet" href="./estilo.css" />
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="tela" width="480" height="300" aria-label="Labirinto em primeira pessoa"></canvas>
+      <div class="vinheta" aria-hidden="true"></div>
+      <div class="grao" aria-hidden="true"></div>
+      <div class="scanlines" aria-hidden="true"></div>
+
+      <header id="hud" hidden>
+        <div class="hud__marca">
+          <span class="tag">ARQUIVO 04 / LABIRINTO</span>
+          <strong>CARLITO</strong>
+        </div>
+        <div class="hud__dados">
+          <span class="hud__contador"><b id="contador">0</b>/6 provas</span>
+          <span class="hud__mortes">mortes <b id="mortes">0</b></span>
+          <button type="button" id="btn-mapa" class="hud__btn" title="Mapa (M)">MAPA</button>
+          <button type="button" id="btn-som" class="hud__btn" title="Som">SOM: ON</button>
+        </div>
+      </header>
+
+      <div id="prompt" class="prompt" hidden><kbd>E</kbd> <span id="prompt-txt">examinar</span></div>
+      <div id="legenda" class="legenda" aria-live="polite"></div>
+      <div id="alerta" class="alerta" hidden>
+        <span>NÃO SE MOVA</span>
+        <small id="alerta-sub">Ele está ouvindo.</small>
+      </div>
+      <div id="toast" class="toast" role="status"></div>
+
+      <div id="touch" class="touch" aria-label="Controles de toque">
+        <div class="touch__dpad">
+          <button type="button" data-move="f" aria-label="frente">▲</button>
+          <button type="button" data-move="l" aria-label="esquerda">◀</button>
+          <button type="button" data-move="b" aria-label="trás">▼</button>
+          <button type="button" data-move="r" aria-label="direita">▶</button>
+        </div>
+        <div class="touch__acoes">
+          <button type="button" data-turn="l" aria-label="girar esquerda">↺</button>
+          <button type="button" data-act="e" aria-label="interagir">E</button>
+          <button type="button" data-turn="r" aria-label="girar direita">↻</button>
+        </div>
+      </div>
+
+      <div id="puzzle" class="modal" hidden>
+        <div class="modal__caixa" role="dialog" aria-modal="true" aria-labelledby="pz-titulo">
+          <header class="modal__head">
+            <span id="pz-tag" class="tag">PROVA 01</span>
+            <button type="button" id="pz-fechar" class="modal__x" aria-label="fechar">×</button>
+          </header>
+          <h2 id="pz-titulo">—</h2>
+          <p id="pz-intro" class="modal__intro"></p>
+          <div id="pz-corpo" class="modal__corpo"></div>
+          <form id="pz-form" autocomplete="off">
+            <div id="pz-campos" class="campos"></div>
+            <p id="pz-erro" class="erro" role="alert"></p>
+            <button type="submit" class="btn btn--principal">REGISTRAR</button>
+          </form>
+          <p class="modal__pe">O arquivo não repete. Anote o que encontrar.</p>
+        </div>
+      </div>
+
+      <div id="mapa" class="modal" hidden>
+        <div class="modal__caixa modal__caixa--mapa" role="dialog" aria-modal="true" aria-labelledby="mapa-titulo">
+          <header class="modal__head">
+            <span class="tag">PLANTA PARCIAL</span>
+            <button type="button" id="mapa-fechar" class="modal__x" aria-label="fechar">×</button>
+          </header>
+          <h2 id="mapa-titulo">O que já foi andado</h2>
+          <canvas id="mapa-canvas" width="620" height="460"></canvas>
+          <p class="modal__pe">Você só vê o que já atravessou. As salas aparecem quando chega perto.</p>
+        </div>
+      </div>
+
+      <section id="intro" class="tela">
+        <div class="tela__fundo"></div>
+        <div class="tela__caixa">
+          <span class="tag">ARQUIVO 04 / REGISTRO DE CAMPO</span>
+          <h1>O LABIRINTO<br /><em>DE CARLITO</em></h1>
+          <p class="tela__sub">
+            Carlito desceu atrás do que o índice esqueceu. O labirinto não estava vazio.
+            Ele já estava esperando.
+          </p>
+          <div class="tela__aviso">
+            <b>AVISO DE CONTEÚDO</b>
+            <span>Terror psicológico, perseguição, morte, estática e sons altos. Não é um arquivo seguro.</span>
+          </div>
+          <button type="button" id="entrar" class="btn">ENTRAR NO LABIRINTO</button>
+          <p class="tela__pe">WASD / setas para andar · mouse / botões para olhar · E para examinar · M para o mapa</p>
+        </div>
+      </section>
+
+      <section id="final" class="tela" hidden>
+        <div class="tela__fundo tela__fundo--final"></div>
+        <div class="tela__caixa tela__caixa--final">
+          <span class="tag">ARQUIVO 04 / RECUPERADO</span>
+          <h1>AS SEIS<br /><em>RESPOSTAS</em></h1>
+          <p class="tela__sub">O labirinto devolveu o que guardava. Copie para o arquivo antes que Ele mude de ideia.</p>
+          <div id="relatorio" class="relatorio"></div>
+          <p id="final-nota" class="tela__pe"></p>
+          <button type="button" id="sair" class="btn">VOLTAR AO ARQUIVO</button>
+        </div>
+      </section>
+
+      <section id="morto" class="tela" hidden>
+        <div class="tela__fundo tela__fundo--morto"></div>
+        <div class="tela__caixa tela__caixa--morto">
+          <span class="tag">INTERRUPÇÃO / CONTATO</span>
+          <h1>ELE<br /><em>ENCONTROU VOCÊ</em></h1>
+          <p class="tela__sub" id="morto-sub">O labirinto engoliu o resto. A contagem recomeça.</p>
+          <button type="button" id="tentar" class="btn">TENTAR DE NOVO</button>
+        </div>
+      </section>
+
+      <p class="rodape">PROJETO RAM · ARQUIVO 04 · <span class="mono">CARLITO / ELE</span></p>
+    </main>
+    <script src="./jogo.js"></script>
+  </body>
+</html>

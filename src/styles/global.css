@@ -3583,3 +3583,157 @@ input {
   }
 }
 
+
+/* ───────────────────────── labirinto de Carlito ───────────────────────── */
+
+.labirinto {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.labirinto__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule-2);
+}
+
+.labirinto__head h2 {
+  margin: 4px 0 7px;
+  font-family: var(--serif);
+  font-size: clamp(24px, 3.4vw, 42px);
+  font-weight: 400;
+  line-height: 1.02;
+  color: var(--ink);
+}
+
+.labirinto__head p {
+  max-width: 720px;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.labirinto__voltar {
+  flex: 0 0 auto;
+  border: 1px solid var(--rule-2);
+  background: transparent;
+  color: var(--ink-2);
+  padding: 9px 11px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.labirinto__voltar:hover {
+  border-color: var(--amber-line);
+  color: var(--amber);
+}
+
+.labirinto__ok {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--amber-line);
+  background: rgba(196, 154, 87, 0.06);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.labirinto__frame {
+  width: 100%;
+  min-height: 520px;
+  height: min(78vh, 820px);
+  border: 1px solid var(--rule-2);
+  background: #050403;
+  overflow: hidden;
+}
+
+.labirinto__frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #050403;
+}
+
+.labirinto__pe {
+  margin: 0;
+  color: var(--ink-3);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+}
+
+.labirinto-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 18px 0 4px;
+  padding: 16px;
+  border: 1px solid var(--amber-line);
+  background:
+    linear-gradient(100deg, rgba(196, 154, 87, 0.09), transparent 62%),
+    rgba(255, 255, 255, 0.015);
+}
+
+.labirinto-cta b {
+  display: block;
+  margin: 3px 0 4px;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.labirinto-cta p {
+  max-width: 620px;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.btn-labirinto {
+  flex: 0 0 auto;
+  border: 1px solid var(--amber);
+  background: var(--amber);
+  color: #100d0a;
+  padding: 12px 15px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.btn-labirinto:hover {
+  background: #e0b46c;
+  border-color: #e0b46c;
+}
+
+@media (max-width: 760px) {
+  .labirinto__head,
+  .labirinto-cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .labirinto__voltar,
+  .btn-labirinto {
+    width: 100%;
+    text-align: center;
+  }
+
+  .labirinto__frame {
+    height: 68vh;
+    min-height: 430px;
+  }
+}
