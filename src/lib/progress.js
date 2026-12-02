@@ -11,6 +11,7 @@ import { PUZZLES } from "../content/puzzles.js";
 import {
   GATE_SETOR_MS,
   PACOTES_POR_SETOR,
+  gateDoSetor,
   restanteDePortao,
   setorCompleto,
 } from "./setores.js";
@@ -134,8 +135,8 @@ function escrever(chave, valor) {
 
 /**
  * Carimbos de conclusão por setor. O `gateMs` gravado é histórico; a leitura
- * recalcula sempre com GATE_SETOR_MS (regra atual), então mudar o cooldown no
- * código vale para todo mundo — inclusive para quem já tinha concluído.
+ * recalcula sempre com a regra atual (`gateDoSetor`), então mudar o cooldown
+ * no código vale para todo mundo — inclusive para quem já tinha concluído.
  */
 export function lerPortoes() {
   const bruto = ler(CHAVE_PORTES, null);
@@ -151,7 +152,7 @@ export function lerPortoes() {
     if (!concluidoEm) continue;
     portoes[n] = {
       concluidoEm,
-      gateMs: GATE_SETOR_MS,
+      gateMs: gateDoSetor(n),
       v: ESQUEMA_PORTES,
     };
   }
@@ -164,7 +165,7 @@ export function marcarSetorConcluido(setor, quando = Date.now()) {
   if (estado.portoes[setor]) return estado;
   estado.portoes[setor] = {
     concluidoEm: quando,
-    gateMs: GATE_SETOR_MS,
+    gateMs: gateDoSetor(setor),
     v: ESQUEMA_PORTES,
   };
   escrever(CHAVE_PORTES, estado);
@@ -181,7 +182,11 @@ export function restanteSetor(solved, setor, agora = Date.now()) {
   if (ABRE_SETORES) return 0;
   if (setor <= 1) return 0;
   if (!setorCompleto(resolvidosNoSetor(solved, setor - 1))) return 0;
-  return restanteDePortao(lerPortoes().portoes[setor - 1], agora);
+  return restanteDePortao(
+    lerPortoes().portoes[setor - 1],
+    agora,
+    gateDoSetor(setor - 1)
+  );
 }
 
 export function lerResolvidos() {
@@ -274,7 +279,8 @@ export function setorDesbloqueado(solved, setor) {
 
 /**
  * Setor 1 sempre aberto. Do 2 em diante: o anterior precisa estar 100%
- * concluído E o cooldown de 3 horas desde o sexto selo precisa ter vencido.
+ * concluído E o cooldown desde o sexto selo precisa ter vencido — 3h no
+ * padrão e 12h na passagem do setor 03 para o setor 04.
  * `agora` é passado de fora para a UI poder contar ao vivo e para o override
  * de tempo do modo dev valer também aqui.
  */

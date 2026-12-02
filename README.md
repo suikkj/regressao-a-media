@@ -59,7 +59,7 @@ npx vite preview --outDir dist-aberto --port 4175
 Abra `http://localhost:4175/?demo=1`. Os seis setores ficam abertos e qualquer
 pacote pode ser aberto. Essa build é **só local**: a Vercel compila com
 `npm run build` sem variável, então continua com o setor 01 aberto e os demais
-exigindo os seis pacotes do anterior + 3h desde o sexto selo.
+exigindo os seis pacotes do anterior + 3h desde o sexto selo (12h do setor 03 para o 04).
 
 > **Abra por `localhost` ou `https`, nunca por `file://`.**
 > Login, selos e recompensas usam `crypto.subtle`, que só existe em contexto
@@ -197,13 +197,14 @@ http://localhost:5173/?t=2026-11-29T10:00:00-03:00   # 7h antes da janela
 
 Seis setores, seis pacotes cada, dificuldade de 1 a 5 **não decrescente dentro
 do setor** (o teste automatizado garante). Cada setor exige os **seis pacotes**
-do anterior **e** o cooldown de 3h desde o sexto selo.
+do anterior **e** o cooldown desde o sexto selo — 3h no padrão, 12h do setor 03
+para o 04.
 
 | Setor | Tema | Nível | Mecânicas |
 |---|---|---|---|
 | 01 Mensagens perdidas | cartas apreendidas | 1–2 | Morse, áudio, ROT13, disco, hex, quebra-cabeça |
 | 02 Fantasma do Profano | o outro lado do labirinto | 2–5 | Morse com camada, Brainfuck, pintura, Sintonia + hex, química, polyglot + EXIF |
-| 03 Transcrições | áudio recuperado | 3–4 | espectrograma, morse em áudio, DTMF, FFT, acróstico |
+| 03 Antigas Gravações, Novas Histórias | arquivo recuperado | 3–4 | timestamp + G1, áudio estéreo, OutGuess, morse invertido + Sintonia 6×6, sequência de 8 provas, BC412 |
 | 04 Dados ausentes | fragmentos | 3–5 | EXIF, diferença de imagens, QR remontado, LSB, ficha de 5 campos |
 | 05 Arquivo morto | camadas | 4–5 | Base64 duplo, polyglot PNG+ZIP, Vigenère, XOR, força bruta de hash, Bacon |
 | 06 O que insiste em voltar | meta | 5 | cronologia, média, cruzamento, selo final de 6 chaves |
@@ -213,7 +214,7 @@ respondidos a partir do dossiê `d3` — **Aisha / Iselin / 2 / Deserto / 3**.
 O **RAM-036** fecha o jogo pedindo as seis chaves de setor — a chave do setor 02
 é **Heraclião** (a resposta do RAM-009), não o antigo `5863`.
 
-O setor 03 exige a senha **`Fase Eletrônica`** antes de listar os pacotes.
+O setor 03 exige a senha **`Carlito Pascoal`** antes de listar os pacotes.
 
 ### Cooldown entre setores
 
@@ -223,12 +224,13 @@ O sexto pacote de um setor carimba o instante em `ram.setores.v1`:
 { v: 1, portoes: { "1": { concluidoEm: 1795…, gateMs: 10800000 } } }
 ```
 
-O setor seguinte só abre quando `concluidoEm + 3h` passa **e** o anterior
-está 6/6. `src/lib/setores.js` guarda a aritmética pura (testada: 3h exatas);
-`src/lib/progress.js` lê o estado e recalcula com a **constante atual**, não com
-o `gateMs` gravado — mudar o cooldown no código vale inclusive para quem já
-tinha concluído. O rail mostra o contador regressivo no lugar do `0/6`, e o
-clique no setor lacrado devolve o tempo restante.
+O setor seguinte só abre quando `concluidoEm + gateMs` passa **e** o anterior
+está 6/6. `src/lib/setores.js` guarda a aritmética pura (testada: 3h exatas no
+padrão e 12h do setor 03 para o 04); `src/lib/progress.js` lê o estado e
+recalcula com a **regra atual**, não com o `gateMs` gravado — mudar o cooldown
+no código vale inclusive para quem já tinha concluído. O rail mostra o contador
+regressivo no lugar do `0/6`, e o clique no setor lacrado devolve o tempo
+restante.
 
 ### Reset de progresso
 
