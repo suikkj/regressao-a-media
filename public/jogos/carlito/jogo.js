@@ -79,7 +79,7 @@
         </div>
         <button type="button" class="mini-botao" id="diff-btn">COMPARAR</button>
         <canvas id="diff-canvas" width="450" height="310" hidden style="width:100%;border:1px solid #3b3126;margin-top:10px"></canvas>
-        <p class="nota" style="margin-top:10px">As duas capturas foram feitas com segundos de diferença.</p>`,
+        <p class="nota" style="margin-top:10px">As duas capturas foram feitas na mesma noite.</p>`,
     },
     {
       n: 4,
