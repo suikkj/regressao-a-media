@@ -2110,6 +2110,10 @@
     salvarProgresso();
     if (!estado.ele.ativo) ativarEle();
     else iniciarCaca();
+    if (audio.ctx) {
+      clearTimeout(audio.coracaoTimer);
+      heartbeat();
+    }
   }
 
   function atualizarMenuTrilha() {
