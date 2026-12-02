@@ -24,6 +24,7 @@ import {
   setorConcluido,
   setorDesbloqueado,
   setorLiberado,
+  ABRE_SETORES,
 } from "../lib/progress.js";
 import { hhmmss } from "../lib/cadeia.js";
 import { clockBRT, dateBRT, now } from "../lib/time.js";
@@ -279,7 +280,7 @@ export default function Archive({ session, onLogout }) {
     const lista = puzzlesOfSector(setor.n);
     const liberado = setorLiberado(resolvidos, setor.n, t);
     const desbloqueado = setorDesbloqueado(resolvidos, setor.n);
-    const protegido = setor.n === 3 && liberado && !acesso3;
+    const protegido = setor.n === 3 && liberado && !acesso3 && !ABRE_SETORES;
     const feitos = resolvidosNoSetor(resolvidos, setor.n);
     const completo = setorConcluido(resolvidos, setor.n);
     const restante = restanteSetor(resolvidos, setor.n, t);

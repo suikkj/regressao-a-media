@@ -29,7 +29,7 @@ const ESQUEMA_PORTES = 1;
 const TRAVA_SETORES =
   typeof import.meta.env !== "undefined" &&
   import.meta.env.VITE_TRAVA_SETORES === "1";
-const ABRE_SETORES =
+export const ABRE_SETORES =
   typeof import.meta.env !== "undefined" &&
   import.meta.env.VITE_ABRE_SETORES === "1";
 const TUDO =
@@ -103,6 +103,8 @@ export function pacoteAnterior(puzzle) {
 }
 
 export function pacoteDesbloqueado(resolvidos, puzzle) {
+  // Build de inspeção: todos os setores e pacotes abertos para revisão.
+  if (ABRE_SETORES) return true;
   const anterior = pacoteAnterior(puzzle);
   return !anterior || resolvidos.has(anterior.id);
 }
