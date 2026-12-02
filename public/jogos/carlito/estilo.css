@@ -501,3 +501,45 @@ kbd {
   .alerta { animation: none; }
   * { scroll-behavior: auto !important; }
 }
+
+/* ───────────────────── lanterna / trilha / toque ───────────────────── */
+
+#trilha-player {
+  position: fixed;
+  left: -9999px;
+  top: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hud__btn {
+  font-size: 9px;
+  padding: 6px 7px;
+}
+
+@media (max-width: 760px) {
+  .hud__dados {
+    gap: 4px;
+    max-width: 64%;
+  }
+  .hud__btn {
+    font-size: 8px;
+    padding: 5px 6px;
+  }
+  .touch__acoes {
+    gap: 4px;
+  }
+  .touch__acoes button {
+    width: 40px;
+    height: 40px;
+    font-size: 13px;
+  }
+  .touch__acoes button[data-luz="1"] {
+    width: 44px;
+    font-size: 9px;
+  }
+}
+#tela:focus { outline: none; }

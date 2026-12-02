@@ -6,10 +6,19 @@
     <meta name="theme-color" content="#080706" />
     <title>O Labirinto de Carlito — Arquivo 04</title>
     <link rel="stylesheet" href="./estilo.css" />
+    <script>
+      window.onYouTubeIframeAPIReady = function () {
+        window.__carlitoYTReady = true;
+        window.dispatchEvent(new Event("carlito:yt"));
+      };
+    </script>
+    <!-- O iframe_api do YouTube é carregado por HTTPS e não publica um hash SRI
+         estável; o player é opcional e só toca a trilha depois de um gesto. -->
+    <script src="https://www.youtube.com/iframe_api" async></script>
   </head>
   <body>
     <main id="app">
-      <canvas id="tela" width="480" height="300" aria-label="Labirinto em primeira pessoa"></canvas>
+      <canvas id="tela" width="480" height="300" tabindex="0" aria-label="Labirinto em primeira pessoa"></canvas>
       <div class="vinheta" aria-hidden="true"></div>
       <div class="grao" aria-hidden="true"></div>
       <div class="scanlines" aria-hidden="true"></div>
@@ -22,8 +31,10 @@
         <div class="hud__dados">
           <span class="hud__contador"><b id="contador">0</b>/6 provas</span>
           <span class="hud__mortes">mortes <b id="mortes">0</b></span>
+          <button type="button" id="btn-luz" class="hud__btn" title="Lanterna (F)">LUZ: OFF</button>
           <button type="button" id="btn-mapa" class="hud__btn" title="Mapa (M)">MAPA</button>
           <button type="button" id="btn-som" class="hud__btn" title="Som">SOM: ON</button>
+          <button type="button" id="btn-trilha" class="hud__btn" title="Trilha: H97Run0192c.exe — Forest Kids Collective">MÚSICA: OFF</button>
         </div>
       </header>
 
@@ -46,6 +57,7 @@
           <button type="button" data-turn="l" aria-label="girar esquerda">↺</button>
           <button type="button" data-act="e" aria-label="interagir">E</button>
           <button type="button" data-turn="r" aria-label="girar direita">↻</button>
+          <button type="button" data-luz="1" aria-label="lanterna">LUZ</button>
         </div>
       </div>
 
@@ -93,7 +105,7 @@
             <span>Terror psicológico, perseguição, morte, estática e sons altos. Não é um arquivo seguro.</span>
           </div>
           <button type="button" id="entrar" class="btn">ENTRAR NO LABIRINTO</button>
-          <p class="tela__pe">WASD / setas para andar · mouse / botões para olhar · E para examinar · M para o mapa</p>
+          <p class="tela__pe">WASD / setas para andar · mouse / botões para olhar · F lanterna · E para examinar · M para o mapa</p>
         </div>
       </section>
 
@@ -120,6 +132,7 @@
       </section>
 
       <p class="rodape">PROJETO RAM · ARQUIVO 04 · <span class="mono">CARLITO / ELE</span></p>
+      <div id="trilha-player" aria-hidden="true"></div>
     </main>
     <script src="./jogo.js"></script>
   </body>

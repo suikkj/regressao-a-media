@@ -52,8 +52,8 @@ export default function Labirinto({ onVoltar }) {
       </div>
 
       <p className="labirinto__pe">
-        WASD / setas para andar · mouse ou botões para olhar · E para examinar · M para o mapa.
-        Se o áudio não começar, clique dentro do jogo. O progresso fica neste navegador.
+        WASD / setas para andar · mouse ou botões para olhar · F lanterna · E para examinar · M para o mapa.
+        Se o áudio não começar, clique em MÚSICA ou dentro do jogo. O progresso fica neste navegador.
       </p>
     </div>
   );

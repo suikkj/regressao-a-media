@@ -11,8 +11,10 @@
   const ALTURA = 300;
   const FOV = Math.PI / 3;
   const PLANO = Math.tan(FOV / 2);
-  const VELOCIDADE = 2.25;
-  const VELOCIDADE_GIRO = 2.1;
+  const VELOCIDADE = 1.18;
+  const VELOCIDADE_GIRO = 1.42;
+  const TEX = 128;
+  const TEX_ESCALA = 0.58;
 
   // Hashes das respostas. Nenhuma resposta em texto no arquivo do jogo.
   // Cada estação é uma lista de campos; cada campo tem hashes aceitos e o
@@ -163,6 +165,10 @@
     puzzleAberto: false,
     mapaAberto: false,
     som: true,
+    lanterna: false,
+    trilha: false,
+    passosDist: 0,
+    peEsq: false,
     resolvidas: {},
     mortes: 0,
     player: { x: 1.5, y: 1.5, dir: 0 },
@@ -218,6 +224,7 @@
       }
       if (Number.isFinite(dados.mortes)) estado.mortes = Math.max(0, Math.floor(dados.mortes));
       if (Number(dados.som) === 0) estado.som = false;
+      if (Number(dados.lanterna) === 1) estado.lanterna = true;
     } catch {
       /* modo privado */
     }
@@ -230,6 +237,7 @@
         resolvidas: estado.resolvidas,
         mortes: estado.mortes,
         som: estado.som ? 1 : 0,
+        lanterna: estado.lanterna ? 1 : 0,
       }));
     } catch {
       /* modo privado */
@@ -243,6 +251,14 @@
     $("#contador").textContent = String(totalResolvidas());
     $("#mortes").textContent = String(estado.mortes);
     $("#btn-som").textContent = estado.som ? "SOM: ON" : "SOM: OFF";
+    const btnLuz = $("#btn-luz");
+    if (btnLuz) btnLuz.textContent = estado.lanterna ? "LUZ: ON" : "LUZ: OFF";
+    const btnTrilha = $("#btn-trilha");
+    if (btnTrilha) {
+      btnTrilha.textContent = estado.trilha
+        ? (trilha.tocando ? "MÚSICA: ON" : "MÚSICA: TOQUE")
+        : "MÚSICA: OFF";
+    }
   }
 
   /* ───────────────────────── mapa ───────────────────────── */
@@ -422,45 +438,72 @@
 
   /* ───────────────────────── texturas ───────────────────────── */
 
-  function textura(tipo) {
+  /**
+   * Pedra procedural, sem emenda visível: os termos de baixa frequência são
+   * periódicos e o veio grosso atravessa a borda da textura. A mesma pedra é
+   * usada em paredes, piso e teto; a diferença fica só na luz.
+   */
+  function texturaPedra() {
     const c = document.createElement("canvas");
-    c.width = 64;
-    c.height = 64;
+    c.width = TEX;
+    c.height = TEX;
     const g = c.getContext("2d");
-    const img = g.createImageData(64, 64);
-    const base = [
-      [88, 79, 66],
-      [66, 72, 58],
-      [92, 61, 43],
-      [78, 73, 65],
-    ][tipo % 4];
-    for (let i = 0; i < img.data.length; i += 4) {
-      const n = (Math.random() - 0.5) * 34;
-      const mancha = Math.random() < 0.06 ? -32 : 0;
-      img.data[i] = clamp(base[0] + n + mancha, 0, 255);
-      img.data[i + 1] = clamp(base[1] + n + mancha, 0, 255);
-      img.data[i + 2] = clamp(base[2] + n + mancha, 0, 255);
-      img.data[i + 3] = 255;
+    const img = g.createImageData(TEX, TEX);
+    const TAU = Math.PI * 2;
+    const aleatorio = (x, y) => {
+      const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
+      return n - Math.floor(n);
+    };
+    for (let y = 0; y < TEX; y += 1) {
+      for (let x = 0; x < TEX; x += 1) {
+        const u = x / TEX;
+        const v = y / TEX;
+        const veio =
+          0.19 * Math.sin(TAU * (u * 3 + 0.13)) * Math.cos(TAU * (v * 2 - 0.07)) +
+          0.12 * Math.sin(TAU * (u * 7 - v * 5 + 0.31)) +
+          0.07 * Math.cos(TAU * (u * 13 + v * 11 + 0.19)) +
+          0.035 * Math.sin(TAU * (u * 23 - v * 19));
+        const grao = (aleatorio(x, y) - 0.5) * 18;
+        const poro = aleatorio(x + 41, y + 17) < 0.035 ? -22 : 0;
+        const musgo = Math.max(0, Math.sin(TAU * (u * 2.4 + v * 1.7 + 0.4))) * 7;
+        const r = clamp(106 + veio * 47 + grao + poro, 0, 255);
+        const gg = clamp(101 + veio * 44 + grao + poro + musgo, 0, 255);
+        const bb = clamp(89 + veio * 36 + grao + poro + musgo * 0.45, 0, 255);
+        const i = (y * TEX + x) * 4;
+        img.data[i] = r;
+        img.data[i + 1] = gg;
+        img.data[i + 2] = bb;
+        img.data[i + 3] = 255;
+      }
     }
     g.putImageData(img, 0, 0);
-    g.strokeStyle = "rgba(18,14,11,.65)";
+    // Rachaduras finas e manchas de umidade. Ficam por cima, com pouco contraste.
+    g.globalAlpha = 0.28;
+    g.strokeStyle = "#2f2a22";
     g.lineWidth = 1;
-    for (let i = 0; i < 6; i += 1) {
+    for (let i = 0; i < 10; i += 1) {
+      const x = Math.random() * TEX;
+      const y = Math.random() * TEX;
       g.beginPath();
-      g.moveTo(Math.random() * 64, 0);
-      g.bezierCurveTo(Math.random() * 64, 20, Math.random() * 64, 40, Math.random() * 64, 64);
+      g.moveTo(x, y);
+      g.bezierCurveTo(x + (Math.random() - 0.5) * 42, y + 18, x + (Math.random() - 0.5) * 42, 70, x + (Math.random() - 0.5) * 58, TEX);
       g.stroke();
     }
-    g.fillStyle = "rgba(28,38,25,.28)";
-    for (let i = 0; i < 25; i += 1) {
+    g.globalAlpha = 0.12;
+    g.fillStyle = "#1b2118";
+    for (let i = 0; i < 28; i += 1) {
       g.beginPath();
-      g.arc(Math.random() * 64, Math.random() * 64, Math.random() * 7 + 1, 0, Math.PI * 2);
+      g.arc(Math.random() * TEX, Math.random() * TEX, Math.random() * 10 + 2, 0, Math.PI * 2);
       g.fill();
     }
+    g.globalAlpha = 1;
     return c;
   }
 
-  const TEXTURAS = [null, textura(0), textura(2), textura(1), textura(3)];
+  const PEDRA = texturaPedra();
+  const PEDRA_PIXELS = PEDRA.getContext("2d").getImageData(0, 0, TEX, TEX).data;
+  // Todas as paredes usam a mesma pedra; a variação vem da luz, não do material.
+  const TEXTURAS = [null, PEDRA, PEDRA, PEDRA, PEDRA];
 
   /* ───────────────────────── áudio ───────────────────────── */
 
@@ -470,7 +513,18 @@
     drone: null,
     musicaTimer: null,
     coracaoTimer: null,
+    caca: {
+      buffer: null,
+      source: null,
+      panner: null,
+      gain: null,
+      carregando: false,
+      falhou: false,
+    },
   };
+
+  const TRILHA_YOUTUBE = "jpY2Tlk52kA";
+  const trilha = { player: null, pronto: false, pendente: false, falhou: false, tocando: false, bloqueado: false };
 
   function iniciarAudio() {
     if (audio.ctx) {
@@ -511,6 +565,8 @@
     audio.musicaTimer = setInterval(musicaCaixa, 6800);
     setTimeout(musicaCaixa, 900);
     setTimeout(() => heartbeat(), 1800);
+    carregarCaca();
+    atualizarOuvinte();
   }
 
   function nota(freq, quando, dur, vol = 0.035, tipo = "sine") {
@@ -530,7 +586,7 @@
   }
 
   function musicaCaixa() {
-    if (!audio.ctx || !estado.iniciado || estado.final || estado.morto) return;
+    if (!audio.ctx || !estado.iniciado || estado.final || estado.morto || estado.trilha) return;
     const escala = [220, 261.63, 293.66, 329.63, 392, 440, 523.25];
     const padrao = [0, 4, 2, 5, 3, 1, 0, 6];
     const base = Math.random() < 0.5 ? 0 : 1;
@@ -558,9 +614,37 @@
     src.start();
   }
 
+  function ruidoPasso(vol = 0.08) {
+    if (!audio.ctx || !estado.som) return;
+    const dur = 0.16;
+    const n = Math.floor(audio.ctx.sampleRate * dur);
+    const buf = audio.ctx.createBuffer(1, n, audio.ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < n; i += 1) {
+      const t = i / n;
+      d[i] = (Math.random() * 2 - 1) * (1 - t) ** 2.2;
+    }
+    const src = audio.ctx.createBufferSource();
+    src.buffer = buf;
+    const f = audio.ctx.createBiquadFilter();
+    f.type = "bandpass";
+    f.frequency.value = 360 + Math.random() * 180;
+    f.Q.value = 0.8;
+    const g = audio.ctx.createGain();
+    g.gain.value = vol;
+    src.connect(f);
+    f.connect(g);
+    g.connect(audio.master);
+    src.start();
+  }
+
   function passo() {
-    ruido(0.14, 0.06, 240);
-    if (Math.random() < 0.3) nota(48 + Math.random() * 18, 0, 0.1, 0.015, "triangle");
+    if (!audio.ctx || !estado.som) return;
+    estado.peEsq = !estado.peEsq;
+    const alterna = estado.peEsq ? 1 : 0.88;
+    nota(estado.peEsq ? 53 : 59, 0, 0.14, 0.045 * alterna, "triangle");
+    ruidoPasso(0.075 * alterna);
+    if (Math.random() < 0.28) ruido(0.09, 0.018, 800);
   }
 
   function heartbeat() {
@@ -610,10 +694,259 @@
     if (audio.master) audio.master.gain.value = estado.som ? 0.55 : 0;
     if (!estado.som) {
       try { speechSynthesis.cancel(); } catch { /* */ }
+      pararCaca(false);
+    } else if (estado.ele.ativo) {
+      iniciarCaca();
+    }
+    aplicarVolumeTrilha();
+    atualizarHud();
+    salvarProgresso();
+  }
+
+  function alternarLanterna() {
+    estado.lanterna = !estado.lanterna;
+    if (audio.ctx) {
+      ruido(0.08, estado.lanterna ? 0.06 : 0.035, estado.lanterna ? 1500 : 500);
+      nota(estado.lanterna ? 880 : 320, 0, 0.08, 0.018, "square");
     }
     atualizarHud();
     salvarProgresso();
   }
+
+  /* ───────────────────── som da criatura (posicional) ───────────────────── */
+
+  async function carregarCaca() {
+    if (!audio.ctx || audio.caca.buffer || audio.caca.carregando || audio.caca.falhou) return;
+    audio.caca.carregando = true;
+    try {
+      const resposta = await fetch(new URL("./audio/caca.mp3", location.href));
+      if (!resposta.ok) throw new Error("audio");
+      const dados = await resposta.arrayBuffer();
+      audio.caca.buffer = await audio.ctx.decodeAudioData(dados);
+    } catch {
+      audio.caca.falhou = true;
+    } finally {
+      audio.caca.carregando = false;
+    }
+  }
+
+  function posicionarOuvinte() {
+    if (!audio.ctx) return;
+    const p = estado.player;
+    const l = audio.ctx.listener;
+    const t = audio.ctx.currentTime;
+    const fx = Math.cos(p.dir);
+    const fy = Math.sin(p.dir);
+    if (l.positionX) {
+      l.positionX.setValueAtTime(p.x, t);
+      l.positionY.setValueAtTime(0, t);
+      l.positionZ.setValueAtTime(p.y, t);
+      l.forwardX.setValueAtTime(fx, t);
+      l.forwardY.setValueAtTime(0, t);
+      l.forwardZ.setValueAtTime(fy, t);
+      l.upX.setValueAtTime(0, t);
+      l.upY.setValueAtTime(1, t);
+      l.upZ.setValueAtTime(0, t);
+    } else if (l.setPosition) {
+      l.setPosition(p.x, 0, p.y);
+      l.setOrientation(fx, 0, fy, 0, 1, 0);
+    }
+  }
+
+  function atualizarOuvinte() {
+    posicionarOuvinte();
+  }
+
+  function iniciarCaca() {
+    if (!audio.ctx || !estado.som || !estado.ele.ativo || estado.final || estado.morto || audio.caca.falhou) return;
+    if (!audio.caca.buffer) {
+      carregarCaca().then(() => {
+        if (estado.ele.ativo && estado.som) iniciarCaca();
+      });
+      return;
+    }
+    if (audio.caca.source) {
+      atualizarCaca();
+      return;
+    }
+    const fonte = audio.ctx.createBufferSource();
+    fonte.buffer = audio.caca.buffer;
+    fonte.loop = true;
+    const panner = audio.ctx.createPanner();
+    panner.panningModel = "HRTF";
+    panner.distanceModel = "inverse";
+    panner.refDistance = 1.2;
+    panner.maxDistance = 28;
+    panner.rolloffFactor = 0.9;
+    const ganho = audio.ctx.createGain();
+    ganho.gain.value = 0.92;
+    fonte.connect(panner);
+    panner.connect(ganho);
+    ganho.connect(audio.master);
+    audio.caca.source = fonte;
+    audio.caca.panner = panner;
+    audio.caca.gain = ganho;
+    fonte.start();
+    atualizarCaca();
+  }
+
+  function atualizarCaca() {
+    if (!audio.ctx || !audio.caca.source || !audio.caca.panner) return;
+    const t = audio.ctx.currentTime;
+    const e = estado.ele;
+    posicionarOuvinte();
+    const panner = audio.caca.panner;
+    if (panner.positionX) {
+      panner.positionX.setValueAtTime(e.x, t);
+      panner.positionY.setValueAtTime(0, t);
+      panner.positionZ.setValueAtTime(e.y, t);
+    } else if (panner.setPosition) {
+      panner.setPosition(e.x, 0, e.y);
+    }
+  }
+
+  function pararCaca(fade = true) {
+    const fonte = audio.caca.source;
+    if (!fonte) return;
+    audio.caca.source = null;
+    try {
+      if (fade && audio.caca.gain && audio.ctx) {
+        const t = audio.ctx.currentTime;
+        audio.caca.gain.gain.cancelScheduledValues(t);
+        audio.caca.gain.gain.setValueAtTime(audio.caca.gain.gain.value, t);
+        audio.caca.gain.gain.linearRampToValueAtTime(0.0001, t + 0.35);
+        fonte.stop(t + 0.4);
+      } else {
+        fonte.stop();
+      }
+    } catch {
+      /* já parou */
+    }
+    audio.caca.panner = null;
+    audio.caca.gain = null;
+  }
+
+  /* ───────────────────────── trilha do YouTube ───────────────────────── */
+
+  function aplicarVolumeTrilha() {
+    if (!trilha.player || !trilha.player.setVolume) return;
+    try {
+      trilha.player.setVolume(estado.som && estado.trilha ? 32 : 0);
+    } catch {
+      /* player ainda não está pronto */
+    }
+  }
+
+  function criarPlayerTrilha() {
+    if (trilha.player || trilha.falhou) return;
+    if (!window.YT || !window.YT.Player) {
+      trilha.pendente = true;
+      return;
+    }
+    trilha.player = null;
+    try {
+      trilha.player = new window.YT.Player("trilha-player", {
+        height: "1",
+        width: "1",
+        videoId: TRILHA_YOUTUBE,
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          disablekb: 1,
+          loop: 1,
+          playlist: TRILHA_YOUTUBE,
+          modestbranding: 1,
+          playsinline: 1,
+          rel: 0,
+        },
+        events: {
+          onReady: (e) => {
+            trilha.pronto = true;
+            e.target.setVolume(estado.som && estado.trilha ? 32 : 0);
+            if (estado.trilha) e.target.playVideo();
+          },
+          onStateChange: (e) => {
+            trilha.tocando = e.data === window.YT.PlayerState.PLAYING;
+            if (trilha.tocando) {
+              trilha.bloqueado = false;
+              if (!estado.puzzleAberto && !estado.mapaAberto) canvas.focus({ preventScroll: true });
+            }
+            atualizarHud();
+            if (estado.trilha && e.data === window.YT.PlayerState.ENDED) e.target.playVideo();
+          },
+          onError: () => {
+            trilha.falhou = true;
+            estado.trilha = false;
+            atualizarHud();
+          },
+        },
+      });
+      setTimeout(() => {
+        const iframe = document.querySelector("#trilha-player iframe");
+        if (iframe) {
+          iframe.setAttribute("tabindex", "-1");
+          iframe.setAttribute("aria-hidden", "true");
+        }
+      }, 100);
+    } catch {
+      trilha.falhou = true;
+      estado.trilha = false;
+      atualizarHud();
+    }
+    trilha.pendente = false;
+  }
+
+  function tentarTocarTrilha() {
+    if (!estado.trilha || !trilha.player || !trilha.player.playVideo) return false;
+    try {
+      trilha.player.setVolume(estado.som ? 32 : 0);
+      trilha.player.playVideo();
+      trilha.bloqueado = false;
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function iniciarTrilha() {
+    estado.trilha = true;
+    criarPlayerTrilha();
+    tentarTocarTrilha();
+    atualizarHud();
+    aplicarVolumeTrilha();
+    setTimeout(() => {
+      if (estado.trilha && !trilha.tocando) {
+        trilha.bloqueado = true;
+        atualizarHud();
+        toast("MÚSICA: toque no HUD ou no jogo para liberar o áudio.", 4600);
+      }
+    }, 1500);
+  }
+
+  function pararTrilha() {
+    estado.trilha = false;
+    trilha.tocando = false;
+    if (trilha.player && trilha.player.pauseVideo) {
+      try { trilha.player.pauseVideo(); } catch { /* */ }
+    }
+    atualizarHud();
+  }
+
+  function alternarTrilha() {
+    if (estado.trilha && trilha.tocando) {
+      pararTrilha();
+    } else if (estado.trilha) {
+      if (!tentarTocarTrilha()) iniciarTrilha();
+      else atualizarHud();
+    } else {
+      iniciarTrilha();
+    }
+  }
+
+  window.addEventListener("carlito:yt", () => {
+    trilha.pronto = false;
+    if (trilha.pendente || estado.trilha) criarPlayerTrilha();
+  });
 
   /* ───────────────────────── criatura ───────────────────────── */
 
@@ -680,6 +1013,7 @@
     estado.parado = { ativo: false, t: 0, quebrou: false, cooldown: 15 };
     falar(falas[0], true);
     legenda("O corredor mudou de temperatura. Alguma coisa acordou.", 3600);
+    iniciarCaca();
   }
 
   function jogadorEmSala() {
@@ -691,6 +1025,7 @@
     const ele = estado.ele;
     ele.cooldown -= dt;
     ele.boost = Math.max(0, ele.boost - dt);
+    atualizarCaca();
 
     if (estado.parado.ativo) {
       estado.parado.t -= dt;
@@ -768,6 +1103,7 @@
     atualizarHud();
     falar("Não era para você estar aqui.", true);
     try { speechSynthesis.cancel(); } catch { /* */ }
+    pararCaca(false);
     ruido(1.4, 0.7, 1200);
     nota(31, 0, 2.2, 0.18, "sawtooth");
     $("#morto-sub").textContent = Math.random() < 0.5
@@ -781,6 +1117,7 @@
     estado.morto = false;
     estado.player = { x: 1.5, y: 1.5, dir: 0 };
     estado.chaves.clear();
+    estado.passosDist = 0;
     estado.ele.ativo = false;
     estado.parado = { ativo: false, t: 0, quebrou: false, cooldown: 10 };
     $("#morto").hidden = true;
@@ -812,25 +1149,27 @@
     if (teclas.has("r")) { mx += ladoX; my += ladoY; }
     if (mx || my) {
       const len = Math.hypot(mx, my);
+      const antesX = p.x;
+      const antesY = p.y;
       const vx = (mx / len) * VELOCIDADE * dt;
       const vy = (my / len) * VELOCIDADE * dt;
       if (podeAndar(p.x + vx, p.y)) p.x += vx;
       if (podeAndar(p.x, p.y + vy)) p.y += vy;
-      moveu = true;
+      const andou = Math.hypot(p.x - antesX, p.y - antesY);
+      estado.passosDist += andou;
+      if (estado.passosDist >= 0.58) {
+        estado.passosDist = 0;
+        passo();
+      }
+      moveu = andou > 0.0001;
+    } else {
+      estado.passosDist = Math.min(estado.passosDist, 0.57);
     }
     if (teclas.has("girar_l")) p.dir -= VELOCIDADE_GIRO * dt;
     if (teclas.has("girar_r")) p.dir += VELOCIDADE_GIRO * dt;
     p.dir = (p.dir + Math.PI * 2) % (Math.PI * 2);
 
-    if (moveu) {
-      estado.andando = (estado.andando || 0) + dt;
-      if (estado.andando > 0.38) {
-        estado.andando = 0;
-        passo();
-      }
-    } else {
-      estado.andando = 0;
-    }
+    if (!moveu) estado.andando = 0;
 
     const cx = Math.floor(p.x);
     const cy = Math.floor(p.y);
@@ -844,43 +1183,62 @@
   /* ───────────────────────── render ───────────────────────── */
 
   const zbuffer = new Array(LARGURA).fill(Infinity);
+  const fundo = ctx.createImageData(LARGURA, ALTURA);
+
+  /**
+   * Piso e teto são a mesma pedra das paredes, projetada em perspectiva. O
+   * buffer é escrito de uma vez e as colunas das paredes são desenhadas por
+   * cima; assim a transição parede/piso não tem costura de gradiente.
+   */
+  function desenharFundo(p, dirX, dirY, planoX, planoY) {
+    const dados = fundo.data;
+    const r0x = dirX - planoX;
+    const r0y = dirY - planoY;
+    const r1x = dirX + planoX;
+    const r1y = dirY + planoY;
+    const lanterna = estado.lanterna;
+    for (let y = 0; y < ALTURA; y += 1) {
+      const dy = y - ALTURA / 2;
+      const chao = dy > 0;
+      const abs = Math.abs(dy) || 0.5;
+      const rowDist = (ALTURA * 0.5) / abs;
+      const passoX = (rowDist * (r1x - r0x)) / LARGURA;
+      const passoY = (rowDist * (r1y - r0y)) / LARGURA;
+      let fx = p.x + rowDist * r0x;
+      let fy = p.y + rowDist * r0y;
+      const perto = clamp(1 - rowDist / (lanterna ? 13 : 3.2), 0, 1);
+      const base = chao
+        ? (lanterna ? 0.12 + 1.05 * perto : 0.04 + 0.38 * perto)
+        : (lanterna ? 0.09 + 0.75 * perto : 0.018 + 0.22 * perto);
+      const linha = y * LARGURA * 4;
+      for (let x = 0; x < LARGURA; x += 1) {
+        const tx = Math.floor(fx * TEX * TEX_ESCALA) & (TEX - 1);
+        const ty = Math.floor(fy * TEX * TEX_ESCALA) & (TEX - 1);
+        const ti = (ty * TEX + tx) * 4;
+        const feixe = lanterna
+          ? 0.76 + 0.42 * (1 - Math.abs(x - LARGURA / 2) / (LARGURA / 2))
+          : 0.82;
+        const luz = base * feixe;
+        const o = linha + x * 4;
+        dados[o] = PEDRA_PIXELS[ti] * luz;
+        dados[o + 1] = PEDRA_PIXELS[ti + 1] * luz;
+        dados[o + 2] = PEDRA_PIXELS[ti + 2] * luz;
+        dados[o + 3] = 255;
+        fx += passoX;
+        fy += passoY;
+      }
+    }
+    ctx.putImageData(fundo, 0, 0);
+  }
 
   function desenhar() {
     const p = estado.player;
-    const chao = ctx.createLinearGradient(0, ALTURA / 2, 0, ALTURA);
-    chao.addColorStop(0, "#2a2116");
-    chao.addColorStop(0.35, "#1b150f");
-    chao.addColorStop(1, "#0b0806");
-    ctx.fillStyle = chao;
-    ctx.fillRect(0, 0, LARGURA, ALTURA);
-    const teto = ctx.createLinearGradient(0, 0, 0, ALTURA / 2);
-    teto.addColorStop(0, "#0b0907");
-    teto.addColorStop(0.7, "#1a1510");
-    teto.addColorStop(1, "#2a2116");
-    ctx.fillStyle = teto;
-    ctx.fillRect(0, 0, LARGURA, ALTURA / 2);
-
-    // Linhas de fuga no piso: dão perspectiva mesmo quando a parede está perto.
-    ctx.strokeStyle = "rgba(196,154,87,.055)";
-    ctx.lineWidth = 1;
-    for (let i = 1; i <= 9; i += 1) {
-      const y = ALTURA / 2 + (ALTURA / 2) * (i / 10) ** 1.6;
-      ctx.beginPath();
-      ctx.moveTo(0, y);
-      ctx.lineTo(LARGURA, y);
-      ctx.stroke();
-    }
-    for (let i = -4; i <= 4; i += 1) {
-      ctx.beginPath();
-      ctx.moveTo(LARGURA / 2, ALTURA / 2);
-      ctx.lineTo(LARGURA / 2 + i * LARGURA * 0.22, ALTURA);
-      ctx.stroke();
-    }
-
     const dirX = Math.cos(p.dir);
     const dirY = Math.sin(p.dir);
     const planoX = -dirY * PLANO;
     const planoY = dirX * PLANO;
+
+    desenharFundo(p, dirX, dirY, planoX, planoY);
 
     for (let x = 0; x < LARGURA; x += 1) {
       const camera = (2 * x) / LARGURA - 1;
@@ -909,43 +1267,49 @@
           lado = 1;
         }
         if (!dentroMapa(mapX, mapY)) { tipo = 1; break; }
-        if (estado.mapa.g[mapY][mapX] === 1) { tipo = ((mapX * 17 + mapY * 31) % 4) + 1; break; }
+        if (estado.mapa.g[mapY][mapX] === 1) { tipo = 1; break; }
       }
       const dist = Math.max(0.05, lado === 0 ? ladoX - deltaX : ladoY - deltaY);
       zbuffer[x] = dist;
       const altura = Math.floor(ALTURA / dist);
       const inicio = Math.floor(ALTURA / 2 - altura / 2);
-      const fim = inicio + altura;
-      const tex = TEXTURAS[tipo] || TEXTURAS[1];
+      const fin = inicio + altura;
+      const tex = TEXTURAS[tipo] || PEDRA;
       let texX = lado === 0 ? p.y + dist * ry : p.x + dist * rx;
       texX -= Math.floor(texX);
-      let col = Math.floor(texX * 64);
-      if ((lado === 0 && rx > 0) || (lado === 1 && ry < 0)) col = 63 - col;
-      ctx.drawImage(tex, col, 0, 1, 64, x, inicio, 1, altura);
+      let col = Math.floor(texX * TEX);
+      if ((lado === 0 && rx > 0) || (lado === 1 && ry < 0)) col = TEX - 1 - col;
+      ctx.drawImage(tex, col, 0, 1, TEX, x, inicio, 1, altura);
 
-      const luz = clamp(1.18 - dist * 0.105 - Math.abs(camera) * 0.28, 0.2, 1);
-      const escuro = (1 - luz) * 0.8;
-      ctx.fillStyle = `rgba(3,2,2,${escuro.toFixed(3)})`;
+      const feixe = clamp(1 - Math.abs(camera) * 0.62, 0.28, 1);
+      const perto = clamp(1 - dist / 12, 0, 1);
+      const luz = estado.lanterna
+        ? clamp(0.14 + 1.2 * perto * feixe, 0, 1)
+        : clamp(0.025 + 0.42 * clamp(1 - dist / 3.4, 0, 1) * feixe, 0, 0.5);
+      ctx.fillStyle = `rgba(2,2,2,${(1 - luz).toFixed(3)})`;
       ctx.fillRect(x, inicio, 1, altura);
-      if (dist < 5) {
-        ctx.fillStyle = `rgba(196,154,87,${(0.018 * (1 - dist / 5)).toFixed(3)})`;
+      if (estado.lanterna) {
+        ctx.fillStyle = `rgba(196,154,87,${(0.045 * luz).toFixed(3)})`;
         ctx.fillRect(x, inicio, 1, altura);
       }
+      // Evita que a coluna ultrapasse o canvas em distâncias muito curtas.
+      if (fin < 0 || inicio > ALTURA) zbuffer[x] = Infinity;
     }
 
     desenharSprites();
-    // Lanterna quente no centro da visão; a borda continua comida pela sombra.
-    const lanterna = ctx.createRadialGradient(LARGURA / 2, ALTURA * 0.48, 8, LARGURA / 2, ALTURA * 0.48, LARGURA * 0.46);
-    lanterna.addColorStop(0, "rgba(255,226,180,.14)");
-    lanterna.addColorStop(0.45, "rgba(196,154,87,.05)");
-    lanterna.addColorStop(1, "rgba(0,0,0,0)");
-    ctx.fillStyle = lanterna;
-    ctx.fillRect(0, 0, LARGURA, ALTURA);
+    if (estado.lanterna) {
+      const lanterna = ctx.createRadialGradient(LARGURA / 2, ALTURA * 0.48, 8, LARGURA / 2, ALTURA * 0.48, LARGURA * 0.46);
+      lanterna.addColorStop(0, "rgba(255,226,180,.09)");
+      lanterna.addColorStop(0.45, "rgba(196,154,87,.025)");
+      lanterna.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = lanterna;
+      ctx.fillRect(0, 0, LARGURA, ALTURA);
+    }
     // Vinheta e granulação de vídeo.
     const grad = ctx.createRadialGradient(LARGURA / 2, ALTURA / 2, 24, LARGURA / 2, ALTURA / 2, LARGURA * 0.68);
     grad.addColorStop(0, "rgba(0,0,0,0)");
     grad.addColorStop(0.58, "rgba(0,0,0,.06)");
-    grad.addColorStop(1, "rgba(0,0,0,.66)");
+    grad.addColorStop(1, "rgba(0,0,0,.7)");
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, LARGURA, ALTURA);
 
@@ -1434,6 +1798,7 @@
       $("#hud").hidden = true;
       $("#touch").style.display = "none";
       estado.final = true;
+      pararCaca(false);
       falar("Agora você sabe. Isso não vai te salvar.", true);
       window.parent?.postMessage({ tipo: "carlito:completo", respostas: dados }, "*");
     } catch {
@@ -1520,6 +1885,7 @@
       atualizarPrompt();
     }
     if (estado.iniciado) desenhar();
+    ultimo = agora;
     requestAnimationFrame(loop);
   }
 
@@ -1539,6 +1905,10 @@
       return;
     }
     if (estado.puzzleAberto || estado.mapaAberto || estado.final || estado.morto) return;
+    if (code === "KeyF") {
+      alternarLanterna();
+      return;
+    }
     if (code === "KeyW" || code === "ArrowUp") teclas.add("f");
     if (code === "KeyS" || code === "ArrowDown") teclas.add("b");
     if (code === "KeyA") teclas.add("l");
@@ -1562,6 +1932,7 @@
 
   canvas.addEventListener("click", () => {
     if (!estado.iniciado) return;
+    if (estado.trilha && !trilha.tocando) tentarTocarTrilha();
     if (document.pointerLockElement !== canvas) {
       canvas.requestPointerLock?.();
     }
@@ -1575,6 +1946,7 @@
 
   $("#entrar").addEventListener("click", () => {
     iniciarAudio();
+    iniciarTrilha();
     estado.iniciado = true;
     $("#intro").hidden = true;
     $("#hud").hidden = false;
@@ -1591,6 +1963,8 @@
   $("#btn-mapa").addEventListener("click", () => (estado.mapaAberto ? fecharMapa() : abrirMapa()));
   $("#mapa-fechar").addEventListener("click", fecharMapa);
   $("#btn-som").addEventListener("click", alternarSom);
+  $("#btn-luz").addEventListener("click", alternarLanterna);
+  $("#btn-trilha").addEventListener("click", alternarTrilha);
   $("#pz-fechar").addEventListener("click", fecharProva);
   $("#pz-form").addEventListener("submit", enviarProva);
   $("#tentar").addEventListener("click", renascer);
@@ -1622,6 +1996,9 @@
   document.querySelectorAll("[data-act='e']").forEach((b) => {
     b.addEventListener("pointerdown", (e) => { e.preventDefault(); interagir(); });
   });
+  document.querySelectorAll("[data-luz]").forEach((b) => {
+    b.addEventListener("pointerdown", (e) => { e.preventDefault(); alternarLanterna(); });
+  });
 
   /* ───────────────────────── boot ───────────────────────── */
 
@@ -1642,6 +2019,9 @@
   } else {
     $("#entrar").textContent = "ENTRAR NO LABIRINTO";
   }
+  // Deixe o player do YouTube pronto antes do clique em ENTRAR; assim o play
+  // acontece dentro do gesto do usuário, e não depois que ele já expirou.
+  criarPlayerTrilha();
   requestAnimationFrame(loop);
 
   // Ajuda de inspeção; não existe no build normal.
@@ -1651,6 +2031,8 @@
     window.__CARLITO__ = {
       estado,
       mapa: estado.mapa,
+      audio,
+      trilha,
       irPara(n) {
         const s = estado.mapa.estacoes[n - 1];
         if (!s) return;

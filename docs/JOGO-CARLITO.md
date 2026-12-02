@@ -46,12 +46,14 @@ npx vite preview --outDir dist-aberto --port 4178 --host 127.0.0.1
 | --- | --- | --- |
 | Andar | WASD / setas | direcional na parte inferior |
 | Olhar | mouse (pointer lock) | botões ↺ / ↻ |
+| Lanterna | F | botão LUZ |
 | Examinar | E / Espaço | botão E |
 | Mapa | M | MAPA no HUD |
 | Sair | Esc | botão × do modal |
 
 O áudio começa no botão **ENTRAR NO LABIRINTO** (política de autoplay dos
-navegadores). **SOM: ON/OFF** fica no HUD.
+navegadores). A trilha usa o player do YouTube; se o navegador bloquear o
+autoplay, o HUD mostra **MÚSICA: TOQUE** e o botão MÚSICA libera o áudio.
 
 ## O que está implementado
 
@@ -70,7 +72,12 @@ navegadores). **SOM: ON/OFF** fica no HUD.
   contato. As salas de prova são o único lugar em que ele não entra.
 - Mapa parcial que só mostra o que já foi visitado; salas aparecem quando o
   jogador chega perto.
-- Música e ruído procedural via Web Audio (sem arquivos de áudio externos).
+- Passos sintetizados no ritmo do deslocamento, com alternância de pé.
+- Trilha “H97Run0192c.exe” (Forest Kids Collective) via player oficial do
+  YouTube; o áudio da criatura é posicional (HRTF), com volume e direção
+  mudando conforme a distância e o lado de “Ele”.
+- Lanterna em F, com luz curta e quente; sem ela, o labirinto é quase escuro.
+- Piso, teto e paredes usam a mesma pedra procedural, sem emenda de material.
 - Relatório final cifrado em AES-GCM. A chave é derivada das provas; o texto
   final só existe depois das seis.
 - Persistência local das provas e mortes; recarregar não desfaz o que foi
