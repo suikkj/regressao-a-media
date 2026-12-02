@@ -270,14 +270,14 @@ export const PUZZLES = [
       {
         k: "text",
         label: "Armário 13",
-        v: "Neodímio\nNobélio\nMendelévio\nGálio\nOganessônio\nEscândio\nHólmio\nActínio",
+        v: "Rutherfórdio\nMendelévio\nOganessônio\nHólmio",
       },
     ],
     fields: ["Qual efeito evitar no Protocolo?"],
     hints: [
-      "O armário tem oito nomes; o número dele lembra a operação que transformou os frascos.",
-      "Subtraia 13 do número atômico de cada nome; o resultado é outro elemento.",
-      "Leia a primeira letra do nome de cada elemento resultante, na ordem do armário; elas formam o efeito.",
+      "O armário tem quatro nomes; o 13 é a chave que liga o rótulo ao conteúdo.",
+      "Cada nome é um elemento. Subtraia 13 do número atômico e leia os símbolos resultantes.",
+      "Os símbolos não fecham uma palavra comum; o efeito é o nome que o Protocolo dá ao que se contradiz.",
     ],
   },
   {

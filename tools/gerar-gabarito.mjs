@@ -29,7 +29,7 @@ const MECANICA = {
   "RAM-008": "Hexadecimal → ASCII",
   "RAM-009": "Aritmética de data (dossiê d1)",
   "RAM-010": "Leitura de tabela (d7)",
-  "RAM-011": "Número atômico − 13 + iniciais dos elementos",
+  "RAM-011": "Número atômico − 13 (quatro elementos)",
   "RAM-012": "Soma (d7)",
   "RAM-013": "OSINT: timestamp Unix + reportagens do G1",
   "RAM-014": "Áudio estéreo: três trechos, três códigos de país",
