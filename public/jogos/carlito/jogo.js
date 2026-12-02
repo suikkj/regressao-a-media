@@ -41,55 +41,54 @@
       id: "RAM-019",
       titulo: "O CAMPO QUE FALTA",
       intro: "Uma ficha de setor presa na parede. O último campo foi comido pelo mofo.",
-      campos: [{ nome: "valor do campo ausente", placeholder: "número" }],
+      campos: [{ nome: "valor do campo ausente", placeholder: "resposta" }],
       corpo: () => `
         <div class="registro">
           <div class="fraco">REGISTRO DE SETOR · CÓPIA 04</div>
           <div style="margin-top:10px;font-size:18px;letter-spacing:.12em">01 · 07 · 13 · <span class="forte">██</span> · 04</div>
           <div class="sum" style="margin-top:10px">soma declarada: 30</div>
         </div>
-        <p class="nota" style="margin-top:12px">A soma não fecha. O campo vazio é uma incógnita.</p>`,
+        <p class="nota" style="margin-top:12px">O arquivo não explica o que faltou.</p>`,
     },
     {
       n: 2,
       id: "RAM-020",
       titulo: "FOTO DE REGISTRO",
-      intro: "Uma fotografia de arquivo. O que importa não está na imagem.",
-      campos: [{ nome: "chave de indexação", placeholder: "quatro dígitos" }],
+      intro: "Uma fotografia de arquivo. O sujeito não olha para a câmera.",
+      campos: [{ nome: "chave de indexação", placeholder: "resposta" }],
       corpo: () => `
         <img class="foto" src="${ARQUIVO}registro_07.jpg" alt="Registro fotográfico de arquivo, sujeito 07" />
-        <button type="button" class="mini-botao" id="meta-btn">ABRIR METADADOS</button>
+        <button type="button" class="mini-botao" id="meta-btn">FICHA TÉCNICA</button>
         <div id="meta-painel" class="registro" hidden style="margin-top:10px">
-          <div class="fraco">EXIF / UserComment</div>
+          <div class="fraco">FICHA TÉCNICA / comentário</div>
           <div style="margin-top:8px">chave de indexação: <span class="romano">V̅ DCCCLXXXIX</span></div>
-          <div class="fraco" style="margin-top:4px">a barra sobre o V multiplica por mil</div>
           <div class="fraco" style="margin-top:8px">sujeito 07 · registro fotográfico · T.U.R. / PGPM-07</div>
         </div>
-        <p class="nota" style="margin-top:10px">O comentário foi escrito em algarismos. Traduza-o.</p>`,
+        <p class="nota" style="margin-top:10px">O registro não diz mais nada.</p>`,
     },
     {
       n: 3,
       id: "RAM-021",
       titulo: "CAPTURA A / CAPTURA B",
-      intro: "Duas capturas do mesmo corredor. A diferença não está na forma.",
-      campos: [{ nome: "quantos moradores?", placeholder: "número ou palavra" }],
+      intro: "Duas capturas do mesmo corredor. O arquivo insiste que não há nada entre elas.",
+      campos: [{ nome: "quantos moradores?", placeholder: "resposta" }],
       corpo: () => `
         <div class="duas-fotos">
           <img class="foto" src="${ARQUIVO}captura_a.png" alt="Captura A do corredor" />
           <img class="foto" src="${ARQUIVO}captura_b.png" alt="Captura B do corredor" />
         </div>
-        <button type="button" class="mini-botao" id="diff-btn">AMPLIAR DIFERENÇA</button>
+        <button type="button" class="mini-botao" id="diff-btn">COMPARAR</button>
         <canvas id="diff-canvas" width="450" height="310" hidden style="width:100%;border:1px solid #3b3126;margin-top:10px"></canvas>
-        <p class="nota" style="margin-top:10px">O que você procura está escrito na diferença entre as camadas.</p>`,
+        <p class="nota" style="margin-top:10px">As duas capturas foram feitas com segundos de diferença.</p>`,
     },
     {
       n: 4,
       id: "RAM-022",
       titulo: "QUATRO FRAGMENTOS",
-      intro: "O leitor óptico morreu. Quatro pedaços do mesmo código, fora de ordem.",
-      campos: [{ nome: "código do arquivo", placeholder: "quatro dígitos" }],
+      intro: "O leitor óptico morreu. Quatro pedaços do mesmo código estão soltos.",
+      campos: [{ nome: "código do arquivo", placeholder: "resposta" }],
       corpo: () => `
-        <p class="nota">Clique em dois fragmentos para trocá-los. Os três quadrados grandes dizem como remontar.</p>
+        <p class="nota">Os fragmentos estão soltos sobre a mesa.</p>
         <div id="qr-grade" class="qr-grade" aria-label="Fragmentos do código"></div>
         <p id="qr-status" class="qr-ok"></p>
         <div id="qr-saida" class="saida" hidden></div>`,
@@ -99,12 +98,12 @@
       id: "RAM-023",
       titulo: "A FOTO LIMPA",
       intro: "A foto passou por quatro leitores. Todos juraram que estava limpa.",
-      campos: [{ nome: "palavra escondida", placeholder: "palavra" }],
+      campos: [{ nome: "palavra escondida", placeholder: "resposta" }],
       corpo: () => `
         <img id="foto-lsb" class="foto" src="${ARQUIVO}foto_arquivo.png" alt="Fotografia aparentemente limpa" />
-        <button type="button" class="mini-botao" id="lsb-btn">EXTRAIR ÚLTIMO BIT</button>
+        <button type="button" class="mini-botao" id="lsb-btn">REVELAR</button>
         <div id="lsb-saida" class="saida" hidden></div>
-        <p class="nota" style="margin-top:10px">A imagem não muda de forma. O segredo está no último bit de cada cor.</p>`,
+        <p class="nota" style="margin-top:10px">A foto não mudou de forma.</p>`,
     },
     {
       n: 6,
@@ -114,9 +113,9 @@
       campos: [
         { nome: "quem eu sou?", placeholder: "nome" },
         { nome: "quem me construiu?", placeholder: "nome" },
-        { nome: "quantos moradores?", placeholder: "número" },
-        { nome: "onde fico?", placeholder: "lugar" },
-        { nome: "quantos giram?", placeholder: "número" },
+        { nome: "quantos moradores?", placeholder: "resposta" },
+        { nome: "onde fico?", placeholder: "resposta" },
+        { nome: "quantos giram?", placeholder: "resposta" },
       ],
       corpo: () => `
         <div class="documento">
@@ -127,7 +126,7 @@
           <p>Três anéis de metal giram em torno do núcleo. Nunca pararam. <span class="redigido">█</span> anéis.</p>
           <div class="bank">banco de palavras: AISHA · ISELIN · 2 · DESERTO · 3 · CAROLE · 4 · CIGARRA</div>
         </div>
-        <p class="nota" style="margin-top:10px">Preencha a ficha. O documento não está na ordem em que o terminal pergunta.</p>`,
+        <p class="nota" style="margin-top:10px">A ficha está incompleta. O terminal não sabe por quê.</p>`,
     },
   ];
 
@@ -1207,7 +1206,7 @@
       meta.addEventListener("click", () => {
         const p = $("#meta-painel");
         p.hidden = !p.hidden;
-        meta.textContent = p.hidden ? "ABRIR METADADOS" : "FECHAR METADADOS";
+        meta.textContent = p.hidden ? "FICHA TÉCNICA" : "FECHAR FICHA";
       });
     }
     const diff = $("#diff-btn");
@@ -1245,7 +1244,7 @@
       out.data[i + 3] = 255;
     }
     ctxd.putImageData(out, 0, 0);
-    toast("A diferença está legível.");
+    toast("As duas capturas se sobrepõem.");
   }
 
   function carregarImagem(src) {
@@ -1281,7 +1280,7 @@
     const saida = $("#lsb-saida");
     saida.hidden = false;
     saida.textContent = texto || "Nenhum texto legível.";
-    toast("O último bit não estava vazio.");
+    toast("A foto não estava limpa.");
   }
 
   function montarQr() {
@@ -1323,7 +1322,7 @@
     const status = $("#qr-status");
     const saida = $("#qr-saida");
     if (ok) {
-      status.textContent = "QR íntegro. O leitor reconhece um endereço.";
+      status.textContent = "O código está legível.";
       saida.hidden = false;
       saida.innerHTML = `leitor interno: <b>TUR://ARQUIVO/7714</b>`;
     } else {
@@ -1338,7 +1337,7 @@
     if (!provaAtual) return;
     const valores = provaAtual.campos.map((_, i) => $(`#pz-campo-${i}`)?.value ?? "");
     if (provaAtual.n === 4 && !estado.qrResolvido) {
-      $("#pz-erro").textContent = "O código ainda não está legível. Remonte os quatro fragmentos.";
+      $("#pz-erro").textContent = "O arquivo ainda não aceita este código.";
       return;
     }
     const resultado = await validarEstacao(provaAtual, valores);
