@@ -96,9 +96,10 @@ npm test
 npm run build
 ```
 
-`tools/testar-enigmas.mjs` também verifica a presença dos três arquivos do
-jogo e o canvas 480×300. O teste visual foi feito no navegador em desktop
-(1280–1864 px), com as seis provas resolvidas e o relatório final aberto.
+`tools/testar-enigmas.mjs` também verifica a presença dos arquivos do jogo
+(index, CSS, script e áudio da criatura) e o canvas 480×300. O teste visual foi
+feito no navegador em desktop (1280–1864 px) e mobile, com as seis provas
+resolvidas e o relatório final aberto.
 
 ## Limites conhecidos do protótipo
 
@@ -107,6 +108,8 @@ jogo e o canvas 480×300. O teste visual foi feito no navegador em desktop
   portuguesa ele cai para a voz padrão ou só legenda.
 - O pointer lock não funciona em todos os navegadores móveis; no toque, a
   rotação é feita pelos botões.
+- A trilha usa o player do YouTube, então precisa de rede; se o autoplay for
+  bloqueado, o HUD mostra **MÚSICA: TOQUE**.
 - O `?debug=1` só expõe teleporte/inspeção em `localhost`/`127.0.0.1`; não
   existe no domínio publicado.
 - O jogo é uma peça separada do bundle React; ele não tem acesso ao estado de
