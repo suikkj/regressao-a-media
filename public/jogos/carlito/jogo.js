@@ -132,6 +132,22 @@
     },
   ];
 
+  /* ───────────────────────── livraria / livros ───────────────────────── */
+
+  const LIVROS = [
+    { id: "livro-almeida", titulo: "O Jardim de Cinzas", autor: "Almeida", ano: 1987, carimbo: "4", cor: "#6f3a2c" },
+    { id: "livro-bastos", titulo: "A Casa Que Escuta", autor: "Bastos", ano: 1992, carimbo: "1", cor: "#314c4c" },
+    { id: "livro-coutinho", titulo: "Cartas de um Cão Morto", autor: "Coutinho", ano: 1974, carimbo: "6", cor: "#5a3f5f" },
+    { id: "livro-dias", titulo: "O Último Trem", autor: "Dias", ano: 2001, carimbo: "3", cor: "#6b5a28" },
+    { id: "livro-esteves", titulo: "Manual do Vazio", autor: "Esteves", ano: 1968, carimbo: "2", cor: "#3d4f2e" },
+    { id: "livro-ferreira", titulo: "A Noite dos Espelhos", autor: "Ferreira", ano: 1995, carimbo: "5", cor: "#5b2d34" },
+  ];
+  const ORDEM_LIVROS = [...LIVROS]
+    .sort((a, b) => a.autor.localeCompare(b.autor, "pt-BR"))
+    .map((l) => l.id);
+  const SALA_LIVRARIA = { id: "livraria", nome: "Livraria", x: 7, y: 1 };
+  let PORTA_TRANCADA = null;
+
   /* ───────────────────────── util / estado ───────────────────────── */
 
   const $ = (s) => document.querySelector(s);
@@ -165,10 +181,20 @@
     puzzleAberto: false,
     mapaAberto: false,
     som: true,
-    lanterna: false,
     trilha: false,
     passosDist: 0,
     peEsq: false,
+    salaAberta: false,
+    livrosColetados: new Set(),
+    livrariaSlots: [],
+    cofreAberto: false,
+    chave: false,
+    portaAberta: false,
+    cacadaIniciada: false,
+    correndo: false,
+    livroPerto: null,
+    salaPerto: false,
+    portaTrancadaPerto: false,
     resolvidas: {},
     mortes: 0,
     player: { x: 1.5, y: 1.5, dir: 0 },
@@ -224,7 +250,20 @@
       }
       if (Number.isFinite(dados.mortes)) estado.mortes = Math.max(0, Math.floor(dados.mortes));
       if (Number(dados.som) === 0) estado.som = false;
-      if (Number(dados.lanterna) === 1) estado.lanterna = true;
+      if (Array.isArray(dados.livros)) {
+        const ids = new Set(LIVROS.map((l) => l.id));
+        for (const id of dados.livros) {
+          if (ids.has(id)) estado.livrosColetados.add(id);
+        }
+      }
+      if (Array.isArray(dados.livrariaSlots)) {
+        const ids = new Set(LIVROS.map((l) => l.id));
+        estado.livrariaSlots = dados.livrariaSlots.filter((id) => ids.has(id)).slice(0, 6);
+      }
+      estado.cofreAberto = dados.cofreAberto === true;
+      estado.chave = dados.chave === true;
+      estado.portaAberta = dados.portaAberta === true;
+      estado.cacadaIniciada = dados.cacadaIniciada === true;
     } catch {
       /* modo privado */
     }
@@ -237,7 +276,12 @@
         resolvidas: estado.resolvidas,
         mortes: estado.mortes,
         som: estado.som ? 1 : 0,
-        lanterna: estado.lanterna ? 1 : 0,
+        livros: [...estado.livrosColetados],
+        livrariaSlots: estado.livrariaSlots,
+        cofreAberto: estado.cofreAberto,
+        chave: estado.chave,
+        portaAberta: estado.portaAberta,
+        cacadaIniciada: estado.cacadaIniciada,
       }));
     } catch {
       /* modo privado */
@@ -249,16 +293,11 @@
 
   function atualizarHud() {
     $("#contador").textContent = String(totalResolvidas());
+    $("#livros").textContent = String(estado.livrosColetados.size);
     $("#mortes").textContent = String(estado.mortes);
     $("#btn-som").textContent = estado.som ? "SOM: ON" : "SOM: OFF";
-    const btnLuz = $("#btn-luz");
-    if (btnLuz) btnLuz.textContent = estado.lanterna ? "LUZ: ON" : "LUZ: OFF";
-    const btnTrilha = $("#btn-trilha");
-    if (btnTrilha) {
-      btnTrilha.textContent = estado.trilha
-        ? (trilha.tocando ? "MÚSICA: ON" : "MÚSICA: TOQUE")
-        : "MÚSICA: OFF";
-    }
+    const chave = $("#chave-hud");
+    if (chave) chave.hidden = !estado.chave;
   }
 
   /* ───────────────────────── mapa ───────────────────────── */
@@ -419,6 +458,65 @@
     return { g, estacoes, saida: { x: 29, y: 11 } };
   }
 
+  function posicionarColecionaveis(m) {
+    const d = bfsDistancias(m.g, 1, 1);
+    const bloqueados = new Set();
+    for (const s of m.estacoes) {
+      for (let y = s.y - 2; y <= s.y + 2; y += 1) {
+        for (let x = s.x - 2; x <= s.x + 2; x += 1) bloqueados.add(`${x},${y}`);
+      }
+    }
+    for (let y = 0; y < 3; y += 1) {
+      for (let x = 0; x < 10; x += 1) bloqueados.add(`${x},${y}`);
+    }
+    bloqueados.add(`${SALA_LIVRARIA.x},${SALA_LIVRARIA.y}`);
+    const livres = [];
+    for (let y = 1; y < ROWS - 1; y += 1) {
+      for (let x = 1; x < COLS - 1; x += 1) {
+        if (m.g[y][x] !== 0 || d[y][x] < 6) continue;
+        if (bloqueados.has(`${x},${y}`)) continue;
+        if (Math.abs(x - m.saida.x) < 2 && Math.abs(y - m.saida.y) < 2) continue;
+        livres.push({ x, y, d: d[y][x] });
+      }
+    }
+    livres.sort((a, b) => a.d - b.d);
+    const usados = new Set();
+    const livros = [];
+    const alvos = [10, 22, 36, 49, 62, 74];
+    for (let i = 0; i < LIVROS.length; i += 1) {
+      let escolhido = null;
+      let melhor = Infinity;
+      for (const c of livres) {
+        if (usados.has(`${c.x},${c.y}`)) continue;
+        const pontos = Math.abs(c.d - alvos[i]);
+        if (pontos < melhor) {
+          melhor = pontos;
+          escolhido = c;
+        }
+      }
+      if (!escolhido) escolhido = livres.find((c) => !usados.has(`${c.x},${c.y}`));
+      if (!escolhido) break;
+      usados.add(`${escolhido.x},${escolhido.y}`);
+      livros.push({ ...LIVROS[i], x: escolhido.x, y: escolhido.y });
+    }
+    m.livros = livros;
+    // A porta trancada fica depois dos livros, mas antes de a pessoa se perder
+    // no fundo do labirinto. Ela não coincide com uma estação ou com um livro.
+    let porta = null;
+    let melhorPorta = Infinity;
+    for (const c of livres) {
+      if (usados.has(`${c.x},${c.y}`)) continue;
+      if (c.d < 34) continue;
+      const pontos = Math.abs(c.d - 58);
+      if (pontos < melhorPorta) {
+        melhorPorta = pontos;
+        porta = c;
+      }
+    }
+    m.portaTrancada = porta ? { x: porta.x, y: porta.y } : null;
+    return m;
+  }
+
   function dentroMapa(x, y) {
     return x >= 0 && y >= 0 && x < COLS && y < ROWS;
   }
@@ -511,13 +609,15 @@
     ctx: null,
     master: null,
     drone: null,
-    musicaTimer: null,
     coracaoTimer: null,
     caca: {
       buffer: null,
       source: null,
       panner: null,
       gain: null,
+      distorcao: null,
+      filtro: null,
+      drive: -1,
       carregando: false,
       falhou: false,
     },
@@ -562,8 +662,6 @@
     o2.start();
     audio.drone = { o1, o2, g1, g2 };
 
-    audio.musicaTimer = setInterval(musicaCaixa, 6800);
-    setTimeout(musicaCaixa, 900);
     setTimeout(() => heartbeat(), 1800);
     carregarCaca();
     atualizarOuvinte();
@@ -583,16 +681,6 @@
     g.connect(audio.master);
     o.start(t);
     o.stop(t + dur + 0.05);
-  }
-
-  function musicaCaixa() {
-    if (!audio.ctx || !estado.iniciado || estado.final || estado.morto || estado.trilha) return;
-    const escala = [220, 261.63, 293.66, 329.63, 392, 440, 523.25];
-    const padrao = [0, 4, 2, 5, 3, 1, 0, 6];
-    const base = Math.random() < 0.5 ? 0 : 1;
-    padrao.forEach((n, i) => {
-      nota(escala[(n + base) % escala.length] * (i === 7 ? 0.5 : 1), i * 0.46, 1.3, 0.016, i % 3 === 0 ? "triangle" : "sine");
-    });
   }
 
   function ruido(dur = 0.3, vol = 0.12, freq = 700) {
@@ -638,46 +726,35 @@
     src.start();
   }
 
-  function passo() {
+  function passo(correndo = false) {
     if (!audio.ctx || !estado.som) return;
     estado.peEsq = !estado.peEsq;
     const alterna = estado.peEsq ? 1 : 0.88;
-    nota(estado.peEsq ? 53 : 59, 0, 0.14, 0.045 * alterna, "triangle");
-    ruidoPasso(0.075 * alterna);
-    if (Math.random() < 0.28) ruido(0.09, 0.018, 800);
+    const forca = correndo ? 1.22 : 1;
+    nota((estado.peEsq ? 53 : 59) * (correndo ? 1.08 : 1), 0, correndo ? 0.1 : 0.14, 0.045 * alterna * forca, "triangle");
+    ruidoPasso((correndo ? 0.095 : 0.075) * alterna);
+    if (Math.random() < (correndo ? 0.42 : 0.28)) ruido(0.09, 0.018, 800);
   }
 
   function heartbeat() {
     if (!audio.ctx || !estado.iniciado || estado.final || estado.morto) return;
     const d = distancia(estado.player, estado.ele);
-    if (estado.ele.ativo && d < 8) {
-      const freq = 44 + (8 - d) * 2.6;
-      nota(freq, 0, 0.18, 0.08, "sine");
-      nota(freq * 1.01, 0.21, 0.15, 0.055, "sine");
+    const emCacada = estado.ele.ativo && estado.cacadaIniciada && !estado.salaAberta;
+    if (emCacada) {
+      const freq = 42 + Math.max(0, 10 - d) * 2.4;
+      nota(freq, 0, 0.18, 0.085, "sine");
+      nota(freq * 1.01, 0.19, 0.15, 0.06, "sine");
       if (d < 4) ruido(0.08, 0.05, 180);
     }
-    const intervalo = estado.ele.ativo ? clamp(1400 - (8 - d) * 100, 420, 1500) : 1900;
+    const intervalo = emCacada
+      ? clamp(760 - (9 - Math.min(d, 9)) * 58, 260, 780)
+      : (estado.salaAberta ? 1500 : 1900);
     audio.coracaoTimer = setTimeout(heartbeat, intervalo);
   }
 
-  function falar(texto, forcar = false) {
+  function falar(texto) {
+    // A criatura fala por legenda e pelo desenho do som; não há voz sintética.
     legenda(`<b>ELE</b> ${texto}`);
-    if (!estado.som || !("speechSynthesis" in window)) return;
-    if (!forcar && Date.now() - estado.ultimaFala < 3500) return;
-    estado.ultimaFala = Date.now();
-    try {
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(texto);
-      u.lang = "pt-BR";
-      u.rate = 0.7;
-      u.pitch = 0.25;
-      u.volume = 0.65;
-      const vozes = speechSynthesis.getVoices().filter((v) => /pt/i.test(v.lang));
-      if (vozes[0]) u.voice = vozes[0];
-      speechSynthesis.speak(u);
-    } catch {
-      /* sem voz */
-    }
   }
 
   function legenda(html, ms = 5200) {
@@ -693,22 +770,11 @@
     estado.som = !estado.som;
     if (audio.master) audio.master.gain.value = estado.som ? 0.55 : 0;
     if (!estado.som) {
-      try { speechSynthesis.cancel(); } catch { /* */ }
       pararCaca(false);
     } else if (estado.ele.ativo) {
       iniciarCaca();
     }
     aplicarVolumeTrilha();
-    atualizarHud();
-    salvarProgresso();
-  }
-
-  function alternarLanterna() {
-    estado.lanterna = !estado.lanterna;
-    if (audio.ctx) {
-      ruido(0.08, estado.lanterna ? 0.06 : 0.035, estado.lanterna ? 1500 : 500);
-      nota(estado.lanterna ? 880 : 320, 0, 0.08, 0.018, "square");
-    }
     atualizarHud();
     salvarProgresso();
   }
@@ -757,8 +823,19 @@
     posicionarOuvinte();
   }
 
+  function curvaDistorcao(drive) {
+    const n = 1024;
+    const curva = new Float32Array(n);
+    const k = Math.max(0.001, drive) * 34;
+    for (let i = 0; i < n; i += 1) {
+      const x = (i * 2) / (n - 1) - 1;
+      curva[i] = Math.tanh(k * x) / Math.tanh(k);
+    }
+    return curva;
+  }
+
   function iniciarCaca() {
-    if (!audio.ctx || !estado.som || !estado.ele.ativo || estado.final || estado.morto || audio.caca.falhou) return;
+    if (!audio.ctx || !estado.som || !estado.ele.ativo || estado.final || estado.morto || estado.salaAberta || audio.caca.falhou) return;
     if (!audio.caca.buffer) {
       carregarCaca().then(() => {
         if (estado.ele.ativo && estado.som) iniciarCaca();
@@ -778,14 +855,26 @@
     panner.refDistance = 1.2;
     panner.maxDistance = 28;
     panner.rolloffFactor = 0.9;
+    const filtro = audio.ctx.createBiquadFilter();
+    filtro.type = "lowpass";
+    filtro.frequency.value = 9000;
+    filtro.Q.value = 0.7;
+    const distorcao = audio.ctx.createWaveShaper();
+    distorcao.oversample = "4x";
+    distorcao.curve = curvaDistorcao(0.08);
     const ganho = audio.ctx.createGain();
-    ganho.gain.value = 0.92;
-    fonte.connect(panner);
+    ganho.gain.value = 0.72;
+    fonte.connect(filtro);
+    filtro.connect(distorcao);
+    distorcao.connect(panner);
     panner.connect(ganho);
     ganho.connect(audio.master);
     audio.caca.source = fonte;
     audio.caca.panner = panner;
     audio.caca.gain = ganho;
+    audio.caca.filtro = filtro;
+    audio.caca.distorcao = distorcao;
+    audio.caca.drive = 0.08;
     fonte.start();
     atualizarCaca();
   }
@@ -802,6 +891,19 @@
       panner.positionZ.setValueAtTime(e.y, t);
     } else if (panner.setPosition) {
       panner.setPosition(e.x, 0, e.y);
+    }
+    const d = distancia(estado.player, estado.ele);
+    const perto = clamp(1 - d / 11, 0, 1);
+    const drive = clamp(0.08 + perto * 0.88, 0.08, 0.96);
+    if (audio.caca.distorcao && Math.abs(drive - audio.caca.drive) > 0.06) {
+      audio.caca.distorcao.curve = curvaDistorcao(drive);
+      audio.caca.drive = drive;
+    }
+    if (audio.caca.filtro) {
+      audio.caca.filtro.frequency.setTargetAtTime(9400 - perto * 6900, t, 0.08);
+    }
+    if (audio.caca.gain) {
+      audio.caca.gain.gain.setTargetAtTime(0.58 + perto * 0.3, t, 0.1);
     }
   }
 
@@ -824,6 +926,9 @@
     }
     audio.caca.panner = null;
     audio.caca.gain = null;
+    audio.caca.distorcao = null;
+    audio.caca.filtro = null;
+    audio.caca.drive = -1;
   }
 
   /* ───────────────────────── trilha do YouTube ───────────────────────── */
@@ -869,15 +974,17 @@
             trilha.tocando = e.data === window.YT.PlayerState.PLAYING;
             if (trilha.tocando) {
               trilha.bloqueado = false;
-              if (!estado.puzzleAberto && !estado.mapaAberto) canvas.focus({ preventScroll: true });
+              if (!estado.puzzleAberto && !estado.mapaAberto && !estado.salaAberta) canvas.focus({ preventScroll: true });
             }
             atualizarHud();
+            atualizarMenuTrilha();
             if (estado.trilha && e.data === window.YT.PlayerState.ENDED) e.target.playVideo();
           },
           onError: () => {
             trilha.falhou = true;
             estado.trilha = false;
             atualizarHud();
+            atualizarMenuTrilha();
           },
         },
       });
@@ -913,12 +1020,14 @@
     criarPlayerTrilha();
     tentarTocarTrilha();
     atualizarHud();
+    atualizarMenuTrilha();
     aplicarVolumeTrilha();
     setTimeout(() => {
       if (estado.trilha && !trilha.tocando) {
         trilha.bloqueado = true;
         atualizarHud();
-        toast("MÚSICA: toque no HUD ou no jogo para liberar o áudio.", 4600);
+        atualizarMenuTrilha();
+        toast("MÚSICA: toque na trilha para liberar o áudio do menu.", 4600);
       }
     }, 1500);
   }
@@ -930,6 +1039,7 @@
       try { trilha.player.pauseVideo(); } catch { /* */ }
     }
     atualizarHud();
+    atualizarMenuTrilha();
   }
 
   function alternarTrilha() {
@@ -999,7 +1109,8 @@
   }
 
   function ativarEle() {
-    if (estado.ele.ativo || estado.final) return;
+    if (estado.ele.ativo || estado.final || !estado.chave || estado.portaAberta) return;
+    estado.cacadaIniciada = true;
     const p = posicaoLivreLonge(8);
     estado.ele = {
       ativo: true,
@@ -1021,7 +1132,7 @@
   }
 
   function atualizarEle(dt) {
-    if (!estado.ele.ativo || estado.final || estado.morto || estado.puzzleAberto) return;
+    if (!estado.ele.ativo || !estado.cacadaIniciada || estado.final || estado.morto || estado.puzzleAberto || estado.salaAberta) return;
     const ele = estado.ele;
     ele.cooldown -= dt;
     ele.boost = Math.max(0, ele.boost - dt);
@@ -1101,8 +1212,7 @@
     estado.mortes += 1;
     salvarProgresso();
     atualizarHud();
-    falar("Não era para você estar aqui.", true);
-    try { speechSynthesis.cancel(); } catch { /* */ }
+    falar("Não era para você estar aqui.");
     pararCaca(false);
     ruido(1.4, 0.7, 1200);
     nota(31, 0, 2.2, 0.18, "sawtooth");
@@ -1124,7 +1234,7 @@
     $("#alerta").hidden = true;
     $("#touch").style.display = "";
     setTimeout(() => {
-      if (!estado.final) ativarEle();
+      if (!estado.final && estado.cacadaIniciada && !estado.portaAberta) iniciarCacada();
     }, 1600);
   }
 
@@ -1133,7 +1243,7 @@
   const teclas = estado.chaves;
 
   function lerEntrada() {
-    if (!estado.iniciado || estado.puzzleAberto || estado.mapaAberto || estado.final || estado.morto) return;
+    if (!estado.iniciado || estado.puzzleAberto || estado.mapaAberto || estado.salaAberta || estado.final || estado.morto) return;
     const dt = Math.min(0.05, estado.dt || 0.016);
     let moveu = false;
     const p = estado.player;
@@ -1149,20 +1259,25 @@
     if (teclas.has("r")) { mx += ladoX; my += ladoY; }
     if (mx || my) {
       const len = Math.hypot(mx, my);
+      const correndo = teclas.has("correr");
+      estado.correndo = correndo;
       const antesX = p.x;
       const antesY = p.y;
-      const vx = (mx / len) * VELOCIDADE * dt;
-      const vy = (my / len) * VELOCIDADE * dt;
+      const velocidade = VELOCIDADE * (correndo ? 1.72 : 1);
+      const vx = (mx / len) * velocidade * dt;
+      const vy = (my / len) * velocidade * dt;
       if (podeAndar(p.x + vx, p.y)) p.x += vx;
       if (podeAndar(p.x, p.y + vy)) p.y += vy;
       const andou = Math.hypot(p.x - antesX, p.y - antesY);
       estado.passosDist += andou;
-      if (estado.passosDist >= 0.58) {
+      const intervaloPasso = correndo ? 0.43 : 0.58;
+      if (estado.passosDist >= intervaloPasso) {
         estado.passosDist = 0;
-        passo();
+        passo(correndo);
       }
       moveu = andou > 0.0001;
     } else {
+      estado.correndo = false;
       estado.passosDist = Math.min(estado.passosDist, 0.57);
     }
     if (teclas.has("girar_l")) p.dir -= VELOCIDADE_GIRO * dt;
@@ -1196,7 +1311,6 @@
     const r0y = dirY - planoY;
     const r1x = dirX + planoX;
     const r1y = dirY + planoY;
-    const lanterna = estado.lanterna;
     for (let y = 0; y < ALTURA; y += 1) {
       const dy = y - ALTURA / 2;
       const chao = dy > 0;
@@ -1206,18 +1320,16 @@
       const passoY = (rowDist * (r1y - r0y)) / LARGURA;
       let fx = p.x + rowDist * r0x;
       let fy = p.y + rowDist * r0y;
-      const perto = clamp(1 - rowDist / (lanterna ? 13 : 3.2), 0, 1);
+      const perto = clamp(1 - rowDist / 8.5, 0, 1);
       const base = chao
-        ? (lanterna ? 0.12 + 1.05 * perto : 0.04 + 0.38 * perto)
-        : (lanterna ? 0.09 + 0.75 * perto : 0.018 + 0.22 * perto);
+        ? 0.07 + 0.72 * perto
+        : 0.035 + 0.46 * perto;
       const linha = y * LARGURA * 4;
       for (let x = 0; x < LARGURA; x += 1) {
         const tx = Math.floor(fx * TEX * TEX_ESCALA) & (TEX - 1);
         const ty = Math.floor(fy * TEX * TEX_ESCALA) & (TEX - 1);
         const ti = (ty * TEX + tx) * 4;
-        const feixe = lanterna
-          ? 0.76 + 0.42 * (1 - Math.abs(x - LARGURA / 2) / (LARGURA / 2))
-          : 0.82;
+        const feixe = 0.82 + 0.2 * (1 - Math.abs(x - LARGURA / 2) / (LARGURA / 2));
         const luz = base * feixe;
         const o = linha + x * 4;
         dados[o] = PEDRA_PIXELS[ti] * luz;
@@ -1282,29 +1394,15 @@
       ctx.drawImage(tex, col, 0, 1, TEX, x, inicio, 1, altura);
 
       const feixe = clamp(1 - Math.abs(camera) * 0.62, 0.28, 1);
-      const perto = clamp(1 - dist / 12, 0, 1);
-      const luz = estado.lanterna
-        ? clamp(0.14 + 1.2 * perto * feixe, 0, 1)
-        : clamp(0.025 + 0.42 * clamp(1 - dist / 3.4, 0, 1) * feixe, 0, 0.5);
+      const perto = clamp(1 - dist / 9, 0, 1);
+      const luz = clamp(0.04 + 0.9 * perto * feixe, 0, 0.9);
       ctx.fillStyle = `rgba(2,2,2,${(1 - luz).toFixed(3)})`;
       ctx.fillRect(x, inicio, 1, altura);
-      if (estado.lanterna) {
-        ctx.fillStyle = `rgba(196,154,87,${(0.045 * luz).toFixed(3)})`;
-        ctx.fillRect(x, inicio, 1, altura);
-      }
       // Evita que a coluna ultrapasse o canvas em distâncias muito curtas.
       if (fin < 0 || inicio > ALTURA) zbuffer[x] = Infinity;
     }
 
     desenharSprites();
-    if (estado.lanterna) {
-      const lanterna = ctx.createRadialGradient(LARGURA / 2, ALTURA * 0.48, 8, LARGURA / 2, ALTURA * 0.48, LARGURA * 0.46);
-      lanterna.addColorStop(0, "rgba(255,226,180,.09)");
-      lanterna.addColorStop(0.45, "rgba(196,154,87,.025)");
-      lanterna.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = lanterna;
-      ctx.fillRect(0, 0, LARGURA, ALTURA);
-    }
     // Vinheta e granulação de vídeo.
     const grad = ctx.createRadialGradient(LARGURA / 2, ALTURA / 2, 24, LARGURA / 2, ALTURA / 2, LARGURA * 0.68);
     grad.addColorStop(0, "rgba(0,0,0,0)");
@@ -1347,6 +1445,23 @@
     if (saida && saida.tela > -80 && saida.tela < LARGURA + 80 && saida.dist < 12) {
       lista.push({ ...saida, tipo: "saida" });
     }
+    const sala = projetar(SALA_LIVRARIA.x + 0.5, SALA_LIVRARIA.y + 0.5);
+    if (sala && sala.tela > -80 && sala.tela < LARGURA + 80 && sala.dist < 12) {
+      lista.push({ ...sala, tipo: "sala" });
+    }
+    for (const livro of estado.mapa.livros || []) {
+      if (estado.livrosColetados.has(livro.id)) continue;
+      const pr = projetar(livro.x + 0.5, livro.y + 0.5);
+      if (pr && pr.tela > -40 && pr.tela < LARGURA + 40 && pr.dist < 9) {
+        lista.push({ ...pr, tipo: "livro", livro });
+      }
+    }
+    if (PORTA_TRANCADA) {
+      const pr = projetar(PORTA_TRANCADA.x + 0.5, PORTA_TRANCADA.y + 0.5);
+      if (pr && pr.tela > -80 && pr.tela < LARGURA + 80 && pr.dist < 12) {
+        lista.push({ ...pr, tipo: "portaTrancada" });
+      }
+    }
     if (estado.ele.ativo) {
       const pr = projetar(estado.ele.x, estado.ele.y);
       if (pr && pr.tela > -120 && pr.tela < LARGURA + 120 && pr.dist < 14) {
@@ -1359,7 +1474,89 @@
       if (col < 0 || col >= LARGURA || item.dist > zbuffer[col] + 0.15) continue;
       if (item.tipo === "estacao") desenharEstacao(item);
       if (item.tipo === "saida") desenharSaida(item);
+      if (item.tipo === "sala") desenharSala(item);
+      if (item.tipo === "livro") desenharLivro(item);
+      if (item.tipo === "portaTrancada") desenharPortaTrancada(item);
       if (item.tipo === "ele") desenharEle(item);
+    }
+  }
+
+  function desenharSala(item) {
+    const { tela, tamanho } = item;
+    const largura = Math.max(18, tamanho * 0.55);
+    const altura = Math.max(30, tamanho * 0.98);
+    const x = tela - largura / 2;
+    const y = ALTURA / 2 + tamanho * 0.22 - altura / 2;
+    ctx.fillStyle = "rgba(16,11,8,.94)";
+    ctx.fillRect(x, y, largura, altura);
+    ctx.strokeStyle = "rgba(120,86,52,.85)";
+    ctx.lineWidth = Math.max(1, tamanho * 0.02);
+    ctx.strokeRect(x, y, largura, altura);
+    ctx.fillStyle = "rgba(196,154,87,.22)";
+    ctx.fillRect(x + largura * 0.18, y + altura * 0.12, largura * 0.64, altura * 0.04);
+    ctx.fillStyle = "rgba(196,154,87,.45)";
+    ctx.font = `${Math.max(5, tamanho * 0.06)}px monospace`;
+    ctx.textAlign = "center";
+    ctx.fillText("LIVRARIA", tela, y + altura * 0.53);
+    ctx.fillStyle = "rgba(196,154,87,.7)";
+    ctx.beginPath();
+    ctx.arc(tela, y + altura * 0.82, Math.max(1.5, tamanho * 0.018), 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function desenharLivro(item) {
+    const { tela, dist, tamanho, livro } = item;
+    const w = Math.max(8, tamanho * 0.2);
+    const h = Math.max(12, tamanho * 0.3);
+    const x = tela - w / 2;
+    const y = ALTURA / 2 + tamanho * 0.16 - h / 2;
+    const brilho = ctx.createRadialGradient(tela, y + h / 2, 1, tela, y + h / 2, w * 2.2);
+    brilho.addColorStop(0, "rgba(218,190,128,.30)");
+    brilho.addColorStop(1, "rgba(218,190,128,0)");
+    ctx.fillStyle = brilho;
+    ctx.fillRect(tela - w * 2.2, y - h, w * 4.4, h * 3);
+    ctx.fillStyle = livro.cor || "#6f3a2c";
+    ctx.fillRect(x, y, w, h);
+    ctx.fillStyle = "rgba(231,211,168,.75)";
+    ctx.fillRect(x + w * 0.18, y + h * 0.15, w * 0.64, Math.max(1, h * 0.07));
+    ctx.fillStyle = "rgba(9,7,5,.75)";
+    ctx.fillRect(x + w * 0.18, y + h * 0.42, w * 0.64, Math.max(1, h * 0.05));
+    ctx.fillStyle = "rgba(231,211,168,.85)";
+    ctx.font = `${Math.max(5, tamanho * 0.055)}px monospace`;
+    ctx.textAlign = "center";
+    ctx.fillText("LIVRO", tela, y + h * 0.82);
+    if (dist < 4) {
+      ctx.fillStyle = "rgba(231,211,168,.5)";
+      ctx.font = `${Math.max(5, tamanho * 0.05)}px monospace`;
+      ctx.fillText(livro.carimbo, tela, y - h * 0.15);
+    }
+  }
+
+  function desenharPortaTrancada(item) {
+    const { tela, tamanho } = item;
+    const largura = Math.max(20, tamanho * 0.58);
+    const altura = Math.max(34, tamanho * 1.05);
+    const x = tela - largura / 2;
+    const y = ALTURA / 2 + tamanho * 0.25 - altura / 2;
+    ctx.fillStyle = "rgba(10,7,5,.96)";
+    ctx.fillRect(x, y, largura, altura);
+    ctx.strokeStyle = "rgba(107,50,35,.85)";
+    ctx.lineWidth = Math.max(1, tamanho * 0.02);
+    ctx.strokeRect(x, y, largura, altura);
+    ctx.fillStyle = "rgba(142,47,42,.28)";
+    ctx.fillRect(x + largura * 0.18, y + altura * 0.12, largura * 0.64, altura * 0.72);
+    ctx.strokeStyle = "rgba(196,154,87,.7)";
+    ctx.beginPath();
+    ctx.arc(x + largura * 0.78, y + altura * 0.52, Math.max(1.4, largura * 0.045), 0, Math.PI * 2);
+    ctx.stroke();
+    if (!estado.portaAberta) {
+      ctx.fillStyle = "rgba(196,154,87,.75)";
+      ctx.font = `${Math.max(5, tamanho * 0.055)}px monospace`;
+      ctx.textAlign = "center";
+      ctx.fillText("TRANCADA", tela, y + altura * 0.9);
+    } else {
+      ctx.fillStyle = "rgba(127,154,122,.65)";
+      ctx.fillRect(x + largura * 0.4, y + altura * 0.1, largura * 0.2, altura * 0.8);
     }
   }
 
@@ -1419,36 +1616,184 @@
 
   function desenharEle(item) {
     const { tela, dist, tamanho } = item;
-    const w = Math.max(18, tamanho * 0.46);
-    const h = Math.max(40, tamanho * 0.92);
-    const x = tela;
-    const y = ALTURA / 2 + tamanho * 0.28;
-    const tremor = dist < 4 ? (Math.random() - 0.5) * 2 : 0;
+    const w = Math.max(24, tamanho * 0.62);
+    const h = Math.max(52, tamanho * 1.12);
+    const tremor = dist < 4.5 ? (Math.random() - 0.5) * (4.5 - dist) * 0.55 : 0;
+    const balanco = Math.sin(estado.tempo * 1.35) * w * 0.014;
+    const x = tela + tremor + balanco;
+    const base = ALTURA / 2 + tamanho * 0.30;
     ctx.save();
-    ctx.translate(x + tremor, y);
-    ctx.fillStyle = "rgba(1,1,1,.96)";
+    ctx.translate(x, base);
+
+    // A luz vermelha atrás dele é o que separa a silhueta da parede.
+    if (dist < 10) {
+      const aura = ctx.createRadialGradient(0, -h * 0.46, w * 0.1, 0, -h * 0.46, w * 1.15);
+      aura.addColorStop(0, `rgba(112,24,20,${clamp(0.24 - dist * 0.018, 0.03, 0.22).toFixed(3)})`);
+      aura.addColorStop(0.55, "rgba(90,18,16,.07)");
+      aura.addColorStop(1, "rgba(90,18,16,0)");
+      ctx.fillStyle = aura;
+      ctx.fillRect(-w * 1.2, -h * 1.05, w * 2.4, h * 1.15);
+    }
+
+    // Painéis laterais com olhos, como reflexos que não deveriam estar ali.
+    if (dist < 8.5) {
+      const alfa = clamp(1 - dist / 10, 0.15, 0.65);
+      ctx.save();
+      ctx.globalAlpha = alfa;
+      ctx.fillStyle = "rgba(0,0,0,.72)";
+      ctx.fillRect(-w * 1.02, -h * 0.63, w * 0.29, h * 0.42);
+      ctx.fillRect(w * 0.73, -h * 0.55, w * 0.27, h * 0.36);
+      for (const [px, py] of [[-w * 0.89, -h * 0.50], [-w * 0.89, -h * 0.32], [w * 0.87, -h * 0.42], [w * 0.87, -h * 0.22]]) {
+        ctx.beginPath();
+        ctx.ellipse(px, py, w * 0.07, w * 0.035, -0.22, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(221,207,199,.78)";
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(px + w * 0.018, py, w * 0.022, w * 0.03, 0, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(25,4,4,.9)";
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // Corpo: casaco largo, sem braços, com ombros que engolem o corredor.
+    ctx.fillStyle = "#030202";
     ctx.beginPath();
-    ctx.ellipse(0, -h * 0.42, w * 0.22, h * 0.14, 0, 0, Math.PI * 2);
+    ctx.moveTo(-w * 0.52, 0);
+    ctx.quadraticCurveTo(-w * 0.60, -h * 0.16, -w * 0.53, -h * 0.30);
+    ctx.quadraticCurveTo(-w * 0.48, -h * 0.40, -w * 0.24, -h * 0.44);
+    ctx.quadraticCurveTo(-w * 0.10, -h * 0.47, 0, -h * 0.47);
+    ctx.quadraticCurveTo(w * 0.10, -h * 0.47, w * 0.24, -h * 0.44);
+    ctx.quadraticCurveTo(w * 0.48, -h * 0.40, w * 0.53, -h * 0.30);
+    ctx.quadraticCurveTo(w * 0.60, -h * 0.16, w * 0.52, 0);
+    ctx.quadraticCurveTo(w * 0.22, h * 0.045, 0, h * 0.05);
+    ctx.quadraticCurveTo(-w * 0.22, h * 0.045, -w * 0.52, 0);
     ctx.fill();
+    ctx.strokeStyle = "rgba(145,111,82,.20)";
+    ctx.lineWidth = Math.max(0.8, w * 0.012);
+    ctx.stroke();
+
+    // Uma luz de contorno mínima impede que a figura se dissolva na parede.
+    ctx.strokeStyle = "rgba(150,111,74,.34)";
+    ctx.lineWidth = Math.max(0.8, w * 0.014);
     ctx.beginPath();
-    ctx.moveTo(-w * 0.18, -h * 0.31);
-    ctx.lineTo(w * 0.18, -h * 0.31);
-    ctx.lineTo(w * 0.3, h * 0.16);
-    ctx.lineTo(-w * 0.3, h * 0.16);
+    ctx.moveTo(-w * 0.51, -h * 0.02);
+    ctx.quadraticCurveTo(-w * 0.58, -h * 0.17, -w * 0.50, -h * 0.29);
+    ctx.quadraticCurveTo(-w * 0.44, -h * 0.39, -w * 0.22, -h * 0.43);
+    ctx.moveTo(w * 0.50, -h * 0.29);
+    ctx.quadraticCurveTo(w * 0.44, -h * 0.39, w * 0.22, -h * 0.43);
+    ctx.stroke();
+
+    // Lapelas e dobras do casaco: quase invisíveis, mas dão volume.
+    ctx.strokeStyle = "rgba(121,91,69,.16)";
+    ctx.lineWidth = Math.max(0.7, w * 0.009);
+    ctx.beginPath();
+    ctx.moveTo(-w * 0.20, -h * 0.40);
+    ctx.lineTo(-w * 0.05, -h * 0.11);
+    ctx.lineTo(-w * 0.17, h * 0.02);
+    ctx.moveTo(w * 0.20, -h * 0.40);
+    ctx.lineTo(w * 0.05, -h * 0.11);
+    ctx.lineTo(w * 0.17, h * 0.02);
+    ctx.moveTo(-w * 0.40, -h * 0.23);
+    ctx.quadraticCurveTo(-w * 0.30, -h * 0.06, -w * 0.27, h * 0.01);
+    ctx.moveTo(w * 0.40, -h * 0.23);
+    ctx.quadraticCurveTo(w * 0.30, -h * 0.06, w * 0.27, h * 0.01);
+    ctx.stroke();
+
+    // Cabeça / vazio sob a aba.
+    ctx.fillStyle = "#020101";
+    ctx.beginPath();
+    ctx.ellipse(0, -h * 0.51, w * 0.19, h * 0.115, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Aba do chapéu: caída à esquerda, ponta levantada à direita.
+    ctx.fillStyle = "#020101";
+    ctx.beginPath();
+    ctx.moveTo(-w * 0.86, -h * 0.54);
+    ctx.quadraticCurveTo(-w * 0.55, -h * 0.585, -w * 0.22, -h * 0.575);
+    ctx.quadraticCurveTo(w * 0.06, -h * 0.57, w * 0.42, -h * 0.60);
+    ctx.quadraticCurveTo(w * 0.74, -h * 0.64, w * 0.79, -h * 0.66);
+    ctx.lineTo(w * 0.98, -h * 0.86);
+    ctx.quadraticCurveTo(w * 0.86, -h * 0.77, w * 0.72, -h * 0.64);
+    ctx.quadraticCurveTo(w * 0.42, -h * 0.585, w * 0.08, -h * 0.575);
+    ctx.quadraticCurveTo(-w * 0.30, -h * 0.565, -w * 0.58, -h * 0.555);
+    ctx.quadraticCurveTo(-w * 0.74, -h * 0.55, -w * 0.86, -h * 0.51);
     ctx.closePath();
     ctx.fill();
-    ctx.lineWidth = Math.max(2, w * 0.1);
-    ctx.strokeStyle = "rgba(1,1,1,.96)";
-    ctx.beginPath();
-    ctx.moveTo(-w * 0.16, -h * 0.22);
-    ctx.lineTo(-w * 0.38, h * 0.23);
-    ctx.moveTo(w * 0.16, -h * 0.22);
-    ctx.lineTo(w * 0.38, h * 0.23);
+    ctx.strokeStyle = "rgba(130,97,70,.32)";
+    ctx.lineWidth = Math.max(0.8, w * 0.011);
     ctx.stroke();
-    const olho = clamp(1.2 - dist / 12, 0.18, 1);
-    ctx.fillStyle = `rgba(160,38,28,${olho.toFixed(2)})`;
-    ctx.fillRect(-w * 0.12, -h * 0.45, w * 0.06, Math.max(1, h * 0.025));
-    ctx.fillRect(w * 0.06, -h * 0.45, w * 0.06, Math.max(1, h * 0.025));
+
+    // Copa do chapéu, levemente inclinada.
+    ctx.fillStyle = "#020101";
+    ctx.beginPath();
+    ctx.moveTo(-w * 0.28, -h * 0.585);
+    ctx.lineTo(-w * 0.24, -h * 0.84);
+    ctx.quadraticCurveTo(-w * 0.05, -h * 0.90, w * 0.16, -h * 0.86);
+    ctx.lineTo(w * 0.25, -h * 0.585);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = "rgba(130,97,70,.22)";
+    ctx.lineWidth = Math.max(0.7, w * 0.009);
+    ctx.stroke();
+
+    // Fita do chapéu: o único ponto de cor quente no corpo.
+    ctx.fillStyle = "rgba(102,28,24,.82)";
+    ctx.fillRect(-w * 0.235, -h * 0.64, w * 0.46, Math.max(1.5, h * 0.018));
+
+    // Olhos: esclera pálida, íris vermelha e pupila.
+    const olho = clamp(1 - dist / 14, 0.35, 1);
+    for (const lado of [-1, 1]) {
+      const ox = lado * w * 0.145;
+      const oy = -h * 0.53;
+      ctx.save();
+      ctx.shadowColor = "rgba(190,42,32,.7)";
+      ctx.shadowBlur = Math.max(2, w * 0.07);
+      ctx.fillStyle = `rgba(230,219,210,${(0.82 * olho).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.ellipse(ox, oy, w * 0.092, Math.max(1.8, w * 0.034), lado * 0.13, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = `rgba(151,35,27,${(0.95 * olho).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.ellipse(ox + lado * w * 0.008, oy + w * 0.002, w * 0.034, Math.max(1.2, w * 0.025), 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#140303";
+      ctx.beginPath();
+      ctx.ellipse(ox + lado * w * 0.01, oy + w * 0.003, w * 0.014, Math.max(0.9, w * 0.017), 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Fumaça / dobras que escorrem da aba direita.
+    ctx.save();
+    ctx.globalAlpha = clamp(0.7 - dist * 0.035, 0.2, 0.7);
+    ctx.strokeStyle = "rgba(17,13,12,.9)";
+    ctx.lineWidth = Math.max(1, w * 0.026);
+    for (let i = 0; i < 4; i += 1) {
+      const desloc = i * w * 0.075;
+      const fase = estado.tempo * (0.8 + i * 0.12) + i;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.40 + desloc * 0.3, -h * 0.62 + i * h * 0.035);
+      ctx.bezierCurveTo(
+        w * 0.62 + Math.sin(fase) * w * 0.05, -h * 0.52,
+        w * 0.50 + Math.cos(fase) * w * 0.08, -h * 0.36,
+        w * 0.70 + Math.sin(fase * 1.2) * w * 0.05, -h * 0.22 + i * h * 0.045,
+      );
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Marcas verticais de corrosão no casaco.
+    ctx.strokeStyle = "rgba(82,54,45,.16)";
+    ctx.lineWidth = Math.max(0.6, w * 0.007);
+    for (let i = 0; i < 3; i += 1) {
+      const px = -w * 0.28 + i * w * 0.23;
+      ctx.beginPath();
+      ctx.moveTo(px, -h * 0.31 + i * h * 0.02);
+      ctx.lineTo(px + w * 0.025, -h * 0.05);
+      ctx.stroke();
+    }
     ctx.restore();
   }
 
@@ -1467,19 +1812,61 @@
     return melhor;
   }
 
+  function livroPerto() {
+    let melhor = null;
+    let dMelhor = 1.9;
+    for (const livro of estado.mapa.livros || []) {
+      if (estado.livrosColetados.has(livro.id)) continue;
+      const d = Math.hypot(estado.player.x - (livro.x + 0.5), estado.player.y - (livro.y + 0.5));
+      if (d >= dMelhor) continue;
+      if (!semParede(estado.player.x, estado.player.y, livro.x + 0.5, livro.y + 0.5)) continue;
+      dMelhor = d;
+      melhor = livro;
+    }
+    return melhor;
+  }
+
+  function salaPerto() {
+    return Math.hypot(estado.player.x - (SALA_LIVRARIA.x + 0.5), estado.player.y - (SALA_LIVRARIA.y + 0.5)) < 2.1;
+  }
+
+  function portaTrancadaPerto() {
+    if (!PORTA_TRANCADA || estado.portaAberta) return false;
+    return Math.hypot(estado.player.x - (PORTA_TRANCADA.x + 0.5), estado.player.y - (PORTA_TRANCADA.y + 0.5)) < 2.1;
+  }
+
   function saidaPerto() {
     const s = estado.mapa.saida;
     return Math.hypot(estado.player.x - (s.x + 0.5), estado.player.y - (s.y + 0.5)) < 2.1;
   }
 
   function atualizarPrompt() {
-    if (!estado.iniciado || estado.puzzleAberto || estado.mapaAberto || estado.final || estado.morto) {
+    if (!estado.iniciado || estado.puzzleAberto || estado.mapaAberto || estado.salaAberta || estado.final || estado.morto) {
       $("#prompt").hidden = true;
       return;
     }
+    const livro = livroPerto();
     const perto = estacaoPerto();
     estado.estacaoPerto = perto;
+    estado.livroPerto = livro;
+    estado.salaPerto = salaPerto();
+    estado.portaTrancadaPerto = portaTrancadaPerto();
     estado.saidaPerto = saidaPerto();
+    if (livro) {
+      $("#prompt").hidden = false;
+      $("#prompt-txt").textContent = `pegar livro ${estado.livrosColetados.size + 1}/6`;
+      return;
+    }
+    if (estado.salaPerto) {
+      $("#prompt").hidden = false;
+      $("#prompt-txt").textContent = "entrar na Livraria";
+      return;
+    }
+    if (estado.portaTrancadaPerto) {
+      $("#prompt").hidden = false;
+      $("#prompt-txt").textContent = estado.chave ? "abrir a porta com a chave" : "porta trancada — falta uma chave";
+      return;
+    }
     if (perto) {
       $("#prompt").hidden = false;
       $("#prompt-txt").textContent = estado.resolvidas[perto.n]
@@ -1496,7 +1883,20 @@
   }
 
   function interagir() {
-    if (!estado.iniciado || estado.puzzleAberto || estado.mapaAberto || estado.final || estado.morto) return;
+    if (!estado.iniciado || estado.puzzleAberto || estado.mapaAberto || estado.salaAberta || estado.final || estado.morto) return;
+    const livro = livroPerto();
+    if (livro) {
+      pegarLivro(livro);
+      return;
+    }
+    if (salaPerto()) {
+      abrirLivraria();
+      return;
+    }
+    if (portaTrancadaPerto()) {
+      tentarPortaTrancada();
+      return;
+    }
     const perto = estacaoPerto();
     if (perto) {
       abrirProva(perto);
@@ -1512,12 +1912,212 @@
     }
   }
 
+  function pegarLivro(livro) {
+    if (estado.livrosColetados.has(livro.id)) return;
+    estado.livrosColetados.add(livro.id);
+    if (!estado.livrariaSlots.includes(livro.id) && estado.livrariaSlots.length >= 6) {
+      estado.livrariaSlots = [];
+    }
+    salvarProgresso();
+    atualizarHud();
+    toast(`LIVRO ${estado.livrosColetados.size}/6: ${livro.titulo} — ${livro.autor}, ${livro.ano}. Carimbo ${livro.carimbo}.`, 5200);
+    legenda(`<b>LIVRO</b> ${livro.titulo} · ${livro.autor} · carimbo ${livro.carimbo}`, 5200);
+    ruido(0.12, 0.05, 900);
+    nota(420 + estado.livrosColetados.size * 35, 0, 0.18, 0.025, "triangle");
+  }
+
+  function tentarPortaTrancada() {
+    if (estado.portaAberta) {
+      toast("A porta já está aberta.");
+      return;
+    }
+    if (!estado.chave) {
+      toast("A fechadura está enferrujada. Falta uma chave.");
+      ruido(0.2, 0.06, 250);
+      return;
+    }
+    estado.portaAberta = true;
+    estado.cacadaIniciada = false;
+    estado.ele.ativo = false;
+    pararCaca(false);
+    salvarProgresso();
+    atualizarHud();
+    toast("A chave cede. A porta se abre para um corredor sem luz.", 6000);
+    legenda("Atrás da porta, o ar está parado. Alguma coisa espera.", 6000);
+    nota(92, 0, 1.6, 0.06, "sawtooth");
+  }
+
   function toast(texto, ms = 3200) {
     const el = $("#toast");
     el.textContent = texto;
     el.dataset.on = "1";
     clearTimeout(toast.timer);
     toast.timer = setTimeout(() => { el.dataset.on = "0"; }, ms);
+  }
+
+  /* ───────────────────────── livraria ───────────────────────── */
+
+  function livroPorId(id) {
+    return LIVROS.find((l) => l.id === id) || null;
+  }
+
+  function ordemDaEstante() {
+    return estado.livrariaSlots.map((id) => livroPorId(id)).filter(Boolean);
+  }
+
+  function estanteCorreta() {
+    return estado.livrariaSlots.length === 6 &&
+      estado.livrariaSlots.every((id, i) => id === ORDEM_LIVROS[i]);
+  }
+
+  function abrirLivraria() {
+    if (estado.salaAberta) return;
+    estado.salaAberta = true;
+    estado.chaves.clear();
+    if (audio.caca.source) pararCaca(false);
+    $("#livraria").hidden = false;
+    $("#prompt").hidden = true;
+    document.body.classList.add("sem-scroll");
+    renderLivraria();
+    setTimeout(() => $("#livraria-sair")?.focus(), 30);
+  }
+
+  function renderLivraria() {
+    if (!estado.salaAberta) return;
+    const slots = $("#livraria-slots");
+    const lista = $("#livraria-lista");
+    slots.replaceChildren();
+    for (let i = 0; i < 6; i += 1) {
+      const slot = document.createElement("div");
+      slot.className = "slot";
+      slot.dataset.slot = String(i);
+      const numero = document.createElement("span");
+      numero.className = "slot__numero";
+      numero.textContent = String(i + 1);
+      slot.append(numero);
+      const id = estado.livrariaSlots[i];
+      const livro = id ? livroPorId(id) : null;
+      if (livro) {
+        const botao = document.createElement("button");
+        botao.type = "button";
+        botao.className = "slot__livro";
+        botao.title = "Retirar da estante";
+        botao.textContent = `${livro.autor} · ${livro.carimbo}`;
+        botao.addEventListener("click", () => {
+          if (estado.cofreAberto) return;
+          estado.livrariaSlots.splice(i, 1);
+          salvarProgresso();
+          renderLivraria();
+        });
+        slot.append(botao);
+      } else {
+        const vazio = document.createElement("span");
+        vazio.className = "slot__vazio";
+        vazio.textContent = "—";
+        slot.append(vazio);
+      }
+      slots.append(slot);
+    }
+
+    lista.replaceChildren();
+    const fora = LIVROS
+      .filter((l) => estado.livrosColetados.has(l.id) && !estado.livrariaSlots.includes(l.id))
+      .sort((a, b) => a.titulo.localeCompare(b.titulo, "pt-BR"));
+    if (!fora.length) {
+      const p = document.createElement("p");
+      p.className = "livraria__vazio";
+      p.textContent = estado.livrosColetados.size < 6
+        ? "A mesa está vazia. Encontre os livros no labirinto."
+        : "Todos os livros estão na estante.";
+      lista.append(p);
+    }
+    for (const livro of fora) {
+      const botao = document.createElement("button");
+      botao.type = "button";
+      botao.className = "livro-card";
+      botao.disabled = estado.cofreAberto || estado.livrariaSlots.length >= 6;
+      const titulo = document.createElement("b");
+      titulo.textContent = livro.titulo;
+      const dados = document.createElement("span");
+      dados.textContent = `${livro.autor} · ${livro.ano}`;
+      const carimbo = document.createElement("em");
+      carimbo.textContent = `carimbo ${livro.carimbo}`;
+      botao.append(titulo, dados, carimbo);
+      botao.addEventListener("click", () => {
+        if (estado.cofreAberto || estado.livrariaSlots.length >= 6) return;
+        estado.livrariaSlots.push(livro.id);
+        salvarProgresso();
+        renderLivraria();
+      });
+      lista.append(botao);
+    }
+
+    $("#livraria-contador").textContent = `${estado.livrariaSlots.length}/6`;
+    $("#livraria-mesa-contador").textContent = `${estado.livrosColetados.size}/6`;
+    const status = $("#livraria-status");
+    if (estado.cofreAberto) {
+      status.textContent = "Sequência aceita. O cofre está aberto.";
+    } else if (estado.livrariaSlots.length < 6) {
+      status.textContent = `Faltam ${6 - estado.livrariaSlots.length} livros na estante.`;
+    } else if (estanteCorreta()) {
+      status.textContent = `A estante fecha a sequência: ${ordemDaEstante().map((l) => l.carimbo).join(" · ")}.`;
+    } else {
+      status.textContent = "A estante recusa esta ordem. Releia os sobrenomes.";
+    }
+    const cofre = $("#livraria-cofre");
+    cofre.disabled = estado.cofreAberto || !estanteCorreta();
+    cofre.textContent = estado.cofreAberto ? "COFRE ABERTO" : "ABRIR COFRE";
+    $("#livraria-cofre-status").textContent = estado.cofreAberto
+      ? "Dentro há uma chave enferrujada."
+      : "A fechadura espera a sequência de seis carimbos.";
+    $("#livraria-chave").hidden = !estado.cofreAberto;
+    atualizarHud();
+  }
+
+  function abrirCofre() {
+    if (estado.cofreAberto || !estanteCorreta()) return;
+    estado.cofreAberto = true;
+    estado.chave = true;
+    salvarProgresso();
+    atualizarHud();
+    renderLivraria();
+    toast("O cofre abriu. Você pegou a chave enferrujada.", 5200);
+    legenda("A chave é fria. A porta trancada fica em algum lugar do labirinto.", 5200);
+    ruido(0.25, 0.1, 420);
+    nota(196, 0, 0.9, 0.045, "triangle");
+    nota(261.63, 0.18, 1.2, 0.035, "sine");
+  }
+
+  function fecharLivraria() {
+    if (!estado.salaAberta) return;
+    estado.salaAberta = false;
+    $("#livraria").hidden = true;
+    document.body.classList.remove("sem-scroll");
+    estado.chaves.clear();
+    atualizarHud();
+    if (estado.chave && !estado.portaAberta) {
+      iniciarCacada();
+      toast("A chave saiu da sala. Ele sentiu.", 4200);
+    } else {
+      toast("Você voltou ao labirinto.", 2600);
+    }
+    setTimeout(() => canvas.focus?.({ preventScroll: true }), 60);
+  }
+
+  function iniciarCacada() {
+    if (!estado.chave || estado.portaAberta || estado.final) return;
+    estado.cacadaIniciada = true;
+    salvarProgresso();
+    if (!estado.ele.ativo) ativarEle();
+    else iniciarCaca();
+  }
+
+  function atualizarMenuTrilha() {
+    const botao = $("#menu-musica");
+    if (!botao) return;
+    botao.textContent = estado.trilha
+      ? (trilha.tocando ? "TRILHA: TOCANDO" : "TRILHA: TOQUE")
+      : "TOCAR TRILHA";
   }
 
   /* ───────────────────────── puzzles ───────────────────────── */
@@ -1718,11 +2318,7 @@
     legenda("O terminal aceitou. Alguma coisa no corredor percebeu.", 3600);
     ruido(0.35, 0.07, 260);
     nota(110, 0, 1.1, 0.05, "triangle");
-    if (!estado.ele.ativo) {
-      setTimeout(ativarEle, 900);
-    } else if (n % 2 === 0) {
-      falar(falas[Math.min(falas.length - 1, n)], true);
-    } else {
+    if (n % 2 === 0) {
       falar(falas[Math.min(falas.length - 1, n)]);
     }
     if (tudoResolvido()) {
@@ -1857,6 +2453,19 @@
     const e = estado.mapa.saida;
     g.strokeStyle = tudoResolvido() ? "#c49a57" : "#74312b";
     g.strokeRect(ox + e.x * escala + 1, oy + e.y * escala + 1, escala - 2, escala - 2);
+    if (estado.visitados.has(`${SALA_LIVRARIA.x},${SALA_LIVRARIA.y}`)) {
+      g.fillStyle = "#c49a57";
+      g.font = `bold ${Math.max(7, escala * 0.55)}px monospace`;
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      g.fillText("L", ox + (SALA_LIVRARIA.x + 0.5) * escala, oy + (SALA_LIVRARIA.y + 0.5) * escala);
+    }
+    if (PORTA_TRANCADA && (estado.visitados.has(`${PORTA_TRANCADA.x},${PORTA_TRANCADA.y}`) || estado.chave)) {
+      g.strokeStyle = estado.portaAberta ? "#7f9a7a" : "#8e2f2a";
+      g.lineWidth = 1.5;
+      g.strokeRect(ox + PORTA_TRANCADA.x * escala + 2, oy + PORTA_TRANCADA.y * escala + 2, escala - 4, escala - 4);
+      g.lineWidth = 1;
+    }
     const p = estado.player;
     g.beginPath();
     g.moveTo(ox + p.x * escala, oy + p.y * escala - 6);
@@ -1869,7 +2478,7 @@
     g.font = "10px monospace";
     g.textAlign = "left";
     g.fillText("PROVAS", 12, 16);
-    g.fillText(`${totalResolvidas()}/6 · seta = você · círculo = sala · quadrado = saída`, 70, 16);
+    g.fillText(`${totalResolvidas()}/6 · seta = você · L = Livraria · contorno = porta`, 70, 16);
   }
 
   /* ───────────────────────── loop ───────────────────────── */
@@ -1879,7 +2488,7 @@
     const dt = Math.min(0.05, (agora - ultimo) / 1000 || 0.016);
     estado.dt = dt;
     estado.tempo += dt;
-    if (estado.iniciado && !estado.puzzleAberto && !estado.mapaAberto && !estado.final && !estado.morto) {
+    if (estado.iniciado && !estado.puzzleAberto && !estado.mapaAberto && !estado.salaAberta && !estado.final && !estado.morto) {
       lerEntrada();
       atualizarEle(dt);
       atualizarPrompt();
@@ -1896,7 +2505,8 @@
     if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].includes(code)) e.preventDefault();
     if (!estado.iniciado) return;
     if (code === "Escape") {
-      if (estado.puzzleAberto) fecharProva();
+      if (estado.salaAberta) fecharLivraria();
+      else if (estado.puzzleAberto) fecharProva();
       else if (estado.mapaAberto) fecharMapa();
       return;
     }
@@ -1904,9 +2514,9 @@
       estado.mapaAberto ? fecharMapa() : abrirMapa();
       return;
     }
-    if (estado.puzzleAberto || estado.mapaAberto || estado.final || estado.morto) return;
-    if (code === "KeyF") {
-      alternarLanterna();
+    if (estado.puzzleAberto || estado.mapaAberto || estado.salaAberta || estado.final || estado.morto) return;
+    if (code === "ShiftLeft" || code === "ShiftRight") {
+      teclas.add("correr");
       return;
     }
     if (code === "KeyW" || code === "ArrowUp") teclas.add("f");
@@ -1920,6 +2530,7 @@
 
   window.addEventListener("keyup", (e) => {
     const code = e.code;
+    if (code === "ShiftLeft" || code === "ShiftRight") teclas.delete("correr");
     if (code === "KeyW" || code === "ArrowUp") teclas.delete("f");
     if (code === "KeyS" || code === "ArrowDown") teclas.delete("b");
     if (code === "KeyA") teclas.delete("l");
@@ -1931,7 +2542,7 @@
   window.addEventListener("blur", () => teclas.clear());
 
   canvas.addEventListener("click", () => {
-    if (!estado.iniciado) return;
+    if (!estado.iniciado || estado.salaAberta) return;
     if (estado.trilha && !trilha.tocando) tentarTocarTrilha();
     if (document.pointerLockElement !== canvas) {
       canvas.requestPointerLock?.();
@@ -1939,21 +2550,23 @@
   });
 
   document.addEventListener("mousemove", (e) => {
-    if (document.pointerLockElement === canvas && estado.iniciado && !estado.mapaAberto && !estado.puzzleAberto) {
-      estado.player.dir += e.movementX * 0.0024;
+    if (document.pointerLockElement === canvas && estado.iniciado && !estado.mapaAberto && !estado.puzzleAberto && !estado.salaAberta) {
+      estado.player.dir += e.movementX * 0.0011;
     }
   });
 
   $("#entrar").addEventListener("click", () => {
     iniciarAudio();
-    iniciarTrilha();
+    pararTrilha();
     estado.iniciado = true;
     $("#intro").hidden = true;
     $("#hud").hidden = false;
     atualizarHud();
-    if (totalResolvidas() > 0) {
+    if (estado.chave && !estado.portaAberta) {
+      toast("A chave está com você. Ele já sabe.", 4200);
+      setTimeout(iniciarCacada, 1800);
+    } else if (totalResolvidas() > 0) {
       toast("Progresso restaurado. As provas continuam registradas.", 4200);
-      setTimeout(ativarEle, 1800);
     } else {
       legenda("O arquivo abriu. O labirinto está logo abaixo.", 4200);
     }
@@ -1963,8 +2576,11 @@
   $("#btn-mapa").addEventListener("click", () => (estado.mapaAberto ? fecharMapa() : abrirMapa()));
   $("#mapa-fechar").addEventListener("click", fecharMapa);
   $("#btn-som").addEventListener("click", alternarSom);
-  $("#btn-luz").addEventListener("click", alternarLanterna);
-  $("#btn-trilha").addEventListener("click", alternarTrilha);
+  $("#btn-trilha")?.addEventListener("click", alternarTrilha);
+  $("#menu-musica")?.addEventListener("click", alternarTrilha);
+  $("#livraria-sair").addEventListener("click", fecharLivraria);
+  $("#livraria-sair2").addEventListener("click", fecharLivraria);
+  $("#livraria-cofre").addEventListener("click", abrirCofre);
   $("#pz-fechar").addEventListener("click", fecharProva);
   $("#pz-form").addEventListener("submit", enviarProva);
   $("#tentar").addEventListener("click", renascer);
@@ -1996,13 +2612,12 @@
   document.querySelectorAll("[data-act='e']").forEach((b) => {
     b.addEventListener("pointerdown", (e) => { e.preventDefault(); interagir(); });
   });
-  document.querySelectorAll("[data-luz]").forEach((b) => {
-    b.addEventListener("pointerdown", (e) => { e.preventDefault(); alternarLanterna(); });
-  });
 
   /* ───────────────────────── boot ───────────────────────── */
 
   estado.mapa = criarMapa();
+  estado.mapa = posicionarColecionaveis(estado.mapa);
+  PORTA_TRANCADA = estado.mapa.portaTrancada;
   carregarProgresso();
   atualizarHud();
   estado.player.x = 1.5;
@@ -2022,6 +2637,7 @@
   // Deixe o player do YouTube pronto antes do clique em ENTRAR; assim o play
   // acontece dentro do gesto do usuário, e não depois que ele já expirou.
   criarPlayerTrilha();
+  atualizarMenuTrilha();
   requestAnimationFrame(loop);
 
   // Ajuda de inspeção; não existe no build normal.
@@ -2031,8 +2647,13 @@
     window.__CARLITO__ = {
       estado,
       mapa: estado.mapa,
+      sala: SALA_LIVRARIA,
       audio,
       trilha,
+      entrada: SALA_LIVRARIA,
+      abrirLivraria,
+      fecharLivraria,
+      renderLivraria,
       irPara(n) {
         const s = estado.mapa.estacoes[n - 1];
         if (!s) return;
@@ -2047,7 +2668,6 @@
         estado.resolvidas[n] = HASHES[n - 1].map((c) => c.k);
         salvarProgresso();
         atualizarHud();
-        if (!estado.ele.ativo) ativarEle();
       },
       abrir(n) { const s = estado.mapa.estacoes[n - 1]; if (s) abrirProva(s); },
       final: abrirFinal,

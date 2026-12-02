@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#080706" />
     <title>O Labirinto de Carlito — Arquivo 04</title>
-    <link rel="stylesheet" href="./estilo.css" />
+    <link rel="stylesheet" href="estilo.css">
+    <link rel="stylesheet" href="sala.css">
     <script>
       window.onYouTubeIframeAPIReady = function () {
         window.__carlitoYTReady = true;
@@ -30,11 +31,11 @@
         </div>
         <div class="hud__dados">
           <span class="hud__contador"><b id="contador">0</b>/6 provas</span>
+          <span class="hud__contador hud__livros">livros <b id="livros">0</b>/6</span>
+          <span class="hud__chave" id="chave-hud" hidden>CHAVE ENFERRUJADA</span>
           <span class="hud__mortes">mortes <b id="mortes">0</b></span>
-          <button type="button" id="btn-luz" class="hud__btn" title="Lanterna (F)">LUZ: OFF</button>
           <button type="button" id="btn-mapa" class="hud__btn" title="Mapa (M)">MAPA</button>
           <button type="button" id="btn-som" class="hud__btn" title="Som">SOM: ON</button>
-          <button type="button" id="btn-trilha" class="hud__btn" title="Trilha: H97Run0192c.exe — Forest Kids Collective">MÚSICA: OFF</button>
         </div>
       </header>
 
@@ -57,7 +58,6 @@
           <button type="button" data-turn="l" aria-label="girar esquerda">↺</button>
           <button type="button" data-act="e" aria-label="interagir">E</button>
           <button type="button" data-turn="r" aria-label="girar direita">↻</button>
-          <button type="button" data-luz="1" aria-label="lanterna">LUZ</button>
         </div>
       </div>
 
@@ -91,6 +91,56 @@
         </div>
       </div>
 
+      <div id="livraria" class="sala" hidden>
+        <div class="sala__caixa">
+          <header class="sala__head">
+            <div>
+              <span class="tag">SALA 01 / LIVRARIA</span>
+              <h2>A sala que guarda os nomes</h2>
+              <p>As estantes estão vazias. Seis livros foram espalhados pelo labirinto. Ele não entra aqui.</p>
+            </div>
+            <button type="button" id="livraria-sair" class="sala__sair">SAIR DA SALA</button>
+          </header>
+
+          <div class="sala__grade">
+            <section class="estante">
+              <div class="sala__rotulo">
+                <span>ESTANTE DE CATALOGAÇÃO</span>
+                <span id="livraria-contador">0/6</span>
+              </div>
+              <p class="placa">ORDEM DO CATÁLOGO: <b>sobrenome do autor, de A a Z</b></p>
+              <div id="livraria-slots" class="slots" aria-label="Estante com seis espaços"></div>
+              <p id="livraria-status" class="livraria__status" role="status"></p>
+            </section>
+
+            <section class="mesa">
+              <div class="sala__rotulo">
+                <span>MESA DE TRABALHO</span>
+                <span id="livraria-mesa-contador">0/6</span>
+              </div>
+              <div id="livraria-lista" class="livraria__lista"></div>
+
+              <div class="cofre">
+                <div class="cofre__desenho" aria-hidden="true"><span>COFRE</span></div>
+                <button type="button" id="livraria-cofre" class="btn btn--principal" disabled>ABRIR COFRE</button>
+                <p id="livraria-cofre-status" class="livraria__cofre-status"></p>
+              </div>
+
+              <div id="livraria-chave" class="livraria__chave" hidden>
+                <span class="tag">OBJETO ADQUIRIDO</span>
+                <b>CHAVE ENFERRUJADA</b>
+                <p>A chave abre a porta trancada no corredor. Quando você sair, Ele vai saber.</p>
+              </div>
+            </section>
+          </div>
+
+          <footer class="sala__pe">
+            <p>Os livros foram escritos por seis autores. O carimbo de cada um é uma parte do código.</p>
+            <button type="button" id="livraria-sair2" class="btn">VOLTAR AO LABIRINTO</button>
+          </footer>
+        </div>
+      </div>
+
       <section id="intro" class="tela">
         <div class="tela__fundo"></div>
         <div class="tela__caixa">
@@ -105,7 +155,8 @@
             <span>Terror psicológico, perseguição, morte, estática e sons altos. Não é um arquivo seguro.</span>
           </div>
           <button type="button" id="entrar" class="btn">ENTRAR NO LABIRINTO</button>
-          <p class="tela__pe">WASD / setas para andar · mouse / botões para olhar · F lanterna · E para examinar · M para o mapa</p>
+          <button type="button" id="menu-musica" class="btn btn--secundario">TOCAR TRILHA</button>
+          <p class="tela__pe">WASD / setas para andar · Shift para correr · mouse / botões para olhar · E para examinar · M para o mapa</p>
         </div>
       </section>
 
