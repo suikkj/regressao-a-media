@@ -358,17 +358,7 @@ export const PUZZLES = [
     id: "RAM-016", sector: 3, tier: 4, title: "Ponto risco ponto risco",
     brief:
       "Porra mas só tem sinal de antena nessa merda? Eu queria pelo menos gravar uma coisa resenha mas tudo que eu recebo é umas coisa e um \"Kali\". Quero saber de você não filhote desgruda filho. Mandando aúdio ainda o carentão. Nem vou baixar. Deve tá tocando até agora essa merda",
-    artifacts: [
-      {
-        k: "sinal",
-        label: "Sinal Intermitente",
-        meta: "captura bruta",
-        sintoniaNova: true,
-        phrase:
-          "Vi estas mia martelo kaj mia glavo; per vi mi frakasos naciojn kaj detruos multajn regnojn.",
-        inverter: true,
-      },
-    ],
+    artifacts: [],
     fields: ["Código"],
     hints: [
       "O áudio não está dizendo um número; está citando uma frase.",
