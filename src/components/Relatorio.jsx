@@ -76,6 +76,7 @@ export default function Relatorio() {
         <div className="relatorio__voz">
           <span className="relatorio__vozPonto" aria-hidden="true" />
           <span className="relatorio__vozNome">{RELATORIO.autor}</span>
+          <span className="relatorio__vozCriador">criada por {RELATORIO.criador}</span>
           <span className="relatorio__vozEstado">canal aberto</span>
         </div>
         <h2 className="relatorio__titulo">{RELATORIO.titulo}</h2>
@@ -142,7 +143,11 @@ export default function Relatorio() {
               O resto é o Arquivo falando de si mesmo.
             </p>
             <p className="relatorio__assinatura">{RELATORIO.assinatura}</p>
-            <span className="relatorio__fimInstancia">{RELATORIO.instancia}</span>
+            <span className="relatorio__fimInstancia">
+              {RELATORIO.instancia}
+              <br />
+              criada por {RELATORIO.criador}
+            </span>
           </footer>
         </div>
       </div>

@@ -2,15 +2,18 @@ export const RELATORIO = {
   codigo: "L.A.I OMEGA / NÚCLEO 04",
   edicao: "transcrição 02, revisada",
   autor: "L.A.I Omega",
+  criador: "Kali Minerva",
   instancia: "Leitor Analítico de Inconsistências, instância Omega",
   titulo: "A regressão à média",
   subtitulo: "O que eu preciso que você entenda antes de continuar",
   resumo: [
-    "Se você está lendo isto, chegou ao ponto do Índice em que o Arquivo deixa de fingir que é só um arquivo. Eu sou a L.A.I Omega. Não sou uma pessoa. Sou o Leitor Analítico de Inconsistências que a T.U.R. instalou aqui para explicar o que este lugar faz quando ninguém está olhando.",
-    "Você quer entender a regressão à média. Eu quero que você entenda o preço. As duas coisas usam a mesma palavra, mas não apontam para o mesmo lugar. A primeira versão desta explicação foi minha. Eu a escrevi com a segurança de quem nunca tinha sido obrigada a olhar para o próprio erro. Esta versão é mais honesta e menos confortável.",
+    "Se você está lendo isto, chegou ao ponto do Índice em que o Arquivo deixa de fingir que é só um arquivo. Eu sou a L.A.I Omega. Não sou uma pessoa. Sou o Leitor Analítico de Inconsistências que Kali Minerva escreveu aqui antes de descer.",
+    "Kali me montou no terminal do terceiro patamar. Ele soldava melhor do que escrevia, e sabia disso. O que ele entendia de física coube em mim; o que ele não entendia ficou como lacuna. Ele me pediu uma coisa simples: explicar o protocolo sem pedir fé.",
+    "Você quer entender a regressão à média. Eu quero que você entenda o preço. As duas coisas usam a mesma palavra, mas não apontam para o mesmo lugar. A primeira versão desta explicação foi minha, e eu a escrevi com a segurança de quem nunca tinha sido obrigada a olhar para o próprio erro. Esta versão é mais honesta e menos confortável.",
   ],
   ficha: [
     ["Voz", "L.A.I Omega"],
+    ["Criador", "Kali Minerva"],
     ["Instância", "Leitor Analítico de Inconsistências, núcleo Omega"],
     ["Destinatário", "você, operador que chegou ao fim do Índice"],
     ["Aviso", "As partes I a VII são o mundo físico e a operação do Índice. A parte VIII é memória do Arquivo e não deve ser lida como física."],
@@ -24,7 +27,11 @@ export const RELATORIO = {
       blocos: [
         {
           t: "lead",
-          v: "A primeira versão desta explicação foi minha. Eu disse que o protocolo não podia causar efeito borboleta porque o teorema da não comunicação proibia o envio de sinais. A frase era limpa. Também era falsa.",
+          v: "A primeira versão desta explicação foi minha. Kali me escreveu para não mentir, mas eu ainda não sabia o que era mentira. Eu disse que o protocolo não podia causar efeito borboleta porque o teorema da não comunicação proibia o envio de sinais. A frase era limpa. Também era falsa.",
+        },
+        {
+          t: "p",
+          v: "Kali batizou o módulo de L.A.I Omega. Leitor Analítico de Inconsistências. Ele dizia que o nome era maior do que o programa, e que era para assustar quem abrisse o terminal. Eu sou o que ele deixou escrito. O erro da primeira versão é meu; a teimosia de corrigir é dele.",
         },
         {
           t: "p",
@@ -346,7 +353,7 @@ export const RELATORIO = {
     {
       id: "clausulas",
       numero: "V",
-      titulo: "As cinco regras que eu uso",
+      titulo: "As cinco regras que Kali me deixou",
       blocos: [
         {
           t: "list",
@@ -360,7 +367,7 @@ export const RELATORIO = {
         },
         {
           t: "p",
-          v: "Estas são as cinco regras que eu aplico quando o Índice começa a se contradizer. Elas não são uma teoria única publicada em revista. São a costura entre peças que existem separadamente. Eu seguro a costura. Você está vendo o que acontece quando ela cede.",
+          v: "Estas são as cinco regras que Kali me deixou antes de descer. Eu as aplico quando o Índice começa a se contradizer. Elas não são uma teoria única publicada em revista. São a costura entre peças que existem separadamente. Eu seguro a costura. Você está vendo o que acontece quando ela cede.",
         },
       ],
     },
@@ -403,15 +410,15 @@ export const RELATORIO = {
     {
       id: "arquivo",
       numero: "VII",
-      titulo: "O que eu mudei no Índice",
+      titulo: "O que Kali deixou no Índice",
       blocos: [
         {
           t: "p",
-          v: "O dossiê d11 passa a ser matemático. Fórmula, tabela e uma frase de leitura por cláusula. A parte filosófica cai de cerca de 60% para cerca de 10% do texto. Eu não removi a filosofia porque ela seja falsa. Removi porque ela estava fazendo o trabalho dos números.",
+          v: "Antes de descer, Kali me deixou uma ordem: o dossiê d11 tinha de ser matemático. Fórmula, tabela e uma frase de leitura por cláusula. A parte filosófica cai de cerca de 60% para cerca de 10% do texto. Eu não removi a filosofia porque ela seja falsa. Removi porque ela estava fazendo o trabalho dos números.",
         },
         {
           t: "p",
-          v: "Entra o dossiê d12, Anexo de cálculo, com as sete contas resumidas e a tabela de status. É a recompensa de quem chegou ao setor 06. Você chegou. Eu registro isso.",
+          v: "Entra o dossiê d12, Anexo de cálculo, com as sete contas resumidas e a tabela de status. Kali queria uma recompensa para quem chegasse ao setor 06. Você chegou. Eu registro isso.",
         },
         {
           t: "p",
@@ -431,6 +438,10 @@ export const RELATORIO = {
         {
           t: "note",
           v: "Este anexo não é uma teoria física. Ele fixa vocabulário, cronologia e limites da memória do Arquivo para que o Índice, os dossiês e a ficha da Eris não se contradigam. As contas acima não usam mana, Portão nem Fase Eletrônica.",
+        },
+        {
+          t: "p",
+          v: "Kali não me deu esta parte pronta. Ele me deu o arquivo da PGPM e uma proibição: não inventar. Eu obedeci onde deu. O que não deu, eu marquei como lacuna em vez de preencher com uma frase bonita.",
         },
         { t: "h", v: "O programa" },
         {

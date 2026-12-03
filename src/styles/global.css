@@ -3096,6 +3096,10 @@ input {
   color: var(--amber);
 }
 
+.relatorio__vozCriador {
+  color: var(--ink-2);
+}
+
 .relatorio__vozEstado {
   color: var(--ink-2);
 }
