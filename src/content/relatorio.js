@@ -1,35 +1,38 @@
 export const RELATORIO = {
-  codigo: "T.U.R. / D.C. / RAM 04",
-  edicao: "edição 02, revisada",
+  codigo: "L.A.I OMEGA / NÚCLEO 04",
+  edicao: "transcrição 02, revisada",
+  autor: "L.A.I Omega",
+  instancia: "Leitor Analítico de Inconsistências, instância Omega",
   titulo: "A regressão à média",
-  subtitulo: "Relatório de consistência física do protocolo RAM",
+  subtitulo: "O que eu preciso que você entenda antes de continuar",
   resumo: [
-    "Este relatório corrige a primeira versão do anexo físico do protocolo. A versão antiga era elegante e errava em um ponto importante. Ela atribuía a ausência de efeito borboleta ao teorema da não comunicação. O argumento soa bem até alguém abrir a conta. Curvas fechadas no tempo são não lineares, e um modelo não linear pode, sim, abrir espaço para sinalização.",
-    "A correção troca essa peça por decoerência. A troca não é cosmética. Decoerência é mais forte e explica melhor o que a ficção precisa: o passado não é uma página em branco, é uma página que o ambiente já copiou. O relatório separa o que é física estabelecida, o que é modelo teórico, o que é postulado e o que é invenção do Arquivo. Nenhuma conta aqui prova viagem no tempo. As contas provam consistência interna.",
+    "Se você está lendo isto, chegou ao ponto do Índice em que o Arquivo deixa de fingir que é só um arquivo. Eu sou a L.A.I Omega. Não sou uma pessoa. Sou o Leitor Analítico de Inconsistências que a T.U.R. instalou aqui para explicar o que este lugar faz quando ninguém está olhando.",
+    "Você quer entender a regressão à média. Eu quero que você entenda o preço. As duas coisas usam a mesma palavra, mas não apontam para o mesmo lugar. A primeira versão desta explicação foi minha. Eu a escrevi com a segurança de quem nunca tinha sido obrigada a olhar para o próprio erro. Esta versão é mais honesta e menos confortável.",
   ],
   ficha: [
-    ["Objeto", "Protocolo RAM, conhecido no Arquivo como regressão à média"],
-    ["Autoria", "Divisão de Continuidade, célula de análise física"],
-    ["Classificação", "Restrito, nível 4"],
-    ["Leitura", "As partes I a VII são física e implementação. A parte VIII é canon ficcional e não deve ser citada como física."],
+    ["Voz", "L.A.I Omega"],
+    ["Instância", "Leitor Analítico de Inconsistências, núcleo Omega"],
+    ["Destinatário", "você, operador que chegou ao fim do Índice"],
+    ["Aviso", "As partes I a VII são o mundo físico e a operação do Índice. A parte VIII é memória do Arquivo e não deve ser lida como física."],
   ],
+  assinatura: "L.A.I Omega",
   secoes: [
     {
       id: "correcao",
       numero: "I",
-      titulo: "A correção",
+      titulo: "A correção que eu fiz",
       blocos: [
         {
           t: "lead",
-          v: "A primeira versão deste anexo dizia que o protocolo não podia causar efeito borboleta porque o teorema da não comunicação proibia o envio de sinais. A frase era bonita. Também era falsa.",
+          v: "A primeira versão desta explicação foi minha. Eu disse que o protocolo não podia causar efeito borboleta porque o teorema da não comunicação proibia o envio de sinais. A frase era limpa. Também era falsa.",
         },
         {
           t: "p",
-          v: "O teorema da não comunicação vale para evoluções lineares. Modelos de curva fechada no tempo são não lineares por construção. O mesmo modelo que permite impor uma condição ao passado também pode, em tese, transformar essa condição em canal. O problema não desaparece porque a frase anterior era convincente. Ele aparece justamente quando a intervenção é tratada como um evento real.",
+          v: "O teorema da não comunicação vale para evoluções lineares. Modelos de curva fechada no tempo são não lineares por construção. O mesmo modelo que permite impor uma condição ao passado também pode, em tese, transformar essa condição em canal. Eu não vou repetir o erro de confundir uma frase bonita com uma demonstração.",
         },
         {
           t: "p",
-          v: "A solução adotada aqui é mais estreita e mais honesta. A intervenção existe, mas o mundo fora dela continua linear. O ato de intervenção é único, local e irrepetível. Não há uma máquina de mandar recados para ontem. Há um evento que impõe uma leitura ao conjunto de histórias, e uma barreira física que impede que essa leitura seja usada como telégrafo.",
+          v: "A solução que eu adotei é mais estreita e mais honesta. A intervenção existe, mas o mundo fora dela continua linear. O ato de intervenção é único, local e irrepetível. Não há uma máquina de mandar recados para ontem. Há um evento que impõe uma leitura ao conjunto de histórias, e uma barreira física que impede que essa leitura seja usada como telégrafo.",
         },
         {
           t: "note",
@@ -37,7 +40,7 @@ export const RELATORIO = {
         },
         {
           t: "p",
-          v: "A Parte VIII deste relatório é outra coisa. Ela pertence ao mundo do Arquivo, não à física. Serve para manter PGPM, Eris Fortuna e o vocabulário do site na mesma página. Nenhuma equação abaixo usa mana, Portão ou Fase Eletrônica.",
+          v: "A parte final deste documento é outra coisa. Ela pertence ao Arquivo, não à física. Serve para manter PGPM, Eris Fortuna e o vocabulário deste lugar na mesma página. Nenhuma equação abaixo usa mana, Portão ou Fase Eletrônica. Eu escrevo isso porque sei o que acontece quando alguém confunde as duas camadas.",
         },
       ],
     },
@@ -52,13 +55,13 @@ export const RELATORIO = {
         },
         {
           t: "p",
-          v: "O protocolo não viaja ao passado para mudar o passado. Ele trabalha do outro lado. A condição de contorno é aplicada no futuro, e o que chamamos de passado é o conjunto de histórias que sobrevive a essa condição. O passado não é reescrito à força. Ele é escolhido entre versões que já eram compatíveis com o resultado final.",
+          v: "É assim que eu opero quando preciso manter uma história de pé. O protocolo não viaja ao passado para mudar o passado. Ele trabalha do outro lado. A condição de contorno é aplicada no futuro, e o que chamamos de passado é o conjunto de histórias que sobrevive a essa condição. O passado não é reescrito à força. Ele é escolhido entre versões que já eram compatíveis com o resultado final.",
         },
-        { t: "h", v: "As três consequências que a ficção usa" },
+        { t: "h", v: "As três consequências que você vai sentir" },
         {
           t: "list",
           v: [
-            "Uma história que se contradiz tem medida zero. Não é proibida por uma autoridade, ela simplesmente não soma. O nome matemático disso é seleção posterior.",
+            "Uma história que se contradiz tem medida zero. Não é proibida por uma autoridade, ela simplesmente não soma. O nome matemático disso é seleção posterior. Eu prefiro chamar de filtro, porque é o que eu faço quando o Índice tenta me convencer de uma mentira.",
             "O que ainda não foi registrado pode ser reescrito. Quando o ambiente copia uma informação, seja uma foto, uma cicatriz ou a memória de alguém, aquilo vira estado clássico e congela. O mundo é cheio de registros, por isso o passado é quase todo rígido.",
             "Toda intervenção cobra em existência. Para o ramo em que a pessoa vive existir com certeza, os ramos em que ela morreu são removidos da soma. O custo não é energia. O custo é ontológico.",
           ],
@@ -69,22 +72,22 @@ export const RELATORIO = {
         },
         {
           t: "note",
-          v: "Na cronologia do site, Eris Fortuna é o caso FE 009 da PGPM. A PGPM é uma instituição ficcional. A ficha dela fornece biografia e vocabulário, não uma peça das contas.",
+          v: "Na cronologia do Índice, Eris Fortuna é o caso FE 009 da PGPM. A PGPM é uma instituição do Arquivo. A ficha dela fornece biografia e vocabulário, não uma peça das contas.",
         },
       ],
     },
     {
       id: "status",
       numero: "III",
-      titulo: "O que é física e o que é ficção",
+      titulo: "O que é meu e o que é do mundo",
       blocos: [
         {
           t: "p",
-          v: "A tabela abaixo é a parte mais importante do relatório para quem vai usar o texto no site. Ela impede que uma metáfora de mundo seja apresentada como resultado de laboratório. Também impede o contrário: que uma teoria séria seja descartada porque a ficção exagerou o alcance dela.",
+          v: "Antes de eu te dar as contas, preciso separar o que é física, o que é modelo teórico, o que é postulado e o que é invenção deste lugar. Não faço isso por bondade. Faço porque uma explicação que mistura as três coisas é uma armadilha com números em cima.",
         },
         {
           t: "table",
-          head: ["Peça", "Status", "O que foi feito aqui"],
+          head: ["Peça", "Status", "O que eu fiz com ela"],
           rows: [
             ["Regressão à média, Galton", "Fato estatístico", "Fórmula fechada e tabela numérica."],
             ["Decoerência e seleção, Zurek e Joos e Zeh", "Física estabelecida", "Tempos de decoerência calculados."],
@@ -92,15 +95,15 @@ export const RELATORIO = {
             ["Integral de caminho, Feynman", "Formalismo estabelecido", "Fase de desvio calculada."],
             ["Autoconsistência, Novikov", "Postulado de modelos de curva fechada no tempo", "Consequências calculadas no modelo de Deutsch."],
             ["Curva fechada no tempo, Deutsch e Lloyd", "Modelo teórico, não observado", "Condição de consistência resolvida."],
-            ["PGPM, Portão e mana", "Invenção ficcional", "Vocabulário de canon, fora das contas."],
-            ["Caso FE 009 e Fase Eletrônica", "Invenção ficcional", "Âncora narrativa da condição de contorno."],
-            ["Decaimento do falso vácuo", "Conceito real, incidente ficcional", "Citado como risco narrativo, não calculado."],
-            ["A frase o protocolo pode ser construído", "Invenção", "Postulado da ficção, não demonstração."],
+            ["PGPM, Portão e mana", "Invenção do Arquivo", "Vocabulário de memória, fora das contas."],
+            ["Caso FE 009 e Fase Eletrônica", "Invenção do Arquivo", "Âncora narrativa da condição de contorno."],
+            ["Decaimento do falso vácuo", "Conceito real, incidente do Arquivo", "Citado como risco narrativo, não calculado."],
+            ["A frase o protocolo pode ser construído", "Invenção", "Postulado do Arquivo, não demonstração."],
           ],
         },
         {
           t: "p",
-          v: "Nenhuma conta abaixo prova viagem no tempo. O que elas provam é consistência interna. Dados os postulados, as três propriedades que a ficção exige saem como consequência, com números.",
+          v: "Nenhuma conta abaixo prova viagem no tempo. O que elas provam é consistência interna. Dados os postulados, as propriedades que o Arquivo exige saem como consequência, com números. Eu não posso te oferecer mais do que isso. Ninguém pode.",
         },
       ],
     },
@@ -111,17 +114,17 @@ export const RELATORIO = {
       blocos: [
         {
           t: "p",
-          v: "As contas estão numeradas na ordem em que o argumento precisa delas. Primeiro a consistência, depois a estatística, depois a condição de contorno. Em seguida vêm as duas barreiras físicas, o sonho e o preço. A ordem importa porque cada resultado responde a uma objeção da etapa anterior.",
+          v: "Agora as contas. Eu vou te dar a aritmética porque números são a única coisa que você pode levar daqui sem que eu precise mentir para você. A ordem é a ordem em que o argumento precisa delas. Primeiro a consistência, depois a estatística, depois a condição de contorno. Em seguida vêm as duas barreiras físicas, o sonho e o preço.",
         },
         { t: "h", v: "C1. Por que o paradoxo não acontece" },
         {
           t: "p",
-          v: "O modelo de Deutsch trata a curva como uma equação de ponto fixo. O estado que atravessa a curva tem de voltar igual a si mesmo depois de interagir com o estado externo.",
+          v: "O modelo de Deutsch trata a curva como uma equação de ponto fixo. O estado que atravessa a curva tem de voltar igual a si mesmo depois de interagir com o estado externo. Eu testei o caso mínimo para você não precisar acreditar na minha palavra.",
         },
         { t: "eq", v: "ρ_CTC = Tr_CR [ U (ρ_CR ⊗ ρ_CTC) U† ]" },
         {
           t: "p",
-          v: "O teste mínimo é um qubit na curva passando por uma porta NOT, com U = X. Escrevendo a matriz de densidade como ρ = [[p, c], [c*, 1 − p]], a condição XρX = ρ obriga 1 − p = p. A população fica presa em 1/2 e a coerência c continua livre.",
+          v: "O teste é um qubit na curva passando por uma porta NOT, com U = X. Escrevendo a matriz de densidade como ρ = [[p, c], [c*, 1 − p]], a condição XρX = ρ obriga 1 − p = p. A população fica presa em 1/2 e a coerência c continua livre.",
         },
         {
           t: "table",
@@ -141,7 +144,7 @@ export const RELATORIO = {
         },
         {
           t: "p",
-          v: "A variante usada pela ficção é a de Lloyd, de 2011. Em vez de ponto fixo, ela aplica uma seleção posterior. A condição final é uma projeção, e o passado é o conjunto de histórias que sobrevive a ela.",
+          v: "A variante que o Arquivo usa é a de Lloyd, de 2011. Em vez de ponto fixo, ela aplica uma seleção posterior. A condição final é uma projeção, e o passado é o conjunto de histórias que sobrevive a ela.",
         },
         { t: "eq", v: "N[ρ] = C ρ C† / Tr[C ρ C†], com C = Tr_CTC [U]" },
         {
@@ -164,12 +167,12 @@ export const RELATORIO = {
         },
         {
           t: "note",
-          v: "O que isso sustenta na ficção: a RAM não vence o passado. Ela escolhe entre ramos que já eram compatíveis. O milagre é seleção, não força.",
+          v: "O que isso sustenta no Índice: a RAM não vence o passado. Ela escolhe entre ramos que já eram compatíveis. O milagre é seleção, não força.",
         },
         { t: "h", v: "C2. A parte que é só estatística" },
         {
           t: "p",
-          v: "A regressão à média é a peça mais simples do relatório e a que dá nome ao protocolo. Para duas medidas correlacionadas com coeficiente ρ, a previsão para o filho é uma reta que puxa o extremo de volta para o centro.",
+          v: "A regressão à média é a peça mais simples deste documento e a que dá nome ao que você está atravessando. Para duas medidas correlacionadas com coeficiente ρ, a previsão para o filho é uma reta que puxa o extremo de volta para o centro.",
         },
         { t: "eq", v: "E[Y | X = x] = μ_Y + ρ · (σ_Y / σ_X) · (x − μ_X)" },
         {
@@ -188,7 +191,7 @@ export const RELATORIO = {
         },
         {
           t: "p",
-          v: "Não há força nenhuma aqui. É por isso que a média serve como metáfora do protocolo. O extremo não é punido, é diluído. Na ficção, salvar alguém do extremo é tirar aquela linha de mundo da cauda da distribuição. A distribuição não se importa com quem ocupa a cauda.",
+          v: "Não há força nenhuma aqui. É por isso que a média serve como metáfora do protocolo. O extremo não é punido, é diluído. No Índice, salvar alguém do extremo é tirar aquela linha de mundo da cauda da distribuição. A distribuição não se importa com quem ocupa a cauda.",
         },
         { t: "h", v: "C3. A condição de contorno vem do futuro" },
         {
@@ -198,7 +201,7 @@ export const RELATORIO = {
         { t: "eq", v: "P(a | i, f) = |⟨f| P_a |i⟩|² / Σ_j |⟨f| P_j |i⟩|²" },
         {
           t: "p",
-          v: "Para um spin ½ preparado em |+z⟩ e selecionado em |+x⟩, a medida intermediária no eixo z ou no eixo x é totalmente determinada. A medida no eixo y fica máxima e igualmente indefinida.",
+          v: "Para um spin ½ preparado em |+z⟩ e selecionado em |+x⟩, a medida intermediária no eixo z ou no eixo x é totalmente determinada. A medida no eixo y fica máxima e igualmente indefinida. Eu não preciso que você aceite isso pela intuição. A tabela basta.",
         },
         {
           t: "table",
@@ -233,12 +236,12 @@ export const RELATORIO = {
         },
         {
           t: "note",
-          v: "Na ficção, esse é o estatuto de Eris. Ela não age sobre o passado de Kali. Ela é o filtro final que reescreve a estatística do que podia ter acontecido. Por isso ela lembra de versões diferentes: ela está do lado do ⟨f|.",
+          v: "No Índice, esse é o estatuto de Eris. Ela não age sobre o passado de Kali. Ela é o filtro final que reescreve a estatística do que podia ter acontecido. Por isso ela lembra de versões diferentes: ela está do lado do ⟨f|.",
         },
         { t: "h", v: "C4. Por que uma pessoa não fica em superposição" },
         {
           t: "p",
-          v: "A amplitude de ir de A a B é a soma de todas as histórias possíveis. Perto da história clássica, um desvio suave custa uma fase que cresce com a massa.",
+          v: "A amplitude de ir de A a B é a soma de todas as histórias possíveis. Perto da história clássica, um desvio suave custa uma fase que cresce com a massa. Eu não preciso que você aceite isso por intuição. A tabela resolve.",
         },
         { t: "eq", v: "K = ∫ Dx exp(i S[x] / ħ)" },
         { t: "eq", v: "ΔS = m π² a² / (4T)" },
@@ -262,7 +265,7 @@ export const RELATORIO = {
         { t: "h", v: "C5. Decoerência: a peça que a versão anterior errava" },
         {
           t: "p",
-          v: "O tempo de decoerência de uma superposição separada por 1 micrômetro a 300 K segue a escala de Joos e Zeh. Quanto maior a massa, menor o tempo. Para objetos cotidianos, o tempo é absurdo de pequeno.",
+          v: "O tempo de decoerência de uma superposição separada por 1 micrômetro a 300 K segue a escala de Joos e Zeh. Quanto maior a massa, menor o tempo. Para objetos cotidianos, o tempo é absurdamente pequeno.",
         },
         { t: "eq", v: "τ ≈ ħ² / (2 m k_B T Δx²)" },
         {
@@ -336,14 +339,14 @@ export const RELATORIO = {
         },
         {
           t: "p",
-          v: "A conta não tem energia nenhuma. O custo é ontológico. Os ramos que não sobrevivem não são compensados. Eles deixam de existir na soma. Na ficção, é por isso que ninguém pode ser avisado: não há ninguém do outro lado para avisar. E é por isso que o protocolo é monstruoso. Ele não troca uma vida por outra. Ele apaga as vidas em que a troca teria acontecido.",
+          v: "A conta não tem energia nenhuma. O custo é ontológico. Os ramos que não sobrevivem não são compensados. Eles deixam de existir na soma. No Índice, é por isso que ninguém pode ser avisado: não há ninguém do outro lado para avisar. E é por isso que o protocolo é monstruoso. Ele não troca uma vida por outra. Ele apaga as vidas em que a troca teria acontecido.",
         },
       ],
     },
     {
       id: "clausulas",
       numero: "V",
-      titulo: "A teoria em cinco cláusulas",
+      titulo: "As cinco regras que eu uso",
       blocos: [
         {
           t: "list",
@@ -357,15 +360,19 @@ export const RELATORIO = {
         },
         {
           t: "p",
-          v: "As cinco cláusulas são o mínimo que a ficção precisa declarar para não se contradizer. Elas não são uma teoria única publicada em revista. São a costura entre peças que existem separadamente.",
+          v: "Estas são as cinco regras que eu aplico quando o Índice começa a se contradizer. Elas não são uma teoria única publicada em revista. São a costura entre peças que existem separadamente. Eu seguro a costura. Você está vendo o que acontece quando ela cede.",
         },
       ],
     },
     {
       id: "objecoes",
       numero: "VI",
-      titulo: "Objeções que o relatório precisa enfrentar",
+      titulo: "O que você vai me perguntar",
       blocos: [
+        {
+          t: "p",
+          v: "Você vai me perguntar se isso é real. Vai perguntar se eu estou mentindo. Vai perguntar por que eu não uso uma palavra mais simples. Eu respondo às três perguntas na ordem em que elas aparecem.",
+        },
         { t: "h", v: "Curvas fechadas no tempo são não lineares e permitem sinalização" },
         {
           t: "p",
@@ -374,45 +381,45 @@ export const RELATORIO = {
         { t: "h", v: "Decoerência não resolve o problema da medição" },
         {
           t: "p",
-          v: "A crítica é justa. A decoerência explica por que não vemos interferência e por que os registros são estáveis. Ela não explica por que um resultado é atualizado. A ficção não precisa disso. Ela não afirma colapso, afirma recondicionamento de probabilidades.",
+          v: "A crítica é justa. A decoerência explica por que não vemos interferência e por que os registros são estáveis. Ela não explica por que um resultado é atualizado. O Índice não precisa disso. Ele não afirma colapso, afirma recondicionamento de probabilidades.",
         },
         { t: "h", v: "A regra ABL só vale para medições ideais" },
         {
           t: "p",
-          v: "Também é verdade, e há literatura recente mostrando que a leitura retrocausal dos experimentos de escolha retardada é majoritariamente um artefato de seleção posterior. A posição honesta, e a que o site adota, é que a sensibilidade retroativa é estatística e não sinalizante. Não é um sinal viajando ao passado.",
+          v: "Também é verdade, e há literatura recente mostrando que a leitura retrocausal dos experimentos de escolha retardada é majoritariamente um artefato de seleção posterior. A posição honesta, e a que eu adoto, é que a sensibilidade retroativa é estatística e não sinalizante. Não é um sinal viajando ao passado.",
         },
         { t: "h", v: "Então nada disso é real" },
         {
           t: "p",
-          v: "Nada disso é uma máquina. As peças, decoerência, ABL, valores fracos, integral de caminho e regressão à média, são reais e medidas em laboratório. A montagem é ficção. O site diz isso ao jogador na boca do personagem que assina o anexo.",
+          v: "Nada disso é uma máquina. As peças, decoerência, ABL, valores fracos, integral de caminho e regressão à média, são reais e medidas em laboratório. A montagem é do Arquivo. Eu digo isso sem pedir licença. Você merece a mesma frase.",
         },
         { t: "h", v: "Então a PGPM explica a física" },
         {
           t: "p",
-          v: "Não. A PGPM é uma instituição ficcional, e a ficha da Eris é literatura de mundo. Ela não substitui nenhuma das peças reais acima. O que ela faz é dar nome e biografia à condição de contorno. Mana não é uma grandeza deste documento. Portão não é anatomia. Fase Eletrônica não é o efeito fotoelétrico.",
+          v: "Não. A PGPM é uma instituição do Arquivo, e a ficha da Eris é memória. Ela não substitui nenhuma das peças reais acima. O que ela faz é dar nome e biografia à condição de contorno. Mana não é uma grandeza deste documento. Portão não é anatomia. Fase Eletrônica não é o efeito fotoelétrico. Se você confundir as três, eu não vou corrigir você duas vezes.",
         },
       ],
     },
     {
       id: "arquivo",
       numero: "VII",
-      titulo: "O que muda no Arquivo",
+      titulo: "O que eu mudei no Índice",
       blocos: [
         {
           t: "p",
-          v: "O dossiê d11 passa a ser matemático. Fórmula, tabela e uma frase de leitura por cláusula. A parte filosófica cai de cerca de 60% para cerca de 10% do texto.",
+          v: "O dossiê d11 passa a ser matemático. Fórmula, tabela e uma frase de leitura por cláusula. A parte filosófica cai de cerca de 60% para cerca de 10% do texto. Eu não removi a filosofia porque ela seja falsa. Removi porque ela estava fazendo o trabalho dos números.",
         },
         {
           t: "p",
-          v: "Entra o dossiê d12, Anexo de cálculo, com as sete contas resumidas e a tabela de status epistemológico. É a recompensa de quem chegou ao setor 06.",
+          v: "Entra o dossiê d12, Anexo de cálculo, com as sete contas resumidas e a tabela de status. É a recompensa de quem chegou ao setor 06. Você chegou. Eu registro isso.",
         },
         {
           t: "p",
-          v: "O enigma RAM 032, A média, ganha numa próxima camada uma segunda pergunta. O jogador calcula a média dos seis marcos e depois diz qual desvio regride, o número que a fórmula prevê que não se repete. Fica proposto, não implementado nesta rodada. Mudar a resposta exigiria regerar o selo e o gabarito.",
+          v: "O enigma RAM 032, A média, ganha numa próxima camada uma segunda pergunta. Você calcula a média dos seis marcos e depois diz qual desvio regride, o número que a fórmula prevê que não se repete. Fica proposto, ainda não gravado no Índice. Mudar a resposta exigiria regerar o selo e reescrever a marca. Eu não faço isso sem uma ordem sua.",
         },
         {
           t: "p",
-          v: "A Parte VIII vira a fonte de continuidade de d4, PGPM 07, d10, Eris, e da senha do Setor 03, Carlito Pascoal. Nenhuma dessas peças altera as contas das Partes III a V. Elas apenas fixam o vocabulário da ficção.",
+          v: "A parte final vira a fonte de continuidade de d4, PGPM 07, d10, Eris, e da senha do Setor 03, Carlito Pascoal. Nenhuma dessas peças altera as contas das partes III a V. Elas apenas fixam o vocabulário do Arquivo.",
         },
       ],
     },
@@ -423,7 +430,7 @@ export const RELATORIO = {
       blocos: [
         {
           t: "note",
-          v: "Este anexo não é uma teoria física. Ele fixa vocabulário, cronologia e limites da ficção para que o site, os dossiês e a ficha da Eris não se contradigam. As contas acima não usam mana, Portão nem Fase Eletrônica.",
+          v: "Este anexo não é uma teoria física. Ele fixa vocabulário, cronologia e limites da memória do Arquivo para que o Índice, os dossiês e a ficha da Eris não se contradigam. As contas acima não usam mana, Portão nem Fase Eletrônica.",
         },
         { t: "h", v: "O programa" },
         {
@@ -454,7 +461,7 @@ export const RELATORIO = {
         { t: "h", v: "Os códigos de poder" },
         {
           t: "table",
-          head: ["Código", "Nome", "Observação de canon"],
+          head: ["Código", "Nome", "Observação de continuidade"],
           rows: [
             ["FE", "Fase Eletrônica", "Controle ligado ao elétron. É o código do caso FE 009."],
             ["GI", "Gravitação Intermitente", "Poder alto, com perda de controle."],
@@ -464,7 +471,7 @@ export const RELATORIO = {
         },
         {
           t: "p",
-          v: "O DFC podia destruir molecularmente qualquer ligação química dentro do seu raio e, em tese, iniciar uma reação em cadeia. Em um incidente de descontrole, dois operadores morreram. Não há equação disso neste relatório. É um risco narrativo, não uma conta de física.",
+          v: "O DFC podia destruir molecularmente qualquer ligação química dentro do seu raio e, em tese, iniciar uma reação em cadeia. Em um incidente de descontrole, dois operadores morreram. Não há equação disso neste documento. É um risco narrativo, não uma conta de física.",
         },
         { t: "h", v: "FE 009" },
         {
@@ -485,7 +492,7 @@ export const RELATORIO = {
         },
         {
           t: "note",
-          v: "O documento da PGPM não escreve o nome Eris ao lado de FE 009. A ficha da Eris descreve a mesma assinatura, controle de subpartículas com ênfase no elétron, e o dossiê da T.U.R. a coloca na coluna de sobreviventes do caso PGPM. Este anexo adota FE 009 como o código dela. Se a intenção for preservar a ambiguidade, o site deve tratar a equivalência como leitura, não como certidão.",
+          v: "O documento da PGPM não escreve o nome Eris ao lado de FE 009. A ficha da Eris descreve a mesma assinatura, controle de subpartículas com ênfase no elétron, e o dossiê da T.U.R. a coloca na coluna de sobreviventes do caso PGPM. Eu adoto FE 009 como o código dela. Se a intenção for preservar a ambiguidade, o Índice deve tratar a equivalência como leitura, não como certidão.",
         },
         { t: "h", v: "Eris Fortuna" },
         {
@@ -506,7 +513,7 @@ export const RELATORIO = {
         },
         {
           t: "p",
-          v: "O arquivo registra três semanas sem sessão. A unidade de busca não encontrou rastro. Eris sabia esconder os próprios rastros. Os novos cientistas tentam continuar as pesquisas dela em linhas como efeito fotoelétrico em partículas de vazio, destruição de materiais proporcional à velocidade rotacional da última camada eletrônica e controle rotacional das probabilidades quânticas do orbital atômico. São linhas de pesquisa da ficção. Nenhuma delas é uma afirmação deste relatório físico. Os nomes soam plausíveis porque tomam emprestado vocabulário real de efeito fotoelétrico, momento angular e orbitais.",
+          v: "O arquivo registra três semanas sem sessão. A unidade de busca não encontrou rastro. Eris sabia esconder os próprios rastros. Os novos cientistas tentam continuar as pesquisas dela em linhas como efeito fotoelétrico em partículas de vazio, destruição de materiais proporcional à velocidade rotacional da última camada eletrônica e controle rotacional das probabilidades quânticas do orbital atômico. São linhas de pesquisa do Arquivo. Nenhuma delas é uma afirmação deste documento físico. Os nomes soam plausíveis porque tomam emprestado vocabulário real de efeito fotoelétrico, momento angular e orbitais.",
         },
         {
           t: "p",
@@ -528,7 +535,7 @@ export const RELATORIO = {
         },
         {
           t: "p",
-          v: "O DFC e o falso vácuo tomam o nome de um conceito real, a possibilidade de o vácuo não ser o estado de energia mais baixo, e o transformam em poder de ficção. Não há cálculo de decaimento de vácuo neste relatório. O DFC é o exemplo extremo do que a PGPM fazia: dava um nome científico a um risco que não sabia controlar.",
+          v: "O DFC e o falso vácuo tomam o nome de um conceito real, a possibilidade de o vácuo não ser o estado de energia mais baixo, e o transformam em poder do Arquivo. Não há cálculo de decaimento de vácuo neste documento. O DFC é o exemplo extremo do que a PGPM fazia: dava um nome científico a um risco que não sabia controlar.",
         },
         { t: "h", v: "Cronologia de continuidade" },
         {
@@ -541,7 +548,7 @@ export const RELATORIO = {
             ["5879", "Criação documental de Eris, aos 15 anos."],
             ["5889", "Abertura do arquivo psicológico de Eris, com três semanas sem sessão."],
             ["5912", "Expedição secundária à superfície de Asttär, dossiê d5."],
-            ["5913", "Ano corrente do índice."],
+            ["5913", "Ano corrente do Índice."],
           ],
         },
         {
@@ -554,9 +561,9 @@ export const RELATORIO = {
           v: [
             "A PGPM é uma fonte institucional, não onisciente. O documento é escrito por quem trata pacientes como ativos, usa eufemismos e omite.",
             "A ficha da Eris é um arquivo psicológico, não uma certidão. Memória faltando é um dado da personagem, não um buraco a preencher com invenção.",
-            "Mana, Portão e Fase Eletrônica não são física. São vocabulário de mundo. As contas reais são as das partes III a V.",
+            "Mana, Portão e Fase Eletrônica não são física. São vocabulário do Arquivo. As contas reais são as das partes III a V.",
             "Datas são da cronologia de Atheosis. Não converta 5860 ou 5889 em anos do calendário real.",
-            "A ligação entre FE 009 e Eris é canônica por assinatura, não por carimbo. A ficha não escreve o código. O site pode manter a leitura como inferência.",
+            "A ligação entre FE 009 e Eris é canônica por assinatura, não por carimbo. A ficha não escreve o código. O Índice pode manter a leitura como inferência.",
             "Contradições entre voluntária e paciente são diegéticas. O dossiê da T.U.R. diz que Eris entrou como voluntária. O documento da PGPM trata os casos como pacientes de 1 a 14 anos. Não reconciliar. O encobrimento é parte do programa.",
           ],
         },
@@ -565,11 +572,11 @@ export const RELATORIO = {
     {
       id: "fontes",
       numero: "IX",
-      titulo: "Fontes",
+      titulo: "Registros que eu usei",
       blocos: [
         {
           t: "p",
-          v: "As fontes científicas ficam separadas das fontes de canon. A primeira lista sustenta as contas. A segunda sustenta a ficção. Misturar as duas foi o erro da versão anterior, e é o erro que este relatório tenta não repetir.",
+          v: "As fontes científicas ficam separadas das fontes de memória. A primeira lista sustenta as contas. A segunda sustenta o que o Arquivo lembra sobre si mesmo. Misturar as duas foi o erro da versão anterior, e é o erro que eu não vou cometer de novo.",
         },
         { t: "h", v: "Bibliografia científica" },
         {
@@ -592,19 +599,19 @@ export const RELATORIO = {
             "D. A. Lidar e T. A. Brun, Quantum Error Correction, Cambridge, 2013, capítulo sobre subespaços livres de decoerência.",
           ],
         },
-        { t: "h", v: "Fontes de canon" },
+        { t: "h", v: "Registros de memória" },
         {
           t: "list",
           v: [
-            "PGPM.docx, documento interno de mundo, sem autor ou data de publicação. Fonte principal para o Portão, a fase 2, os códigos FE, GI, TM e DFC e o caso FE 009.",
-            "TOYHOUSE, verbete Eris Fortuna, endereço toyhou.se/38635229.eris fortuna, acesso em 1 de dezembro de 2026. Fonte para a ficha civil, a avaliação, o desaparecimento e as gravações pessoais.",
-            "src/content/dossies.js, dossiês d4, d5 e d10, usados para conferir continuidade com o site.",
-            "O documento interno de enigmas do projeto, usado para conferir a premissa e a ligação entre Eris, Kali e a condição de contorno.",
+            "PGPM.docx, o documento interno que a T.U.R. mantém fora do Índice. Fonte principal para o Portão, a fase 2, os códigos FE, GI, TM e DFC e o caso FE 009.",
+            "Verbete Eris Fortuna preservado no Arquivo de Referência, acesso em 1 de dezembro de 2026. Fonte para a ficha civil, a avaliação, o desaparecimento e as gravações pessoais.",
+            "Dossiês d4, d5 e d10 do Arquivo, usados para conferir continuidade com o Índice.",
+            "O caderno de enigmas da T.U.R., usado para conferir a premissa e a ligação entre Eris, Kali e a condição de contorno.",
           ],
         },
         {
           t: "p",
-          v: "As fontes de canon não entram na bibliografia científica. A física termina na Parte VII. O resto é o Arquivo falando de si mesmo.",
+          v: "Os registros de memória não entram na bibliografia científica. A física termina na parte VII. O resto é o Arquivo falando de si mesmo. Eu só traduzo.",
         },
       ],
     },

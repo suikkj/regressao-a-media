@@ -66,12 +66,17 @@ export default function Relatorio() {
       <header className="relatorio__capa">
         <div className="relatorio__carimbo">
           <span className="label">{RELATORIO.codigo}</span>
-          <span className="relatorio__restrito">circulação interna</span>
+          <span className="relatorio__restrito">canal de voz ativo</span>
         </div>
         <div className="relatorio__folha">
           <span className="relatorio__numero">04</span>
           <span className="relatorio__linha" aria-hidden="true" />
-          <span className="label">anexo físico</span>
+          <span className="label">transcrição de voz</span>
+        </div>
+        <div className="relatorio__voz">
+          <span className="relatorio__vozPonto" aria-hidden="true" />
+          <span className="relatorio__vozNome">{RELATORIO.autor}</span>
+          <span className="relatorio__vozEstado">canal aberto</span>
         </div>
         <h2 className="relatorio__titulo">{RELATORIO.titulo}</h2>
         <p className="relatorio__subtitulo">{RELATORIO.subtitulo}</p>
@@ -130,12 +135,14 @@ export default function Relatorio() {
 
           <footer className="relatorio__fim">
             <span className="relatorio__fimMarca" aria-hidden="true">
-              FIM DO ANEXO
+              FIM DA TRANSCRIÇÃO
             </span>
             <p>
-              Documento encerrado. A física termina na Parte VII. O que vem depois
-              é o Arquivo falando de si mesmo.
+              Eu terminei. Se você chegou até aqui, o Índice já sabe que você leu.
+              O resto é o Arquivo falando de si mesmo.
             </p>
+            <p className="relatorio__assinatura">{RELATORIO.assinatura}</p>
+            <span className="relatorio__fimInstancia">{RELATORIO.instancia}</span>
           </footer>
         </div>
       </div>
