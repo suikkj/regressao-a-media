@@ -23,6 +23,7 @@ export const RELATORIO = {
     {
       id: "correcao",
       numero: "I",
+      setor: 1,
       titulo: "A correção que eu fiz",
       blocos: [
         {
@@ -54,6 +55,7 @@ export const RELATORIO = {
     {
       id: "ideia",
       numero: "II",
+      setor: 1,
       titulo: "A ideia em uma frase",
       blocos: [
         {
@@ -86,6 +88,7 @@ export const RELATORIO = {
     {
       id: "status",
       numero: "III",
+      setor: 2,
       titulo: "O que é meu e o que é do mundo",
       blocos: [
         {
@@ -117,6 +120,7 @@ export const RELATORIO = {
     {
       id: "contas",
       numero: "IV",
+      setor: 2,
       titulo: "As sete contas",
       blocos: [
         {
@@ -353,6 +357,7 @@ export const RELATORIO = {
     {
       id: "clausulas",
       numero: "V",
+      setor: 3,
       titulo: "As cinco regras que Kali me deixou",
       blocos: [
         {
@@ -374,6 +379,7 @@ export const RELATORIO = {
     {
       id: "objecoes",
       numero: "VI",
+      setor: 4,
       titulo: "O que você vai me perguntar",
       blocos: [
         {
@@ -410,6 +416,7 @@ export const RELATORIO = {
     {
       id: "arquivo",
       numero: "VII",
+      setor: 5,
       titulo: "O que Kali deixou no Índice",
       blocos: [
         {
@@ -433,6 +440,7 @@ export const RELATORIO = {
     {
       id: "canon",
       numero: "VIII",
+      setor: 6,
       titulo: "Anexo de continuidade: PGPM e Eris",
       blocos: [
         {
@@ -577,52 +585,6 @@ export const RELATORIO = {
             "A ligação entre FE 009 e Eris é canônica por assinatura, não por carimbo. A ficha não escreve o código. O Índice pode manter a leitura como inferência.",
             "Contradições entre voluntária e paciente são diegéticas. O dossiê da T.U.R. diz que Eris entrou como voluntária. O documento da PGPM trata os casos como pacientes de 1 a 14 anos. Não reconciliar. O encobrimento é parte do programa.",
           ],
-        },
-      ],
-    },
-    {
-      id: "fontes",
-      numero: "IX",
-      titulo: "Registros que eu usei",
-      blocos: [
-        {
-          t: "p",
-          v: "As fontes científicas ficam separadas das fontes de memória. A primeira lista sustenta as contas. A segunda sustenta o que o Arquivo lembra sobre si mesmo. Misturar as duas foi o erro da versão anterior, e é o erro que eu não vou cometer de novo.",
-        },
-        { t: "h", v: "Bibliografia científica" },
-        {
-          t: "list",
-          v: [
-            "F. Galton, Regression Towards Mediocrity in Hereditary Stature, Journal of the Anthropological Institute 15, 1886, páginas 246 a 263.",
-            "R. P. Feynman, Space time approach to non relativistic quantum mechanics, Reviews of Modern Physics 20, 1948, página 367.",
-            "Y. Aharonov, P. Bergmann e J. Lebowitz, Time symmetry in the quantum process of measurement, Physical Review 134, 1964, B1410.",
-            "Y. Aharonov, D. Z. Albert e L. Vaidman, How the result of a measurement of a component of the spin of a spin ½ particle can turn out to be 100, Physical Review Letters 60, 1988, página 1351.",
-            "J. Friedman e colaboradores, Cauchy problem in spacetimes with closed timelike curves, Physical Review D 42, 1990, página 1915.",
-            "D. Deutsch, Quantum mechanics near closed timelike lines, Physical Review D 44, 1991, página 3197.",
-            "I. D. Novikov, Time machine and self consistent evolution in problems with self interaction, Physical Review D 45, 1992, página 1989.",
-            "S. W. Hawking, Chronology protection conjecture, Physical Review D 46, 1992, página 603.",
-            "E. Joos e H. D. Zeh, The emergence of classical properties through interaction with the environment, Zeitschrift für Physik B 59, 1985, página 223.",
-            "W. H. Zurek, Decoherence, einselection, and the quantum origins of the classical, Reviews of Modern Physics 75, 2003, página 715.",
-            "S. Lloyd e colaboradores, Closed timelike curves via postselection: theory and experimental test of consistency, Physical Review Letters 106, 2011, artigo 040403.",
-            "S. Aaronson e J. Watrous, Closed timelike curves make quantum and classical computing equivalent, Proceedings of the Royal Society A 465, 2009, página 631.",
-            "Y. Aharonov e M. S. Zubairy, Time and the quantum: erasing the past and impacting the future, Science 307, 2005, página 875.",
-            "G. C. Ghirardi, A. Rimini e T. Weber, A general argument against superluminal transmission, Lettere al Nuovo Cimento 27, 1980, página 293.",
-            "D. A. Lidar e T. A. Brun, Quantum Error Correction, Cambridge, 2013, capítulo sobre subespaços livres de decoerência.",
-          ],
-        },
-        { t: "h", v: "Registros de memória" },
-        {
-          t: "list",
-          v: [
-            "PGPM.docx, o documento interno que a T.U.R. mantém fora do Índice. Fonte principal para o Portão, a fase 2, os códigos FE, GI, TM e DFC e o caso FE 009.",
-            "Verbete Eris Fortuna preservado no Arquivo de Referência, acesso em 1 de dezembro de 2026. Fonte para a ficha civil, a avaliação, o desaparecimento e as gravações pessoais.",
-            "Dossiês d4, d5 e d10 do Arquivo, usados para conferir continuidade com o Índice.",
-            "O caderno de enigmas da T.U.R., usado para conferir a premissa e a ligação entre Eris, Kali e a condição de contorno.",
-          ],
-        },
-        {
-          t: "p",
-          v: "Os registros de memória não entram na bibliografia científica. A física termina na parte VII. O resto é o Arquivo falando de si mesmo. Eu só traduzo.",
         },
       ],
     },

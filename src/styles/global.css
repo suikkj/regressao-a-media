@@ -3157,6 +3157,23 @@ input {
   text-transform: uppercase;
 }
 
+.relatorio__portao {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.relatorio__portao .mono {
+  color: var(--amber);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
 .relatorio__ficha {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3239,6 +3256,33 @@ input {
   text-transform: uppercase;
 }
 
+.relatorio__sumarioLacre {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 6px;
+  padding: 7px 8px;
+  border-left: 1px solid transparent;
+  margin-left: -1px;
+  color: var(--ink-3);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.58;
+}
+
+.relatorio__sumarioLacreTexto {
+  display: grid;
+  gap: 2px;
+}
+
+.relatorio__sumarioLacreSetor {
+  color: var(--ink-3);
+  font-size: 8px;
+  letter-spacing: 0.14em;
+}
+
 .relatorio__texto {
   display: grid;
   gap: 42px;
@@ -3306,6 +3350,50 @@ input {
   display: grid;
   gap: 15px;
   min-width: 0;
+}
+
+.relatorio__secao--lacrada .relatorio__secaoHead {
+  border-bottom-color: var(--rule);
+}
+
+.relatorio__secao--lacrada .relatorio__secaoTitulo {
+  color: var(--ink-3);
+}
+
+.relatorio__lacre {
+  display: grid;
+  gap: 9px;
+  max-width: 560px;
+  border: 1px dashed var(--rule-2);
+  padding: 18px;
+  background: rgba(217, 165, 74, 0.025);
+}
+
+.relatorio__lacreMarca {
+  color: var(--amber);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.relatorio__lacreTexto {
+  margin: 0;
+  max-width: 48ch;
+  color: var(--ink-2);
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.relatorio__lacreSetor {
+  color: var(--ink-3);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
 .relatorio__lead {

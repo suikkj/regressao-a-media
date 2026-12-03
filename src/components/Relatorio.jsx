@@ -1,4 +1,8 @@
 import { RELATORIO } from "../content/relatorio.js";
+import {
+  capituloLiberado,
+  capitulosLiberados,
+} from "../lib/relatorio.js";
 
 function Tabela({ bloco }) {
   return (
@@ -60,7 +64,45 @@ function Bloco({ bloco }) {
   }
 }
 
-export default function Relatorio() {
+function setorCodigo(secao) {
+  return String(secao.setor ?? 1).padStart(2, "0");
+}
+
+function Lacrado({ secao }) {
+  return (
+    <div
+      className="relatorio__lacre"
+      role="note"
+      aria-label={`Capítulo ${secao.numero} lacrado`}
+    >
+      <span className="relatorio__lacreMarca">
+        CAPÍTULO {secao.numero} / ACESSO RESTRITO
+      </span>
+      <p className="relatorio__lacreTexto">
+        Para ler este capítulo, conclua os seis pacotes do Setor {setorCodigo(secao)}.
+      </p>
+      <span className="relatorio__lacreSetor">SETOR {setorCodigo(secao)}</span>
+    </div>
+  );
+}
+
+export default function Relatorio({ setoresConcluidos = [], tudoAberto = false }) {
+  const liberados = capitulosLiberados(
+    RELATORIO.secoes,
+    setoresConcluidos,
+    tudoAberto
+  );
+  const aberturaLiberada = capituloLiberado(
+    RELATORIO.secoes[0],
+    setoresConcluidos,
+    tudoAberto
+  );
+  const ultimoLiberado = capituloLiberado(
+    RELATORIO.secoes[RELATORIO.secoes.length - 1],
+    setoresConcluidos,
+    tudoAberto
+  );
+
   return (
     <article className="relatorio">
       <header className="relatorio__capa">
@@ -81,6 +123,12 @@ export default function Relatorio() {
         </div>
         <h2 className="relatorio__titulo">{RELATORIO.titulo}</h2>
         <p className="relatorio__subtitulo">{RELATORIO.subtitulo}</p>
+        <div className="relatorio__portao">
+          <span className="label">capítulos liberados</span>
+          <span className="mono">
+            {liberados} / {RELATORIO.secoes.length}
+          </span>
+        </div>
         <div className="relatorio__ficha">
           {RELATORIO.ficha.map(([campo, valor]) => (
             <div className="relatorio__ficha linha" key={campo}>
@@ -95,60 +143,102 @@ export default function Relatorio() {
         <nav className="relatorio__sumario" aria-label="Sumário do relatório">
           <span className="label">sumário</span>
           <ol>
-            {RELATORIO.secoes.map((secao) => (
-              <li key={secao.id}>
-                <a href={`#relatorio-${secao.id}`}>
-                  <span className="relatorio__sumarioNumero">{secao.numero}</span>
-                  <span>{secao.titulo}</span>
-                </a>
-              </li>
-            ))}
+            {RELATORIO.secoes.map((secao) => {
+              const aberta = capituloLiberado(
+                secao,
+                setoresConcluidos,
+                tudoAberto
+              );
+              return (
+                <li key={secao.id}>
+                  {aberta ? (
+                    <a href={`#relatorio-${secao.id}`}>
+                      <span className="relatorio__sumarioNumero">{secao.numero}</span>
+                      <span>{secao.titulo}</span>
+                    </a>
+                  ) : (
+                    <span className="relatorio__sumarioLacre" aria-disabled="true">
+                      <span className="relatorio__sumarioNumero">{secao.numero}</span>
+                      <span className="relatorio__sumarioLacreTexto">
+                        <span>Lacrado</span>
+                        <span className="relatorio__sumarioLacreSetor">
+                          Setor {setorCodigo(secao)}
+                        </span>
+                      </span>
+                    </span>
+                  )}
+                </li>
+              );
+            })}
           </ol>
           <span className="relatorio__sumarioPe">
             {RELATORIO.edicao}
             <br />
-            {RELATORIO.secoes.length} seções
+            {liberados} de {RELATORIO.secoes.length} capítulos liberados
           </span>
         </nav>
 
         <div className="relatorio__texto">
-          <div className="relatorio__abertura">
-            {RELATORIO.resumo.map((paragrafo) => (
-              <p className="relatorio__resumo" key={paragrafo.slice(0, 32)}>
-                {paragrafo}
+          {aberturaLiberada && (
+            <div className="relatorio__abertura">
+              {RELATORIO.resumo.map((paragrafo) => (
+                <p className="relatorio__resumo" key={paragrafo.slice(0, 32)}>
+                  {paragrafo}
+                </p>
+              ))}
+            </div>
+          )}
+
+          {RELATORIO.secoes.map((secao) => {
+            const aberta = capituloLiberado(
+              secao,
+              setoresConcluidos,
+              tudoAberto
+            );
+            return (
+              <section
+                className={
+                  aberta
+                    ? "relatorio__secao"
+                    : "relatorio__secao relatorio__secao--lacrada"
+                }
+                id={`relatorio-${secao.id}`}
+                key={secao.id}
+              >
+                <header className="relatorio__secaoHead">
+                  <span className="relatorio__secaoNumero">{secao.numero}</span>
+                  <h3 className="relatorio__secaoTitulo">
+                    {aberta ? secao.titulo : "Capítulo lacrado"}
+                  </h3>
+                </header>
+                <div className="relatorio__secaoCorpo">
+                  {aberta
+                    ? secao.blocos.map((bloco, i) => (
+                        <Bloco bloco={bloco} key={`${secao.id}-${i}`} />
+                      ))
+                    : <Lacrado secao={secao} />}
+                </div>
+              </section>
+            );
+          })}
+
+          {ultimoLiberado && (
+            <footer className="relatorio__fim">
+              <span className="relatorio__fimMarca" aria-hidden="true">
+                FIM DA TRANSCRIÇÃO
+              </span>
+              <p>
+                Eu terminei. Se você chegou até aqui, o Índice já sabe que você leu.
+                O resto é o Arquivo falando de si mesmo.
               </p>
-            ))}
-          </div>
-
-          {RELATORIO.secoes.map((secao) => (
-            <section className="relatorio__secao" id={`relatorio-${secao.id}`} key={secao.id}>
-              <header className="relatorio__secaoHead">
-                <span className="relatorio__secaoNumero">{secao.numero}</span>
-                <h3 className="relatorio__secaoTitulo">{secao.titulo}</h3>
-              </header>
-              <div className="relatorio__secaoCorpo">
-                {secao.blocos.map((bloco, i) => (
-                  <Bloco bloco={bloco} key={`${secao.id}-${i}`} />
-                ))}
-              </div>
-            </section>
-          ))}
-
-          <footer className="relatorio__fim">
-            <span className="relatorio__fimMarca" aria-hidden="true">
-              FIM DA TRANSCRIÇÃO
-            </span>
-            <p>
-              Eu terminei. Se você chegou até aqui, o Índice já sabe que você leu.
-              O resto é o Arquivo falando de si mesmo.
-            </p>
-            <p className="relatorio__assinatura">{RELATORIO.assinatura}</p>
-            <span className="relatorio__fimInstancia">
-              {RELATORIO.instancia}
-              <br />
-              criada por {RELATORIO.criador}
-            </span>
-          </footer>
+              <p className="relatorio__assinatura">{RELATORIO.assinatura}</p>
+              <span className="relatorio__fimInstancia">
+                {RELATORIO.instancia}
+                <br />
+                criada por {RELATORIO.criador}
+              </span>
+            </footer>
+          )}
         </div>
       </div>
     </article>

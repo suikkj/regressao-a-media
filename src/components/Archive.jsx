@@ -211,6 +211,10 @@ export default function Archive({ session, onLogout }) {
 
   const total = resolvidos.size;
   const pct = Math.round((total / TOTAL_PACOTES) * 100);
+  const setoresConcluidos = useMemo(
+    () => SECTORS.map((s) => setorConcluido(resolvidos, s.n)),
+    [resolvidos]
+  );
 
   // Coreografia de entrada: cada troca de vista reencena a lista.
   const mainRef = useRef(null);
@@ -276,7 +280,7 @@ export default function Archive({ session, onLogout }) {
 
     if (view.kind === "tools") return <Toolkit />;
     if (view.kind === "antena") return <Antena />;
-    if (view.kind === "relatorio") return <Relatorio />;
+    if (view.kind === "relatorio") return <Relatorio setoresConcluidos={setoresConcluidos} tudoAberto={ABRE_SETORES} />;
     if (view.kind === "labirinto") {
       return <Labirinto onVoltar={() => setView({ kind: "setor", n: 4 })} />;
     }
@@ -434,7 +438,7 @@ export default function Archive({ session, onLogout }) {
         )}
       </div>
     );
-  }, [view, resolvidos, pistas, notas, aviso, setorAtual, pedirPista, resolver, salvarNotasAgora, acesso3, liberarSetor3, t]);
+  }, [view, resolvidos, pistas, notas, aviso, setorAtual, pedirPista, resolver, salvarNotasAgora, acesso3, liberarSetor3, t, setoresConcluidos]);
 
   return (
     <div className="console">
