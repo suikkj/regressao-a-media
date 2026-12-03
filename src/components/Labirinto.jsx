@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * O jogo é estático e vive em `public/jogos/carlito/`. Ele é uma experiência
- * companheira do Setor 04: o jogador encontra as seis provas e depois digita
- * os valores nos pacotes do arquivo. O jogo NÃO resolve os pacotes sozinho.
+ * O jogo é estático e vive em `public/jogos/carlito-v2/`. Ele é uma experiência
+ * companheira do Setor 04: o jogador atravessa seis salas, encontra as provas e
+ * volta ao Arquivo. O jogo NÃO resolve os pacotes sozinho.
  */
 export default function Labirinto({ onVoltar }) {
   const frameRef = useRef(null);
@@ -24,10 +24,10 @@ export default function Labirinto({ onVoltar }) {
       <header className="labirinto__head">
         <div>
           <span className="label">setor 04 / registro de campo</span>
-          <h2>O Labirinto de Carlito</h2>
+          <h2>O Arquivo de Carlito</h2>
           <p>
-            Ande pelo labirinto, encontre as seis salas e registre as provas. Ele está lá dentro.
-            O jogo não preenche os pacotes por você — anote as respostas e volte ao arquivo.
+            Seis salas. Seis fechaduras. Ele não entra nas salas — mas aprendeu a esperar.
+            Atravesse o Átrio, leia as fichas e volte ao Arquivo com a sequência final.
           </p>
         </div>
         <button type="button" className="labirinto__voltar" onClick={onVoltar}>
@@ -37,23 +37,24 @@ export default function Labirinto({ onVoltar }) {
 
       {completo && (
         <p className="labirinto__ok" role="status">
-          Seis provas registradas. Volte aos pacotes do Setor 04 e digite os valores encontrados.
+          Fim do Arquivo. A caixa de fitas estava aberta. Volte aos pacotes do Setor 04 e digite as respostas.
         </p>
       )}
 
       <div className="labirinto__frame">
         <iframe
           ref={frameRef}
-          src="/jogos/carlito/index.html"
-          title="O Labirinto de Carlito — jogo do Setor 04"
+          src="/jogos/carlito-v2/index.html"
+          title="O Arquivo de Carlito — jogo do Setor 04"
           allow="autoplay; fullscreen; pointer-lock"
           onLoad={(e) => e.currentTarget.contentWindow?.focus()}
         />
       </div>
 
       <p className="labirinto__pe">
-        WASD / setas para andar · mouse ou botões para olhar · F lanterna · E para examinar · M para o mapa.
-        Se o áudio não começar, clique em MÚSICA ou dentro do jogo. O progresso fica neste navegador.
+        WASD / setas para andar · Shift para correr · mouse ou botões para olhar · E examinar ·
+        I inventário · J caderno · M mapa · Esc pausa. Salas são seguras; o Átrio não.
+        O progresso fica neste navegador.
       </p>
     </div>
   );

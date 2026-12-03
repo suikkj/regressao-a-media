@@ -399,14 +399,14 @@ export default function Archive({ session, onLogout }) {
           <div className="labirinto-cta">
             <div>
               <span className="label">registro de campo / jogo</span>
-              <b>O Labirinto de Carlito</b>
+              <b>O Arquivo de Carlito</b>
               <p>
-                Seis provas escondidas no subsolo. Encontre as respostas e traga-as de volta
-                para os pacotes deste setor.
+                Seis salas, seis fechaduras e uma criatura que não entra nas salas.
+                Leia as fichas, resolva as sequências e volte com a resposta final.
               </p>
             </div>
             <button type="button" className="btn-labirinto" onClick={() => setView({ kind: "labirinto" })}>
-              ABRIR O LABIRINTO →
+              ABRIR O ARQUIVO →
             </button>
           </div>
         )}

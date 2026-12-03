@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#070605" />
+  <title>O Arquivo de Carlito — seis salas</title>
+  <link rel="stylesheet" href="./estilo.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="tela" width="640" height="360" tabindex="0" aria-label="Jogo em primeira pessoa"></canvas>
+    <div class="vinheta" aria-hidden="true"></div>
+    <div class="grao" aria-hidden="true"></div>
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <header id="hud" hidden>
+      <div class="hud__marca">
+        <span class="tag" id="local">ÁTRIO · PISO TÉRREO</span>
+        <b>O ARQUIVO DE CARLITO</b>
+      </div>
+      <p id="objetivo" class="hud__objetivo"></p>
+      <div class="hud__dados">
+        <span>livros <b id="hud-livros">0</b>/6</span>
+        <span>notas <b id="hud-notas">0</b></span>
+        <span id="hud-chave" hidden>CHAVE</span>
+        <button type="button" id="btn-inventario">INVENTÁRIO <kbd>I</kbd></button>
+        <button type="button" id="btn-caderno">CADERNO <kbd>J</kbd></button>
+        <button type="button" id="btn-mapa">MAPA <kbd>M</kbd></button>
+      </div>
+      <div class="hud__ruido" title="Ruído que Ele consegue ouvir">
+        <span>RUÍDO</span>
+        <i><b id="ruido"></b></i>
+      </div>
+    </header>
+
+    <div id="mira" hidden aria-hidden="true"></div>
+    <div id="prompt" hidden><kbd>E</kbd><span id="prompt-txt"></span></div>
+    <div id="legenda" aria-live="polite"></div>
+    <div id="toast" role="status"></div>
+
+    <div id="mapa" class="modal" hidden>
+      <div class="modal__caixa modal__caixa--mapa">
+        <header class="modal__head">
+          <div><span class="tag">PLANTA PARCIAL</span><h2>O que já foi andado</h2></div>
+          <button type="button" class="btn-fechar" id="mapa-fechar">FECHAR</button>
+        </header>
+        <canvas id="mapa-canvas" width="820" height="540"></canvas>
+        <p class="modal__pe">sala atual em âmbar · portas visitadas em verde · Ele não aparece no mapa</p>
+      </div>
+    </div>
+
+    <div id="inventario" class="modal" hidden>
+      <div class="modal__caixa">
+        <header class="modal__head">
+          <div><span class="tag">INVENTÁRIO</span><h2>O que Carlito carrega</h2></div>
+          <button type="button" class="btn-fechar" id="inv-fechar">FECHAR</button>
+        </header>
+        <div id="inv-grade" class="inv-grade"></div>
+        <p id="inv-vazio" class="modal__pe">Nada além da roupa e do cheiro de papel molhado.</p>
+      </div>
+    </div>
+
+    <div id="caderno" class="modal" hidden>
+      <div class="modal__caixa modal__caixa--largo">
+        <header class="modal__head">
+          <div><span class="tag">CADERNO DE CAMPO</span><h2>O que ainda não faz sentido</h2></div>
+          <button type="button" class="btn-fechar" id="caderno-fechar">FECHAR</button>
+        </header>
+        <div class="caderno__grade">
+          <section><h3>NOTAS</h3><div id="caderno-notas"></div></section>
+          <section><h3>OBJETIVO</h3><p id="caderno-objetivo"></p><h3>PISTAS DO ARQUIVO</h3><p>Os livros têm sobrenome de autor. A estante obedece a uma ordem. O cofre obedece aos carimbos.</p></section>
+        </div>
+      </div>
+    </div>
+
+    <div id="nota" class="modal" hidden>
+      <div class="modal__caixa modal__caixa--nota">
+        <header class="modal__head">
+          <div><span class="tag" id="nota-tag">DOCUMENTO</span><h2 id="nota-titulo"></h2></div>
+          <button type="button" class="btn-fechar" id="nota-fechar">FECHAR</button>
+        </header>
+        <div id="nota-corpo" class="nota__corpo"></div>
+      </div>
+    </div>
+
+    <div id="estante" class="modal" hidden>
+      <div class="modal__caixa modal__caixa--largo">
+        <header class="modal__head">
+          <div><span class="tag">SALA 01 · LIVRARIA</span><h2>A estante que guarda nomes</h2></div>
+          <button type="button" class="btn-fechar" id="estante-fechar">FECHAR</button>
+        </header>
+        <p class="estante__placa">ORDEM DO CATÁLOGO: <b>sobrenome do autor, de A a Z</b></p>
+        <div id="estante-slots" class="slots"></div>
+        <div id="estante-lista" class="estante__lista"></div>
+        <p id="estante-status" class="estante__status"></p>
+        <div class="estante__rodape">
+          <p>Os carimbos formam a sequência do cofre.</p>
+          <button type="button" class="btn" id="estante-cofre" disabled>ABRIR COFRE</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="codigo" class="modal" hidden>
+      <div class="modal__caixa modal__caixa--nota">
+        <header class="modal__head">
+          <div><span class="tag">FECHADURA</span><h2 id="codigo-titulo">Sequência</h2></div>
+          <button type="button" class="btn-fechar" data-fechar="codigo">FECHAR</button>
+        </header>
+        <p id="codigo-dica" class="modal__pe"></p>
+        <form id="codigo-form" class="codigo__form" autocomplete="off">
+          <label for="codigo-input">DIGITE A SEQUÊNCIA</label>
+          <input id="codigo-input" name="codigo" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="— — — —" />
+          <button type="submit" class="btn">ABRIR</button>
+        </form>
+        <p id="codigo-status" class="codigo__status" role="status"></p>
+      </div>
+    </div>
+
+    <div id="pausa" class="tela" hidden>
+      <div class="tela__caixa">
+        <span class="tag">SESSÃO SUSPENSA</span>
+        <h1>O Arquivo continua aberto.</h1>
+        <p>Ele não precisa que você esteja olhando.</p>
+        <button type="button" class="btn" id="btn-continuar">CONTINUAR</button>
+        <button type="button" class="btn btn--ghost" id="btn-reiniciar">REINICIAR PARTIDA</button>
+        <button type="button" class="btn btn--ghost" id="btn-sair">VOLTAR AO ARQUIVO</button>
+      </div>
+    </div>
+
+    <div id="morte" class="tela tela--morte" hidden>
+      <div class="tela__caixa">
+        <span class="tag">O ARQUIVO REGISTROU UMA FALHA</span>
+        <h1>ELE ENCONTROU VOCÊ.</h1>
+        <p id="morte-sub">O corredor ficou quieto. Seu nome continua na ficha.</p>
+        <button type="button" class="btn" id="btn-renascer">VOLTAR AO CHECKPOINT</button>
+      </div>
+    </div>
+
+    <div id="fim" class="tela tela--fim" hidden>
+      <div class="tela__caixa">
+        <span class="tag">FIM DO ARQUIVO</span>
+        <h1>A caixa estava vazia.</h1>
+        <p>Dentro da caixa de fitas havia uma fita em branco e uma fotografia de Carlito adulto, com o rosto coberto por um retângulo de papel. No verso: "a próxima sessão começa quando você sair".</p>
+        <p class="tela__fim-dados">livros <b>6/6</b> · notas <b id="fim-notas">0</b> · mortes <b id="fim-mortes">0</b></p>
+        <button type="button" class="btn" id="btn-fim">VOLTAR AO ARQUIVO</button>
+        <p class="tela__pe">O save desta sessão ficou neste navegador. O Arquivo não esquece.</p>
+      </div>
+    </div>
+
+    <div id="menu" class="tela tela--menu">
+      <div class="menu__sombra" aria-hidden="true"></div>
+      <div class="tela__caixa">
+        <span class="tag">T.U.R. · ARQUIVO 04 · REGISTRO DE CAMPO</span>
+        <h1>O ARQUIVO<br /><em>DE CARLITO</em></h1>
+        <p class="menu__sub">Seis salas. Uma sessão.</p>
+        <p class="menu__aviso">Terror psicológico, perseguição, morte, estática e sons altos.<br />Não é um arquivo seguro. Use fones.</p>
+        <button type="button" class="btn" id="btn-entrar">ENTRAR NO ARQUIVO</button>
+        <button type="button" class="btn btn--ghost" id="btn-continuar-menu" hidden>CONTINUAR SESSÃO</button>
+        <button type="button" class="btn btn--ghost" id="btn-como-jogar">COMO JOGAR</button>
+        <button type="button" class="btn btn--ghost" id="btn-trilha">TOCAR TRILHA</button>
+        <div id="como-jogar" class="menu__ajuda" hidden>
+          <p><b>WASD / setas</b> andar · <b>Shift</b> correr · <b>mouse</b> olhar · <b>E</b> examinar · <b>I</b> inventário · <b>J</b> caderno · <b>M</b> mapa · <b>Esc</b> pausa.</p>
+          <p>Salas são seguras. Corredores não. Se Ele parar e inclinar a cabeça, <b>não se mova</b>.</p>
+        </div>
+        <p class="tela__pe">Salve no Átrio. As salas são seguras; os corredores não.</p>
+      </div>
+      <div class="menu__rodape">PROJETO RAM · SEIS SALAS · VERSÃO 2</div>
+    </div>
+
+    <div id="touch" hidden>
+      <div class="touch__dpad">
+        <button type="button" data-move="f" aria-label="frente">▲</button>
+        <button type="button" data-move="l" aria-label="esquerda">◀</button>
+        <button type="button" data-move="b" aria-label="trás">▼</button>
+        <button type="button" data-move="r" aria-label="direita">▶</button>
+      </div>
+      <div class="touch__acoes">
+        <button type="button" data-turn="l" aria-label="girar esquerda">↺</button>
+        <button type="button" data-act="e" aria-label="interagir">E</button>
+        <button type="button" data-turn="r" aria-label="girar direita">↻</button>
+        <button type="button" data-run="1" aria-label="correr">⇧</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./jogo.js"></script>
+</body>
+</html>
