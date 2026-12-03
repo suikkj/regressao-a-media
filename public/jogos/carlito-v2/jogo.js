@@ -1878,7 +1878,7 @@ $("#btn-como-jogar").addEventListener("click", () => {
   const el = $("#como-jogar");
   el.hidden = !el.hidden;
 });
-$("#btn-trilha").addEventListener("click", () => {
+$("#btn-trilha")?.addEventListener("click", () => {
   iniciarTemaMenu();
   $("#btn-trilha").textContent = audio.temaTimer ? "TRILHA LIGADA" : "TOCAR TRILHA";
 });
@@ -1896,7 +1896,7 @@ $("#mapa-fechar").addEventListener("click", fecharMapa);
 $("#nota-fechar").addEventListener("click", () => fecharModal("nota"));
 $("#estante-fechar").addEventListener("click", () => fecharModal("estante"));
 $("#estante-cofre").addEventListener("click", abrirCofre);
-$("#codigo-form").addEventListener("submit", testarCodigo);
+$("#codigo-form")?.addEventListener("submit", testarCodigo);
 
 document.addEventListener("click", (e) => {
   const alvo = e.target.closest("[data-fechar]");
