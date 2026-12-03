@@ -34,6 +34,7 @@ import DossieView from "./DossieView.jsx";
 import AcessoSetor from "./AcessoSetor.jsx";
 import Toolkit from "./Toolkit.jsx";
 import Antena from "./Antena.jsx";
+import Relatorio from "./Relatorio.jsx";
 import Labirinto from "./Labirinto.jsx";
 
 /* ───────────────────────── relógio ───────────────────────── */
@@ -275,6 +276,7 @@ export default function Archive({ session, onLogout }) {
 
     if (view.kind === "tools") return <Toolkit />;
     if (view.kind === "antena") return <Antena />;
+    if (view.kind === "relatorio") return <Relatorio />;
     if (view.kind === "labirinto") {
       return <Labirinto onVoltar={() => setView({ kind: "setor", n: 4 })} />;
     }
@@ -499,6 +501,14 @@ export default function Archive({ session, onLogout }) {
             onClick={() => setView({ kind: "antena" })}
           >
             Antena
+          </button>
+          <button
+            type="button"
+            className="crail__btn"
+            aria-current={view.kind === "relatorio" ? "true" : undefined}
+            onClick={() => setView({ kind: "relatorio" })}
+          >
+            Relatório
           </button>
           <button
             type="button"

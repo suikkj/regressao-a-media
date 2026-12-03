@@ -3029,6 +3029,490 @@ input {
   color: var(--ink);
 }
 
+/* ---------- relatório ----------------------------------------------- */
+
+.relatorio {
+  display: grid;
+  gap: 26px;
+  max-width: 1080px;
+}
+
+.relatorio__capa {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  border: 1px solid var(--rule);
+  background: var(--panel);
+  padding: clamp(20px, 3vw, 34px);
+  overflow: hidden;
+}
+
+.relatorio__capa::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(217, 165, 74, 0.08);
+  pointer-events: none;
+}
+
+.relatorio__carimbo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.relatorio__restrito {
+  border: 1px solid rgba(192, 85, 60, 0.5);
+  color: var(--oxide);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+}
+
+.relatorio__folha {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 2px;
+}
+
+.relatorio__numero {
+  color: var(--amber);
+  font-family: var(--serif);
+  font-size: 44px;
+  line-height: 0.8;
+}
+
+.relatorio__linha {
+  width: 72px;
+  height: 1px;
+  background: var(--amber-line);
+}
+
+.relatorio__titulo {
+  margin: 2px 0 0;
+  max-width: 900px;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(2.6rem, 6vw, 5rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.relatorio__subtitulo {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  line-height: 1.7;
+  text-transform: uppercase;
+}
+
+.relatorio__ficha {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+  margin-top: 10px;
+  border-top: 1px solid var(--rule);
+}
+
+.relatorio__ficha .linha {
+  display: grid;
+  gap: 4px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.relatorio__corpo {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(22px, 4vw, 54px);
+}
+
+.relatorio__sumario {
+  position: sticky;
+  top: 18px;
+  display: grid;
+  gap: 12px;
+  border-top: 1px solid var(--amber-line);
+  padding-top: 10px;
+}
+
+.relatorio__sumario ol {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: 1px solid var(--rule);
+}
+
+.relatorio__sumario a {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 6px;
+  padding: 7px 8px;
+  color: var(--ink-3);
+  text-decoration: none;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-left: 1px solid transparent;
+  margin-left: -1px;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.relatorio__sumario a:hover,
+.relatorio__sumario a:focus-visible {
+  color: var(--amber);
+  border-left-color: var(--amber);
+  background: var(--amber-soft);
+}
+
+.relatorio__sumarioNumero {
+  color: var(--amber);
+  font-family: var(--serif);
+  font-size: 14px;
+  line-height: 1;
+}
+
+.relatorio__sumarioPe {
+  color: var(--ink-3);
+  font-size: 9px;
+  line-height: 1.7;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.relatorio__texto {
+  display: grid;
+  gap: 42px;
+  min-width: 0;
+  max-width: 760px;
+}
+
+.relatorio__abertura {
+  display: grid;
+  gap: 13px;
+  padding-left: 18px;
+  border-left: 2px solid var(--amber);
+}
+
+.relatorio__resumo {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(1.18rem, 1.8vw, 1.35rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.relatorio__resumo:first-child::first-letter {
+  color: var(--amber);
+  font-size: 2.9em;
+  float: left;
+  line-height: 0.76;
+  padding: 0.12em 0.08em 0 0;
+}
+
+.relatorio__secao {
+  display: grid;
+  gap: 18px;
+  scroll-margin-top: 20px;
+}
+
+.relatorio__secaoHead {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 12px;
+  border-bottom: 1px solid var(--rule-2);
+  padding-bottom: 9px;
+}
+
+.relatorio__secaoNumero {
+  color: var(--amber);
+  font-family: var(--serif);
+  font-size: 30px;
+  line-height: 0.9;
+}
+
+.relatorio__secaoTitulo {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1;
+}
+
+.relatorio__secaoCorpo {
+  display: grid;
+  gap: 15px;
+  min-width: 0;
+}
+
+.relatorio__lead {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 1.7vw, 1.42rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.relatorio__p {
+  margin: 0;
+  max-width: 68ch;
+  color: var(--ink-2);
+  font-family: var(--serif);
+  font-size: 1.06rem;
+  line-height: 1.78;
+  text-wrap: pretty;
+}
+
+.relatorio__h {
+  margin: 12px 0 2px;
+  color: var(--amber);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.relatorio__equacao {
+  max-width: 100%;
+  border-left: 2px solid var(--amber-line);
+  background: #080a08;
+  padding: 14px 16px;
+  overflow-x: auto;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.relatorio__tabela {
+  max-width: 100%;
+  overflow-x: auto;
+  border-top: 1px solid var(--rule-2);
+  border-bottom: 1px solid var(--rule-2);
+}
+
+.relatorio__tabela table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+.relatorio__tabela th {
+  padding: 9px 10px;
+  color: var(--amber);
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-align: left;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--rule-2);
+  vertical-align: bottom;
+}
+
+.relatorio__tabela td {
+  padding: 8px 10px;
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+
+.relatorio__tabela tr:last-child td {
+  border-bottom: 0;
+}
+
+.relatorio__tabela td:first-child {
+  color: var(--ink);
+}
+
+.relatorio__tabela tr:nth-child(even) td {
+  background: rgba(237, 234, 227, 0.015);
+}
+
+.relatorio__lista {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0 0 0 17px;
+  max-width: 68ch;
+  color: var(--ink-2);
+  font-family: var(--serif);
+  font-size: 1.03rem;
+  line-height: 1.7;
+}
+
+.relatorio__lista li::marker {
+  color: var(--amber);
+  font-family: var(--mono);
+  font-size: 0.8em;
+}
+
+.relatorio__citacao {
+  margin: 4px 0;
+  max-width: 60ch;
+  padding: 2px 0 2px 18px;
+  border-left: 2px solid var(--amber);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+  font-style: italic;
+  line-height: 1.35;
+}
+
+.relatorio__nota {
+  max-width: 68ch;
+  padding: 12px 14px;
+  border: 1px solid var(--rule-2);
+  background: rgba(217, 165, 74, 0.035);
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.7;
+}
+
+.relatorio__nota::before {
+  content: "NOTA DE ARQUIVO";
+  display: block;
+  margin-bottom: 5px;
+  color: var(--amber);
+  font-size: 8.5px;
+  letter-spacing: 0.18em;
+}
+
+.relatorio__fim {
+  display: grid;
+  gap: 9px;
+  border-top: 1px solid var(--rule-2);
+  padding-top: 14px;
+}
+
+.relatorio__fimMarca {
+  color: var(--amber);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+}
+
+.relatorio__fim p {
+  margin: 0;
+  max-width: 56ch;
+  color: var(--ink-3);
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+@media (max-width: 880px) {
+  .relatorio__corpo {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .relatorio__sumario {
+    position: static;
+    order: 2;
+    border-top: 1px solid var(--rule);
+  }
+
+  .relatorio__sumario ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-left: 0;
+  }
+
+  .relatorio__sumario a {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+    margin-left: 0;
+    padding: 7px 0;
+  }
+
+  .relatorio__sumario a:hover,
+  .relatorio__sumario a:focus-visible {
+    border-left-color: transparent;
+    border-top-color: var(--amber);
+  }
+
+  .relatorio__texto {
+    order: 1;
+  }
+}
+
+@media (max-width: 560px) {
+  .relatorio {
+    gap: 18px;
+  }
+
+  .relatorio__capa {
+    padding: 18px 15px;
+  }
+
+  .relatorio__titulo {
+    font-size: clamp(2.15rem, 11vw, 3.2rem);
+  }
+
+  .relatorio__ficha {
+    grid-template-columns: 1fr;
+  }
+
+  .relatorio__ficha .linha {
+    padding: 8px 0;
+  }
+
+  .relatorio__sumario ol {
+    grid-template-columns: 1fr;
+  }
+
+  .relatorio__secaoHead {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .relatorio__secaoNumero {
+    font-size: 23px;
+  }
+
+  .relatorio__secaoTitulo {
+    font-size: 1.8rem;
+  }
+
+  .relatorio__p,
+  .relatorio__lista {
+    font-size: 1rem;
+  }
+
+  .relatorio__tabela table {
+    min-width: 480px;
+  }
+}
+
 /* ---------- ferramentas --------------------------------------------- */
 
 .tool {
