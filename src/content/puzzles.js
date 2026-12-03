@@ -313,7 +313,7 @@ export const PUZZLES = [
     hints: [
       "A sequência de número é um unix timestamp",
       "G1 se refere ao site G1.",
-      "As informações que o livro pedia eram reportagens do G1 da época que o timestamp mostrava.",
+      "As informações que o livro pedia eram reportagens do G1 da época que o timestamp mostrava. A reportagem foi editada em 1378135620.",
     ],
     semRecompensa: true,
   },
