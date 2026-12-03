@@ -361,9 +361,9 @@ export const PUZZLES = [
     artifacts: [],
     fields: ["Código"],
     hints: [
-      "O áudio não está dizendo um número; está citando uma frase.",
-      "Os pontos e traços foram invertidos, e a frase não está em português. Identifique a língua e a citação.",
-      "A frase é uma citação de Jeremias; procure o capítulo e o versículo e junte os dois números.",
+      "É um código morse, mas estranho.",
+      "Esse código está invertido.",
+      "Parece algo bíblico e esperançoso.",
     ],
   },
   {
