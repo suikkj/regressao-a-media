@@ -75,7 +75,7 @@ a primeira prova de que o Arquivo está reescrevendo o próprio passado.
 3. Livraria: organizar os seis volumes na estante.
 4. Cofre: abrir com a sequência de carimbos; pegar a chave.
 5. Ao sair da Livraria com a chave, **Ele** acorda.
-6. Atravessar o Átrio até a porta de serviço; usar a chave; fim do capítulo.
+6. Atravessar o Átrio até a porta de serviço; usar a chave; entrar na Enfermaria.
 7. Se o jogador entrar em qualquer sala segura, a caçada pausa; ao sair,
    retoma. Ele não entra nas salas.
 
