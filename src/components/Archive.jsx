@@ -9,6 +9,7 @@ import {
   lerNotas,
   lerPistas,
   lerAcessoSetor3,
+  lerAcessoSetor4,
   lerResolvidos,
   marcarSetorConcluido,
   pacoteAnterior,
@@ -16,6 +17,7 @@ import {
   resolvidosNoSetor,
   restanteSetor,
   salvarAcessoSetor3,
+  salvarAcessoSetor4,
   salvarLog,
   salvarNotas,
   salvarRespostas,
@@ -133,6 +135,7 @@ export default function Archive({ session, onLogout }) {
   const [notas, setNotas] = useState(() => lerNotas());
   const [pistas, setPistas] = useState(() => lerPistas());
   const [acesso3, setAcesso3] = useState(() => lerAcessoSetor3());
+  const [acesso4, setAcesso4] = useState(() => lerAcessoSetor4());
   const [view, setView] = useState({ kind: "setor", n: 1 });
   const [aviso, setAviso] = useState("");
   const t = useNow(1000);
@@ -175,6 +178,11 @@ export default function Archive({ session, onLogout }) {
   const liberarSetor3 = useCallback(() => {
     setAcesso3(true);
     salvarAcessoSetor3();
+  }, []);
+
+  const liberarSetor4 = useCallback(() => {
+    setAcesso4(true);
+    salvarAcessoSetor4();
   }, []);
 
   function avisoLacrado(n) {
@@ -290,7 +298,10 @@ export default function Archive({ session, onLogout }) {
     const lista = puzzlesOfSector(setor.n);
     const liberado = setorLiberado(resolvidos, setor.n, t);
     const desbloqueado = setorDesbloqueado(resolvidos, setor.n);
-    const protegido = setor.n === 3 && liberado && !acesso3 && !ABRE_SETORES;
+    const protegido =
+      !ABRE_SETORES &&
+      liberado &&
+      ((setor.n === 3 && !acesso3) || (setor.n === 4 && !acesso4));
     const feitos = resolvidosNoSetor(resolvidos, setor.n);
     const completo = setorConcluido(resolvidos, setor.n);
     const restante = restanteSetor(resolvidos, setor.n, t);
@@ -351,7 +362,10 @@ export default function Archive({ session, onLogout }) {
         </header>
 
         {protegido ? (
-          <AcessoSetor onLiberar={liberarSetor3} />
+          <AcessoSetor
+            setor={setor.n}
+            onLiberar={setor.n === 4 ? liberarSetor4 : liberarSetor3}
+          />
         ) : (
           <>
         {!liberado && (

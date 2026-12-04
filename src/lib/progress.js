@@ -60,6 +60,15 @@ export function senhaSetor3Valida(valor) {
   return normalizar(valor) === normalizar(SENHA_SETOR3);
 }
 
+/** Porta do setor 04, cobrada depois do cooldown de 12 horas. */
+export const SENHA_SETOR4 = "Obrigada Carlito";
+export const PERGUNTA_SETOR4 =
+  "Qual a última frase que a Oribela fala no vídeo dela?";
+
+export function senhaSetor4Valida(valor) {
+  return normalizar(valor) === normalizar(SENHA_SETOR4);
+}
+
 export async function digest(valor) {
   const bytes = new TextEncoder().encode("RAM::ANS::" + normalizar(valor));
   const buffer = await crypto.subtle.digest("SHA-256", bytes);
@@ -215,6 +224,16 @@ export function lerAcessoSetor3() {
 
 export function salvarAcessoSetor3() {
   escrever(CHAVE_ACESSO_SETOR3, true);
+}
+
+const CHAVE_ACESSO_SETOR4 = "ram.acesso.setor4.v1";
+
+export function lerAcessoSetor4() {
+  return ler(CHAVE_ACESSO_SETOR4, false) === true;
+}
+
+export function salvarAcessoSetor4() {
+  escrever(CHAVE_ACESSO_SETOR4, true);
 }
 
 const CHAVE_LOG = "ram.log.v1";

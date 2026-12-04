@@ -216,6 +216,10 @@ O **RAM-036** fecha o jogo pedindo as seis chaves de setor — a chave do setor 
 
 O setor 03 exige a senha **`Carlito Pascoal`** antes de listar os pacotes.
 
+Depois do portão de 12 horas, o setor 04 exige uma segunda porta: a pergunta
+**“Qual a última frase que a Oribela fala no vídeo dela?”**, com a resposta
+**`Obrigada Carlito`**.
+
 ### Cooldown entre setores
 
 O sexto pacote de um setor carimba o instante em `ram.setores.v1`:

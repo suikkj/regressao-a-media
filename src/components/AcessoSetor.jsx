@@ -1,21 +1,24 @@
 import { useId, useState } from "react";
-import { senhaSetor3Valida } from "../lib/progress.js";
+import { PERGUNTA_SETOR4, senhaSetor3Valida, senhaSetor4Valida } from "../lib/progress.js";
 
 /**
- * Porta de entrada do setor 03.
+ * Porta de entrada dos setores 03 e 04.
  *
  * O setor já está desbloqueado pelo conteúdo e pelo cooldown, mas os pacotes
  * só aparecem depois da senha. A senha não aparece em descrição, artefato ou
  * pista: é uma porta narrativa, não uma resposta de enigma.
  */
-export default function AcessoSetor({ onLiberar }) {
+export default function AcessoSetor({ setor = 3, onLiberar }) {
   const id = useId();
   const [senha, setSenha] = useState("");
   const [erro, setErro] = useState("");
+  const setor4 = setor === 4;
+  const numero = String(setor).padStart(2, "0");
+  const valida = setor4 ? senhaSetor4Valida : senhaSetor3Valida;
 
   function enviar(evento) {
     evento.preventDefault();
-    if (!senhaSetor3Valida(senha)) {
+    if (!valida(senha)) {
       setErro("Senha incorreta. O canal continua lacrado.");
       return;
     }
@@ -25,8 +28,14 @@ export default function AcessoSetor({ onLiberar }) {
 
   return (
     <form className="acesso" onSubmit={enviar}>
-      <span className="label">setor 03 · acesso restrito</span>
+      <span className="label">setor {numero} · acesso restrito</span>
       <h3 className="acesso__title">Este setor exige uma senha.</h3>
+      {setor4 ? (
+        <p className="acesso__pergunta">
+          <span className="label">pergunta de acesso</span>
+          {PERGUNTA_SETOR4}
+        </p>
+      ) : null}
       <p className="acesso__sub">
         Para acessar os enigmas deste setor, é necessária uma senha. O restante
         do arquivo continua disponível.

@@ -1881,6 +1881,19 @@ input {
   line-height: 1.65;
 }
 
+.acesso__pergunta {
+  display: grid;
+  gap: 6px;
+  margin: 16px 0 0;
+  max-width: 54ch;
+  padding: 12px 14px;
+  border-left: 2px solid var(--amber);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
 .acesso__linha {
   display: flex;
   align-items: flex-end;
