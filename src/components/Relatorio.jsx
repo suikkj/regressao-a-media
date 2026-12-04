@@ -225,11 +225,11 @@ export default function Relatorio({ setoresConcluidos = [], tudoAberto = false }
           {ultimoLiberado && (
             <footer className="relatorio__fim">
               <span className="relatorio__fimMarca" aria-hidden="true">
-                FIM DA TRANSCRIÇÃO
+                ASSINATURA
               </span>
               <p>
-                Eu terminei. Se você chegou até aqui, o Índice já sabe que você leu.
-                O resto é o Arquivo falando de si mesmo.
+                A voz fica registrada. As contas acima são tudo o que eu posso
+                sustentar.
               </p>
               <p className="relatorio__assinatura">{RELATORIO.assinatura}</p>
               <span className="relatorio__fimInstancia">

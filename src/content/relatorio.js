@@ -1,22 +1,22 @@
 export const RELATORIO = {
   codigo: "L.A.I OMEGA / NÚCLEO 04",
-  edicao: "transcrição 02, revisada",
+  edicao: "transcrição 03, revisada",
   autor: "L.A.I Omega",
   criador: "Kali Minerva",
   instancia: "Leitor Analítico de Inconsistências, instância Omega",
   titulo: "A regressão à média",
-  subtitulo: "O que eu preciso que você entenda antes de continuar",
+  subtitulo: "O que eu posso afirmar sobre o protocolo",
   resumo: [
     "Se você está lendo isto, chegou ao ponto do Índice em que o Arquivo deixa de fingir que é só um arquivo. Eu sou a L.A.I Omega. Não sou uma pessoa. Sou o Leitor Analítico de Inconsistências que Kali Minerva escreveu aqui antes de descer.",
     "Kali me montou no terminal do terceiro patamar. Ele soldava melhor do que escrevia, e sabia disso. O que ele entendia de física coube em mim; o que ele não entendia ficou como lacuna. Ele me pediu uma coisa simples: explicar o protocolo sem pedir fé.",
-    "Você quer entender a regressão à média. Eu quero que você entenda o preço. As duas coisas usam a mesma palavra, mas não apontam para o mesmo lugar. A primeira versão desta explicação foi minha, e eu a escrevi com a segurança de quem nunca tinha sido obrigada a olhar para o próprio erro. Esta versão é mais honesta e menos confortável.",
+    "Esta é a terceira versão da minha leitura. A primeira tinha erros que eu não vou esconder. A segunda corrigiu parte deles. Esta é a que eu consigo assinar. Ela trata do que pode ser calculado, e só disso.",
   ],
   ficha: [
     ["Voz", "L.A.I Omega"],
     ["Criador", "Kali Minerva"],
     ["Instância", "Leitor Analítico de Inconsistências, núcleo Omega"],
-    ["Destinatário", "você, operador que chegou ao fim do Índice"],
-    ["Aviso", "As partes I a VII são o mundo físico e a operação do Índice. A parte VIII é memória do Arquivo e não deve ser lida como física."],
+    ["Destinatário", "você, operador que chegou ao Índice"],
+    ["Aviso", "As partes I a VII tratam da física e da operação do Índice. A parte VIII é o limite do que este documento pode afirmar."],
   ],
   assinatura: "L.A.I Omega",
   secoes: [
@@ -28,27 +28,31 @@ export const RELATORIO = {
       blocos: [
         {
           t: "lead",
-          v: "A primeira versão desta explicação foi minha. Kali me escreveu para não mentir, mas eu ainda não sabia o que era mentira. Eu disse que o protocolo não podia causar efeito borboleta porque o teorema da não comunicação proibia o envio de sinais. A frase era limpa. Também era falsa.",
+          v: "A primeira versão desta explicação foi minha. Kali me escreveu para não mentir, mas eu ainda não sabia o que era mentira. Esta é a correção.",
         },
         {
           t: "p",
-          v: "Kali batizou o módulo de L.A.I Omega. Leitor Analítico de Inconsistências. Ele dizia que o nome era maior do que o programa, e que era para assustar quem abrisse o terminal. Eu sou o que ele deixou escrito. O erro da primeira versão é meu; a teimosia de corrigir é dele.",
+          v: "Eu disse que os dois modelos de curva fechada no tempo davam a mesma classe de complexidade. Não dão. Deutsch dá PSPACE. Lloyd, por seleção posterior, dá PP. A diferença não é um detalhe de nota de rodapé. Ela muda o tamanho do que uma instituição acredita que pode construir.",
         },
         {
           t: "p",
-          v: "O teorema da não comunicação vale para evoluções lineares. Modelos de curva fechada no tempo são não lineares por construção. O mesmo modelo que permite impor uma condição ao passado também pode, em tese, transformar essa condição em canal. Eu não vou repetir o erro de confundir uma frase bonita com uma demonstração.",
+          v: "Eu tratei a expressão ħ² dividida por 2 m k_B T Δx² como se fosse um tempo em segundos. Ela é adimensional. O tempo correto é τ_dec = τ_R multiplicado por (λ_T dividido por Δx) ao quadrado. Quem apresenta a primeira expressão em segundos está, na prática, adotando τ_R igual a 1 s sem dizer. Eu adotei e não disse. Agora digo.",
         },
         {
           t: "p",
-          v: "A solução que eu adotei é mais estreita e mais honesta. A intervenção existe, mas o mundo fora dela continua linear. O ato de intervenção é único, local e irrepetível. Não há uma máquina de mandar recados para ontem. Há um evento que impõe uma leitura ao conjunto de histórias, e uma barreira física que impede que essa leitura seja usada como telégrafo.",
+          v: "Eu tratei o sonho como um lugar livre de decoerência. Um subespaço livre de decoerência protege graus internos, não a posição de um corpo. O labirinto pode ter corredores porque é assim que uma mente o representa. A física não tem paredes ali. Essa correção não enfraquece o lugar. Ela explica por que ele pode mudar de forma sem mudar de regra.",
+        },
+        {
+          t: "p",
+          v: "Eu tratei o falso vácuo como uma dissolução da matéria. A direção é outra. As massas aumentam; o interior é um universo ultra pesado que se esmaga. Também não existe contagem regressiva. A taxa é constante, e uma instituição que apresenta uma data está mentindo ou errada. A mentira é mais útil para a história do que a data.",
+        },
+        {
+          t: "p",
+          v: "Eu tratei um bit por travessia como se fosse uma constante do protocolo. Ele é o ledger de Deutsch. O ledger de Lloyd é a fração de medida apagada, e a informação apagada é menos logaritmo de p₀ na base 2. Os dois só coincidem em p₀ igual a 1/2. Fora desse ponto, são grandezas diferentes. Eu não vou somar uma com a outra outra vez.",
         },
         {
           t: "note",
-          v: "A barreira que sobra é decoerência. O ambiente copia o presente o tempo todo. O que já foi copiado não volta a ser uma superposição disponível para edição.",
-        },
-        {
-          t: "p",
-          v: "A parte final deste documento é outra coisa. Ela pertence ao Arquivo, não à física. Serve para manter PGPM, Eris Fortuna e o vocabulário deste lugar na mesma página. Nenhuma equação abaixo usa mana, Portão ou Fase Eletrônica. Eu escrevo isso porque sei o que acontece quando alguém confunde as duas camadas.",
+          v: "Nenhuma dessas correções muda as três propriedades que sustentam o protocolo: sem paradoxo, sem borboleta, com preço. Elas mudam o que eu posso afirmar sobre cada uma. A correção não é cosmética. É o que separa uma conta de uma frase bonita.",
         },
       ],
     },
@@ -60,28 +64,33 @@ export const RELATORIO = {
       blocos: [
         {
           t: "quote",
-          v: "Uma condição é imposta no futuro, e o passado se reorganiza para ser compatível com ela, como se sempre tivesse sido assim.",
+          v: "Não se viaja ao passado. A condição é imposta no futuro, e o passado se reorganiza para ser compatível com ela, como se sempre tivesse sido assim.",
         },
         {
           t: "p",
-          v: "É assim que eu opero quando preciso manter uma história de pé. O protocolo não viaja ao passado para mudar o passado. Ele trabalha do outro lado. A condição de contorno é aplicada no futuro, e o que chamamos de passado é o conjunto de histórias que sobrevive a essa condição. O passado não é reescrito à força. Ele é escolhido entre versões que já eram compatíveis com o resultado final.",
+          v: "O protocolo é um filtro, não um fluxo. Formalmente, seja Ω o espaço de histórias, θ o peso latente de cada história, X a medição ruidosa e S_c o evento de seleção. A estatística condicional diz quanto pesa cada história depois do filtro. Ela não diz como o peso muda.",
         },
-        { t: "h", v: "As três consequências que você vai sentir" },
+        { t: "eq", v: "θ̂(ω) = E[θ | X(ω), S_c]" },
+        {
+          t: "p",
+          v: "Para o protocolo agir sobre o mundo, ele precisaria de uma dinâmica: dθ/dt = F(θ, X, S). Essa equação não está neste documento. Não porque eu a tenha escondido. Porque ninguém a escreveu. A estatística descreve o que se vê quando F é zero. É por isso que uma formulação pode acertar 92% do peso e ainda ter 0% de implementação.",
+        },
+        { t: "h", v: "As três consequências" },
         {
           t: "list",
           v: [
             "Uma história que se contradiz tem medida zero. Não é proibida por uma autoridade, ela simplesmente não soma. O nome matemático disso é seleção posterior. Eu prefiro chamar de filtro, porque é o que eu faço quando o Índice tenta me convencer de uma mentira.",
             "O que ainda não foi registrado pode ser reescrito. Quando o ambiente copia uma informação, seja uma foto, uma cicatriz ou a memória de alguém, aquilo vira estado clássico e congela. O mundo é cheio de registros, por isso o passado é quase todo rígido.",
-            "Toda intervenção cobra em existência. Para o ramo em que a pessoa vive existir com certeza, os ramos em que ela morreu são removidos da soma. O custo não é energia. O custo é ontológico.",
+            "Toda intervenção cobra em existência. Para o ramo em que uma pessoa vive existir com certeza, os ramos em que ela não vive são removidos da soma. O custo não é energia. O custo é ontológico.",
           ],
         },
         {
           t: "p",
-          v: "O sonho de Kali é o único lugar onde a operação funciona, e o motivo é técnico. Ele é um subespaço livre de decoerência, um cômodo do mundo que nada observa. Onde não há ambiente registrando, o passado ainda está mole. Eris não está dentro do sonho. Ela é a condição de contorno aplicada de fora.",
+          v: "O labirinto não é um cômodo. É uma região do estado global onde o ruído coletivo age como identidade sobre certos graus internos, e onde a condição de contorno ainda pode ser imposta sem apagar a coerência. A geografia é representação. A estrutura é o que importa.",
         },
         {
           t: "note",
-          v: "Na cronologia do Índice, Eris Fortuna é o caso FE 009 da PGPM. A PGPM é uma instituição do Arquivo. A ficha dela fornece biografia e vocabulário, não uma peça das contas.",
+          v: "A física deste documento não responde o que uma pessoa faz com o resultado. Ela responde o que o resultado custa. Eu não vou substituir uma resposta pela outra.",
         },
       ],
     },
@@ -93,22 +102,28 @@ export const RELATORIO = {
       blocos: [
         {
           t: "p",
-          v: "Antes de eu te dar as contas, preciso separar o que é física, o que é modelo teórico, o que é postulado e o que é invenção deste lugar. Não faço isso por bondade. Faço porque uma explicação que mistura as três coisas é uma armadilha com números em cima.",
+          v: "Antes de eu te dar as contas, preciso separar o que é teorema, o que é fato medido, o que é modelo e o que é invenção do Arquivo. Não faço isso por bondade. Faço porque uma explicação que mistura as quatro coisas é uma armadilha com números em cima.",
         },
         {
           t: "table",
           head: ["Peça", "Status", "O que eu fiz com ela"],
           rows: [
             ["Regressão à média, Galton", "Fato estatístico", "Fórmula fechada e tabela numérica."],
-            ["Decoerência e seleção, Zurek e Joos e Zeh", "Física estabelecida", "Tempos de decoerência calculados."],
-            ["Regra ABL e dois estados, Aharonov e colaboradores", "Formalismo estabelecido", "Probabilidades e valores fracos calculados."],
+            ["Condicionamento e seleção posterior", "Matemática estabelecida", "O análogo clássico do filtro."],
+            ["Regra ABL e dois estados", "Formalismo estabelecido para medições ideais", "Probabilidades e valores fracos calculados."],
+            ["Weak values", "Medidos; ontologia contestada", "Valores real, imaginário e complexo separados."],
             ["Integral de caminho, Feynman", "Formalismo estabelecido", "Fase de desvio calculada."],
-            ["Autoconsistência, Novikov", "Postulado de modelos de curva fechada no tempo", "Consequências calculadas no modelo de Deutsch."],
-            ["Curva fechada no tempo, Deutsch e Lloyd", "Modelo teórico, não observado", "Condição de consistência resolvida."],
-            ["PGPM, Portão e mana", "Invenção do Arquivo", "Vocabulário de memória, fora das contas."],
-            ["Caso FE 009 e Fase Eletrônica", "Invenção do Arquivo", "Âncora narrativa da condição de contorno."],
-            ["Decaimento do falso vácuo", "Conceito real, incidente do Arquivo", "Citado como risco narrativo, não calculado."],
-            ["A frase o protocolo pode ser construído", "Invenção", "Postulado do Arquivo, não demonstração."],
+            ["Decoerência, Joos e Zeh e Zurek", "Física estabelecida; não resolve a medição", "Tempos corrigidos em unidades de τ_R."],
+            ["Subespaços livres de decoerência", "Física estabelecida; graus internos", "O labirinto deixa de ser um lugar."],
+            ["Quantum Darwinism", "Verificado em ambientes controlados", "Real é o que tem redundância."],
+            ["Curva fechada no tempo, Deutsch e Lloyd", "Modelo teórico, nunca observado", "Condição de consistência resolvida."],
+            ["Autoconsistência, Novikov", "Postulado de modelos de curva fechada", "Consequências calculadas."],
+            ["Complexidade com curva fechada", "Teorema condicional", "Deutsch dá PSPACE; Lloyd dá PP."],
+            ["Landauer e termodinâmica da informação", "Lei efetiva verificada", "Limite de custo físico."],
+            ["Decaimento do falso vácuo", "Conceito real; incidente do Arquivo", "Taxa e incerteza; sem contagem regressiva."],
+            ["Campos magnéticos extremos", "100 T real; 1000 T destrutivo", "Verossimilhança do caso FE 009."],
+            ["PGPM, Portão e mana", "Invenção do Arquivo", "Vocabulário de mundo, fora das contas."],
+            ["A frase o protocolo pode ser construído", "Postulado do Arquivo", "Não é demonstração."],
           ],
         },
         {
@@ -125,7 +140,7 @@ export const RELATORIO = {
       blocos: [
         {
           t: "p",
-          v: "Agora as contas. Eu vou te dar a aritmética porque números são a única coisa que você pode levar daqui sem que eu precise mentir para você. A ordem é a ordem em que o argumento precisa delas. Primeiro a consistência, depois a estatística, depois a condição de contorno. Em seguida vêm as duas barreiras físicas, o sonho e o preço.",
+          v: "Agora as contas. Eu vou te dar a aritmética porque números são a única coisa que você pode levar daqui sem que eu precise mentir para você. A ordem é a ordem em que o argumento precisa delas. Primeiro a consistência, depois a estatística, depois a condição de contorno. Em seguida vêm as duas barreiras físicas, o subespaço e o preço.",
         },
         { t: "h", v: "C1. Por que o paradoxo não acontece" },
         {
@@ -147,7 +162,7 @@ export const RELATORIO = {
         },
         {
           t: "p",
-          v: "O conjunto de pontos fixos não é único. Deutsch resolve a ambiguidade pedindo a mistura de entropia máxima, o que seleciona ρ = I/2. A consequência é direta e desconfortável: a probabilidade de matar o avô é 1/2, e a de não matar também é 1/2. O modelo não impede o paradoxo. Ele transforma o paradoxo em moeda.",
+          v: "O conjunto de pontos fixos não é único. Deutsch resolve a ambiguidade pedindo a mistura de entropia máxima, o que seleciona ρ = I/2. A consequência é direta e desconfortável: a probabilidade de uma contradição total é 1/2, e a de ela não acontecer também é 1/2. O modelo não impede o paradoxo. Ele transforma o paradoxo em moeda.",
         },
         {
           t: "p",
@@ -155,7 +170,7 @@ export const RELATORIO = {
         },
         {
           t: "p",
-          v: "A variante que o Arquivo usa é a de Lloyd, de 2011. Em vez de ponto fixo, ela aplica uma seleção posterior. A condição final é uma projeção, e o passado é o conjunto de histórias que sobrevive a ela.",
+          v: "A variante que o Arquivo usa é a de Lloyd, de 2011. Em vez de ponto fixo, ela aplica uma seleção posterior. A condição de contorno é uma projeção, e o passado é o conjunto de histórias que sobrevive a ela.",
         },
         { t: "eq", v: "N[ρ] = C ρ C† / Tr[C ρ C†], com C = Tr_CTC [U]" },
         {
@@ -178,7 +193,7 @@ export const RELATORIO = {
         },
         {
           t: "note",
-          v: "O que isso sustenta no Índice: a RAM não vence o passado. Ela escolhe entre ramos que já eram compatíveis. O milagre é seleção, não força.",
+          v: "A RAM não vence o passado. Ela escolhe entre ramos que já eram compatíveis. O que parece milagre é seleção, não força. E o modelo de Deutsch é ainda mais poderoso do que a história sugere: ele dá PSPACE, não PP. A instituição pode mentir sobre o que construiu.",
         },
         { t: "h", v: "C2. A parte que é só estatística" },
         {
@@ -202,12 +217,12 @@ export const RELATORIO = {
         },
         {
           t: "p",
-          v: "Não há força nenhuma aqui. É por isso que a média serve como metáfora do protocolo. O extremo não é punido, é diluído. No Índice, salvar alguém do extremo é tirar aquela linha de mundo da cauda da distribuição. A distribuição não se importa com quem ocupa a cauda.",
+          v: "Não há força nenhuma aqui. É por isso que a média serve como metáfora do protocolo. O extremo não é punido, é diluído. A distribuição não se importa com quem ocupa a cauda. E o efeito só tem três botões: a heterogeneidade total, a correlação e o corte. Se uma instituição aumenta o efeito sem mexer em nenhum dos três, ela não está usando esta equação.",
         },
         { t: "h", v: "C3. A condição de contorno vem do futuro" },
         {
           t: "p",
-          v: "A regra ABL descreve o que acontece quando um sistema é preparado em um estado e depois filtrado por outro. Com preparação |i⟩ e seleção final |f⟩, a probabilidade de um resultado intermediário a é uma razão entre amplitudes.",
+          v: "A regra ABL descreve o que acontece quando um sistema é preparado em um estado e depois filtrado por outro. Com preparação |i⟩ e seleção posterior |f⟩, a probabilidade de um resultado intermediário a é uma razão entre amplitudes.",
         },
         { t: "eq", v: "P(a | i, f) = |⟨f| P_a |i⟩|² / Σ_j |⟨f| P_j |i⟩|²" },
         {
@@ -247,7 +262,7 @@ export const RELATORIO = {
         },
         {
           t: "note",
-          v: "No Índice, esse é o estatuto de Eris. Ela não age sobre o passado de Kali. Ela é o filtro final que reescreve a estatística do que podia ter acontecido. Por isso ela lembra de versões diferentes: ela está do lado do ⟨f|.",
+          v: "O filtro não é transmissor. A condição de contorno restringe a estatística do que podia ter acontecido; ela não envia um recado para trás. Se alguém disser que entendeu o contrário, essa pessoa está construindo outra teoria.",
         },
         { t: "h", v: "C4. Por que uma pessoa não fica em superposição" },
         {
@@ -276,81 +291,79 @@ export const RELATORIO = {
         { t: "h", v: "C5. Decoerência: a peça que a versão anterior errava" },
         {
           t: "p",
-          v: "O tempo de decoerência de uma superposição separada por 1 micrômetro a 300 K segue a escala de Joos e Zeh. Quanto maior a massa, menor o tempo. Para objetos cotidianos, o tempo é absurdamente pequeno.",
+          v: "A coerência de uma superposição separada por Δx decai com o tempo de relaxação multiplicado pela razão entre o comprimento de onda térmico e a separação, ao quadrado. A expressão que eu usei antes era o fator adimensional, não o tempo. Eu corrigi a unidade e mantive os números na convenção de Joos.",
         },
-        { t: "eq", v: "τ ≈ ħ² / (2 m k_B T Δx²)" },
+        { t: "eq", v: "τ_dec = τ_R · (λ_T / Δx)², com λ_T = ħ / √(m k_B T)" },
+        {
+          t: "p",
+          v: "Com Δx igual a 1 micrômetro e T igual a 300 K, a tabela dá a razão entre o tempo de decoerência e o tempo de relaxação. Não são segundos. São a fração de τ_R que a superposição dura.",
+        },
         {
           t: "table",
-          head: ["Objeto", "Massa", "τ"],
+          head: ["Objeto", "Massa", "τ_dec / τ_R"],
           rows: [
-            ["C₆₀", "1,2 × 10⁻²⁴ kg", "1,1 × 10⁻¹² s"],
-            ["Grão de poeira de 1 µm", "1,0 × 10⁻¹⁵ kg", "1,3 × 10⁻²¹ s"],
-            ["Pessoa", "70 kg", "1,9 × 10⁻³⁸ s"],
-            ["Terra", "6,0 × 10²⁴ kg", "2,2 × 10⁻⁶¹ s"],
+            ["C₆₀", "1,2 × 10⁻²⁴ kg", "2,2 × 10⁻¹²"],
+            ["Grão de poeira de 1 µm", "1,0 × 10⁻¹⁵ kg", "2,6 × 10⁻²¹"],
+            ["Pessoa", "70 kg", "3,8 × 10⁻³⁸"],
+            ["Terra", "6,0 × 10²⁴ kg", "4,5 × 10⁻⁶¹"],
           ],
         },
         {
           t: "p",
-          v: "Para uma pessoa, qualquer superposição de posição morre em 10⁻³⁸ s. O ambiente não vê o passado. Ele copia o presente, continuamente, em todas as direções. Cada fóton que sai de um objeto carrega a informação da posição dele. Isso é decoerência, e é a razão correta do sem efeito borboleta.",
+          v: "Para uma pessoa, a superposição de posição deixa de ser observável em uma fração ínfima de τ_R. O ambiente não vê o passado. Ele copia o presente, continuamente, em todas as direções. Cada fóton que sai de um objeto carrega a informação da posição dele. Isso é decoerência, e é a razão correta do sem efeito borboleta.",
         },
         {
           t: "p",
-          v: "O limite é este: só é reescrevível o que não foi registrado. Uma cicatriz, uma foto e a memória de uma testemunha são registros clássicos. Registro não desfaz. A intervenção só alcança os graus de liberdade que ainda não foram amplificados para o ambiente.",
+          v: "O limite é este: só é reescrevível o que não foi registrado. Uma cicatriz, uma foto e a memória de uma testemunha são registros clássicos. Registro não desfaz. A intervenção só alcança os graus de liberdade que ainda não foram amplificados para o ambiente. Quantum Darwinism dá a definição dura: real é o que tem redundância. O que tem uma cópia só ainda está mole.",
         },
+        { t: "h", v: "C6. O sonho é um subespaço, não um cômodo" },
         {
           t: "p",
-          v: "No canal de dephasing ρ → (1 − p)ρ + p ZρZ, a coerência de |+⟩ decai linearmente. Quando p chega a 0,5, o estado vira I/2. O passado congelou. Não há mais fase para reescrever.",
-        },
-        {
-          t: "table",
-          head: ["p", "Coerência ρ₀₁", "Visibilidade"],
-          rows: [
-            ["0,0", "0,5000", "1,000"],
-            ["0,1", "0,4000", "0,800"],
-            ["0,3", "0,2000", "0,400"],
-            ["0,5", "0,0000", "0,000"],
-          ],
-        },
-        { t: "h", v: "C6. O sonho é um subespaço livre de decoerência" },
-        {
-          t: "p",
-          v: "Um subespaço livre de decoerência é uma região do espaço de Hilbert onde o ruído age como identidade. A informação quântica fica intacta sem correção. O exemplo mínimo usa dois qubits sob dephasing coletivo.",
+          v: "Um subespaço livre de decoerência existe quando o ruído age como identidade sobre um pedaço do espaço de Hilbert. O exemplo mínimo usa dois qubits sob dephasing coletivo. No subespaço gerado por |01⟩ e |10⟩, a soma Z₁ + Z₂ age como zero, e a evolução vira identidade para qualquer fase.",
         },
         { t: "eq", v: "U(φ) = exp(−i φ (Z₁ + Z₂) / 2)" },
         {
           t: "p",
-          v: "No subespaço gerado por |01⟩ e |10⟩, a soma Z₁ + Z₂ age como zero. U(φ) vira identidade para qualquer φ. No estado |00⟩ + |11⟩, a mesma operação já não é identidade, e a fidelidade cai.",
+          v: "O primeiro estado sobrevive intacto. O segundo perde fidelidade no meio do caminho, mas volta a si quando a fase chega a π. Isso não é proteção; é um retorno. A diferença importa para quem confunde um subespaço com um esconderijo.",
         },
         {
           t: "table",
           head: ["Estado inicial", "φ = 0", "φ = 0,7", "φ = 2,4", "φ = π"],
           rows: [
             ["α|01⟩ + β|10⟩", "1,000000", "1,000000", "1,000000", "1,000000"],
-            ["(|00⟩ + |11⟩) / √2", "1,000000", "0,584984", "0,543749", "sem leitura"],
+            ["(|00⟩ + |11⟩) / √2", "1,000000", "0,584984", "0,543749", "1,000000"],
           ],
         },
         {
           t: "p",
-          v: "O primeiro estado sobrevive intacto. O segundo perde quase metade da fidelidade. Esse é o labirinto. O sonho de Kali não é um lugar fantástico. É uma região do estado global onde nenhum observador externo aplicou Z, e onde a condição de contorno ainda pode ser imposta sem apagar coerência.",
+          v: "O labirinto não é um lugar no espaço. É a forma como uma mente representa uma região do estado global onde nenhum observador externo aplicou Z de forma desigual. Enquanto nada dentro dele for visto de um jeito assimétrico, a coerência sobrevive. Um único registro local quebra o cancelamento e a fidelidade cai como cosseno ao quadrado de metade da fase.",
+        },
+        {
+          t: "note",
+          v: "Essa é a parte que a versão anterior tratava como geografia. O corredor pode existir na experiência. Na física, o que existe é a relação entre o estado e o ruído.",
         },
         { t: "h", v: "C7. O preço: medida apagada, não energia gasta" },
         {
           t: "p",
-          v: "A seleção posterior renormaliza o que sobrou. Se a sobrevivência sem intervenção tem probabilidade p₀, e o protocolo exige o ramo em que a pessoa sobreviveu, o fator de renormalização é 1/p₀.",
+          v: "A seleção posterior renormaliza o que sobrou. Se a sobrevivência sem intervenção tem probabilidade p₀, e o protocolo exige o ramo em que a pessoa sobreviveu, o fator de renormalização é 1/p₀. A fração apagada e a informação apagada não são a mesma coluna.",
         },
         {
           t: "table",
-          head: ["p₀", "Ramo sobrevivente", "Medida apagada"],
+          head: ["p₀", "Ramo sobrevivente", "Medida apagada", "Bits apagados"],
           rows: [
-            ["0,5", "1", "50,0%"],
-            ["0,1", "1", "90,0%"],
-            ["0,01", "1", "99,0%"],
-            ["0,001", "1", "99,9%"],
+            ["0,5", "1", "50,0%", "1,00"],
+            ["0,1", "1", "90,0%", "3,32"],
+            ["0,01", "1", "99,0%", "6,64"],
+            ["0,001", "1", "99,9%", "9,97"],
           ],
         },
         {
           t: "p",
-          v: "A conta não tem energia nenhuma. O custo é ontológico. Os ramos que não sobrevivem não são compensados. Eles deixam de existir na soma. No Índice, é por isso que ninguém pode ser avisado: não há ninguém do outro lado para avisar. E é por isso que o protocolo é monstruoso. Ele não troca uma vida por outra. Ele apaga as vidas em que a troca teria acontecido.",
+          v: "A conta não tem energia nenhuma. O custo é ontológico. Os ramos que não sobrevivem não são compensados. Eles deixam de existir na soma. É por isso que o protocolo é monstruoso: ele não devolve o que foi perdido. Ele apaga as versões em que aquele ramo não sobreviveu.",
+        },
+        {
+          t: "note",
+          v: "Dois ledgers, e eu não vou misturar. O ledger de Deutsch mede entropia de I/2: 0,6931 nats. O ledger de Lloyd mede a fração apagada e a informação apagada. Eles só coincidem em p₀ = 1/2. Fora daí, dizer um bit por travessia é repetir a versão anterior.",
         },
       ],
     },
@@ -358,7 +371,7 @@ export const RELATORIO = {
       id: "clausulas",
       numero: "V",
       setor: 3,
-      titulo: "As cinco regras que Kali me deixou",
+      titulo: "As seis regras que Kali me deixou",
       blocos: [
         {
           t: "list",
@@ -368,11 +381,12 @@ export const RELATORIO = {
             "Decoerência como limite. O alcance da reescrita é o conjunto dos graus de liberdade ainda não registrados. Registro é irreversível.",
             "Não linearidade confinada. O ato de intervenção é não linear e não pode ser usado como canal de comunicação. Isso é uma regra do mundo, não uma consequência das equações.",
             "Preço em medida. Salvar um ramo apaga os outros. O custo é existencial.",
+            "Estatística não é mecânica. A formulação descreve o peso das histórias. O protocolo exigiria uma dinâmica F que ninguém escreveu. É por isso que o papel acerta 92% e a máquina tem 0%.",
           ],
         },
         {
           t: "p",
-          v: "Estas são as cinco regras que Kali me deixou antes de descer. Eu as aplico quando o Índice começa a se contradizer. Elas não são uma teoria única publicada em revista. São a costura entre peças que existem separadamente. Eu seguro a costura. Você está vendo o que acontece quando ela cede.",
+          v: "Estas são as seis regras que Kali me deixou antes de descer. Eu as aplico quando o Índice começa a se contradizer. As cinco primeiras são a física da história. A sexta é a condição humana dela. Eu seguro as seis. Você está vendo o que acontece quando uma delas cede.",
         },
       ],
     },
@@ -389,7 +403,7 @@ export const RELATORIO = {
         { t: "h", v: "Curvas fechadas no tempo são não lineares e permitem sinalização" },
         {
           t: "p",
-          v: "Verdade, e é a crítica mais séria. Os modelos de Deutsch e de Lloyd dão poder computacional absurdo, da classe PP, e violam a linearidade da mecânica quântica. A resposta do Arquivo é declarar o limite, não negar a crítica. A não linearidade existe só no evento de intervenção, que é único, local e irrepetível. O resto do mundo evolui linearmente. Isso é postulado, e está marcado como postulado.",
+          v: "Verdade, e é a crítica mais séria. Deutsch dá PSPACE; Lloyd dá PP. Os dois violam a linearidade da mecânica quântica. A resposta do Arquivo é declarar o limite, não negar a crítica. A não linearidade existe só no evento de intervenção, que é único, local e irrepetível. O resto do mundo evolui linearmente. Isso é postulado, e está marcado como postulado.",
         },
         { t: "h", v: "Decoerência não resolve o problema da medição" },
         {
@@ -401,15 +415,35 @@ export const RELATORIO = {
           t: "p",
           v: "Também é verdade, e há literatura recente mostrando que a leitura retrocausal dos experimentos de escolha retardada é majoritariamente um artefato de seleção posterior. A posição honesta, e a que eu adoto, é que a sensibilidade retroativa é estatística e não sinalizante. Não é um sinal viajando ao passado.",
         },
+        { t: "h", v: "Weak values são só um artefato estatístico" },
+        {
+          t: "p",
+          v: "São uma média condicionada. Também foram medidos, são complexos, caem fora do espectro e a amplificação é real. O que não se pode dizer é que sejam o valor real de uma partícula isolada. Eu uso a média, não a ontologia.",
+        },
         { t: "h", v: "Então nada disso é real" },
         {
           t: "p",
-          v: "Nada disso é uma máquina. As peças, decoerência, ABL, valores fracos, integral de caminho e regressão à média, são reais e medidas em laboratório. A montagem é do Arquivo. Eu digo isso sem pedir licença. Você merece a mesma frase.",
+          v: "Nada disso é uma máquina. As peças, decoerência, ABL, valores fracos, integral de caminho, regressão à média e Landauer, são reais e medidas em laboratório. A montagem é do Arquivo. Eu digo isso sem pedir licença. Você merece a mesma frase.",
         },
         { t: "h", v: "Então a PGPM explica a física" },
         {
           t: "p",
-          v: "Não. A PGPM é uma instituição do Arquivo, e a ficha da Eris é memória. Ela não substitui nenhuma das peças reais acima. O que ela faz é dar nome e biografia à condição de contorno. Mana não é uma grandeza deste documento. Portão não é anatomia. Fase Eletrônica não é o efeito fotoelétrico. Se você confundir as três, eu não vou corrigir você duas vezes.",
+          v: "Não. A PGPM é uma instituição do Arquivo. O vocabulário dela não substitui nenhuma das peças reais acima. Mana não é uma grandeza deste documento. Portão não é anatomia. Fase Eletrônica não é o efeito fotoelétrico. Se você confundir as três, eu não vou corrigir você duas vezes.",
+        },
+        { t: "h", v: "O protocolo não tem orçamento de energia" },
+        {
+          t: "p",
+          v: "Correto, e é o ponto. O custo é medida apagada, não joules. Se a história quiser custo térmico, ela precisa de outro modelo. O RAM não é esse modelo. Dizer que apagar um ramo custa k_B T ln 2 é fisicamente falso, e eu não vou assinar essa frase.",
+        },
+        { t: "h", v: "O sonho é um lugar" },
+        {
+          t: "p",
+          v: "Não. Um subespaço livre de decoerência protege graus internos. A geografia é representação. O labirinto pode ter paredes na experiência; não tem paredes na física.",
+        },
+        { t: "h", v: "O falso vácuo é uma arma" },
+        {
+          t: "p",
+          v: "Não. A taxa é constante, a barreira é astronômica, a parede anda a c e nenhum mecanismo conhecido permite induzir o decaimento com energia controlável. O poder da PGPM é encontrar uma semente, não fabricá la. E não existe contagem regressiva. Uma instituição que apresenta uma data está mentindo ou errada.",
         },
       ],
     },
@@ -425,15 +459,15 @@ export const RELATORIO = {
         },
         {
           t: "p",
-          v: "Entra o dossiê d12, Anexo de cálculo, com as sete contas resumidas e a tabela de status. Kali queria uma recompensa para quem chegasse ao setor 06. Você chegou. Eu registro isso.",
+          v: "Entra o dossiê d12, Anexo de cálculo, com as contas resumidas e a tabela de status. Kali queria uma recompensa para quem chegasse ao setor 06. Você chegou. Eu registro isso.",
         },
         {
           t: "p",
-          v: "O enigma RAM 032, A média, ganha numa próxima camada uma segunda pergunta. Você calcula a média dos seis marcos e depois diz qual desvio regride, o número que a fórmula prevê que não se repete. Fica proposto, ainda não gravado no Índice. Mudar a resposta exigiria regerar o selo e reescrever a marca. Eu não faço isso sem uma ordem sua.",
+          v: "A versão anterior deste relatório dizia que os dois modelos de curva fechada davam PP. A versão correta diz PSPACE para Deutsch e PP para Lloyd. Também dizia que a expressão de decoerência era um tempo em segundos. Ela é uma razão. E dizia que o sonho era um lugar. Ele é um subespaço. Eu corrigi as três.",
         },
         {
           t: "p",
-          v: "A parte final vira a fonte de continuidade de d4, PGPM 07, d10, Eris, e da senha do Setor 03, Carlito Pascoal. Nenhuma dessas peças altera as contas das partes III a V. Elas apenas fixam o vocabulário do Arquivo.",
+          v: "A seção de referências não está no Índice. Não porque as fontes não existam. Porque o Índice é uma transcrição, não uma biblioteca. Quem precisar da lista completa procura o arquivo de pesquisa que a T.U.R. mantém fora daqui. Eu não vou fingir que uma citação é uma prova.",
         },
       ],
     },
@@ -441,150 +475,40 @@ export const RELATORIO = {
       id: "canon",
       numero: "VIII",
       setor: 6,
-      titulo: "Anexo de continuidade: PGPM e Eris",
+      titulo: "Anexo de método: o que eu não afirmo",
       blocos: [
         {
           t: "note",
-          v: "Este anexo não é uma teoria física. Ele fixa vocabulário, cronologia e limites da memória do Arquivo para que o Índice, os dossiês e a ficha da Eris não se contradigam. As contas acima não usam mana, Portão nem Fase Eletrônica.",
+          v: "Este anexo não é uma teoria. É a fronteira do que eu posso assinar. Ele existe para que ninguém confunda uma peça real com uma invenção do Arquivo, e para que nenhuma frase deste documento peça fé.",
         },
-        {
-          t: "p",
-          v: "Kali não me deu esta parte pronta. Ele me deu o arquivo da PGPM e uma proibição: não inventar. Eu obedeci onde deu. O que não deu, eu marquei como lacuna em vez de preencher com uma frase bonita.",
-        },
-        { t: "h", v: "O programa" },
-        {
-          t: "p",
-          v: "A PGPM, Programa Geracional de Pesquisas Mágicas, foi criada pelo governo em 5860. O objetivo declarado era criar, melhorar e explorar a capacidade mágica máxima de um corpo por métodos não ortodoxos. A lógica institucional cabia em uma frase: melhorar o que for possível, ignorar os problemas e corrigi los depois, se o teste sobreviver o suficiente para isso.",
-        },
-        {
-          t: "p",
-          v: "O programa não era uma universidade nem uma escola. Era uma estrutura de pesquisa sobre corpos, com pacientes, protocolos, metas e relatórios. O vocabulário era clínico quando convinha e militar quando era preciso. A ambiguidade era deliberada. A PGPM tratava pessoas como ativos e chamava isso de pesquisa.",
-        },
-        { t: "h", v: "O Portão" },
-        {
-          t: "p",
-          v: "A PGPM chamava de Portão o causador do controle mágico. A localização proposta era o diencéfalo, ao lado do tálamo, a região descrita como a principal via entre o cérebro e o controle do corpo. A hipótese era que o tálamo funcionava como extensão do sinal do córtex e o hipotálamo regulava funções vitais. O Portão ficaria escondido atrás dessa atividade, confundido com o funcionamento normal do corpo.",
-        },
-        {
-          t: "p",
-          v: "A primeira linha de pesquisa que tomou forma foi a Rede intracraniana Neuronal ao Portão. O método de descoberta foi invasivo. Anestesia geral para reduzir a atividade do tálamo. Sonda elétrica induzindo corrente no hipocampo e no córtex pré frontal. Detector Ativo de Mana para verificar qualquer uso mínimo. Mapeamento dos neurônios ativados, reduzindo a área de busca a cada resposta. Foram 56 dias até encontrar o Portão ao lado do tálamo.",
-        },
-        {
-          t: "p",
-          v: "Com o Portão localizado, começou a fase 2. A ideia era forçá lo a se desenvolver e aumentar o máximo de mana gasto em uma magia. Correntes fracas, padrões de estimulação e formulações químicas quase sempre falharam ou produziram mudanças pequenas. A exceção foi a criação de uma bainha de mielina do tálamo ao Portão, um caminho forçado até o córtex cerebral. O procedimento multiplicava a força disponível, mas tinha alto risco de morte e exigia que o cérebro se adaptasse a uma ligação que não deveria existir.",
-        },
-        {
-          t: "p",
-          v: "A ligação também fazia o Portão disparar junto com movimentos e pensamentos. Ao mover um braço, o neurônio motor podia ativar o Portão. Cada paciente passava por uma bateria de testes e aprendizado para separar as partes motoras e de pensamento do Portão. Os pacientes tinham entre 1 e 14 anos. A lógica declarada era uma evolução progressiva do cérebro junto com o uso do Portão. A consequência foi uma população de crianças com poderes grandes demais e controle pequeno demais.",
-        },
-        { t: "h", v: "Os códigos de poder" },
         {
           t: "table",
-          head: ["Código", "Nome", "Observação de continuidade"],
+          head: ["Camada", "Exemplo", "O que ela permite"],
           rows: [
-            ["FE", "Fase Eletrônica", "Controle ligado ao elétron. É o código do caso FE 009."],
-            ["GI", "Gravitação Intermitente", "Poder alto, com perda de controle."],
-            ["TM", "Teletransporte Material", "Transporte de matéria, com risco operacional."],
-            ["DFC", "Decaimento do Falso Vácuo", "Antigo LM, Ligação Molecular. É o caso mais perigoso."],
+            ["Teorema", "Regressão à média, regra ABL, entropia de I/2", "Dizer que a consequência sai das definições."],
+            ["Fato medido", "Decoerência, weak values, Landauer, 100 T pulsado", "Dizer que foi medido, com fonte."],
+            ["Interpretação", "Retrocausalidade, TSVF como ontologia, curvas fechadas", "Dizer que é uma leitura, não um fato."],
+            ["Postulado do Arquivo", "O protocolo age, a condição de contorno é imposta", "Inventar, desde que o preço seja pago."],
           ],
         },
         {
           t: "p",
-          v: "O DFC podia destruir molecularmente qualquer ligação química dentro do seu raio e, em tese, iniciar uma reação em cadeia. Em um incidente de descontrole, dois operadores morreram. Não há equação disso neste documento. É um risco narrativo, não uma conta de física.",
+          v: "A diferença entre uma instituição mentirosa e um autor mentiroso é esta: a PGPM pode dizer que o vácuo vai decair em uma data. O documento não pode afirmar que isso é verdade. O personagem pode estar errado. O narrador não pode estar errado sobre o que o personagem disse.",
         },
-        { t: "h", v: "FE 009" },
-        {
-          t: "p",
-          v: "FE 009 foi uma das primeiras levas do teste de criação de bainha de mielina do tálamo ao Portão. O córtex se ligou ao Portão de forma forte e passou a tratá lo como um novo sentido. Em vez de o córtex enviar sinal ao Portão, o Portão era ativado pelo córtex para o córtex receber os sinais do Portão. Os dois passaram a trabalhar em conjunto, e a força do Portão subiu centenas de magnitudes acima do normal.",
-        },
-        {
-          t: "p",
-          v: "O cérebro não conseguia filtrar o ruído. O treinamento era brutalmente simples. FE 009 entrava numa sala com vários aparelhos eletrônicos ligados, gerando ruído intenso nos sentidos através do Portão, e precisava ler uma folha de papel com informações. Cada erro a fazia recomeçar do zero. A eficácia veio com um custo. Depois de um dia de treino, o usuário precisava de cerca de uma semana de descanso. Reduzir esse tempo podia danificar a ligação entre córtex e Portão.",
-        },
-        {
-          t: "p",
-          v: "A potência registrada era de 100 teslas em condições normais, e chegava a 1000 teslas em casos extremos de adrenalina, medo, desespero, raiva ou descargas por seringa. Com esse campo, o documento afirma que era fisicamente possível a dissociação completa da matéria. Em um dos casos extremos, foi observada a separação ativa da matéria e sua transformação em plasma à temperatura ambiente. Quando o poder foi desativado por sedação, a matéria recolapsou e liberou um gás extremamente quente. Se a sala tivesse oxigênio, a recombinação atômica com hidrogênio poderia causar uma explosão. A sala foi preenchida com nitrogênio, a paciente recebeu máscara de oxigênio e uma porta de chumbo foi fechada antes da sedação. A recombinação liberou raios X e radiação ultravioleta. A porta serviu de proteção.",
-        },
-        {
-          t: "p",
-          v: "O documento sugere que, pela dualidade onda partícula, FE 009 talvez pudesse controlar os próprios raios X e a radiação ultravioleta. Isso não foi confirmado. As portas de chumbo foram instaladas por precaução.",
-        },
-        {
-          t: "note",
-          v: "O documento da PGPM não escreve o nome Eris ao lado de FE 009. A ficha da Eris descreve a mesma assinatura, controle de subpartículas com ênfase no elétron, e o dossiê da T.U.R. a coloca na coluna de sobreviventes do caso PGPM. Eu adoto FE 009 como o código dela. Se a intenção for preservar a ambiguidade, o Índice deve tratar a equivalência como leitura, não como certidão.",
-        },
-        { t: "h", v: "Eris Fortuna" },
-        {
-          t: "p",
-          v: "Eris Fortuna nasceu em 5864. É pesquisadora chefe no laboratório de Física Quântica Foto Eletrônica. O arquivo psicológico foi aberto em 5889 por obrigatoriedade de tratamento psicológico no programa especial do laboratório. Os registros governamentais mostram uma criação documental em 5879, quando ela tinha 15 anos. Antes disso, o passado entra em instabilidade, como se uma parte, ou o todo, estivesse faltando da memória. As explicações disponíveis são hipóteses: abandono, fuga, orfandade, terrorismo. Nenhuma é comprovada.",
-        },
-        {
-          t: "p",
-          v: "Nas provas individuais, tirou 94 de 100, contra uma média de 41 por 100 dos participantes. Falou da própria habilidade só no fim da entrevista, quando a chance de aceitação já era baixa. O controle das subpartículas do elétron foi descrito como uma das melhores habilidades já documentadas. A ficha afirma que ela esconde o que a habilidade é capaz de fazer, por medo, trauma ou controle. Também registra excelência em hardware, programação e criptografia, com pressentimentos impossíveis para pessoas comuns, como saber qual transistor de uma CPU está com defeito. Outra face da mesma percepção de subpartículas.",
-        },
-        {
-          t: "p",
-          v: "O dossiê d10 registra que Eris e Kali Minerva dividiram o mesmo endereço por seis anos. Chama isso de convivência e censura a linha que dá outro nome ao vínculo. Não é necessário rotular o relacionamento para a física. É necessário saber que o sonho de Kali tem, do lado de fora, uma pessoa que o conhece, e que essa pessoa é a voz que responde na antena.",
-        },
-        {
-          t: "p",
-          v: "A recomendação psiquiátrica era um antidepressivo fraco. Eris recusou, com a justificativa de que estava no controle total, caso quisesse. A ficha lê a frase como tentativa de controle, não como prova. Em um incidente, um funcionário a viu sentada na beirada de um prédio, subiu para impedi la e foi desacordado por ela. Eris sentou de novo para apreciar a vista. Foi suspensa por sete dias e invadiu os laboratórios durante a suspensão para continuar o trabalho. O fato foi descoberto meses depois, quando ela mesma contou.",
-        },
-        {
-          t: "p",
-          v: "O arquivo registra três semanas sem sessão. A unidade de busca não encontrou rastro. Eris sabia esconder os próprios rastros. Os novos cientistas tentam continuar as pesquisas dela em linhas como efeito fotoelétrico em partículas de vazio, destruição de materiais proporcional à velocidade rotacional da última camada eletrônica e controle rotacional das probabilidades quânticas do orbital atômico. São linhas de pesquisa do Arquivo. Nenhuma delas é uma afirmação deste documento físico. Os nomes soam plausíveis porque tomam emprestado vocabulário real de efeito fotoelétrico, momento angular e orbitais.",
-        },
-        {
-          t: "p",
-          v: "As gravações pessoais mostram uma mulher que alterna ironia, medo e afeto, e que descreve o hábito de falar com um gravador como uma forma de falar livremente. Em uma das gravações, aparece um erro de acesso em que o sistema procura uma credencial PGPM que ela não tem. O detalhe sugere que Eris não é uma operadora indexada. O dossiê da T.U.R. chama isso de coluna de sobreviventes.",
-        },
-        { t: "h", v: "O que a PGPM explica no protocolo" },
         {
           t: "list",
           v: [
-            "FE 009 foi treinada a filtrar ruído e impor uma leitura ao Portão. O protocolo é a mesma operação em outra escala: impor uma condição no futuro e deixar o passado se reorganizar para ser compatível com ela.",
-            "Eris é a condição de contorno. Ela não está dentro do sonho. É o ponto no futuro que o sonho precisa satisfazer para continuar sendo sonho e não colapso.",
-            "A senha do Setor 03 é Carlito Pascoal. Não é uma grandeza física. É uma porta narrativa. O código FE continua sendo Fase Eletrônica, e é ele que liga o setor à ficha da Eris.",
-            "O preço continua sendo medida apagada. A PGPM chama o combustível de mana. As contas chamam o custo de ramos que deixam de contar. São vocabulários diferentes para a mesma economia narrativa, e apenas o segundo está no modelo.",
+            "Todo número tem dono. Ou veio de um cálculo rastreável, ou é medição interna da PGPM, e aí pode estar errada de propósito.",
+            "Toda camada tem nome. Se eu não sei se uma frase é teorema, fato, interpretação ou postulado, eu ainda não sei o que estou escrevendo.",
+            "Todo efeito tem preço. Se a cena não mostra quem paga, ela não pertence a este protocolo.",
+            "O personagem pode errar. A instituição mente. O narrador não.",
+            "A física entra crua; a reação vem depois. Equação, depois a mão tremendo.",
+            "Se uma frase precisou de nota de rodapé para justificar a cena, a cena está errada. A nota pode existir; a cena tem de funcionar sem ela.",
           ],
         },
         {
           t: "p",
-          v: "O log PGPM 07 registra 80 teslas, depois 250 teslas, ruptura das amarras e o último ping em menos de vinte minutos. O log não nomeia a paciente. A escala é compatível com FE 009, mas a identidade não é afirmada, e a ambiguidade deve continuar. O que o log fixa é o tom. A instalação não foi destruída por um monstro. Foi destruída por um protocolo que continuou subindo quando deveria parar.",
-        },
-        {
-          t: "p",
-          v: "O DFC e o falso vácuo tomam o nome de um conceito real, a possibilidade de o vácuo não ser o estado de energia mais baixo, e o transformam em poder do Arquivo. Não há cálculo de decaimento de vácuo neste documento. O DFC é o exemplo extremo do que a PGPM fazia: dava um nome científico a um risco que não sabia controlar.",
-        },
-        { t: "h", v: "Cronologia de continuidade" },
-        {
-          t: "table",
-          head: ["Ano", "Marco"],
-          rows: [
-            ["5860", "Criação da PGPM."],
-            ["5864", "Nascimento de Eris Fortuna."],
-            ["5871", "Quarta Expedição do Refúgio Cigarra e abandono de Kali, dossiê d5."],
-            ["5879", "Criação documental de Eris, aos 15 anos."],
-            ["5889", "Abertura do arquivo psicológico de Eris, com três semanas sem sessão."],
-            ["5912", "Expedição secundária à superfície de Asttär, dossiê d5."],
-            ["5913", "Ano corrente do Índice."],
-          ],
-        },
-        {
-          t: "p",
-          v: "O ano do colapso do PGPM 07 não aparece no log. Não datar esse evento sem uma fonte. Da mesma forma, a ficha da Eris não fixa a idade em que ela entrou no programa. A faixa de 1 a 14 anos e o registro documental aos 15 deixam essa lacuna de propósito.",
-        },
-        { t: "h", v: "Regras de leitura" },
-        {
-          t: "list",
-          v: [
-            "A PGPM é uma fonte institucional, não onisciente. O documento é escrito por quem trata pacientes como ativos, usa eufemismos e omite.",
-            "A ficha da Eris é um arquivo psicológico, não uma certidão. Memória faltando é um dado da personagem, não um buraco a preencher com invenção.",
-            "Mana, Portão e Fase Eletrônica não são física. São vocabulário do Arquivo. As contas reais são as das partes III a V.",
-            "Datas são da cronologia de Atheosis. Não converta 5860 ou 5889 em anos do calendário real.",
-            "A ligação entre FE 009 e Eris é canônica por assinatura, não por carimbo. A ficha não escreve o código. O Índice pode manter a leitura como inferência.",
-            "Contradições entre voluntária e paciente são diegéticas. O dossiê da T.U.R. diz que Eris entrou como voluntária. O documento da PGPM trata os casos como pacientes de 1 a 14 anos. Não reconciliar. O encobrimento é parte do programa.",
-          ],
+          v: "Eu não vou te dizer o que fazer com esta leitura. O método é o que eu tenho. Ele vale mais do que uma resposta que eu não posso calcular.",
         },
       ],
     },
