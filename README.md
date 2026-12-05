@@ -59,7 +59,7 @@ npx vite preview --outDir dist-aberto --port 4175
 Abra `http://localhost:4175/?demo=1`. Os seis setores ficam abertos e qualquer
 pacote pode ser aberto. Essa build é **só local**: a Vercel compila com
 `npm run build` sem variável, então continua com o setor 01 aberto e os demais
-exigindo os seis pacotes do anterior + 3h desde o sexto selo (12h do setor 03 para o 04).
+exigindo apenas os seis pacotes do anterior; os setores 04 e 05 mantêm 3h.
 
 > **Abra por `localhost` ou `https`, nunca por `file://`.**
 > Login, selos e recompensas usam `crypto.subtle`, que só existe em contexto
@@ -197,8 +197,8 @@ http://localhost:5173/?t=2026-11-29T10:00:00-03:00   # 7h antes da janela
 
 Seis setores, seis pacotes cada, dificuldade de 1 a 5 **não decrescente dentro
 do setor** (o teste automatizado garante). Cada setor exige os **seis pacotes**
-do anterior **e** o cooldown desde o sexto selo — 3h no padrão, 12h do setor 03
-para o 04.
+do anterior. Os setores 01, 02 e 03 liberam o próximo na hora; os setores 04 e
+05 mantêm o cooldown de 3h.
 
 | Setor | Tema | Nível | Mecânicas |
 |---|---|---|---|
@@ -216,7 +216,7 @@ O **RAM-036** fecha o jogo pedindo as seis chaves de setor — a chave do setor 
 
 O setor 03 exige a senha **`Carlito Pascoal`** antes de listar os pacotes.
 
-Depois do portão de 12 horas, o setor 04 exige uma segunda porta: a pergunta
+Assim que o setor 03 fecha, o setor 04 exige uma segunda porta: a pergunta
 **“Qual a última frase que a Oribela fala no vídeo dela?”**, com a resposta
 **`Obrigada Carlito`**.
 
@@ -228,10 +228,10 @@ O sexto pacote de um setor carimba o instante em `ram.setores.v1`:
 { v: 1, portoes: { "1": { concluidoEm: 1795…, gateMs: 10800000 } } }
 ```
 
-O setor seguinte só abre quando `concluidoEm + gateMs` passa **e** o anterior
-está 6/6. `src/lib/setores.js` guarda a aritmética pura (testada: 3h exatas no
-padrão e 12h do setor 03 para o 04); `src/lib/progress.js` lê o estado e
-recalcula com a **regra atual**, não com o `gateMs` gravado — mudar o cooldown
+O setor seguinte só abre quando o anterior está 6/6. Os setores 01, 02 e 03
+não têm espera; os setores 04 e 05 usam `concluidoEm + gateMs` com 3h.
+`src/lib/setores.js` guarda a aritmética pura; `src/lib/progress.js` lê o estado
+e recalcula com a **regra atual**, não com o `gateMs` gravado — mudar o cooldown
 no código vale inclusive para quem já tinha concluído. O rail mostra o contador
 regressivo no lugar do `0/6`, e o clique no setor lacrado devolve o tempo
 restante.

@@ -60,7 +60,7 @@ export function senhaSetor3Valida(valor) {
   return normalizar(valor) === normalizar(SENHA_SETOR3);
 }
 
-/** Porta do setor 04, cobrada depois do cooldown de 12 horas. */
+/** Porta do setor 04, cobrada assim que o setor 03 fecha. */
 export const SENHA_SETOR4 = "Obrigada Carlito";
 export const PERGUNTA_SETOR4 =
   "Qual a última frase que a Oribela fala no vídeo dela?";
@@ -298,8 +298,8 @@ export function setorDesbloqueado(solved, setor) {
 
 /**
  * Setor 1 sempre aberto. Do 2 em diante: o anterior precisa estar 100%
- * concluído E o cooldown desde o sexto selo precisa ter vencido — 3h no
- * padrão e 12h na passagem do setor 03 para o setor 04.
+ * concluído. Os setores 01, 02 e 03 liberam o próximo na hora; os setores
+ * 04 e 05 mantêm o cooldown padrão de 3h.
  * `agora` é passado de fora para a UI poder contar ao vivo e para o override
  * de tempo do modo dev valer também aqui.
  */

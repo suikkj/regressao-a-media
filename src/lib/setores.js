@@ -1,11 +1,10 @@
 /**
  * PORTÃO ENTRE SETORES
  *
- * Um setor só abre o seguinte quando os seis pacotes dele foram resolvidos
- * E o cooldown terminou. O padrão é de 3 horas, mas a saída do setor 03 para
- * o setor 04 exige 12 horas. O tempo é contado do sexto selo, não do
- * primeiro — quem resolveu os seis em cinco minutos espera o prazo inteiro;
- * quem demorou três dias entra na hora.
+ * Um setor só abre o seguinte quando os seis pacotes dele foram resolvidos.
+ * Os setores 01, 02 e 03 liberam o próximo na hora: o portão deles é zero.
+ * Os setores 04 e 05 mantêm o cooldown padrão de 3 horas. O tempo é contado
+ * do sexto selo, não do primeiro.
  *
  * Este arquivo é PURO (sem Vite, sem localStorage) para a suíte de testes
  * conseguir provar a aritmética do portão. O estado persistido fica em
@@ -20,11 +19,11 @@
 
 export const PACOTES_POR_SETOR = 6;
 export const GATE_SETOR_MS = 3 * 60 * 60 * 1000; // 3 horas
-export const GATE_SETOR_3_PARA_4_MS = 12 * 60 * 60 * 1000; // 12 horas
 
 /** Cooldown de saída de um setor concluído para o próximo. */
 export function gateDoSetor(setorConcluido) {
-  return setorConcluido === 3 ? GATE_SETOR_3_PARA_4_MS : GATE_SETOR_MS;
+  if (setorConcluido <= 3) return 0;
+  return GATE_SETOR_MS;
 }
 
 /** Quanto falta do portão. Sem carimbo, não bloqueia (fallback honesto). */
