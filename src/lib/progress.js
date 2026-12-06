@@ -300,12 +300,18 @@ export function setorDesbloqueado(solved, setor) {
  * Setor 1 sempre aberto. Do 2 em diante: o anterior precisa estar 100%
  * concluído. Os setores 01, 02 e 03 liberam o próximo na hora; os setores
  * 04 e 05 mantêm o cooldown padrão de 3h.
+ *
+ * O Setor 05 exige também os seis selos EO do pós-Setor 04. O argumento
+ * `eoResolvidos` é um Set com os ids EO já reconhecidos; quando omitido,
+ * o Setor 05 fica fechado (a regra é obrigatória, não opcional).
+ *
  * `agora` é passado de fora para a UI poder contar ao vivo e para o override
  * de tempo do modo dev valer também aqui.
  */
-export function setorLiberado(solved, setor, agora = Date.now()) {
+export function setorLiberado(solved, setor, agora = Date.now(), eoResolvidos = null) {
   if (!setorDesbloqueado(solved, setor)) return false;
   if (setor <= 1 || ABRE_SETORES || TUDO) return true;
+  if (setor === 5 && (eoResolvidos?.size ?? 0) < 6) return false;
   return restanteSetor(solved, setor, agora) <= 0;
 }
 

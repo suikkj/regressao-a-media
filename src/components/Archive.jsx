@@ -30,6 +30,7 @@ import {
 } from "../lib/progress.js";
 import { hhmmss } from "../lib/cadeia.js";
 import { clockBRT, dateBRT, now } from "../lib/time.js";
+import { lerEoResolvidos } from "../lib/eo.js";
 import useNow from "../hooks/useNow.js";
 import PuzzleView from "./PuzzleView.jsx";
 import DossieView from "./DossieView.jsx";
@@ -38,6 +39,8 @@ import Toolkit from "./Toolkit.jsx";
 import Antena from "./Antena.jsx";
 import Relatorio from "./Relatorio.jsx";
 import Labirinto from "./Labirinto.jsx";
+import DownloadJogo from "./DownloadJogo.jsx";
+import EnigmasSetor4 from "./EnigmasSetor4.jsx";
 
 /* ───────────────────────── relógio ───────────────────────── */
 
@@ -136,11 +139,13 @@ export default function Archive({ session, onLogout }) {
   const [pistas, setPistas] = useState(() => lerPistas());
   const [acesso3, setAcesso3] = useState(() => lerAcessoSetor3());
   const [acesso4, setAcesso4] = useState(() => lerAcessoSetor4());
+  const [eoResolvidos, setEoResolvidos] = useState(() => lerEoResolvidos());
   const [view, setView] = useState({ kind: "setor", n: 1 });
   const [aviso, setAviso] = useState("");
   const t = useNow(1000);
 
   const setorAtual = view.kind === "setor" || view.kind === "puzzle" ? view.n ?? 1 : null;
+  const eoCompleto = eoResolvidos.size >= 6;
 
   const resolver = useCallback((id, valores) => {
     if (Array.isArray(valores)) salvarRespostas(id, valores);
@@ -185,11 +190,19 @@ export default function Archive({ session, onLogout }) {
     salvarAcessoSetor4();
   }, []);
 
+  const liberarEo = useCallback((novos) => {
+    setEoResolvidos(novos);
+    setAviso("");
+  }, []);
+
   function avisoLacrado(n) {
     const cod = String(n).padStart(2, "0");
     const restante = restanteSetor(resolvidos, n, t);
     if (restante > 0) {
       return `setor ${cod} lacrado — o índice libera em ${hhmmss(restante)}.`;
+    }
+    if (n === 5 && !eoCompleto && setorConcluido(resolvidos, 4)) {
+      return "setor 05 lacrado — conclua os seis selos EO do setor 04.";
     }
     return `setor ${cod} lacrado — conclua os ${PACOTES_POR_SETOR} pacotes do setor ${String(n - 1).padStart(2, "0")}.`;
   }
@@ -209,7 +222,7 @@ export default function Archive({ session, onLogout }) {
   }
 
   function irParaSetor(n) {
-    if (!setorLiberado(resolvidos, n, t)) {
+    if (!setorLiberado(resolvidos, n, t, eoResolvidos)) {
       setAviso(avisoLacrado(n));
       return;
     }
@@ -258,7 +271,7 @@ export default function Archive({ session, onLogout }) {
       const irmaos = puzzlesOfSector(puzzle.sector);
       const posicao = irmaos.findIndex((p) => p.id === puzzle.id);
       let proximo = posicao >= 0 ? irmaos[posicao + 1] ?? null : null;
-      if (!proximo && puzzle.sector < SECTORS.length && setorLiberado(resolvidos, puzzle.sector + 1, t)) {
+      if (!proximo && puzzle.sector < SECTORS.length && setorLiberado(resolvidos, puzzle.sector + 1, t, eoResolvidos)) {
         proximo = puzzlesOfSector(puzzle.sector + 1)[0] ?? null;
       }
       return (
@@ -296,7 +309,7 @@ export default function Archive({ session, onLogout }) {
 
     const setor = SECTORS.find((s) => s.n === (view.n ?? 1)) ?? SECTORS[0];
     const lista = puzzlesOfSector(setor.n);
-    const liberado = setorLiberado(resolvidos, setor.n, t);
+    const liberado = setorLiberado(resolvidos, setor.n, t, eoResolvidos);
     const desbloqueado = setorDesbloqueado(resolvidos, setor.n);
     const protegido =
       !ABRE_SETORES &&
@@ -379,6 +392,10 @@ export default function Archive({ session, onLogout }) {
                   Setor lacrado — o índice libera em{" "}
                   <b className="mono">{hhmmss(restante)}</b>.
                 </>
+              ) : setor.n === 5 && !eoCompleto && setorConcluido(resolvidos, 4) ? (
+                <>
+                  Setor lacrado — conclua os seis selos EO do Setor 04.
+                </>
               ) : (
                 <>
                   Setor lacrado. Conclua os {PACOTES_POR_SETOR} pacotes do setor{" "}
@@ -448,11 +465,18 @@ export default function Archive({ session, onLogout }) {
             />
           ))}
         </div>
+
+        {setor.n === 4 && liberado && setorConcluido(resolvidos, 4) && (
+          <div className="pos-setor4">
+            <DownloadJogo />
+            <EnigmasSetor4 onResolvido={liberarEo} />
+          </div>
+        )}
           </>
         )}
       </div>
     );
-  }, [view, resolvidos, pistas, notas, aviso, setorAtual, pedirPista, resolver, salvarNotasAgora, acesso3, liberarSetor3, t, setoresConcluidos]);
+  }, [view, resolvidos, pistas, notas, aviso, setorAtual, pedirPista, resolver, salvarNotasAgora, acesso3, liberarSetor3, t, setoresConcluidos, eoResolvidos]);
 
   return (
     <div className="console">
@@ -472,10 +496,11 @@ export default function Archive({ session, onLogout }) {
 
         <nav className="crail__sectors" aria-label="Setores">
           {SECTORS.map((s) => {
-            const liberado = setorLiberado(resolvidos, s.n, t);
+            const liberado = setorLiberado(resolvidos, s.n, t, eoResolvidos);
             const desbloqueado = setorDesbloqueado(resolvidos, s.n);
             const feitos = resolvidosNoSetor(resolvidos, s.n);
             const restante = restanteSetor(resolvidos, s.n, t);
+            const faltaEo = s.n === 5 && !eoCompleto && setorConcluido(resolvidos, 4);
             return (
               <button
                 key={s.n}
@@ -483,6 +508,7 @@ export default function Archive({ session, onLogout }) {
                 className="sitem"
                 data-locked={liberado ? "0" : "1"}
                 data-espera={restante > 0 ? "1" : "0"}
+                data-eo={faltaEo ? "1" : "0"}
                 aria-current={
                   (view.kind === "setor" || view.kind === "puzzle") && setorAtual === s.n
                     ? "true"
@@ -504,7 +530,9 @@ export default function Archive({ session, onLogout }) {
                     ? `${feitos}/${PACOTES_POR_SETOR}`
                     : restante > 0
                       ? hhmmss(restante)
-                      : "×"}
+                      : faltaEo
+                        ? "EO"
+                        : "×"}
                 </span>
               </button>
             );
@@ -569,7 +597,7 @@ export default function Archive({ session, onLogout }) {
           <span className="label">índice reconstruído</span>
           <div className="ctel__big mono">{pct}%</div>
           <span className="ctel__small">
-            {total} de {TOTAL_PACOTES} pacotes · {SECTORS.filter((s) => setorLiberado(resolvidos, s.n, t)).length} de {SECTORS.length} setores
+            {total} de {TOTAL_PACOTES} pacotes · {SECTORS.filter((s) => setorLiberado(resolvidos, s.n, t, eoResolvidos)).length} de {SECTORS.length} setores
           </span>
         </div>
 
