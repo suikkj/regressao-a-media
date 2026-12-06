@@ -41,6 +41,8 @@ import Relatorio from "./Relatorio.jsx";
 import DownloadJogo from "./DownloadJogo.jsx";
 import EnigmasSetor4 from "./EnigmasSetor4.jsx";
 
+const SESSAO_SECRETA = "1af47e403c12";
+
 /* ───────────────────────── relógio ───────────────────────── */
 
 function Relogio() {
@@ -141,6 +143,9 @@ export default function Archive({ session, onLogout }) {
   const [eoResolvidos, setEoResolvidos] = useState(() => lerEoResolvidos());
   const [view, setView] = useState({ kind: "setor", n: 1 });
   const [aviso, setAviso] = useState("");
+  const [videoSecreto, setVideoSecreto] = useState(false);
+  const cliquesSessao = useRef(0);
+  const timerSessao = useRef(null);
   const t = useNow(1000);
 
   const setorAtual = view.kind === "setor" || view.kind === "puzzle" ? view.n ?? 1 : null;
@@ -193,6 +198,38 @@ export default function Archive({ session, onLogout }) {
     setEoResolvidos(novos);
     setAviso("");
   }, []);
+
+  function clicarSessaoSecreta() {
+    if (videoSecreto) return;
+    cliquesSessao.current += 1;
+    clearTimeout(timerSessao.current);
+    if (cliquesSessao.current >= 3) {
+      cliquesSessao.current = 0;
+      setVideoSecreto(true);
+      return;
+    }
+    timerSessao.current = setTimeout(() => {
+      cliquesSessao.current = 0;
+    }, 1200);
+  }
+
+  useEffect(() => {
+    return () => clearTimeout(timerSessao.current);
+  }, []);
+
+  useEffect(() => {
+    if (!videoSecreto) return undefined;
+    const anterior = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    function fecharComEsc(evento) {
+      if (evento.key === "Escape") setVideoSecreto(false);
+    }
+    window.addEventListener("keydown", fecharComEsc);
+    return () => {
+      document.body.style.overflow = anterior;
+      window.removeEventListener("keydown", fecharComEsc);
+    };
+  }, [videoSecreto]);
 
   function avisoLacrado(n) {
     const cod = String(n).padStart(2, "0");
@@ -566,7 +603,18 @@ export default function Archive({ session, onLogout }) {
       <aside className="ctel">
         <div className="ctel__block">
           <span className="label">sessão</span>
-          <code className="ctel__code">{session?.n ?? "—"}</code>
+          {session?.n === SESSAO_SECRETA ? (
+            <button
+              type="button"
+              className="ctel__code ctel__code--secret"
+              onClick={clicarSessaoSecreta}
+              aria-label="Sessão"
+            >
+              {session.n}
+            </button>
+          ) : (
+            <code className="ctel__code">{session?.n ?? "—"}</code>
+          )}
           {session?.f ? (
             <span className="ctel__small">origem: acesso forçado</span>
           ) : null}
@@ -606,6 +654,40 @@ export default function Archive({ session, onLogout }) {
           </span>
         </div>
       </aside>
+
+      {videoSecreto ? (
+        <div
+          className="video-secreto"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Vídeo reservado"
+          onClick={(evento) => {
+            if (evento.target === evento.currentTarget) setVideoSecreto(false);
+          }}
+        >
+          <div className="video-secreto__caixa">
+            <div className="video-secreto__head">
+              <span className="label">canal reservado / vídeo</span>
+              <button
+                type="button"
+                className="video-secreto__fechar"
+                onClick={() => setVideoSecreto(false)}
+              >
+                fechar
+              </button>
+            </div>
+            <video
+              src="/videos/oribela.mp4"
+              controls
+              autoPlay
+              playsInline
+              preload="metadata"
+            >
+              Seu navegador não reproduz este vídeo.
+            </video>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

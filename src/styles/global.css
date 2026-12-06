@@ -2097,6 +2097,30 @@ input {
   color: var(--ink);
 }
 
+/* Botão secreto: mesmo desenho do código da sessão, sem hover nem transição. */
+.ctel__code--secret {
+  appearance: none;
+  display: block;
+  width: fit-content;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-align: left;
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ctel__code--secret:focus-visible {
+  outline: 1px solid var(--rule-2);
+  outline-offset: 3px;
+}
+
 .ctel__clock {
   font-size: 10px;
   letter-spacing: 0.08em;
@@ -4664,3 +4688,65 @@ input {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
+
+/* ───────────────────────── vídeo secreto ───────────────────────── */
+
+.video-secreto {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(3, 3, 2, 0.92);
+}
+
+.video-secreto__caixa {
+  width: min(1120px, 100%);
+  border: 1px solid var(--amber-line);
+  background: #050504;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
+}
+
+.video-secreto__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.video-secreto__head .label {
+  color: var(--ink-3);
+}
+
+.video-secreto__fechar {
+  appearance: none;
+  border: 1px solid var(--rule-2);
+  background: transparent;
+  color: var(--ink-2);
+  padding: 5px 9px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.video-secreto video {
+  display: block;
+  width: 100%;
+  max-height: calc(100vh - 120px);
+  background: #000;
+}
+
+@media (max-width: 760px) {
+  .video-secreto {
+    padding: 10px;
+  }
+
+  .video-secreto__head {
+    padding: 10px;
+  }
+}
