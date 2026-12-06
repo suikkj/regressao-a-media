@@ -38,7 +38,6 @@ import AcessoSetor from "./AcessoSetor.jsx";
 import Toolkit from "./Toolkit.jsx";
 import Antena from "./Antena.jsx";
 import Relatorio from "./Relatorio.jsx";
-import Labirinto from "./Labirinto.jsx";
 import DownloadJogo from "./DownloadJogo.jsx";
 import EnigmasSetor4 from "./EnigmasSetor4.jsx";
 
@@ -302,9 +301,6 @@ export default function Archive({ session, onLogout }) {
     if (view.kind === "tools") return <Toolkit />;
     if (view.kind === "antena") return <Antena />;
     if (view.kind === "relatorio") return <Relatorio setoresConcluidos={setoresConcluidos} tudoAberto={ABRE_SETORES} />;
-    if (view.kind === "labirinto") {
-      return <Labirinto onVoltar={() => setView({ kind: "setor", n: 4 })} />;
-    }
     if (view.kind === "notas") return <Caderno notas={notas} onSalvar={salvarNotasAgora} />;
 
     const setor = SECTORS.find((s) => s.n === (view.n ?? 1)) ?? SECTORS[0];
@@ -430,22 +426,6 @@ export default function Archive({ session, onLogout }) {
           <p className="msg msg--deny" role="status">
             {aviso}
           </p>
-        )}
-
-        {setor.n === 4 && liberado && (
-          <div className="labirinto-cta">
-            <div>
-              <span className="label">registro de campo / jogo</span>
-              <b>O Arquivo de Carlito</b>
-              <p>
-                Seis salas, seis fechaduras e uma criatura que não entra nas salas.
-                Leia as fichas, resolva as sequências e volte com a resposta final.
-              </p>
-            </div>
-            <button type="button" className="btn-labirinto" onClick={() => setView({ kind: "labirinto" })}>
-              ABRIR O ARQUIVO →
-            </button>
-          </div>
         )}
 
         <div className="cards">
