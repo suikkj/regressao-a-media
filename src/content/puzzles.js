@@ -418,9 +418,9 @@ export const PUZZLES = [
     ],
     fields: ["Quem é o criador?"],
     hints: [
-      "Os arquivos que você já abriu não estavam vazios.",
-      "Dois pontos fazem uma reta. Três fazem o quê?",
-      "Compartilhamento de segredo de Shamir: cada fragmento é x:y.",
+      "Você conhece estes arquivos. Desta vez, olhe o que há neles além da imagem e do som.",
+      "Cada pedaço é um ponto (x:y). Não precisa dos cinco: repare no que o texto diz sobre quantos bastam e quantas vezes a curva dobra.",
+      "É um segredo repartido pelo método de Shamir. Reconstrua o valor em x = 0 usando o módulo, depois leia o número como texto.",
     ],
   },
   {
@@ -432,9 +432,9 @@ export const PUZZLES = [
     ],
     fields: ["Do que somos feitos?"],
     hints: [
-      "O livro são as recompensas que você já leu.",
-      "Cada par é pacote-palavra; vale a primeira letra.",
-      "A palavra formada é a chave de um Vigenère.",
+      "O livro você já leu: ele foi se abrindo cada vez que você acertou.",
+      "Cada par aponta um pacote e a posição de uma palavra na recompensa dele. De cada palavra, só o começo importa.",
+      "As iniciais formam uma palavra. Ela é a chave que abre a última linha, numa cifra antiga de chave repetida.",
     ],
   },
   {
@@ -446,9 +446,9 @@ export const PUZZLES = [
     ],
     fields: ["Quem está preso aqui?"],
     hints: [
-      "Compare o canal esquerdo com o direito.",
-      "O que sobra é uma imagem transmitida por rádio.",
-      "SSTV, modo Martin M1. Entre no labirinto pelo ponto verde e leia o caminho até o vermelho.",
+      "Ouça os dois lados separadamente. O que acontece se um anular o outro?",
+      "O que sobra não é música. Já foi assim que se mandaram fotografias pelo rádio (modo Martin M1).",
+      "Entre pelo verde e siga até o vermelho. Só as letras no caminho certo falam; os becos mentem.",
     ],
   },
   {
@@ -460,9 +460,9 @@ export const PUZZLES = [
     ],
     fields: ["Qual foi o efeito indesejado?"],
     hints: [
-      "Uma medida sozinha é quase só ruído.",
-      "Tire a média de todas, pixel a pixel.",
-      "Cinco vieram de outro lugar. Olhe quando foram criadas.",
+      "Uma medição sozinha é quase só ruído. O que o nome do pacote sugere fazer com quarenta?",
+      "Faça a média pixel a pixel e aumente o contraste. Se ainda não der para ler, alguém não pertence ao grupo.",
+      "Nem todas foram medidas no mesmo dia. Confira os dados de criação de cada arquivo antes de fazer a média.",
     ],
   },
   {
@@ -475,9 +475,9 @@ export const PUZZLES = [
     ],
     fields: ["De quem eram os vídeos da caverna?"],
     hints: [
-      "A parede e a textura são duas metades.",
-      "Sobreponha no modo Diferença.",
-      "Os três desenhos têm legenda: filmadora, yin yang, estrela.",
+      "Sozinhas, a parede e a textura são chiado. Juntas, o que é igual desaparece.",
+      "Os desenhos têm nome, e o pintor escreveu esse nome embaixo de cada um. Comece pelos mais fáceis.",
+      "Monte o seu alfabeto com as três legendas e aplique ao texto de baixo. O que faltar, complete pelo sentido.",
     ],
   },
   {
@@ -489,9 +489,9 @@ export const PUZZLES = [
     ],
     fields: ["Qual foi o efeito indesejado?"],
     hints: [
-      "O número é uma posição dentro de uma resposta antiga.",
-      "Conte só letras e dígitos.",
-      "Monte primeiro a ordem de registro; depois leia as letras.",
+      "Antes das letras, descubra a ordem. Comece por uma pista e vá encaixando as outras ao redor dela.",
+      "Cada número aponta uma posição dentro da resposta que você deu àquele pacote. Espaços e pontos não contam.",
+      "Na ordem de registro, uma letra por lembrança forma um nome em duas palavras.",
     ],
   },
 
