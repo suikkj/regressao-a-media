@@ -405,103 +405,94 @@ export const PUZZLES = [
 
   /* ─────────────── SETOR 04 ─────────────── */
   {
-    id: "RAM-019", sector: 4, tier: 3, title: "O campo que falta",
+    id: "RAM-019", sector: 4, tier: 3, title: "Andar 51",
     brief:
-      "Cinco campos de um registro de setor. Um deles foi comido pela corrupção.",
+      "Cada refúgio guardou um pedaço. Nenhum deles sabe o que guarda. Os arquivos voltaram, mas não voltaram vazios.",
     artifacts: [
-      { k: "text", label: "registro de setor", v: "01 · 07 · 13 · ██ · 04\\nsoma declarada: 30" },
+      { k: "file", src: "/arquivos/s4/labirinto.jpg", name: "labirinto.jpg", meta: "93 KB · JPEG" },
+      { k: "file", src: "/arquivos/s4/sinal.wav", name: "sinal.wav", meta: "1,5 MB · WAV" },
+      { k: "file", src: "/arquivos/s4/protocolo.png", name: "protocolo.png", meta: "60 KB · PNG" },
+      { k: "file", src: "/arquivos/s4/foto.jpg", name: "foto.jpg", meta: "1,7 MB · JPEG" },
+      { k: "file", src: "/arquivos/s4/cancao.wav", name: "cancao.wav", meta: "1,9 MB · WAV" },
+      { k: "file", src: "/arquivos/s4/andar51.txt", name: "andar51.txt", meta: "86 B · TXT" },
     ],
-    fields: ["Valor do campo ausente"],
+    fields: ["Quem é o criador?"],
     hints: [
-      "A ficha tem uma soma que não fecha; o espaço vazio é uma incógnita.",
-      "Os números visíveis já estão na ficha; falta descobrir o total que ela declara.",
-      "Monte a igualdade e devolva o número que falta, sem contar os espaços.",
+      "Os arquivos que você já abriu não estavam vazios.",
+      "Dois pontos fazem uma reta. Três fazem o quê?",
+      "Compartilhamento de segredo de Shamir: cada fragmento é x:y.",
     ],
-
   },
   {
-    id: "RAM-020", sector: 4, tier: 3, title: "Foto de registro",
+    id: "RAM-020", sector: 4, tier: 3, title: "O Livro Que Nós Somos",
     brief:
-      "Uma fotografia de arquivo, digitalizada em 5871.",
+      "Um livro sem páginas. Só números, e uma linha que não se lê. Releia o que já foi seu.",
     artifacts: [
-      { k: "image", src: "/arquivos/registro_07.jpg", name: "registro_07.jpg", meta: "193 KB · JPEG · 900×620" },
+      { k: "file", src: "/arquivos/s4/livro.txt", name: "livro.txt", meta: "83 B · TXT" },
     ],
-    fields: ["Chave de indexação"],
+    fields: ["Do que somos feitos?"],
     hints: [
-      "A foto está limpa; o que importa é o que ela carrega.",
-      "Abra os metadados, não o editor de imagem.",
-      "Procure o campo de comentário do usuário: ele nomeia a chave e guarda a data que você procura.",
+      "O livro são as recompensas que você já leu.",
+      "Cada par é pacote-palavra; vale a primeira letra.",
+      "A palavra formada é a chave de um Vigenère.",
     ],
-
   },
   {
-    id: "RAM-021", sector: 4, tier: 4, title: "Captura A / Captura B",
+    id: "RAM-021", sector: 4, tier: 4, title: "O Que Sobra",
     brief:
-      "Duas capturas do mesmo corredor, feitas com segundos de diferença. A princípio são idênticas.",
+      "Uma música toca no labirinto. Os dois lados dela quase concordam. O que os dois lados concordam não importa.",
     artifacts: [
-      { k: "image", src: "/arquivos/captura_a.png", name: "captura_a.png", meta: "919 KB · PNG" },
-      { k: "image", src: "/arquivos/captura_b.png", name: "captura_b.png", meta: "926 KB · PNG" },
-      { k: "doc", id: "d16" },
+      { k: "file", src: "/arquivos/s4/sobra.wav", name: "sobra.wav", meta: "49,9 MB · WAV" },
     ],
-    fields: ["Quantos moradores?"],
+    fields: ["Quem está preso aqui?"],
     hints: [
-      "As imagens parecem iguais; a diferença é de cor, não de forma.",
-      "Compare os canais de cor no mesmo ponto.",
-      "O que você procura está escrito na diferença entre as camadas.",
+      "Compare o canal esquerdo com o direito.",
+      "O que sobra é uma imagem transmitida por rádio.",
+      "SSTV, modo Martin M1. Entre no labirinto pelo ponto verde e leia o caminho até o vermelho.",
     ],
-
   },
   {
-    id: "RAM-022", sector: 4, tier: 4, title: "Quatro fragmentos",
+    id: "RAM-022", sector: 4, tier: 4, title: "Regressão à Média",
     brief:
-      "O leitor óptico do arquivo morreu. Sobraram quatro pedaços do mesmo código, em ordem embaralhada.",
+      "Quarenta medições do mesmo instante. Nenhuma diz nada sozinha.",
     artifacts: [
-      { k: "image", src: "/arquivos/qr_1.png", name: "qr_1.png", meta: "480×240" },
-      { k: "image", src: "/arquivos/qr_2.png", name: "qr_2.png", meta: "480×240" },
-      { k: "image", src: "/arquivos/qr_3.png", name: "qr_3.png", meta: "480×240" },
-      { k: "image", src: "/arquivos/qr_4.png", name: "qr_4.png", meta: "480×240" },
+      { k: "file", src: "/arquivos/s4/amostras.zip", name: "amostras.zip", meta: "19,2 MB · ZIP" },
     ],
-    fields: ["Código do arquivo (quatro dígitos)"],
+    fields: ["Qual foi o efeito indesejado?"],
     hints: [
-      "O QR foi cortado; os quadrados grandes de canto dizem como remontar.",
-      "Junte os pedaços numa grade, sem sobrepor; o desenho completo vira um endereço.",
-      "Abra o QR remontado e leia o código depois da barra; ele tem quatro dígitos.",
+      "Uma medida sozinha é quase só ruído.",
+      "Tire a média de todas, pixel a pixel.",
+      "Cinco vieram de outro lugar. Olhe quando foram criadas.",
     ],
-
   },
   {
-    id: "RAM-023", sector: 4, tier: 5, title: "A foto limpa",
+    id: "RAM-023", sector: 4, tier: 5, title: "Nunca fui bom em artes também",
     brief:
-      "A foto passou por quatro leitores diferentes e todos juraram que estava limpa.",
+      "Fotografei a parede da caverna e só saiu chiado. A textura que veio junto também é chiado. Quem pintou não usava o nosso alfabeto, mas desenhava o que escrevia.",
     artifacts: [
-      { k: "image", src: "/arquivos/foto_arquivo.png", name: "foto_arquivo.png", meta: "955 KB · PNG" },
+      { k: "image", src: "/arquivos/s4/parede.png", name: "parede.png", meta: "69 KB · PNG" },
+      { k: "image", src: "/arquivos/s4/textura.png", name: "textura.png", meta: "69 KB · PNG" },
     ],
-    fields: ["Palavra escondida"],
+    fields: ["De quem eram os vídeos da caverna?"],
     hints: [
-      "A imagem não muda de forma; o segredo está no último bit de cada cor.",
-      "Extraia o bit menos significativo de um canal, um byte por pixel, até o terminador.",
-      "Leia a sequência como texto; o resultado é o nome que o mundo evita.",
+      "A parede e a textura são duas metades.",
+      "Sobreponha no modo Diferença.",
+      "Os três desenhos têm legenda: filmadora, yin yang, estrela.",
     ],
-
   },
   {
-    id: "RAM-024", sector: 4, tier: 5, title: "Ficha de identificação",
+    id: "RAM-024", sector: 4, tier: 5, title: "O Protocolo",
     brief:
-      "Uma estrutura fala. O terminal de levantamento abriu cinco campos e espera que você responda por ela.",
-    artifacts: [{ k: "doc", id: "d3" }],
-    fields: [
-      "Quem eu sou?",
-      "Quem me construiu?",
-      "Quantos moradores?",
-      "Onde fico?",
-      "Quantos giram?",
+      "Onze lembranças fora de ordem, cada uma com um número. O protocolo sabe a ordem em que aconteceram.",
+    artifacts: [
+      { k: "file", src: "/arquivos/s4/protocolo.txt", name: "protocolo.txt", meta: "730 B · TXT" },
     ],
+    fields: ["Qual foi o efeito indesejado?"],
     hints: [
-      "As respostas estão no mesmo documento, mas fora da ordem em que são pedidas.",
-      "Separe o que é nome, o que é número e o que é lugar antes de preencher.",
-      "A ficha do setor é a chave: releia os campos e distribua as informações.",
+      "O número é uma posição dentro de uma resposta antiga.",
+      "Conte só letras e dígitos.",
+      "Monte primeiro a ordem de registro; depois leia as letras.",
     ],
-
   },
 
   /* ─────────────── SETOR 05 ─────────────── */

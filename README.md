@@ -207,14 +207,25 @@ pós-Setor 04.
 | 01 Mensagens perdidas | cartas apreendidas | 1–2 | Morse, áudio, ROT13, disco, hex, quebra-cabeça |
 | 02 Fantasma do Profano | o outro lado do labirinto | 2–5 | Morse com camada, Brainfuck, pintura, Sintonia + hex, química, polyglot + EXIF |
 | 03 Antigas Gravações, Novas Histórias | arquivo recuperado | 3–4 | timestamp + G1, áudio estéreo, OutGuess, morse invertido + Sintonia 6×6, sequência de 8 provas, BC412 |
-| 04 Dados ausentes | fragmentos | 3–5 | EXIF, diferença de imagens, QR remontado, LSB, ficha de 5 campos |
+| 04 Dados ausentes | fragmentos | 3–5 | Shamir 3 de 5 em arquivos antigos, cifra de livro + Vigenère, SSTV em L−R, média de 40 imagens, criptografia visual + glifos, protocolo por posição |
 | 05 Arquivo morto | camadas | 4–5 | Base64 duplo, polyglot PNG+ZIP, Vigenère, XOR, força bruta de hash, Bacon |
 | 06 O que insiste em voltar | meta | 5 | cronologia, média, cruzamento, selo final de 6 chaves |
 
-O pacote **RAM-024** é a ficha de identificação obrigatória: cinco campos
-respondidos a partir do dossiê `d3` — **Aisha / Iselin / 2 / Deserto / 3**.
+O Setor 04 foi trocado em dez/2026 (RAM-019 a 024, mesmos ids). Os arquivos
+dos pacotes ficam em `public/arquivos/s4/`; gerador, gabarito e provas ficam em
+`_gabarito/setor04/`, fora do build. Cada pacote tem um campo só. A ficha de
+Aisha saiu do jogo; o dossiê `d3` continua no acervo. Na primeira visita depois
+da troca, `migrarTrocaSetor4()` (em `progress.js`) apaga uma vez só o progresso
+antigo de RAM-019 a 024 (resolvidos, pistas e respostas) e grava
+`ram.troca.setor4.v1`; senha, espera, carimbo de setor e selos EO ficam.
+
+O RAM-020 conta palavras nas recompensas de RAM-001, 004, 006, 009 e 012, e o
+RAM-024 usa letras das respostas de RAM-001 a 008, 010, 012 e 020. Se mudar
+algum desses textos ou respostas, rode de novo `_gabarito/setor04/gerar.py`.
+
 O **RAM-036** fecha o jogo pedindo as seis chaves de setor — a chave do setor 02
-é **Heraclião** (a resposta do RAM-009), não o antigo `5863`.
+é **Heraclião** (a resposta do RAM-009), não o antigo `5863`, e a do setor 04 é
+a resposta do novo RAM-022, não o antigo `7714`.
 
 O setor 03 exige a senha **`Carlito Pascoal`** antes de listar os pacotes.
 
@@ -228,10 +239,13 @@ A senha aceita inicia uma espera de **12 horas**. Durante esse período o Setor
 
 ### Selos EO e Setor 05
 
-Depois dos seis pacotes do Setor 04 aparecem o download do jogo e os seis selos
+Depois dos seis pacotes do Setor 04 aparece o download do jogo. Os seis selos
+EO (enigmas do jogo) só abrem **24 horas** depois do sexto pacote: a contagem
+usa o carimbo do Setor 04 em `ram.setores.v1` (`ESPERA_EO_MS`,
+`restanteEsperaEo`) e, enquanto corre, o Setor 04 mostra o contador no lugar dos
 EO. O **Setor 05** só abre quando o Setor 04 está 6/6, o cooldown de 3h venceu
-e os seis EO foram reconhecidos. O estado fica em `ram.eo.resolvidos.v1` e não
-altera `ram.setores.v1`.
+e os seis EO foram reconhecidos — na prática, nunca antes de 24h. O estado dos
+EO fica em `ram.eo.resolvidos.v1` e não altera `ram.setores.v1`.
 
 ### Cooldown entre setores
 

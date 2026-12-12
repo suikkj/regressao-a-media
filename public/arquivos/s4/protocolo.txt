@@ -1,0 +1,23 @@
+RAM-004 · 3
+RAM-008 · 6
+RAM-006 · 2
+RAM-010 · 3
+RAM-005 · 3
+RAM-002 · 1
+RAM-012 · 2
+RAM-001 · 4
+RAM-003 · 6
+RAM-020 · 4
+RAM-007 · 7
+
+ORDEM DE REGISTRO
+- RAM-004 foi registrado 1 posição depois de RAM-003.
+- RAM-007 foi registrado 3 posições depois de RAM-002.
+- RAM-008 foi registrado 5 posições depois de RAM-001.
+- RAM-005 foi registrado 5 posições depois de RAM-003.
+- RAM-006 foi registrado 2 posições depois de RAM-012.
+- RAM-012 foi registrado 3 posições depois de RAM-005.
+- RAM-002 foi registrado 2 posições depois de RAM-004.
+- RAM-001 foi registrado 1 posição depois de RAM-004.
+- RAM-020 foi registrado 2 posições depois de RAM-001.
+- RAM-010 foi registrado 7 posições depois de RAM-001.

@@ -259,6 +259,25 @@ export function restanteEsperaSetor4(em, agora = Date.now()) {
   return Math.max(0, inicio + ESPERA_SETOR4_MS - agora);
 }
 
+/**
+ * Espera dos enigmas do jogo (EO): 24h contadas do carimbo de conclusão do
+ * Setor 04 (`ram.setores.v1`, o mesmo do cooldown). O download do jogo fica
+ * disponível durante a espera; só os selos EO ficam fechados.
+ */
+export const ESPERA_EO_MS = 24 * 60 * 60 * 1000;
+
+/** Instante em que o sexto pacote do Setor 04 foi resolvido; 0 se não houver. */
+export function setor4ConcluidoEm() {
+  return lerPortoes().portoes[4]?.concluidoEm ?? 0;
+}
+
+/** Quanto falta para os EO abrirem; 0 se não houver carimbo ou já venceu. */
+export function restanteEsperaEo(concluidoEm, agora = Date.now()) {
+  const inicio = Number(concluidoEm) || 0;
+  if (!inicio) return 0;
+  return Math.max(0, inicio + ESPERA_EO_MS - agora);
+}
+
 const CHAVE_LOG = "ram.log.v1";
 
 export function lerLog() {
@@ -343,3 +362,33 @@ export function progressoTotal(solved) {
 }
 
 export const TOTAL_PACOTES = PUZZLES.length;
+
+/* ---------------- troca do Setor 04 ---------------- */
+
+/**
+ * Os seis pacotes do Setor 04 foram trocados mantendo os ids RAM-019 a 024.
+ * Quem resolveu os antigos não pode ver os novos como resolvidos: apaga só o
+ * progresso desses seis (resolvidos, pistas e respostas salvas), uma vez por
+ * navegador. Senha, espera de 12h, carimbo do setor e selos EO ficam.
+ */
+export const CHAVE_TROCA_SETOR4 = "ram.troca.setor4.v1";
+export const PACOTES_SETOR4_TROCADOS = ["RAM-019", "RAM-020", "RAM-021", "RAM-022", "RAM-023", "RAM-024"];
+
+export function migrarTrocaSetor4() {
+  if (typeof localStorage === "undefined") return false;
+  if (ler(CHAVE_TROCA_SETOR4, false) === true) return false;
+  const antigos = PACOTES_SETOR4_TROCADOS;
+  salvarResolvidos(new Set([...lerResolvidos()].filter((id) => !antigos.includes(id))));
+  for (const chave of [CHAVE_PISTAS, CHAVE_RESPOSTAS]) {
+    const mapa = ler(chave, {});
+    if (mapa && typeof mapa === "object") {
+      antigos.forEach((id) => delete mapa[id]);
+      escrever(chave, mapa);
+    }
+  }
+  escrever(CHAVE_TROCA_SETOR4, true);
+  return true;
+}
+
+// Roda ao carregar o módulo, antes de o Archive ler o progresso.
+migrarTrocaSetor4();
