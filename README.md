@@ -222,6 +222,10 @@ Assim que o setor 03 fecha, o setor 04 exige uma segunda porta: a pergunta
 **“Qual a última frase que a Oribela fala no vídeo dela?”**, com a resposta
 **`Obrigada Carlito`**.
 
+A senha aceita inicia uma espera de **12 horas**. Durante esse período o Setor
+04 mostra o contador e não lista os pacotes; o instante fica salvo em
+`ram.espera.setor4.v1`. Depois das 12h, os seis pacotes aparecem automaticamente.
+
 ### Selos EO e Setor 05
 
 Depois dos seis pacotes do Setor 04 aparecem o download do jogo e os seis selos

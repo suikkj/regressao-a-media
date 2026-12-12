@@ -227,6 +227,9 @@ export function salvarAcessoSetor3() {
 }
 
 const CHAVE_ACESSO_SETOR4 = "ram.acesso.setor4.v1";
+const CHAVE_ESPERA_SETOR4 = "ram.espera.setor4.v1";
+
+export const ESPERA_SETOR4_MS = 12 * 60 * 60 * 1000;
 
 export function lerAcessoSetor4() {
   return ler(CHAVE_ACESSO_SETOR4, false) === true;
@@ -234,6 +237,26 @@ export function lerAcessoSetor4() {
 
 export function salvarAcessoSetor4() {
   escrever(CHAVE_ACESSO_SETOR4, true);
+}
+
+/** Instante em que a senha do Setor 04 foi aceita. */
+export function lerEsperaSetor4() {
+  const em = Number(ler(CHAVE_ESPERA_SETOR4, 0)) || 0;
+  return em > 0 ? em : 0;
+}
+
+/** Grava o início da espera de 12h e devolve o instante usado. */
+export function salvarEsperaSetor4(quando = Date.now()) {
+  const em = Number(quando) || Date.now();
+  escrever(CHAVE_ESPERA_SETOR4, em);
+  return em;
+}
+
+/** Quanto falta da espera de 12h depois da senha; 0 se não houver carimbo. */
+export function restanteEsperaSetor4(em, agora = Date.now()) {
+  const inicio = Number(em) || 0;
+  if (!inicio) return 0;
+  return Math.max(0, inicio + ESPERA_SETOR4_MS - agora);
 }
 
 const CHAVE_LOG = "ram.log.v1";

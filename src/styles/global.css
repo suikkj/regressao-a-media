@@ -4750,3 +4750,46 @@ input {
     padding: 10px;
   }
 }
+
+/* ───────────────────────── espera do setor 04 ───────────────────────── */
+
+.espera-setor4 {
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+  padding: 22px;
+  border: 1px solid var(--amber-line);
+  background: var(--amber-soft);
+}
+
+.espera-setor4__title {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.espera-setor4__sub,
+.espera-setor4__pe {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.espera-setor4__clock {
+  margin: 7px 0 2px;
+  color: var(--amber);
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.espera-setor4__pe {
+  color: var(--ink-3);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+}
