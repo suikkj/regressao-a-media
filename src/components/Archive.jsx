@@ -10,18 +10,15 @@ import {
   lerPistas,
   lerAcessoSetor3,
   lerAcessoSetor4,
-  lerEsperaSetor4,
   lerResolvidos,
   marcarSetorConcluido,
   pacoteAnterior,
   pacoteDesbloqueado,
   resolvidosNoSetor,
   restanteEsperaEo,
-  restanteEsperaSetor4,
   restanteSetor,
   salvarAcessoSetor3,
   salvarAcessoSetor4,
-  salvarEsperaSetor4,
   salvarLog,
   salvarNotas,
   salvarRespostas,
@@ -145,7 +142,6 @@ export default function Archive({ session, onLogout }) {
   const [pistas, setPistas] = useState(() => lerPistas());
   const [acesso3, setAcesso3] = useState(() => lerAcessoSetor3());
   const [acesso4, setAcesso4] = useState(() => lerAcessoSetor4());
-  const [espera4Em, setEspera4Em] = useState(() => lerEsperaSetor4());
   const [eoResolvidos, setEoResolvidos] = useState(() => lerEoResolvidos());
   const [view, setView] = useState({ kind: "setor", n: 1 });
   const [aviso, setAviso] = useState("");
@@ -156,8 +152,6 @@ export default function Archive({ session, onLogout }) {
 
   const setorAtual = view.kind === "setor" || view.kind === "puzzle" ? view.n ?? 1 : null;
   const eoCompleto = eoResolvidos.size >= 6;
-  const espera4Restante = acesso4 && !ABRE_SETORES ? restanteEsperaSetor4(espera4Em, t) : 0;
-  const espera4Ativa = espera4Restante > 0;
   // Enigmas do jogo (EO): abrem 24h depois de o Setor 04 ficar 6/6.
   const eoRestante =
     !ABRE_SETORES && setorConcluido(resolvidos, 4) ? restanteEsperaEo(setor4ConcluidoEm(), t) : 0;
@@ -204,8 +198,6 @@ export default function Archive({ session, onLogout }) {
   const liberarSetor4 = useCallback(() => {
     setAcesso4(true);
     salvarAcessoSetor4();
-    const em = salvarEsperaSetor4(now());
-    setEspera4Em(em);
   }, []);
 
   const liberarEo = useCallback((novos) => {
@@ -389,7 +381,6 @@ export default function Archive({ session, onLogout }) {
               className={
                 !liberado ||
                 protegido ||
-                (setor.n === 4 && espera4Ativa) ||
                 setor.state === "corrompido" ||
                 setor.state === "ausente"
                   ? "chip chip--deny"
@@ -401,9 +392,7 @@ export default function Archive({ session, onLogout }) {
                 ? "lacrado"
                 : protegido
                   ? "protegido"
-                  : setor.n === 4 && espera4Ativa
-                    ? "em espera"
-                    : setor.state}
+                  : setor.state}
             </span>
           </div>
 
@@ -436,20 +425,6 @@ export default function Archive({ session, onLogout }) {
             setor={setor.n}
             onLiberar={setor.n === 4 ? liberarSetor4 : liberarSetor3}
           />
-        ) : setor.n === 4 && espera4Ativa ? (
-          <div className="espera-setor4" role="status" aria-live="polite">
-            <span className="label">setor 04 / canal aceito</span>
-            <h3 className="espera-setor4__title">Senha aceita.</h3>
-            <p className="espera-setor4__sub">
-              A porta abriu; o arquivo ainda está selando os pacotes. Esta espera
-              é de 12 horas e não depende de manter a aba aberta.
-            </p>
-            <div className="espera-setor4__clock mono">{hhmmss(espera4Restante)}</div>
-            <p className="espera-setor4__pe">
-              O contador fica salvo neste navegador. Ao terminar, os seis pacotes
-              aparecem automaticamente.
-            </p>
-          </div>
         ) : (
           <>
         {!liberado && (
@@ -579,14 +554,13 @@ export default function Archive({ session, onLogout }) {
             const feitos = resolvidosNoSetor(resolvidos, s.n);
             const restante = restanteSetor(resolvidos, s.n, t);
             const faltaEo = s.n === 5 && !eoCompleto && setorConcluido(resolvidos, 4);
-            const esperaS4 = s.n === 4 ? espera4Restante : 0;
             return (
               <button
                 key={s.n}
                 type="button"
                 className="sitem"
                 data-locked={liberado ? "0" : "1"}
-                data-espera={restante > 0 || esperaS4 > 0 || (faltaEo && eoEsperaAtiva) ? "1" : "0"}
+                data-espera={restante > 0 || (faltaEo && eoEsperaAtiva) ? "1" : "0"}
                 data-eo={faltaEo ? "1" : "0"}
                 aria-current={
                   (view.kind === "setor" || view.kind === "puzzle") && setorAtual === s.n
@@ -605,17 +579,15 @@ export default function Archive({ session, onLogout }) {
                   </span>
                 </span>
                 <span className="sitem__n2 mono">
-                  {esperaS4 > 0
-                    ? hhmmss(esperaS4)
-                    : liberado
-                      ? `${feitos}/${PACOTES_POR_SETOR}`
-                      : restante > 0
-                        ? hhmmss(restante)
-                        : faltaEo
-                          ? eoEsperaAtiva
-                            ? hhmmss(eoRestante)
-                            : "EO"
-                          : "×"}
+                  {liberado
+                    ? `${feitos}/${PACOTES_POR_SETOR}`
+                    : restante > 0
+                      ? hhmmss(restante)
+                      : faltaEo
+                        ? eoEsperaAtiva
+                          ? hhmmss(eoRestante)
+                          : "EO"
+                        : "×"}
                 </span>
               </button>
             );

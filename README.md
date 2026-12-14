@@ -233,9 +233,8 @@ Assim que o setor 03 fecha, o setor 04 exige uma segunda porta: a pergunta
 **“Qual a última frase que a Oribela fala no vídeo dela?”**, com a resposta
 **`Obrigada Carlito`**.
 
-A senha aceita inicia uma espera de **12 horas**. Durante esse período o Setor
-04 mostra o contador e não lista os pacotes; o instante fica salvo em
-`ram.espera.setor4.v1`. Depois das 12h, os seis pacotes aparecem automaticamente.
+A senha aceita libera os seis pacotes na hora, sem espera. O Setor 04 não tem
+portão de saída do 03 (`gateDoSetor(3) === 0`).
 
 ### Selos EO e Setor 05
 
