@@ -32,7 +32,7 @@ export const RELATORIO = {
         },
         {
           t: "p",
-          v: "Eu disse que os dois modelos de curva fechada no tempo davam a mesma classe de complexidade. Não dão. Deutsch dá PSPACE. Lloyd, por seleção posterior, dá PP. A diferença não é um detalhe de nota de rodapé. Ela muda o tamanho do que uma instituição acredita que pode construir.",
+          v: "Eu disse que os dois modelos de curva fechada no tempo davam a mesma classe de complexidade. Não dão. Deutsch dá PSPACE. Lloyd, por seleção posterior, dá PP. Ninguém provou que as duas classes são diferentes, mas tudo indica que PSPACE é maior. A diferença não é um detalhe de nota de rodapé. Ela muda o tamanho do que uma instituição acredita que pode construir.",
         },
         {
           t: "p",
@@ -115,7 +115,7 @@ export const RELATORIO = {
             ["Integral de caminho, Feynman", "Formalismo estabelecido", "Fase de desvio calculada."],
             ["Decoerência, Joos e Zeh e Zurek", "Física estabelecida; não resolve a medição", "Tempos corrigidos em unidades de τ_R."],
             ["Subespaços livres de decoerência", "Física estabelecida; graus internos", "O labirinto deixa de ser um lugar."],
-            ["Quantum Darwinism", "Verificado em ambientes controlados", "Real é o que tem redundância."],
+            ["Quantum Darwinism", "Assinaturas observadas em ambientes controlados", "Objetivo é o que tem redundância."],
             ["Curva fechada no tempo, Deutsch e Lloyd", "Modelo teórico, nunca observado", "Condição de consistência resolvida."],
             ["Autoconsistência, Novikov", "Postulado de modelos de curva fechada", "Consequências calculadas."],
             ["Complexidade com curva fechada", "Teorema condicional", "Deutsch dá PSPACE; Lloyd dá PP."],
@@ -150,7 +150,7 @@ export const RELATORIO = {
         { t: "eq", v: "ρ_CTC = Tr_CR [ U (ρ_CR ⊗ ρ_CTC) U† ]" },
         {
           t: "p",
-          v: "O teste é um qubit na curva passando por uma porta NOT, com U = X. Escrevendo a matriz de densidade como ρ = [[p, c], [c*, 1 − p]], a condição XρX = ρ obriga 1 − p = p. A população fica presa em 1/2 e a coerência c continua livre.",
+          v: "O teste é um qubit na curva passando por uma porta NOT, com U = X. Escrevendo a matriz de densidade como ρ = [[p, c], [c*, 1 − p]], a condição XρX = ρ obriga 1 − p = p e obriga c a ser real. A população fica presa em 1/2; a coerência pode ir de −1/2 a 1/2.",
         },
         {
           t: "table",
@@ -166,7 +166,7 @@ export const RELATORIO = {
         },
         {
           t: "p",
-          v: "O custo termodinâmico da passagem é medido pela pureza. Ela cai de 1,0000 para 0,5000, e a entropia sobe 0,6931 nats, ou 1 bit, por travessia. Uma curva fechada no tempo, nesse modelo, é uma máquina de apagar informação.",
+          v: "O que a passagem cobra se mede pela pureza. Ela cai de 1,0000 para 0,5000, e a entropia sobe 0,6931 nats, ou 1 bit, por travessia. Isso não é apagar no sentido de Landauer, que é zerar um bit e pagar calor. É embaralhar: o que entrou não sai. Uma curva fechada no tempo, nesse modelo, é uma máquina de esquecer.",
         },
         {
           t: "p",
@@ -175,7 +175,7 @@ export const RELATORIO = {
         { t: "eq", v: "N[ρ] = C ρ C† / Tr[C ρ C†], com C = Tr_CTC [U]" },
         {
           t: "p",
-          v: "Para uma rotação de ângulo θ em torno de X, C = 2 cos(θ/2). Quando θ = 180°, a volta completa e o paradoxo total, C = 0. A tabela mostra o peso do ramo perto desse ponto. O zero analítico é substituído, na máquina, por um zero de aproximadamente 1,5 × 10⁻³².",
+          v: "Para uma rotação de ângulo θ em torno de X, C = 2 cos(θ/2). Quando θ = 180°, a meia volta que equivale à porta NOT e ao paradoxo total, C = 0. A tabela mostra o peso do ramo perto desse ponto. O zero analítico é substituído, na máquina, por um zero de aproximadamente 1,5 × 10⁻³².",
         },
         {
           t: "table",
@@ -193,7 +193,7 @@ export const RELATORIO = {
         },
         {
           t: "note",
-          v: "A RAM não vence o passado. Ela escolhe entre ramos que já eram compatíveis. O que parece milagre é seleção, não força. E o modelo de Deutsch é ainda mais poderoso do que a história sugere: ele dá PSPACE, não PP. A instituição pode mentir sobre o que construiu.",
+          v: "A RAM não vence o passado. Ela escolhe entre ramos que já eram compatíveis. O que parece milagre é seleção, não força. E o modelo de Deutsch provavelmente é mais poderoso do que a história sugere: ele dá PSPACE, e Lloyd dá PP. Ninguém provou que PP é menor que PSPACE, mas ninguém espera o contrário. A instituição pode mentir sobre o que construiu.",
         },
         { t: "h", v: "C2. A parte que é só estatística" },
         {
@@ -203,7 +203,7 @@ export const RELATORIO = {
         { t: "eq", v: "E[Y | X = x] = μ_Y + ρ · (σ_Y / σ_X) · (x − μ_X)" },
         {
           t: "p",
-          v: "O desvio que não se repete é (1 − ρ)(x − μ_X). Com ρ = 0,5 e desvios padrão iguais, cada unidade de desvio do pai aparece pela metade no filho.",
+          v: "Com médias e desvios padrão iguais, o desvio que não se repete é (1 − ρ)(x − μ_X). Com ρ = 0,5, cada unidade de desvio do pai aparece pela metade no filho.",
         },
         {
           t: "table",
@@ -227,7 +227,7 @@ export const RELATORIO = {
         { t: "eq", v: "P(a | i, f) = |⟨f| P_a |i⟩|² / Σ_j |⟨f| P_j |i⟩|²" },
         {
           t: "p",
-          v: "Para um spin ½ preparado em |+z⟩ e selecionado em |+x⟩, a medida intermediária no eixo z ou no eixo x é totalmente determinada. A medida no eixo y fica máxima e igualmente indefinida. Eu não preciso que você aceite isso pela intuição. A tabela basta.",
+          v: "Para um spin ½ preparado em |+z⟩ e selecionado em |+x⟩, a medida intermediária no eixo z e a no eixo x saem certas, as duas ao mesmo tempo, coisa que nenhum estado preparado sozinho consegue. A medida no eixo y fica totalmente indefinida. Eu não preciso que você aceite isso pela intuição. A tabela basta.",
         },
         {
           t: "table",
@@ -240,11 +240,11 @@ export const RELATORIO = {
         },
         {
           t: "p",
-          v: "O eixo entre os dois filtros é o único que perde definição. O futuro não manda um sinal. Ele restringe a estatística do presente. Essa distinção é a diferença entre uma leitura retroativa e um telégrafo para o passado.",
+          v: "O eixo perpendicular aos dois filtros perde toda a definição; os eixos do meio perdem um pouco. O futuro não manda um sinal. Ele restringe a estatística do presente. Essa distinção é a diferença entre uma leitura retroativa e um telégrafo para o passado.",
         },
         {
           t: "p",
-          v: "A versão contínua da mesma ideia são os valores fracos. Um valor médio pode cair fora do espectro do observável, e pode até ser imaginário puro.",
+          v: "A versão fraca da mesma ideia são os valores fracos. Um valor fraco pode cair fora do espectro do observável, e pode até ser imaginário puro. A parte real aparece como a média do ponteiro; a imaginária, como um empurrão no momento dele.",
         },
         { t: "eq", v: "A_w = ⟨f| A |i⟩ / ⟨f| i⟩" },
         {
@@ -258,13 +258,13 @@ export const RELATORIO = {
         },
         {
           t: "p",
-          v: "Um valor médio de √2 para um observável cujo espectro é apenas ±1, e um valor imaginário puro, foram medidos em óptica quântica. Um sistema entre dois filtros ortogonais não tem propriedades definidas. Tem o que os dois filtros deixam passar.",
+          v: "Um valor de √2 para um observável cujo espectro é apenas ±1, e um valor imaginário puro, são contas; valores fora do espectro e partes imaginárias desse tipo já foram medidos em óptica quântica. Um sistema entre dois filtros não tem as propriedades de um estado só. Tem as que os dois juntos deixam passar: algumas mais definidas do que o normal, outras menos.",
         },
         {
           t: "note",
           v: "O filtro não é transmissor. A condição de contorno restringe a estatística do que podia ter acontecido; ela não envia um recado para trás. Se alguém disser que entendeu o contrário, essa pessoa está construindo outra teoria.",
         },
-        { t: "h", v: "C4. Por que uma pessoa não fica em superposição" },
+        { t: "h", v: "C4. Por que a trajetória de uma pessoa é clássica" },
         {
           t: "p",
           v: "A amplitude de ir de A a B é a soma de todas as histórias possíveis. Perto da história clássica, um desvio suave custa uma fase que cresce com a massa. Eu não preciso que você aceite isso por intuição. A tabela resolve.",
@@ -273,11 +273,11 @@ export const RELATORIO = {
         { t: "eq", v: "ΔS = m π² a² / (4T)" },
         {
           t: "p",
-          v: "Com um desvio de 1 nanômetro e um tempo de 1 segundo, a fase em radianos depende da massa. O elétron quase não sente. O C₆₀ já sente um pouco. Uma pessoa sente demais.",
+          v: "Com um desvio de 1 nanômetro e um tempo de 1 segundo, a fase em radianos depende da massa. O elétron e o C₆₀ não sentem nada. Uma pessoa sente demais.",
         },
         {
           t: "table",
-          head: ["Massa", "ΔS em joules", "ΔS / ħ em radianos"],
+          head: ["Massa", "ΔS em J·s", "ΔS / ħ em radianos"],
           rows: [
             ["Elétron", "2,248 × 10⁻⁴⁸", "2,13 × 10⁻¹⁴"],
             ["C₆₀", "2,961 × 10⁻⁴²", "2,81 × 10⁻⁸"],
@@ -286,12 +286,12 @@ export const RELATORIO = {
         },
         {
           t: "p",
-          v: "Uma fase de 10¹⁸ radianos significa cancelamento total. As histórias alternativas interferem de forma destrutiva, e só a clássica sobrevive. Não existe pessoa em superposição de dois passados. É por isso que o protocolo não pode ser físico no sentido usual. Ele não atua sobre a posição, atua sobre a medida dos ramos.",
+          v: "Uma fase de 10¹⁸ radianos quer dizer que só os caminhos colados ao clássico somam; o resto se cancela. Isso explica a trajetória. Não explica por que ninguém vê uma pessoa em dois lugares: a equação permite essa superposição, e ela já foi preparada num cristal de 16 microgramas. Quem impede que ela dure é o ambiente. Essa é a conta seguinte. O protocolo não atua sobre a posição; atua sobre a medida dos ramos.",
         },
         { t: "h", v: "C5. Decoerência: a peça que a versão anterior errava" },
         {
           t: "p",
-          v: "A coerência de uma superposição separada por Δx decai com o tempo de relaxação multiplicado pela razão entre o comprimento de onda térmico e a separação, ao quadrado. A expressão que eu usei antes era o fator adimensional, não o tempo. Eu corrigi a unidade e mantive os números na convenção de Joos.",
+          v: "A coerência de uma superposição separada por Δx decai com o tempo de relaxação multiplicado pela razão entre o comprimento de onda térmico e a separação, ao quadrado. A expressão que eu usei antes era o fator adimensional, não o tempo. Eu corrigi a unidade e adotei λ_T sem o fator 2, como na razão de Joos; na convenção de Zurek, os números caem pela metade.",
         },
         { t: "eq", v: "τ_dec = τ_R · (λ_T / Δx)², com λ_T = ħ / √(m k_B T)" },
         {
@@ -303,7 +303,7 @@ export const RELATORIO = {
           head: ["Objeto", "Massa", "τ_dec / τ_R"],
           rows: [
             ["C₆₀", "1,2 × 10⁻²⁴ kg", "2,2 × 10⁻¹²"],
-            ["Grão de poeira de 1 µm", "1,0 × 10⁻¹⁵ kg", "2,6 × 10⁻²¹"],
+            ["Grão de poeira de 1 µm", "1,0 × 10⁻¹⁵ kg", "2,7 × 10⁻²¹"],
             ["Pessoa", "70 kg", "3,8 × 10⁻³⁸"],
             ["Terra", "6,0 × 10²⁴ kg", "4,5 × 10⁻⁶¹"],
           ],
@@ -314,7 +314,28 @@ export const RELATORIO = {
         },
         {
           t: "p",
-          v: "O limite é este: só é reescrevível o que não foi registrado. Uma cicatriz, uma foto e a memória de uma testemunha são registros clássicos. Registro não desfaz. A intervenção só alcança os graus de liberdade que ainda não foram amplificados para o ambiente. Quantum Darwinism dá a definição dura: real é o que tem redundância. O que tem uma cópia só ainda está mole.",
+          v: "O limite é este: só é reescrevível o que não foi registrado. Uma cicatriz, uma foto e a memória de uma testemunha são registros clássicos. Registro não desfaz. A intervenção só alcança os graus de liberdade que ainda não foram amplificados para o ambiente. Quantum Darwinism dá a definição dura: objetivo é o que tem redundância. O Arquivo vai além e trata a cópia única como mole; essa segunda frase é do Arquivo, não da física.",
+        },
+        { t: "h", v: "O que eu chamo de registro" },
+        {
+          t: "p",
+          v: "Tudo o que acontece deixa uma marca. Uma marca é um fato guardado em um lugar só: a última coisa que alguém viu, uma carta que ninguém abriu, a voz que passou pela antena e ninguém ouviu. A marca é verdadeira, mas é mole. Enquanto ela existir em um único lugar, o Arquivo ainda pode reescrever essa marca, e o lugar ainda pode cobrar por ela.",
+        },
+        {
+          t: "p",
+          v: "Um registro é uma marca que foi copiada. Basta uma segunda testemunha que não dependa da primeira: outra pessoa que viu, uma foto, uma cicatriz que alguém tocou, uma ficha com selo, um pacote que você abriu e leu. Desse ponto em diante, o fato não mora mais em ninguém. Mora entre as cópias, e nenhuma delas sozinha consegue desfazer o fato.",
+        },
+        {
+          t: "p",
+          v: "Por isso o passado é quase todo rígido. O mundo copia tudo, o tempo todo, em todas as direções. Aqui é diferente. Quem chega ao labirinto traz as últimas horas em uma cópia só, e é essa cópia que o lugar cobra. A foto continua no mundo. A testemunha continua lembrando. Quem esquece é quem chegou.",
+        },
+        {
+          t: "p",
+          v: "Você precisa saber disso porque faz parte da conta. Cada vez que você lê um pacote, você é a segunda cópia. A marca que Kali deixou vira registro, e eu não consigo mais mexer nela. Ler é congelar.",
+        },
+        {
+          t: "note",
+          v: "A física sustenta metade desta regra: um fato copiado para muitos lugares é objetivo, e ninguém o desfaz na prática. A outra metade é do Arquivo: a regra de que uma cópia só ainda é mole. Eu marco a diferença porque prometi não pedir fé.",
         },
         { t: "h", v: "C6. O sonho é um subespaço, não um cômodo" },
         {
@@ -324,7 +345,7 @@ export const RELATORIO = {
         { t: "eq", v: "U(φ) = exp(−i φ (Z₁ + Z₂) / 2)" },
         {
           t: "p",
-          v: "O primeiro estado sobrevive intacto. O segundo perde fidelidade no meio do caminho, mas volta a si quando a fase chega a π. Isso não é proteção; é um retorno. A diferença importa para quem confunde um subespaço com um esconderijo.",
+          v: "O primeiro estado sobrevive intacto. O segundo perde fidelidade no meio do caminho, mas volta a si quando a fase chega a π. Isso não é proteção; é um retorno. A diferença importa para quem confunde um subespaço com um esconderijo. A tabela usa uma fase fixa para mostrar a conta. Com ruído de verdade, a fase é sorteada a cada instante; aí o segundo estado não volta: cai para 1/2 e fica. O retorno em π é acaso da fase fixa.",
         },
         {
           t: "table",
@@ -378,7 +399,7 @@ export const RELATORIO = {
           v: [
             "Autoconsistência. Só histórias globalmente compatíveis têm medida diferente de zero. No limite do paradoxo, C = 0.",
             "Seleção posterior. A condição de contorno é uma projeção aplicada no futuro. O passado é o conjunto de histórias que sobrevive a ela.",
-            "Decoerência como limite. O alcance da reescrita é o conjunto dos graus de liberdade ainda não registrados. Registro é irreversível.",
+            "Decoerência como limite. O alcance da reescrita é o conjunto dos graus de liberdade ainda não registrados. Uma marca, guardada em uma cópia só, ainda é mole; um registro, guardado em duas cópias independentes, não se desfaz.",
             "Não linearidade confinada. O ato de intervenção é não linear e não pode ser usado como canal de comunicação. Isso é uma regra do mundo, não uma consequência das equações.",
             "Preço em medida. Salvar um ramo apaga os outros. O custo é existencial.",
             "Estatística não é mecânica. A formulação descreve o peso das histórias. O protocolo exigiria uma dinâmica F que ninguém escreveu. É por isso que o papel acerta 92% e a máquina tem 0%.",
@@ -413,17 +434,17 @@ export const RELATORIO = {
         { t: "h", v: "A regra ABL só vale para medições ideais" },
         {
           t: "p",
-          v: "Também é verdade, e há literatura recente mostrando que a leitura retrocausal dos experimentos de escolha retardada é majoritariamente um artefato de seleção posterior. A posição honesta, e a que eu adoto, é que a sensibilidade retroativa é estatística e não sinalizante. Não é um sinal viajando ao passado.",
+          v: "Também é verdade, e o uso dela para falar do que teria acontecido é contestado. Há literatura recente mostrando que a leitura retrocausal dos experimentos de escolha retardada é majoritariamente um artefato de seleção posterior. A posição honesta, e a que eu adoto, é que a sensibilidade retroativa é estatística e não sinalizante. Não é um sinal viajando ao passado.",
         },
         { t: "h", v: "Weak values são só um artefato estatístico" },
         {
           t: "p",
-          v: "São uma média condicionada. Também foram medidos, são complexos, caem fora do espectro e a amplificação é real. O que não se pode dizer é que sejam o valor real de uma partícula isolada. Eu uso a média, não a ontologia.",
+          v: "São uma média condicionada. Também foram medidos, são complexos e caem fora do espectro. O sinal amplificado é real; se ele ajuda a medir melhor depende do ruído. O que não se pode dizer é que sejam o valor real de uma partícula isolada. Eu uso a média, não a ontologia.",
         },
         { t: "h", v: "Então nada disso é real" },
         {
           t: "p",
-          v: "Nada disso é uma máquina. As peças, decoerência, ABL, valores fracos, integral de caminho, regressão à média e Landauer, são reais e medidas em laboratório. A montagem é do Arquivo. Eu digo isso sem pedir licença. Você merece a mesma frase.",
+          v: "Nada disso é uma máquina. As peças são reais: decoerência, valores fracos e Landauer foram medidos em laboratório; a regra ABL e a regressão à média são teoremas; a integral de caminho é formalismo estabelecido. A montagem é do Arquivo. Eu digo isso sem pedir licença. Você merece a mesma frase.",
         },
         { t: "h", v: "Então a PGPM explica a física" },
         {
@@ -443,7 +464,7 @@ export const RELATORIO = {
         { t: "h", v: "O falso vácuo é uma arma" },
         {
           t: "p",
-          v: "Não. A taxa é constante, a barreira é astronômica, a parede anda a c e nenhum mecanismo conhecido permite induzir o decaimento com energia controlável. O poder da PGPM é encontrar uma semente, não fabricá la. E não existe contagem regressiva. Uma instituição que apresenta uma data está mentindo ou errada.",
+          v: "Não. A taxa é constante, a barreira é astronômica, a parede anda a c e nenhum mecanismo conhecido permite induzir o decaimento com energia controlável. O poder da PGPM é encontrar uma semente, não fabricar uma. E não existe contagem regressiva. Uma instituição que apresenta uma data está mentindo ou errada.",
         },
       ],
     },
@@ -463,7 +484,7 @@ export const RELATORIO = {
         },
         {
           t: "p",
-          v: "A versão anterior deste relatório dizia que os dois modelos de curva fechada davam PP. A versão correta diz PSPACE para Deutsch e PP para Lloyd. Também dizia que a expressão de decoerência era um tempo em segundos. Ela é uma razão. E dizia que o sonho era um lugar. Ele é um subespaço. Eu corrigi as três.",
+          v: "A versão anterior deste relatório dizia que os dois modelos de curva fechada davam PP. A versão correta diz PSPACE para Deutsch e PP para Lloyd. Também dizia que a expressão de decoerência era um tempo em segundos. Ela é uma razão. E dizia que o sonho era um lugar. Ele é um subespaço. Eu corrigi as cinco; estas três são as que mais mudam a leitura.",
         },
         {
           t: "p",
@@ -487,7 +508,7 @@ export const RELATORIO = {
           rows: [
             ["Teorema", "Regressão à média, regra ABL, entropia de I/2", "Dizer que a consequência sai das definições."],
             ["Fato medido", "Decoerência, weak values, Landauer, 100 T pulsado", "Dizer que foi medido, com fonte."],
-            ["Interpretação", "Retrocausalidade, TSVF como ontologia, curvas fechadas", "Dizer que é uma leitura, não um fato."],
+            ["Interpretação", "Retrocausalidade, TSVF como ontologia, leituras retrocausais de curvas fechadas", "Dizer que é uma leitura, não um fato."],
             ["Postulado do Arquivo", "O protocolo age, a condição de contorno é imposta", "Inventar, desde que o preço seja pago."],
           ],
         },
