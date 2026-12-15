@@ -4438,6 +4438,15 @@ input {
     line-height: 1.6;
   }
 
+  .download__meta {
+    margin: 8px 0 0;
+    color: var(--ink-3);
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
   .download__btn {
     flex: 0 0 auto;
     width: auto;
