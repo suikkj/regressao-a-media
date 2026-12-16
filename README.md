@@ -241,8 +241,9 @@ portão de saída do 03 (`gateDoSetor(3) === 0`).
 Depois dos seis pacotes do Setor 04 aparece o download do jogo: o botão
 "Baixar o instalador" leva ao `DreamMaze_Setup.exe` (Windows 10/11, 64 bits,
 215 MB) publicado no release v1.0 do repositório público `suikkj/DreamMazeCarlito`
-(`releases/latest/download/DreamMaze_Setup.exe`; o SHA-256 e a data do build
-ficam na página do release). `VITE_JOGO_DOWNLOAD_URL` sobrepõe o endereço. Os seis selos
+(`releases/download/v1.1/DreamMaze_Setup.exe`, release v1.1; o SHA-256 e a
+data do build ficam na página do release). O endereço é por tag, não `latest`: o
+redirect de `releases/latest/download` fica em cache e já serviu a versão anterior. `VITE_JOGO_DOWNLOAD_URL` sobrepõe o endereço. Os seis selos
 EO (enigmas do jogo) só abrem **24 horas** depois do sexto pacote: a contagem
 usa o carimbo do Setor 04 em `ram.setores.v1` (`ESPERA_EO_MS`,
 `restanteEsperaEo`) e, enquanto corre, o Setor 04 mostra o contador no lugar dos
