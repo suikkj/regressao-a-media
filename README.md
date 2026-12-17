@@ -57,7 +57,9 @@ npx vite preview --outDir dist-aberto --port 4175
 ```
 
 Abra `http://localhost:4175/?demo=1`. Os seis setores ficam abertos e qualquer
-pacote pode ser aberto. Essa build é **só local**: a Vercel compila com
+pacote pode ser aberto. Com `&completo=1` (só nesse build), os 36 pacotes entram
+como resolvidos e o Setor 04 mostra o pós-setor: download do jogo e os seis
+selos EO (`http://localhost:4175/?demo=1&completo=1`, depois clique no 04). Essa build é **só local**: a Vercel compila com
 `npm run build` sem variável, então continua com o setor 01 aberto e os demais
 exigindo os seis pacotes do anterior; o Setor 05 também exige os seis EO; os
 setores 04 e 05 mantêm 3h.

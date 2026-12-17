@@ -3,6 +3,8 @@ import { createRoot } from "react-dom/client";
 import App from "./App.jsx";
 import { aplicarReset } from "./lib/reset.js";
 import { startSession } from "./lib/auth.js";
+import { salvarResolvidos } from "./lib/progress.js";
+import { PUZZLES } from "./content/puzzles.js";
 import "./styles/global.css";
 import "./styles/instrumentos.css";
 import "./styles/cadeia.css";
@@ -15,11 +17,17 @@ aplicarReset();
 // Só nos builds de inspeção (`VITE_TRAVA_SETORES=1` ou `VITE_ABRE_SETORES=1`):
 // `?demo=1` abre o arquivo autenticado para revisar o estado sem passar pelo
 // login. No build normal, nenhuma das variáveis existe e o atalho não faz nada.
+// No build aberto, `?demo=1&completo=1` marca os 36 pacotes como resolvidos
+// para revisar o pós-Setor 04 (download do jogo e selos EO) sem jogar tudo.
 const inspecao =
   import.meta.env.VITE_TRAVA_SETORES === "1" ||
   import.meta.env.VITE_ABRE_SETORES === "1";
-if (inspecao && new URLSearchParams(location.search).has("demo")) {
-  startSession({ forcado: true });
+if (inspecao) {
+  const params = new URLSearchParams(location.search);
+  if (params.has("demo")) startSession({ forcado: true });
+  if (params.has("completo") && import.meta.env.VITE_ABRE_SETORES === "1") {
+    salvarResolvidos(new Set(PUZZLES.map((p) => p.id)));
+  }
 }
 
 const raiz = createRoot(document.getElementById("root"));
