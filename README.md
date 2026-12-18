@@ -246,12 +246,10 @@ Depois dos seis pacotes do Setor 04 aparece o download do jogo: o botão
 (`releases/download/v1.3/DreamMaze_Setup.exe`, release v1.3; o SHA-256 e a
 data do build ficam na página do release). O endereço é por tag, não `latest`: o
 redirect de `releases/latest/download` fica em cache e já serviu a versão anterior. `VITE_JOGO_DOWNLOAD_URL` sobrepõe o endereço. Os seis selos
-EO (enigmas do jogo) só abrem **24 horas** depois do sexto pacote: a contagem
-usa o carimbo do Setor 04 em `ram.setores.v1` (`ESPERA_EO_MS`,
-`restanteEsperaEo`) e, enquanto corre, o Setor 04 mostra o contador no lugar dos
-EO. O **Setor 05** só abre quando o Setor 04 está 6/6, o cooldown de 3h venceu
-e os seis EO foram reconhecidos — na prática, nunca antes de 24h. O estado dos
-EO fica em `ram.eo.resolvidos.v1` e não altera `ram.setores.v1`.
+EO (enigmas do jogo) aparecem na hora, sem espera. O **Setor 05** só abre
+quando o Setor 04 está 6/6, o cooldown de 3h venceu e os seis EO foram
+reconhecidos. O estado dos EO fica em `ram.eo.resolvidos.v1` e não altera
+`ram.setores.v1`.
 
 ### Cooldown entre setores
 

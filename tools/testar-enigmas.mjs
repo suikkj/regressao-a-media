@@ -28,7 +28,7 @@ import {
   gateDoSetor,
   restanteDePortao,
 } from "../src/lib/setores.js";
-import { senhaSetor3Valida, senhaSetor4Valida, PERGUNTA_SETOR4, setorDesbloqueado, setorLiberado, ESPERA_EO_MS, restanteEsperaEo, migrarTrocaSetor4, CHAVE_TROCA_SETOR4, pacoteAnterior, pacoteDesbloqueado } from "../src/lib/progress.js";
+import { senhaSetor3Valida, senhaSetor4Valida, PERGUNTA_SETOR4, setorDesbloqueado, setorLiberado, migrarTrocaSetor4, CHAVE_TROCA_SETOR4, pacoteAnterior, pacoteDesbloqueado } from "../src/lib/progress.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const respostas = JSON.parse(
@@ -406,25 +406,28 @@ console.log("\nSETOR 04 SEM ESPERA DEPOIS DA SENHA");
   teste("senha do setor 04 continua válida", ok);
 }
 
-console.log("\nESPERA DOS ENIGMAS DO JOGO (EO)");
-teste("espera dos EO é 24h", ESPERA_EO_MS === 24 * 60 * 60 * 1000);
-teste(
-  "espera EO começa cheia e vence depois de 24h",
-  restanteEsperaEo(T0, T0) === ESPERA_EO_MS &&
-    restanteEsperaEo(T0, T0 + ESPERA_EO_MS - 1000) === 1000 &&
-    restanteEsperaEo(T0, T0 + ESPERA_EO_MS) === 0
-);
-teste("sem carimbo do setor 04 não há espera EO", restanteEsperaEo(0, T0) === 0);
+console.log("\nENIGMAS DO JOGO (EO) — SEM ESPERA");
 {
+  const progresso = readFileSync(join(root, "src", "lib", "progress.js"), "utf8");
   const fonte = readFileSync(join(root, "src", "components", "Archive.jsx"), "utf8");
+  const css = readFileSync(join(root, "src", "styles", "global.css"), "utf8");
+  const readme = readFileSync(join(root, "README.md"), "utf8");
   teste(
-    "Archive conta a espera EO a partir do carimbo do setor 04",
-    fonte.includes("restanteEsperaEo(setor4ConcluidoEm(), t)")
+    "não existe mais espera dos EO no progresso",
+    !/ESPERA_EO_MS|restanteEsperaEo|setor4ConcluidoEm/.test(progresso)
   );
   teste(
-    "EO só renderiza depois da espera; download continua",
-    /<DownloadJogo \/>\s*\{setor\.n === 4 && eoEsperaAtiva \?/.test(fonte) &&
-      fonte.indexOf("eoEsperaAtiva ? (") < fonte.indexOf("<EnigmasSetor4 onResolvido={liberarEo} />")
+    "Archive não tem contador da espera dos EO",
+    !/eoEsperaAtiva|eoRestante|espera-setor4|espera-eo|24 horas/.test(fonte)
+  );
+  teste("o CSS da espera dos EO saiu", !/\.espera-setor4|\.espera-eo/.test(css));
+  teste(
+    "download e selos EO aparecem juntos ao concluir o Setor 04",
+    /<DownloadJogo \/>\s*<EnigmasSetor4 onResolvido={liberarEo} \/>/.test(fonte)
+  );
+  teste(
+    "README não fala mais de 24h para os EO",
+    !/24 horas|ESPERA_EO_MS|restanteEsperaEo/.test(readme)
   );
 }
 

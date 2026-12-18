@@ -15,7 +15,6 @@ import {
   pacoteAnterior,
   pacoteDesbloqueado,
   resolvidosNoSetor,
-  restanteEsperaEo,
   restanteSetor,
   salvarAcessoSetor3,
   salvarAcessoSetor4,
@@ -24,7 +23,6 @@ import {
   salvarRespostas,
   salvarPistas,
   salvarResolvidos,
-  setor4ConcluidoEm,
   setorConcluido,
   setorDesbloqueado,
   setorLiberado,
@@ -152,10 +150,6 @@ export default function Archive({ session, onLogout }) {
 
   const setorAtual = view.kind === "setor" || view.kind === "puzzle" ? view.n ?? 1 : null;
   const eoCompleto = eoResolvidos.size >= 6;
-  // Enigmas do jogo (EO): abrem 24h depois de o Setor 04 ficar 6/6.
-  const eoRestante =
-    !ABRE_SETORES && setorConcluido(resolvidos, 4) ? restanteEsperaEo(setor4ConcluidoEm(), t) : 0;
-  const eoEsperaAtiva = eoRestante > 0;
 
   const resolver = useCallback((id, valores) => {
     if (Array.isArray(valores)) salvarRespostas(id, valores);
@@ -244,9 +238,6 @@ export default function Archive({ session, onLogout }) {
       return `setor ${cod} lacrado — o índice libera em ${hhmmss(restante)}.`;
     }
     if (n === 5 && !eoCompleto && setorConcluido(resolvidos, 4)) {
-      if (eoEsperaAtiva) {
-        return `setor 05 lacrado — os selos EO do setor 04 abrem em ${hhmmss(eoRestante)}.`;
-      }
       return "setor 05 lacrado — conclua os seis selos EO do setor 04.";
     }
     return `setor ${cod} lacrado — conclua os ${PACOTES_POR_SETOR} pacotes do setor ${String(n - 1).padStart(2, "0")}.`;
@@ -439,16 +430,7 @@ export default function Archive({ session, onLogout }) {
                   <b className="mono">{hhmmss(restante)}</b>.
                 </>
               ) : setor.n === 5 && !eoCompleto && setorConcluido(resolvidos, 4) ? (
-                eoEsperaAtiva ? (
-                  <>
-                    Setor lacrado — os selos EO do Setor 04 abrem em{" "}
-                    <b className="mono">{hhmmss(eoRestante)}</b>.
-                  </>
-                ) : (
-                  <>
-                    Setor lacrado — conclua os seis selos EO do Setor 04.
-                  </>
-                )
+                <>Setor lacrado — conclua os seis selos EO do Setor 04.</>
               ) : (
                 <>
                   Setor lacrado. Conclua os {PACOTES_POR_SETOR} pacotes do setor{" "}
@@ -506,23 +488,7 @@ export default function Archive({ session, onLogout }) {
         {setor.n === 4 && liberado && setorConcluido(resolvidos, 4) && (
           <div className="pos-setor4">
             <DownloadJogo />
-            {setor.n === 4 && eoEsperaAtiva ? (
-              <div className="espera-setor4 espera-eo" role="status" aria-live="polite">
-                <span className="label">setor 04 / enigmas do jogo</span>
-                <h3 className="espera-setor4__title">Setor concluído.</h3>
-                <p className="espera-setor4__sub">
-                  Os enigmas do jogo abrem 24 horas depois do sexto pacote. A espera
-                  não depende de manter a aba aberta; o jogo já pode ser baixado.
-                </p>
-                <div className="espera-setor4__clock mono">{hhmmss(eoRestante)}</div>
-                <p className="espera-setor4__pe">
-                  O contador fica salvo neste navegador. Ao terminar, os selos EO
-                  aparecem automaticamente.
-                </p>
-              </div>
-            ) : (
-              <EnigmasSetor4 onResolvido={liberarEo} />
-            )}
+            <EnigmasSetor4 onResolvido={liberarEo} />
           </div>
         )}
           </>
@@ -560,7 +526,7 @@ export default function Archive({ session, onLogout }) {
                 type="button"
                 className="sitem"
                 data-locked={liberado ? "0" : "1"}
-                data-espera={restante > 0 || (faltaEo && eoEsperaAtiva) ? "1" : "0"}
+                data-espera={restante > 0 ? "1" : "0"}
                 data-eo={faltaEo ? "1" : "0"}
                 aria-current={
                   (view.kind === "setor" || view.kind === "puzzle") && setorAtual === s.n
@@ -583,11 +549,7 @@ export default function Archive({ session, onLogout }) {
                     ? `${feitos}/${PACOTES_POR_SETOR}`
                     : restante > 0
                       ? hhmmss(restante)
-                      : faltaEo
-                        ? eoEsperaAtiva
-                          ? hhmmss(eoRestante)
-                          : "EO"
-                        : "×"}
+                      : faltaEo ? "EO" : "×"}
                 </span>
               </button>
             );
