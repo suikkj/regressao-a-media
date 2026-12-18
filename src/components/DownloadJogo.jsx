@@ -1,9 +1,9 @@
 const URL =
   import.meta.env.VITE_JOGO_DOWNLOAD_URL ||
-  "https://github.com/suikkj/DreamMazeCarlito/releases/download/v1.5/DreamMaze_Setup.exe";
+  "https://github.com/suikkj/DreamMazeCarlito/releases/download/v1.6/DreamMaze_Setup.exe";
 const URL_LINUX =
   import.meta.env.VITE_JOGO_DOWNLOAD_LINUX_URL ||
-  "https://github.com/suikkj/DreamMazeCarlito/releases/download/v1.5/DreamMaze_Setup_Linux.sh";
+  "https://github.com/suikkj/DreamMazeCarlito/releases/download/v1.6/DreamMaze_Setup_Linux.sh";
 const LABEL = import.meta.env.VITE_JOGO_DOWNLOAD_LABEL || "Baixar para Windows";
 const LABEL_LINUX =
   import.meta.env.VITE_JOGO_DOWNLOAD_LINUX_LABEL || "Baixar para Linux";
@@ -25,10 +25,10 @@ export default function DownloadJogo() {
           O Arquivo de Carlito termina no terminal. O resto acontece no jogo.
         </p>
         <p className="download__meta">
-          Instalador v1.5 para Windows 10/11, 64 bits · 299 MB
+          Instalador v1.6 para Windows 10/11, 64 bits · 299 MB
         </p>
         <p className="download__meta">
-          Instalador v1.5 para Linux x86_64 (.sh) · 322 MB
+          Instalador v1.6 para Linux x86_64 (.sh) · 322 MB
         </p>
       </div>
       {URL ? (
