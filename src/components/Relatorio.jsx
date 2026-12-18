@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { RELATORIO } from "../content/relatorio.js";
+import { RELATORIO_RESUMIDO } from "../content/relatorio-resumido.js";
 import {
   capituloLiberado,
   capitulosLiberados,
@@ -64,6 +66,52 @@ function Bloco({ bloco }) {
   }
 }
 
+function Rico({ texto }) {
+  const partes = String(texto)
+    .split(/(\*\*[^*]+\*\*)/g)
+    .filter(Boolean);
+  return partes.map((parte, i) =>
+    parte.startsWith("**") && parte.endsWith("**") ? (
+      <strong key={i}>{parte.slice(2, -2)}</strong>
+    ) : (
+      <span key={i}>{parte}</span>
+    )
+  );
+}
+
+function BlocoSimples({ bloco }) {
+  if (bloco.t === "p") {
+    return (
+      <p className="relatorio__p">
+        <Rico texto={bloco.v} />
+      </p>
+    );
+  }
+  if (bloco.t === "ol") {
+    return (
+      <ol className="relatorio__lista relatorio__lista--num">
+        {bloco.v.map((item, i) => (
+          <li key={i}>
+            <Rico texto={item} />
+          </li>
+        ))}
+      </ol>
+    );
+  }
+  if (bloco.t === "list") {
+    return (
+      <ul className="relatorio__lista">
+        {bloco.v.map((item, i) => (
+          <li key={i}>
+            <Rico texto={item} />
+          </li>
+        ))}
+      </ul>
+    );
+  }
+  return null;
+}
+
 function setorCodigo(secao) {
   return String(secao.setor ?? 1).padStart(2, "0");
 }
@@ -87,6 +135,7 @@ function Lacrado({ secao }) {
 }
 
 export default function Relatorio({ setoresConcluidos = [], tudoAberto = false }) {
+  const [simplificado, setSimplificado] = useState(false);
   const liberados = capitulosLiberados(
     RELATORIO.secoes,
     setoresConcluidos,
@@ -102,6 +151,9 @@ export default function Relatorio({ setoresConcluidos = [], tudoAberto = false }
     setoresConcluidos,
     tudoAberto
   );
+  // A versão simplificada resume o Relatório inteiro: só aparece com os oito
+  // capítulos liberados (ou na build de inspeção, que abre tudo).
+  const tudoLiberado = ultimoLiberado;
 
   return (
     <article className="relatorio">
@@ -139,6 +191,41 @@ export default function Relatorio({ setoresConcluidos = [], tudoAberto = false }
         </div>
       </header>
 
+      {tudoLiberado && (
+        <div className="relatorio__modo">
+          <span className="label">modo de leitura</span>
+          <button
+            type="button"
+            className="btn relatorio__simplificar"
+            aria-pressed={simplificado}
+            onClick={() => setSimplificado((valor) => !valor)}
+          >
+            {simplificado ? "Ver o relatório completo" : "Simplificar"}
+          </button>
+        </div>
+      )}
+
+      {simplificado ? (
+        <div className="relatorio__simples">
+          <header className="relatorio__simplesHead">
+            <span className="label">versão simplificada</span>
+            <h3 className="relatorio__simplesTitulo">{RELATORIO_RESUMIDO.titulo}</h3>
+            <p className="relatorio__lead">{RELATORIO_RESUMIDO.nota}</p>
+          </header>
+          {RELATORIO_RESUMIDO.secoes.map((secao) => (
+            <section
+              className="relatorio__simplesSecao"
+              id={`resumido-${secao.id}`}
+              key={secao.id}
+            >
+              <h3 className="relatorio__simplesSecaoTitulo">{secao.titulo}</h3>
+              {secao.blocos.map((bloco, i) => (
+                <BlocoSimples bloco={bloco} key={`${secao.id}-${i}`} />
+              ))}
+            </section>
+          ))}
+        </div>
+      ) : (
       <div className="relatorio__corpo">
         <nav className="relatorio__sumario" aria-label="Sumário do relatório">
           <span className="label">sumário</span>
@@ -241,6 +328,7 @@ export default function Relatorio({ setoresConcluidos = [], tudoAberto = false }
           )}
         </div>
       </div>
+      )}
     </article>
   );
 }

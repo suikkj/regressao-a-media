@@ -3229,6 +3229,64 @@ input {
   color: var(--ink-2);
 }
 
+.relatorio__modo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--rule);
+  background: var(--panel);
+}
+
+.relatorio__simplificar {
+  flex: 0 0 auto;
+  width: auto;
+  margin: 0;
+  padding: 9px 14px;
+  white-space: nowrap;
+}
+
+.relatorio__simples {
+  display: grid;
+  gap: 30px;
+  max-width: 760px;
+  margin-top: 26px;
+}
+
+.relatorio__simplesHead {
+  display: grid;
+  gap: 10px;
+  border-left: 2px solid var(--amber);
+  padding-left: 18px;
+}
+
+.relatorio__simplesTitulo {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.relatorio__simplesSecao {
+  display: grid;
+  gap: 14px;
+  border-top: 1px solid var(--rule);
+  padding-top: 14px;
+}
+
+.relatorio__simplesSecaoTitulo {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
 .relatorio__corpo {
   display: grid;
   grid-template-columns: 190px minmax(0, 1fr);

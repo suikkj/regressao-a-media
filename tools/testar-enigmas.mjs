@@ -18,6 +18,7 @@ import { SELOS } from "../src/content/selos.js";
 import { DOSSIES } from "../src/content/dossies.js";
 import { RECOMPENSAS } from "../src/content/rewards.js";
 import { RELATORIO } from "../src/content/relatorio.js";
+import { RELATORIO_RESUMIDO } from "../src/content/relatorio-resumido.js";
 import { EOS, TOTAL_EO } from "../src/content/eo.js";
 import { SELOS_EO, EOS_COM_SELO } from "../src/content/selos-eo.js";
 import { conferirEo, conferirEoItem } from "../src/lib/eo.js";
@@ -596,6 +597,39 @@ teste("relatório não usa hífen nem travessão", travessoes.length === 0);
 const textoRelatorio = JSON.stringify(RELATORIO).toLowerCase();
 const proibidos = /\b(final|fim|termina|terminou|acaba|acabou|desfecho|climax|clímax|ultimo|último|ultima|última|morte|morre|morreu|eris|rose|purgatorio|purgatório|ancora|âncora|troca|trocar|saida|saída)\b/;
 teste("relatório não fala do final", !proibidos.test(textoRelatorio));
+
+console.log("\nRELATÓRIO SIMPLIFICADO");
+{
+  const antesTrav = travessoes.length;
+  procurarTravessao(RELATORIO_RESUMIDO);
+  teste("versão simplificada não usa hífen nem travessão", travessoes.length === antesTrav);
+  const textoResumo = JSON.stringify(RELATORIO_RESUMIDO).toLowerCase();
+  teste("versão simplificada não fala do final", !proibidos.test(textoResumo));
+  teste(
+    "versão simplificada tem título e seções",
+    RELATORIO_RESUMIDO.titulo.includes("para quem não entende de física") &&
+      RELATORIO_RESUMIDO.secoes.length === 17
+  );
+  teste(
+    "versão simplificada guarda listas numeradas e com marcadores",
+    RELATORIO_RESUMIDO.secoes.some((s) => s.blocos.some((b) => b.t === "ol")) &&
+      RELATORIO_RESUMIDO.secoes.some((s) => s.blocos.some((b) => b.t === "list"))
+  );
+  const fonteRel = readFileSync(join(root, "src", "components", "Relatorio.jsx"), "utf8");
+  teste(
+    "relatório tem botão Simplificar e mostra a versão resumida",
+    fonteRel.includes("RELATORIO_RESUMIDO") &&
+      fonteRel.includes('"Simplificar"') &&
+      fonteRel.includes("relatorio__simplificar") &&
+      fonteRel.includes('"Ver o relatório completo"')
+  );
+  teste(
+    "botão Simplificar só aparece com o relatório inteiro liberado",
+    fonteRel.includes("const tudoLiberado = ultimoLiberado;") &&
+      fonteRel.includes("{tudoLiberado && (") &&
+      fonteRel.includes("aria-pressed={simplificado}")
+  );
+}
 
 console.log("\nENIGMAS CRUZADOS EO");
 const respostasEo = JSON.parse(

@@ -255,6 +255,16 @@ reconhecidos. O estado dos EO fica em `ram.eo.resolvidos.v1` e não altera
 `ram.eo.respostas.v1` só para reexibir. Resposta errada mostra “Selo recusado.”
 e o campo continua editável.
 
+### Relatório simplificado
+
+Quando os oito capítulos do Relatório estão liberados (ou na build de inspeção),
+aparece no topo do Relatório o botão **Simplificar** (`Relatorio.jsx`, classe
+`.relatorio__simplificar`, `aria-pressed`). Ele troca a leitura pelo texto de
+`src/content/relatorio-resumido.js` (vertido de `docs/RELATORIO-RESUMIDO.md`:
+17 seções em linguagem comum, `p` com **negrito** inline, `ol` e `list`) e vira
+“Ver o relatório completo”. O texto resumido cumpre as mesmas regras do
+relatório principal (sem hífen nem travessão, sem as palavras de desfecho).
+
 ### Cooldown entre setores
 
 O sexto pacote de um setor carimba o instante em `ram.setores.v1`:
