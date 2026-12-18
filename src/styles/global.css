@@ -4622,6 +4622,47 @@ input {
     border-color: var(--amber-line);
   }
 
+  .eo__linha {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .eo__linha input {
+    flex: 1 1 auto;
+  }
+
+  .eo__btn {
+    flex: 0 0 auto;
+    width: auto;
+    margin: 0;
+    padding: 10px 12px;
+    white-space: nowrap;
+  }
+
+  .eo__selo {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    border: 1px solid var(--amber-line);
+    padding: 0 12px;
+    background: var(--amber-soft);
+    color: var(--amber);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .eo__card[data-selado="1"] {
+    border-color: var(--amber-line);
+  }
+
+  .eo__card[data-selado="1"] input {
+    opacity: 0.85;
+  }
+
   .eo__acoes {
     display: flex;
     align-items: center;

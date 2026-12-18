@@ -1,9 +1,11 @@
 import { useId, useState } from "react";
 import { EOS } from "../content/eo.js";
 import {
-  conferirEo,
+  conferirEoItem,
   lerEoResolvidos,
+  lerEoRespostas,
   salvarEoResolvidos,
+  salvarEoRespostas,
 } from "../lib/eo.js";
 
 function Artefato({ artefato }) {
@@ -50,26 +52,32 @@ function Artefato({ artefato }) {
 
 export default function EnigmasSetor4({ onResolvido }) {
   const id = useId();
-  const [respostas, setRespostas] = useState({});
-  const [erro, setErro] = useState("");
-  const [enviando, setEnviando] = useState(false);
-  const [completo, setCompleto] = useState(() => lerEoResolvidos().size === EOS.length);
+  const [respostas, setRespostas] = useState(() => lerEoRespostas());
+  const [selados, setSelados] = useState(() => lerEoResolvidos());
+  const [erro, setErro] = useState({});
+  const [enviando, setEnviando] = useState({});
 
-  async function enviar(evento) {
+  const completo = EOS.every((eo) => selados.has(eo.id));
+
+  async function conferir(evento, eo) {
     evento.preventDefault();
-    if (enviando) return;
-    setEnviando(true);
-    setErro("");
-    const resultado = await conferirEo(respostas);
-    setEnviando(false);
-    if (!resultado.ok) {
-      setErro("Selo recusado.");
+    if (selados.has(eo.id) || enviando[eo.id]) return;
+    setEnviando((atual) => ({ ...atual, [eo.id]: true }));
+    setErro((atual) => ({ ...atual, [eo.id]: "" }));
+    const valor = respostas[eo.id] ?? "";
+    const ok = await conferirEoItem(eo.id, valor);
+    setEnviando((atual) => ({ ...atual, [eo.id]: false }));
+    if (!ok) {
+      setErro((atual) => ({ ...atual, [eo.id]: "Selo recusado." }));
       return;
     }
-    const novos = new Set(lerEoResolvidos());
-    EOS.forEach((eo) => novos.add(eo.id));
+    const novos = new Set(selados);
+    novos.add(eo.id);
     salvarEoResolvidos(novos);
-    setCompleto(true);
+    const mapa = { ...respostas, [eo.id]: valor.trim() };
+    salvarEoRespostas(mapa);
+    setRespostas(mapa);
+    setSelados(novos);
     onResolvido?.(novos);
   }
 
@@ -82,8 +90,8 @@ export default function EnigmasSetor4({ onResolvido }) {
         </h2>
         <p className="eo__sub">
           O Arquivo termina aqui; o jogo começa do outro lado. Leia os artefatos,
-          jogue as fitas e volte com as seis conclusões. O site só confere o
-          conjunto fechado.
+          jogue as fitas e volte com as seis conclusões. Cada selo confirmado
+          fica fechado: resposta certa não se muda.
         </p>
       </header>
 
@@ -100,50 +108,67 @@ export default function EnigmasSetor4({ onResolvido }) {
             ))}
           </ul>
         </div>
-      ) : (
-        <form className="eo__form" onSubmit={enviar} autoComplete="off">
-          <div className="eo__grid">
-            {EOS.map((eo) => (
-              <article className="eo__card" key={eo.id}>
-                <header className="eo__cardHead">
-                  <span className="label">{eo.id}</span>
-                  <h3>{eo.pergunta}</h3>
-                </header>
-                <Artefato artefato={eo.artefato} />
-                <label className="eo__campo" htmlFor={`${id}-${eo.id}`}>
-                  <span className="label">{eo.campo}</span>
+      ) : null}
+
+      <div className="eo__grid">
+        {EOS.map((eo) => {
+          const selado = selados.has(eo.id);
+          return (
+            <article className="eo__card" key={eo.id} data-selado={selado ? "1" : "0"}>
+              <header className="eo__cardHead">
+                <span className="label">{eo.id}</span>
+                <h3>{eo.pergunta}</h3>
+              </header>
+              <Artefato artefato={eo.artefato} />
+              <form
+                className="eo__campo"
+                onSubmit={(evento) => conferir(evento, eo)}
+                autoComplete="off"
+              >
+                <label className="label" htmlFor={`${id}-${eo.id}`}>
+                  {eo.campo}
+                </label>
+                <div className="eo__linha">
                   <input
                     id={`${id}-${eo.id}`}
                     name={eo.id}
                     type="text"
                     value={respostas[eo.id] ?? ""}
+                    disabled={selado}
+                    readOnly={selado}
                     onChange={(evento) => {
+                      if (selado) return;
                       setRespostas((atual) => ({
                         ...atual,
                         [eo.id]: evento.target.value,
                       }));
-                      if (erro) setErro("");
+                      if (erro[eo.id]) {
+                        setErro((atual) => ({ ...atual, [eo.id]: "" }));
+                      }
                     }}
                     spellCheck={false}
                     autoComplete="off"
                   />
-                </label>
-              </article>
-            ))}
-          </div>
-
-          <div className="eo__acoes">
-            <button className="btn" type="submit" disabled={enviando}>
-              {enviando ? "conferindo…" : "conferir os seis"}
-            </button>
-            {erro ? (
-              <p className="msg msg--deny" role="alert">
-                {erro}
-              </p>
-            ) : null}
-          </div>
-        </form>
-      )}
+                  {selado ? (
+                    <span className="eo__selo" role="status">
+                      ✓ selado
+                    </span>
+                  ) : (
+                    <button className="btn eo__btn" type="submit" disabled={!!enviando[eo.id]}>
+                      {enviando[eo.id] ? "conferindo…" : "conferir"}
+                    </button>
+                  )}
+                </div>
+                {erro[eo.id] ? (
+                  <p className="msg msg--deny" role="alert">
+                    {erro[eo.id]}
+                  </p>
+                ) : null}
+              </form>
+            </article>
+          );
+        })}
+      </div>
     </section>
   );
 }

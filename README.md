@@ -249,7 +249,11 @@ redirect de `releases/latest/download` fica em cache e já serviu a versão ante
 EO (enigmas do jogo) aparecem na hora, sem espera. O **Setor 05** só abre
 quando o Setor 04 está 6/6, as 30h do portão venceram e os seis EO foram
 reconhecidos. O estado dos EO fica em `ram.eo.resolvidos.v1` e não altera
-`ram.setores.v1`.
+`ram.setores.v1`. Cada selo EO é conferido **individualmente** (botão
+“conferir” no cartão): quando a resposta bate, o campo fica selado (travado e
+“✓ selado”) e não aceita mais edição; o texto fica guardado em
+`ram.eo.respostas.v1` só para reexibir. Resposta errada mostra “Selo recusado.”
+e o campo continua editável.
 
 ### Cooldown entre setores
 

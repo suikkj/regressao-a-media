@@ -20,7 +20,7 @@ import { RECOMPENSAS } from "../src/content/rewards.js";
 import { RELATORIO } from "../src/content/relatorio.js";
 import { EOS, TOTAL_EO } from "../src/content/eo.js";
 import { SELOS_EO, EOS_COM_SELO } from "../src/content/selos-eo.js";
-import { conferirEo } from "../src/lib/eo.js";
+import { conferirEo, conferirEoItem } from "../src/lib/eo.js";
 import { capituloLiberado, capitulosLiberados } from "../src/lib/relatorio.js";
 import {
   GATE_SETOR5_MS,
@@ -677,11 +677,31 @@ teste(
       "onResolvido={liberarEo}"
     )
 );
+{
+  const fonte = readFileSync(join(root, "src", "components", "EnigmasSetor4.jsx"), "utf8");
+  teste(
+    "cada EO confirma a própria resposta e recusa dizendo Selo recusado",
+    fonte.includes("conferirEoItem(eo.id, valor)") && fonte.includes('"Selo recusado."')
+  );
+  teste(
+    "resposta conferida fica selada e não pode ser mudada",
+    fonte.includes("disabled={selado}") &&
+      fonte.includes("readOnly={selado}") &&
+      fonte.includes("selados.has(eo.id)")
+  );
+  teste(
+    "resposta selada é guardada para reexibir",
+    fonte.includes("salvarEoRespostas(mapa)") && fonte.includes("lerEoRespostas()")
+  );
+  teste("selar um EO avisa o Archive na hora", fonte.includes("onResolvido?.(novos)"));
+}
 teste(
-  "erro do EO não revela qual campo falhou",
-  readFileSync(join(root, "src", "components", "EnigmasSetor4.jsx"), "utf8").includes(
-    'setErro("Selo recusado.")'
-  )
+  "conferirEoItem aceita a resposta certa",
+  (await conferirEoItem("EO-01", "The House With No Windows")) === true
+);
+teste(
+  "conferirEoItem recusa a resposta errada",
+  (await conferirEoItem("EO-01", "7-034")) === false
 );
 
 const segredosEo = [...Object.values(respostasEoLimpo), "ARQUIVISTA"];
