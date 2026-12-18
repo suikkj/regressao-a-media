@@ -263,8 +263,12 @@ aparece no topo do Relatório o botão **Simplificar** (`Relatorio.jsx`, classe
 `.relatorio__simplificar`, `aria-pressed`). Ele troca a leitura pelo texto de
 `src/content/relatorio-resumido.js` (vertido de `docs/RELATORIO-RESUMIDO.md`:
 17 seções em linguagem comum, `p` com **negrito** inline, `ol` e `list`) e vira
-“Ver o relatório completo”. O texto resumido cumpre as mesmas regras do
-relatório principal (sem hífen nem travessão, sem as palavras de desfecho).
+“Ver o relatório completo”. Cada seção do resumo tem `setor` e `capitulo` de
+origem e passa pelo mesmo `capituloLiberado`: seção de capítulo ainda lacrado
+vira “Parte lacrada” com o setor que a abre (no resumo não há seção do VII; as
+três do VIII são as camadas, as dez linhas e o encerramento). O texto resumido
+cumpre as mesmas regras do relatório principal (sem hífen nem travessão, sem as
+palavras de desfecho).
 
 ### Cooldown entre setores
 
