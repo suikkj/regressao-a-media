@@ -240,12 +240,16 @@ portão de saída do 03 (`gateDoSetor(3) === 0`).
 
 ### Selos EO e Setor 05
 
-Depois dos seis pacotes do Setor 04 aparece o download do jogo: o botão
-"Baixar o instalador" leva ao `DreamMaze_Setup.exe` (Windows 10/11, 64 bits,
-215 MB) publicado no release v1.0 do repositório público `suikkj/DreamMazeCarlito`
-(`releases/download/v1.4/DreamMaze_Setup.exe`, release v1.4; o SHA-256 e a
-data do build ficam na página do release). O endereço é por tag, não `latest`: o
-redirect de `releases/latest/download` fica em cache e já serviu a versão anterior. `VITE_JOGO_DOWNLOAD_URL` sobrepõe o endereço. Os seis selos
+Depois dos seis pacotes do Setor 04 aparece o download do jogo, com dois botões:
+"Baixar para Windows" leva ao `DreamMaze_Setup.exe` (Windows 10/11, 64 bits, 299
+MB, versão 1.5 assinada) e "Baixar para Linux" ao `DreamMaze_Setup_Linux.sh`
+(Linux x86_64, 322 MB, auto-extraível: `bash DreamMaze_Setup_Linux.sh`), ambos no
+release v1.5 do repositório público `suikkj/DreamMazeCarlito`
+(`releases/download/v1.5/...`; SHA-256 e notas ficam na página do release). O
+endereço é por tag, não `latest`: o redirect de `releases/latest/download` fica
+em cache e já serviu a versão anterior. `VITE_JOGO_DOWNLOAD_URL` /
+`VITE_JOGO_DOWNLOAD_LINUX_URL` sobrepõem os endereços; `VITE_JOGO_DOWNLOAD_LABEL`
+/ `VITE_JOGO_DOWNLOAD_LINUX_LABEL` os rótulos. Os seis selos
 EO (enigmas do jogo) aparecem na hora, sem espera. O **Setor 05** só abre
 quando o Setor 04 está 6/6, as 30h do portão venceram e os seis EO foram
 reconhecidos. O estado dos EO fica em `ram.eo.resolvidos.v1` e não altera

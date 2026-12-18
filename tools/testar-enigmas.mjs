@@ -544,6 +544,19 @@ teste(
   "download do jogo continua no pós-Setor 04",
   existsSync(join(root, "src", "components", "DownloadJogo.jsx"))
 );
+{
+  const fonteJogo = readFileSync(join(root, "src", "components", "DownloadJogo.jsx"), "utf8");
+  teste(
+    "download do jogo tem Windows e Linux (release v1.5)",
+    fonteJogo.includes("releases/download/v1.5/DreamMaze_Setup.exe") &&
+      fonteJogo.includes("releases/download/v1.5/DreamMaze_Setup_Linux.sh") &&
+      fonteJogo.includes('"Baixar para Windows"') &&
+      fonteJogo.includes('"Baixar para Linux"') &&
+      fonteJogo.includes("Instalador v1.5 para Windows 10/11, 64 bits · 299 MB") &&
+      fonteJogo.includes("Instalador v1.5 para Linux x86_64 (.sh) · 322 MB") &&
+      fonteJogo.includes("download__btn--linux")
+  );
+}
 
 console.log("\nVÍDEO SECRETO");
 const archiveFonte = readFileSync(join(root, "src", "components", "Archive.jsx"), "utf8");
