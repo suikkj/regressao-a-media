@@ -605,39 +605,38 @@ console.log("\nRELATÓRIO SIMPLIFICADO");
   teste("versão simplificada não usa hífen nem travessão", travessoes.length === antesTrav);
   const textoResumo = JSON.stringify(RELATORIO_RESUMIDO).toLowerCase();
   teste("versão simplificada não fala do final", !proibidos.test(textoResumo));
+  const RS = RELATORIO_RESUMIDO;
   teste(
-    "versão simplificada tem título e seções",
-    RELATORIO_RESUMIDO.titulo.includes("para quem não entende de física") &&
-      RELATORIO_RESUMIDO.secoes.length === 17
+    "resumo em fases tem título, 6 fases e 8 capítulos",
+    RS.titulo.includes("em fases") &&
+      RS.titulo.includes("para quem não entende de física") &&
+      RS.fases.length === 6 &&
+      RS.fases.map((f) => f.setor).join(",") === "1,2,3,4,5,6" &&
+      RS.fases.reduce((n, f) => n + f.capitulos.length, 0) === 8 &&
+      RS.fases.map((f) => f.capitulos.map((c) => c.numero).join("+")).join(",") ===
+        "I+II,III+IV,V,VI,VII,VIII"
   );
   teste(
-    "versão simplificada guarda listas numeradas e com marcadores",
-    RELATORIO_RESUMIDO.secoes.some((s) => s.blocos.some((b) => b.t === "ol")) &&
-      RELATORIO_RESUMIDO.secoes.some((s) => s.blocos.some((b) => b.t === "list"))
+    "resumo traz a introdução e o mapa das fases",
+    RS.intro.blocos.length === 3 &&
+      RS.mapa.head.join("|") === "Fase|Setor|Capítulos|O que o leitor encontra" &&
+      RS.mapa.rows.length === 6 &&
+      RS.mapa.rows[0][0] === "01" &&
+      RS.mapa.rows[0][1] === "Setor 01"
   );
   teste(
-    "cada seção do resumo tem setor e capítulo de origem",
-    RELATORIO_RESUMIDO.secoes.every(
-      (s) =>
-        Number.isInteger(s.setor) &&
-        s.setor >= 1 &&
-        s.setor <= 6 &&
-        typeof s.capitulo === "string" &&
-        s.capitulo.length > 0
-    )
-  );
-  teste(
-    "resumo não tem seção do capítulo VII e guarda as três do capítulo VIII",
-    !RELATORIO_RESUMIDO.secoes.some((s) => s.setor === 5) &&
-      RELATORIO_RESUMIDO.secoes.filter((s) => s.setor === 6).map((s) => s.id).join(",") ===
-        "oqueecienciarealeoqueeinvencaodoarquivo,paraguardaremdezlinhas,oqueesterelatorionaoe"
+    "resumo tem listas numeradas, com marcadores e o fecho do VIII",
+    RS.fases.some((f) => f.capitulos.some((c) => c.blocos.some((b) => b.t === "ol"))) &&
+      RS.fases.some((f) => f.capitulos.some((c) => c.blocos.some((b) => b.t === "list"))) &&
+      RS.fecho.length === 2 &&
+      RS.fecho.every((s) => s.setor === 6)
   );
   const fonteRel = readFileSync(join(root, "src", "components", "Relatorio.jsx"), "utf8");
   teste(
-    "resumo aplica o portão por capítulo e lacra a seção fechada",
-    fonteRel.includes("capituloLiberado(secao, setoresConcluidos, tudoAberto)") &&
-      fonteRel.includes("relatorio__simplesSecao--lacrada") &&
-      fonteRel.includes('"Parte lacrada"') &&
+    "cada fase do resumo é lacrada pelo setor (e o mapa esconde fase fechada)",
+    fonteRel.includes("capituloLiberado({ setor: fase.setor }, setoresConcluidos, tudoAberto)") &&
+      fonteRel.includes("relatorio__fase--lacrada") &&
+      fonteRel.includes('"lacrado"') &&
       fonteRel.includes("relatorio__simplesLacre")
   );
   teste(

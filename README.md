@@ -261,12 +261,15 @@ Quando o primeiro capítulo do Relatório está liberado (Setor 01 concluído; o
 build de inspeção),
 aparece no topo do Relatório o botão **Simplificar** (`Relatorio.jsx`, classe
 `.relatorio__simplificar`, `aria-pressed`). Ele troca a leitura pelo texto de
-`src/content/relatorio-resumido.js` (vertido de `docs/RELATORIO-RESUMIDO.md`:
-17 seções em linguagem comum, `p` com **negrito** inline, `ol` e `list`) e vira
-“Ver o relatório completo”. Cada seção do resumo tem `setor` e `capitulo` de
-origem e passa pelo mesmo `capituloLiberado`: seção de capítulo ainda lacrado
-vira “Parte lacrada” com o setor que a abre (no resumo não há seção do VII; as
-três do VIII são as camadas, as dez linhas e o encerramento). O texto resumido
+`src/content/relatorio-resumido.js` (vertido de `docs/RELATORIO-RESUMIDO.md`):
+`intro` (Como ler este resumo), `mapa` (a tabela das fases), `fases` (6, uma
+por setor; cada fase tem `subtitulo` e seus `capitulos` — I e II na 01, III e
+IV na 02, V na 03, VI na 04, VII na 05, VIII na 06 — com blocos `p` de
+**negrito** inline, `ol`, `list` e `table`) e `fecho` (Para guardar em dez
+linhas; O que este Relatório não é, ambos do setor 06) e vira “Ver o relatório
+completo”. Cada fase passa por `capituloLiberado`: fase de setor ainda lacrado
+vira “Parte lacrada” com o setor que a abre, e as linhas do mapa dessa fase
+mostram `lacrado` em Capítulos e O que o leitor encontra. O texto resumido
 cumpre as mesmas regras do relatório principal (sem hífen nem travessão, sem as
 palavras de desfecho).
 

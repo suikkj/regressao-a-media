@@ -109,6 +109,9 @@ function BlocoSimples({ bloco }) {
       </ul>
     );
   }
+  if (bloco.t === "table") {
+    return <Tabela bloco={bloco} />;
+  }
   return null;
 }
 
@@ -211,10 +214,97 @@ export default function Relatorio({ setoresConcluidos = [], tudoAberto = false }
           <header className="relatorio__simplesHead">
             <span className="label">versão simplificada</span>
             <h3 className="relatorio__simplesTitulo">{RELATORIO_RESUMIDO.titulo}</h3>
-            <p className="relatorio__lead">{RELATORIO_RESUMIDO.nota}</p>
           </header>
-          {RELATORIO_RESUMIDO.secoes.map((secao) => {
-            const aberta = capituloLiberado(secao, setoresConcluidos, tudoAberto);
+
+          <section className="relatorio__simplesSecao" id="resumido-comoler">
+            <h3 className="relatorio__simplesSecaoTitulo">
+              {RELATORIO_RESUMIDO.intro.titulo}
+            </h3>
+            {RELATORIO_RESUMIDO.intro.blocos.map((bloco, i) => (
+              <BlocoSimples bloco={bloco} key={`intro-${i}`} />
+            ))}
+          </section>
+
+          <section className="relatorio__simplesSecao" id="resumido-mapa">
+            <h3 className="relatorio__simplesSecaoTitulo">
+              {RELATORIO_RESUMIDO.mapa.titulo}
+            </h3>
+            <div className="relatorio__tabela">
+              <table>
+                <thead>
+                  <tr>
+                    {RELATORIO_RESUMIDO.mapa.head.map((celula) => (
+                      <th key={celula} scope="col">
+                        {celula}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {RELATORIO_RESUMIDO.mapa.rows.map((linha) => {
+                    const setor = Number(String(linha[1]).replace(/[^0-9]/g, ""));
+                    const aberta = capituloLiberado({ setor }, setoresConcluidos, tudoAberto);
+                    const celulas = aberta ? linha : [linha[0], linha[1], "lacrado", "lacrado"];
+                    return (
+                      <tr key={linha[0]}>
+                        {celulas.map((celula, j) => (
+                          <td key={j}>{celula}</td>
+                        ))}
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          {RELATORIO_RESUMIDO.fases.map((fase) => {
+            const aberta = capituloLiberado({ setor: fase.setor }, setoresConcluidos, tudoAberto);
+            return (
+              <section
+                className={
+                  aberta
+                    ? "relatorio__fase"
+                    : "relatorio__fase relatorio__fase--lacrada"
+                }
+                id={`resumido-${fase.id}`}
+                key={fase.id}
+              >
+                <span className="label">
+                  Fase {fase.numero} · Setor {String(fase.setor).padStart(2, "0")}
+                </span>
+                {aberta ? (
+                  <>
+                    <h3 className="relatorio__faseTitulo">{fase.subtitulo}</h3>
+                    {fase.capitulos.map((capitulo) => (
+                      <article
+                        className="relatorio__capitulo"
+                        id={`resumido-${capitulo.id}`}
+                        key={capitulo.id}
+                      >
+                        <h4 className="relatorio__capituloTitulo">{capitulo.titulo}</h4>
+                        {capitulo.blocos.map((bloco, i) => (
+                          <BlocoSimples bloco={bloco} key={`${capitulo.id}-${i}`} />
+                        ))}
+                      </article>
+                    ))}
+                  </>
+                ) : (
+                  <p className="relatorio__simplesLacre">
+                    Parte lacrada. Esta fase do resumo abre com o Setor{" "}
+                    {String(fase.setor).padStart(2, "0")} concluído.
+                  </p>
+                )}
+              </section>
+            );
+          })}
+
+          {RELATORIO_RESUMIDO.fecho.map((secao) => {
+            const aberta = capituloLiberado(
+              { setor: secao.setor },
+              setoresConcluidos,
+              tudoAberto
+            );
             return (
               <section
                 className={
