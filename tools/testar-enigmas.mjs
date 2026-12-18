@@ -23,7 +23,7 @@ import { SELOS_EO, EOS_COM_SELO } from "../src/content/selos-eo.js";
 import { conferirEo } from "../src/lib/eo.js";
 import { capituloLiberado, capitulosLiberados } from "../src/lib/relatorio.js";
 import {
-  GATE_SETOR_MS,
+  GATE_SETOR5_MS,
   PACOTES_POR_SETOR,
   gateDoSetor,
   restanteDePortao,
@@ -315,28 +315,33 @@ for (const [id, v] of variantesRec) {
 
 console.log("\nPORTÃO ENTRE SETORES");
 const T0 = Date.parse("2026-11-29T17:00:00-03:00");
-teste("cooldown padrão dos setores 04 e 05 é 3h", GATE_SETOR_MS === 3 * 60 * 60 * 1000, `${GATE_SETOR_MS}`);
+teste("portão do setor 05 é 30h", GATE_SETOR5_MS === 30 * 60 * 60 * 1000, `${GATE_SETOR5_MS}`);
 teste(
   "setores 01, 02 e 03 liberam o próximo na hora",
   gateDoSetor(1) === 0 && gateDoSetor(2) === 0 && gateDoSetor(3) === 0
 );
-teste("setores 04 e 05 mantêm 3h", gateDoSetor(4) === GATE_SETOR_MS && gateDoSetor(5) === GATE_SETOR_MS);
+teste("setor 04 espera 30h para liberar o 05", gateDoSetor(4) === GATE_SETOR5_MS);
+teste("setor 05 libera o 06 na hora", gateDoSetor(5) === 0);
 teste(
   "portão do setor 03 não conta espera",
   restanteDePortao({ concluidoEm: T0 }, T0, gateDoSetor(3)) === 0
 );
 teste("setor exige seis pacotes", PACOTES_POR_SETOR === 6);
 teste(
-  "portão recém-concluído conta 3h",
-  restanteDePortao({ concluidoEm: T0 }, T0) === GATE_SETOR_MS
+  "portão recém-concluído do setor 04 conta 30h",
+  restanteDePortao({ concluidoEm: T0 }, T0, gateDoSetor(4)) === GATE_SETOR5_MS
 );
 teste(
-  "portão a 1s do fim ainda bloqueia",
-  restanteDePortao({ concluidoEm: T0 }, T0 + GATE_SETOR_MS - 1000) === 1000
+  "portão do 04 a 1s do fim ainda bloqueia",
+  restanteDePortao({ concluidoEm: T0 }, T0 + GATE_SETOR5_MS - 1000, gateDoSetor(4)) === 1000
 );
 teste(
-  "portão vencido libera",
-  restanteDePortao({ concluidoEm: T0 }, T0 + GATE_SETOR_MS) === 0
+  "portão do 04 vencido libera",
+  restanteDePortao({ concluidoEm: T0 }, T0 + GATE_SETOR5_MS, gateDoSetor(4)) === 0
+);
+teste(
+  "setor 05 liberado não tem espera depois de concluído",
+  restanteDePortao({ concluidoEm: T0 }, T0, gateDoSetor(5)) === 0
 );
 teste("sem carimbo não bloqueia", restanteDePortao(null, T0) === 0);
 

@@ -61,8 +61,8 @@ pacote pode ser aberto. Com `&completo=1` (só nesse build), os 36 pacotes entra
 como resolvidos e o Setor 04 mostra o pós-setor: download do jogo e os seis
 selos EO (`http://localhost:4175/?demo=1&completo=1`, depois clique no 04). Essa build é **só local**: a Vercel compila com
 `npm run build` sem variável, então continua com o setor 01 aberto e os demais
-exigindo os seis pacotes do anterior; o Setor 05 também exige os seis EO; os
-setores 04 e 05 mantêm 3h.
+exigindo os seis pacotes do anterior; o Setor 05 também exige os seis EO e
+espera 30h depois do 04; o Setor 06 sai na hora depois do 05.
 
 > **Abra por `localhost` ou `https`, nunca por `file://`.**
 > Login, selos e recompensas usam `crypto.subtle`, que só existe em contexto
@@ -200,9 +200,9 @@ http://localhost:5173/?t=2026-11-29T10:00:00-03:00   # 7h antes da janela
 
 Seis setores, seis pacotes cada, dificuldade de 1 a 5 **não decrescente dentro
 do setor** (o teste automatizado garante). Cada setor exige os **seis pacotes**
-do anterior. Os setores 01, 02 e 03 liberam o próximo na hora; os setores 04 e
-05 mantêm o cooldown de 3h. O **Setor 05** também exige os seis selos EO do
-pós-Setor 04.
+do anterior. Os setores 01, 02 e 03 liberam o próximo na hora; o Setor 04 libera o 05
+depois de 30h; o Setor 05 libera o 06 na hora. O **Setor 05** também exige os
+seis selos EO do pós-Setor 04.
 
 | Setor | Tema | Nível | Mecânicas |
 |---|---|---|---|
@@ -247,7 +247,7 @@ Depois dos seis pacotes do Setor 04 aparece o download do jogo: o botão
 data do build ficam na página do release). O endereço é por tag, não `latest`: o
 redirect de `releases/latest/download` fica em cache e já serviu a versão anterior. `VITE_JOGO_DOWNLOAD_URL` sobrepõe o endereço. Os seis selos
 EO (enigmas do jogo) aparecem na hora, sem espera. O **Setor 05** só abre
-quando o Setor 04 está 6/6, o cooldown de 3h venceu e os seis EO foram
+quando o Setor 04 está 6/6, as 30h do portão venceram e os seis EO foram
 reconhecidos. O estado dos EO fica em `ram.eo.resolvidos.v1` e não altera
 `ram.setores.v1`.
 
@@ -256,12 +256,12 @@ reconhecidos. O estado dos EO fica em `ram.eo.resolvidos.v1` e não altera
 O sexto pacote de um setor carimba o instante em `ram.setores.v1`:
 
 ```js
-{ v: 1, portoes: { "1": { concluidoEm: 1795…, gateMs: 10800000 } } }
+{ v: 1, portoes: { "4": { concluidoEm: 1795…, gateMs: 108000000 } } }
 ```
 
-O setor seguinte só abre quando o anterior está 6/6. Os setores 01, 02 e 03
-não têm espera; os setores 04 e 05 usam `concluidoEm + gateMs` com 3h. O
-**Setor 05** também exige os seis EO reconhecidos.
+O setor seguinte só abre quando o anterior está 6/6. Os setores 01, 02, 03 e
+05 não têm espera; o setor 04 usa `concluidoEm + gateMs` com 30h para liberar o
+05. O **Setor 05** também exige os seis EO reconhecidos.
 `src/lib/setores.js` guarda a aritmética pura; `src/lib/progress.js` lê o estado
 e recalcula com a **regra atual**, não com o `gateMs` gravado — mudar o cooldown
 no código vale inclusive para quem já tinha concluído. O rail mostra o contador

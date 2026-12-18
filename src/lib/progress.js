@@ -9,14 +9,14 @@
 import { SELOS } from "../content/selos.js";
 import { PUZZLES } from "../content/puzzles.js";
 import {
-  GATE_SETOR_MS,
+  GATE_SETOR5_MS,
   PACOTES_POR_SETOR,
   gateDoSetor,
   restanteDePortao,
   setorCompleto,
 } from "./setores.js";
 
-export { GATE_SETOR_MS, PACOTES_POR_SETOR };
+export { GATE_SETOR5_MS, PACOTES_POR_SETOR };
 
 const CHAVE_RESOLVIDOS = "ram.solved.v3";
 const CHAVE_NOTAS = "ram.caderno.v1";
@@ -298,8 +298,8 @@ export function setorDesbloqueado(solved, setor) {
 
 /**
  * Setor 1 sempre aberto. Do 2 em diante: o anterior precisa estar 100%
- * concluído. Os setores 01, 02 e 03 liberam o próximo na hora; os setores
- * 04 e 05 mantêm o cooldown padrão de 3h.
+ * concluído. Os setores 01, 02 e 03 liberam o próximo na hora; o setor 04
+ * libera o 05 depois de 30h; o setor 05 libera o 06 na hora.
  *
  * O Setor 05 exige também os seis selos EO do pós-Setor 04. O argumento
  * `eoResolvidos` é um Set com os ids EO já reconhecidos; quando omitido,
