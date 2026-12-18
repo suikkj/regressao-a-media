@@ -1,6 +1,6 @@
 const URL =
   import.meta.env.VITE_JOGO_DOWNLOAD_URL ||
-  "https://github.com/suikkj/DreamMazeCarlito/releases/download/v1.3/DreamMaze_Setup.exe";
+  "https://github.com/suikkj/DreamMazeCarlito/releases/download/v1.4/DreamMaze_Setup.exe";
 const LABEL = import.meta.env.VITE_JOGO_DOWNLOAD_LABEL || "Baixar o instalador";
 
 /**
@@ -19,7 +19,7 @@ export default function DownloadJogo() {
           O Arquivo de Carlito termina no terminal. O resto acontece no jogo.
         </p>
         <p className="download__meta">
-          Instalador v1.3 para Windows 10/11, 64 bits · 260 MB
+          Instalador v1.4 para Windows 10/11, 64 bits · 301 MB
         </p>
       </div>
       {URL ? (
