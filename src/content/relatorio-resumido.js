@@ -6,6 +6,10 @@
  * palavras de desfecho que o teste proíbe. Blocos: p (parágrafo, com **negrito**
  * inline), ol (lista numerada) e list (lista com marcadores).
  * O relatório completo é src/content/relatorio.js.
+ *
+ * `setor` e `capitulo` dizem de qual capítulo do relatório cada seção do resumo
+ * condensa o conteúdo; a versão simplificada aplica o mesmo portão do Relatório
+ * (capituloLiberado) e esconde a seção enquanto o setor não está concluído.
  */
 export const RELATORIO_RESUMIDO = {
   "titulo": "O Relatório da L.A.I Omega para quem não entende de física",
@@ -13,6 +17,8 @@ export const RELATORIO_RESUMIDO = {
   "secoes": [
     {
       "id": "paraqueserveestetexto",
+      "setor": 1,
+      "capitulo": "I",
       "titulo": "Para que serve este texto",
       "blocos": [
         {
@@ -27,6 +33,8 @@ export const RELATORIO_RESUMIDO = {
     },
     {
       "id": "aideiaemumafrase",
+      "setor": 1,
+      "capitulo": "II",
       "titulo": "A ideia em uma frase",
       "blocos": [
         {
@@ -49,6 +57,8 @@ export const RELATORIO_RESUMIDO = {
     },
     {
       "id": "oqueoprotocolofaz",
+      "setor": 1,
+      "capitulo": "II",
       "titulo": "O que o protocolo faz",
       "blocos": [
         {
@@ -71,6 +81,8 @@ export const RELATORIO_RESUMIDO = {
     },
     {
       "id": "oquealaicorrigiu",
+      "setor": 1,
+      "capitulo": "I",
       "titulo": "O que a L.A.I corrigiu",
       "blocos": [
         {
@@ -91,6 +103,8 @@ export const RELATORIO_RESUMIDO = {
     },
     {
       "id": "porqueoparadoxonaoaparece",
+      "setor": 2,
+      "capitulo": "IV",
       "titulo": "Por que o paradoxo não aparece",
       "blocos": [
         {
@@ -117,6 +131,8 @@ export const RELATORIO_RESUMIDO = {
     },
     {
       "id": "porqueamediadanomeaoprotocolo",
+      "setor": 2,
+      "capitulo": "IV",
       "titulo": "Por que a média dá nome ao protocolo",
       "blocos": [
         {
@@ -135,6 +151,8 @@ export const RELATORIO_RESUMIDO = {
     },
     {
       "id": "oqueeregistroeoqueesoumamarca",
+      "setor": 2,
+      "capitulo": "IV",
       "titulo": "O que é registro e o que é só uma marca",
       "blocos": [
         {
@@ -161,6 +179,8 @@ export const RELATORIO_RESUMIDO = {
     },
     {
       "id": "porqueopresentenaomudanafrentedetodomundo",
+      "setor": 3,
+      "capitulo": "V",
       "titulo": "Por que o presente não muda na frente de todo mundo",
       "blocos": [
         {
@@ -179,6 +199,8 @@ export const RELATORIO_RESUMIDO = {
     },
     {
       "id": "porqueosonhonaoeumcomodo",
+      "setor": 4,
+      "capitulo": "VI",
       "titulo": "Por que o sonho não é um cômodo",
       "blocos": [
         {
@@ -197,6 +219,8 @@ export const RELATORIO_RESUMIDO = {
     },
     {
       "id": "porqueatrajetoriadeumapessoaeclassica",
+      "setor": 2,
+      "capitulo": "IV",
       "titulo": "Por que a trajetória de uma pessoa é clássica",
       "blocos": [
         {
@@ -219,6 +243,8 @@ export const RELATORIO_RESUMIDO = {
     },
     {
       "id": "opreconaoeenergiaepossibilidadeapagada",
+      "setor": 4,
+      "capitulo": "VI",
       "titulo": "O preço: não é energia, é possibilidade apagada",
       "blocos": [
         {
@@ -237,6 +263,8 @@ export const RELATORIO_RESUMIDO = {
     },
     {
       "id": "assetecontasemlinguagemcomum",
+      "setor": 2,
+      "capitulo": "IV",
       "titulo": "As sete contas em linguagem comum",
       "blocos": [
         {
@@ -259,6 +287,8 @@ export const RELATORIO_RESUMIDO = {
     },
     {
       "id": "oqueecienciarealeoqueeinvencaodoarquivo",
+      "setor": 6,
+      "capitulo": "VIII",
       "titulo": "O que é ciência real e o que é invenção do Arquivo",
       "blocos": [
         {
@@ -289,6 +319,8 @@ export const RELATORIO_RESUMIDO = {
     },
     {
       "id": "asseisregrasdekali",
+      "setor": 3,
+      "capitulo": "V",
       "titulo": "As seis regras de Kali",
       "blocos": [
         {
@@ -314,6 +346,8 @@ export const RELATORIO_RESUMIDO = {
     },
     {
       "id": "oqueorelatorionaoafirma",
+      "setor": 4,
+      "capitulo": "VI",
       "titulo": "O que o Relatório não afirma",
       "blocos": [
         {
@@ -337,6 +371,8 @@ export const RELATORIO_RESUMIDO = {
     },
     {
       "id": "paraguardaremdezlinhas",
+      "setor": 6,
+      "capitulo": "VIII",
       "titulo": "Para guardar em dez linhas",
       "blocos": [
         {
@@ -358,6 +394,8 @@ export const RELATORIO_RESUMIDO = {
     },
     {
       "id": "oqueesterelatorionaoe",
+      "setor": 6,
+      "capitulo": "VIII",
       "titulo": "O que este Relatório não é",
       "blocos": [
         {

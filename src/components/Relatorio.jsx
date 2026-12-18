@@ -213,18 +213,34 @@ export default function Relatorio({ setoresConcluidos = [], tudoAberto = false }
             <h3 className="relatorio__simplesTitulo">{RELATORIO_RESUMIDO.titulo}</h3>
             <p className="relatorio__lead">{RELATORIO_RESUMIDO.nota}</p>
           </header>
-          {RELATORIO_RESUMIDO.secoes.map((secao) => (
-            <section
-              className="relatorio__simplesSecao"
-              id={`resumido-${secao.id}`}
-              key={secao.id}
-            >
-              <h3 className="relatorio__simplesSecaoTitulo">{secao.titulo}</h3>
-              {secao.blocos.map((bloco, i) => (
-                <BlocoSimples bloco={bloco} key={`${secao.id}-${i}`} />
-              ))}
-            </section>
-          ))}
+          {RELATORIO_RESUMIDO.secoes.map((secao) => {
+            const aberta = capituloLiberado(secao, setoresConcluidos, tudoAberto);
+            return (
+              <section
+                className={
+                  aberta
+                    ? "relatorio__simplesSecao"
+                    : "relatorio__simplesSecao relatorio__simplesSecao--lacrada"
+                }
+                id={`resumido-${secao.id}`}
+                key={secao.id}
+              >
+                <h3 className="relatorio__simplesSecaoTitulo">
+                  {aberta ? secao.titulo : "Parte lacrada"}
+                </h3>
+                {aberta ? (
+                  secao.blocos.map((bloco, i) => (
+                    <BlocoSimples bloco={bloco} key={`${secao.id}-${i}`} />
+                  ))
+                ) : (
+                  <p className="relatorio__simplesLacre">
+                    Esta parte do resumo corresponde ao Capítulo {secao.capitulo} e
+                    abre com o Setor {String(secao.setor).padStart(2, "0")} concluído.
+                  </p>
+                )}
+              </section>
+            );
+          })}
         </div>
       ) : (
       <div className="relatorio__corpo">

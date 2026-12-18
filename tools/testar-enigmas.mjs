@@ -615,7 +615,31 @@ console.log("\nRELATÓRIO SIMPLIFICADO");
     RELATORIO_RESUMIDO.secoes.some((s) => s.blocos.some((b) => b.t === "ol")) &&
       RELATORIO_RESUMIDO.secoes.some((s) => s.blocos.some((b) => b.t === "list"))
   );
+  teste(
+    "cada seção do resumo tem setor e capítulo de origem",
+    RELATORIO_RESUMIDO.secoes.every(
+      (s) =>
+        Number.isInteger(s.setor) &&
+        s.setor >= 1 &&
+        s.setor <= 6 &&
+        typeof s.capitulo === "string" &&
+        s.capitulo.length > 0
+    )
+  );
+  teste(
+    "resumo não tem seção do capítulo VII e guarda as três do capítulo VIII",
+    !RELATORIO_RESUMIDO.secoes.some((s) => s.setor === 5) &&
+      RELATORIO_RESUMIDO.secoes.filter((s) => s.setor === 6).map((s) => s.id).join(",") ===
+        "oqueecienciarealeoqueeinvencaodoarquivo,paraguardaremdezlinhas,oqueesterelatorionaoe"
+  );
   const fonteRel = readFileSync(join(root, "src", "components", "Relatorio.jsx"), "utf8");
+  teste(
+    "resumo aplica o portão por capítulo e lacra a seção fechada",
+    fonteRel.includes("capituloLiberado(secao, setoresConcluidos, tudoAberto)") &&
+      fonteRel.includes("relatorio__simplesSecao--lacrada") &&
+      fonteRel.includes('"Parte lacrada"') &&
+      fonteRel.includes("relatorio__simplesLacre")
+  );
   teste(
     "relatório tem botão Simplificar e mostra a versão resumida",
     fonteRel.includes("RELATORIO_RESUMIDO") &&
