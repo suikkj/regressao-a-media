@@ -610,14 +610,18 @@ const respostasEoLimpo = Object.fromEntries(
 teste("seis EO", TOTAL_EO === 6 && EOS.length === 6, `achei ${EOS.length}`);
 teste("seis selos EO", EOS_COM_SELO === 6 && Object.keys(SELOS_EO).length === 6);
 teste(
-  "cada EO tem um campo e um digest",
+  "cada EO tem um campo e ao menos um digest",
   EOS.every(
     (eo) =>
       Array.isArray(SELOS_EO[eo.id]) &&
       SELOS_EO[eo.id].length === 1 &&
-      SELOS_EO[eo.id][0].length === 1 &&
-      /^[a-f0-9]{64}$/.test(SELOS_EO[eo.id][0][0])
+      SELOS_EO[eo.id][0].length >= 1 &&
+      SELOS_EO[eo.id][0].every((h) => /^[a-f0-9]{64}$/.test(h))
   )
+);
+teste(
+  "EO-05 aceita duas respostas, Nosso deus e Agaleon",
+  SELOS_EO["EO-05"][0].length === 2
 );
 teste(
   "os seis artefatos existem",
@@ -630,6 +634,18 @@ teste(
 
 const todosEo = await conferirEo(respostasEoLimpo);
 teste("seis respostas EO conferem", todosEo.ok && todosEo.erros.length === 0);
+teste(
+  "EO-05 aceita Agaleon",
+  (await conferirEo({ ...respostasEoLimpo, "EO-05": "Agaleon" })).ok === true
+);
+teste(
+  "EO-05 continua aceitando Nosso deus",
+  (await conferirEo({ ...respostasEoLimpo, "EO-05": "Nosso deus" })).ok === true
+);
+teste(
+  "EO-05 recusa resposta errada",
+  (await conferirEo({ ...respostasEoLimpo, "EO-05": "Agaleao" })).ok === false
+);
 const comErroEo = await conferirEo({ ...respostasEoLimpo, "EO-01": "7-034" });
 teste(
   "7-034 não passa em EO-01",
@@ -704,7 +720,12 @@ teste(
   (await conferirEoItem("EO-01", "7-034")) === false
 );
 
-const segredosEo = [...Object.values(respostasEoLimpo), "ARQUIVISTA"];
+const segredosEo = [
+  ...Object.entries(respostasEo)
+    .filter(([id]) => !id.startsWith("_"))
+    .flatMap(([, v]) => (Array.isArray(v) ? v : [v])),
+  "ARQUIVISTA",
+];
 for (const fonte of fontesClienteEo) {
   const texto = readFileSync(join(root, fonte), "utf8");
   teste(

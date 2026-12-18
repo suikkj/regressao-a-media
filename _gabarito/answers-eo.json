@@ -1,0 +1,9 @@
+{
+  "_nota": "Respostas em texto puro do lote EO-01 a EO-06. Este diretório NUNCA vai para o dist/. Rode `node tools/selos-eo.mjs` depois de editar para regerar src/content/selos-eo.js.",
+  "EO-01": ["The House With No Windows"],
+  "EO-02": ["Thomas"],
+  "EO-03": ["Andar 11"],
+  "EO-04": ["Minha casa"],
+  "EO-05": ["Nosso deus", "Agaleon"],
+  "EO-06": ["Arquivista"]
+}
