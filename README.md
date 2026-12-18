@@ -257,7 +257,8 @@ e o campo continua editável.
 
 ### Relatório simplificado
 
-Quando os oito capítulos do Relatório estão liberados (ou na build de inspeção),
+Quando o primeiro capítulo do Relatório está liberado (Setor 01 concluído; ou na
+build de inspeção),
 aparece no topo do Relatório o botão **Simplificar** (`Relatorio.jsx`, classe
 `.relatorio__simplificar`, `aria-pressed`). Ele troca a leitura pelo texto de
 `src/content/relatorio-resumido.js` (vertido de `docs/RELATORIO-RESUMIDO.md`:

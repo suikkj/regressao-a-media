@@ -151,9 +151,10 @@ export default function Relatorio({ setoresConcluidos = [], tudoAberto = false }
     setoresConcluidos,
     tudoAberto
   );
-  // A versão simplificada resume o Relatório inteiro: só aparece com os oito
-  // capítulos liberados (ou na build de inspeção, que abre tudo).
-  const tudoLiberado = ultimoLiberado;
+  // A versão simplificada aparece para quem já abriu o primeiro capítulo
+  // (Setor 01 concluído) e cobre o Relatório inteiro; a build de inspeção
+  // abre tudo.
+  const podeSimplificar = aberturaLiberada;
 
   return (
     <article className="relatorio">
@@ -191,7 +192,7 @@ export default function Relatorio({ setoresConcluidos = [], tudoAberto = false }
         </div>
       </header>
 
-      {tudoLiberado && (
+      {podeSimplificar && (
         <div className="relatorio__modo">
           <span className="label">modo de leitura</span>
           <button

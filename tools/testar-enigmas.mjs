@@ -624,9 +624,9 @@ console.log("\nRELATÓRIO SIMPLIFICADO");
       fonteRel.includes('"Ver o relatório completo"')
   );
   teste(
-    "botão Simplificar só aparece com o relatório inteiro liberado",
-    fonteRel.includes("const tudoLiberado = ultimoLiberado;") &&
-      fonteRel.includes("{tudoLiberado && (") &&
+    "botão Simplificar aparece com o primeiro capítulo liberado",
+    fonteRel.includes("const podeSimplificar = aberturaLiberada;") &&
+      fonteRel.includes("{podeSimplificar && (") &&
       fonteRel.includes("aria-pressed={simplificado}")
   );
 }
