@@ -3,7 +3,7 @@
 Terminal do **Projeto RAM** — ARG de RPG. O visitante entra num sistema restrito
 da Diretoria de Continuidade (T.U.R.) operado por **K. Minerva**: primeiro uma
 tela de reconstrução de índice com contagem regressiva, depois o terminal de
-autenticação, depois um arquivo de **36 pacotes em 6 setores** que precisam ser
+autenticação, depois um arquivo de **42 pacotes em 6 setores** que precisam ser
 decifrados, um por um, com dificuldade crescente.
 
 React 19 + Vite 6, sem backend, sem roteador. Bundle estático.
@@ -17,7 +17,7 @@ npm install
 npm run dev        # http://localhost:5173
 npm run build      # dist/
 npm run preview    # serve dist/ em http://localhost:4173
-npm test           # 365 asserções sobre os 36 enigmas, os setores e o portão
+npm test           # 598 asserções sobre os 42 enigmas, os setores e o portão
 ```
 
 ### Laboratório local de minigames
@@ -57,12 +57,13 @@ npx vite preview --outDir dist-aberto --port 4175
 ```
 
 Abra `http://localhost:4175/?demo=1`. Os seis setores ficam abertos e qualquer
-pacote pode ser aberto. Com `&completo=1` (só nesse build), os 36 pacotes entram
+pacote pode ser aberto. Com `&completo=1` (só nesse build), os 42 pacotes entram
 como resolvidos e o Setor 04 mostra o pós-setor: download do jogo e os seis
 selos EO (`http://localhost:4175/?demo=1&completo=1`, depois clique no 04). Essa build é **só local**: a Vercel compila com
 `npm run build` sem variável, então continua com o setor 01 aberto e os demais
-exigindo os seis pacotes do anterior; o Setor 05 também exige os seis EO e
-espera 30h depois do 04; o Setor 06 sai na hora depois do 05.
+exigindo os seis pacotes do anterior (12 no Setor 05); o Setor 05 abre num
+instante global (commit + 8h) e também exige os seis EO; o Setor 06 espera 12h
+depois do Setor 05 fechar 12/12.
 
 > **Abra por `localhost` ou `https`, nunca por `file://`.**
 > Login, selos e recompensas usam `crypto.subtle`, que só existe em contexto
@@ -196,13 +197,16 @@ http://localhost:5173/?t=2026-11-29T10:00:00-03:00   # 7h antes da janela
 
 ---
 
-## Os 36 enigmas
+## Os 42 enigmas
 
-Seis setores, seis pacotes cada, dificuldade de 1 a 5 **não decrescente dentro
-do setor** (o teste automatizado garante). Cada setor exige os **seis pacotes**
-do anterior. Os setores 01, 02 e 03 liberam o próximo na hora; o Setor 04 libera o 05
-depois de 30h; o Setor 05 libera o 06 na hora. O **Setor 05** também exige os
-seis selos EO do pós-Setor 04.
+Seis setores: os setores 01, 02, 03, 04 e 06 têm seis pacotes cada; o **Setor
+05 tem doze** (RAM-501 a RAM-512, o diário da Goatbela). Dificuldade de 1 a 5
+**não decrescente dentro do setor** (o teste automatizado garante). Cada setor
+exige todos os pacotes do anterior. Os setores 01, 02 e 03 liberam o próximo na
+hora; o Setor 05 abre num instante global (`ABERTURA_SETOR5_EM` = commit + 8h,
+independente de quando o jogador fechou o 04 e os EO); o Setor 06 abre 12h
+depois de o 05 fechar (12/12). O **Setor 05** também exige os seis selos EO do
+pós-Setor 04.
 
 | Setor | Tema | Nível | Mecânicas |
 |---|---|---|---|
@@ -210,7 +214,7 @@ seis selos EO do pós-Setor 04.
 | 02 Fantasma do Profano | o outro lado do labirinto | 2–5 | Morse com camada, Brainfuck, pintura, Sintonia + hex, química, polyglot + EXIF |
 | 03 Antigas Gravações, Novas Histórias | arquivo recuperado | 3–4 | timestamp + G1, áudio estéreo, OutGuess, morse invertido + Sintonia 6×6, sequência de 8 provas, BC412 |
 | 04 Dados ausentes | fragmentos | 3–5 | Shamir 3 de 5 em arquivos antigos, cifra de livro + Vigenère, SSTV em L−R, média de 40 imagens, criptografia visual + glifos, protocolo por posição |
-| 05 Arquivo morto | camadas | 4–5 | Base64 duplo, polyglot PNG+ZIP, Vigenère, XOR, força bruta de hash, Bacon |
+| 05 O Pesadelo de uma Sonhadora | diário da Goatbela | 1–5 | MIC de impressora, máquina de escrever, escrita logossilábica, cartão perfurado, fonte com cmap trocado, paleografia, Ogham, áudio XY, botânica, Moon, cilindro de caixa de música |
 | 06 O que insiste em voltar | meta | 5 | cronologia, média, cruzamento, selo final de 6 chaves |
 
 O Setor 04 foi trocado em dez/2026 (RAM-019 a 024, mesmos ids). Os arquivos
@@ -226,8 +230,18 @@ RAM-024 usa letras das respostas de RAM-001 a 008, 010, 012 e 020. Se mudar
 algum desses textos ou respostas, rode de novo `_gabarito/setor04/gerar.py`.
 
 O **RAM-036** fecha o jogo pedindo as seis chaves de setor — a chave do setor 02
-é **Heraclião** (a resposta do RAM-009), não o antigo `5863`, e a do setor 04 é
-a resposta do novo RAM-022, não o antigo `7714`.
+é **Heraclião** (a resposta do RAM-009), não o antigo `5863`; a do setor 04 é
+a resposta do novo RAM-022, não o antigo `7714`; e a do setor 05 é **A
+Crisálida** (a resposta do RAM-511), não o antigo `marfim`. A dica 3 do RAM-036
+cita os pacotes 001, 009, 015, 022, 511 e 031.
+
+O Setor 05 foi trocado em dez/2026: os antigos RAM-025 a 030 saíram e entraram
+os 12 pacotes RAM-501..512. Os arquivos ficam em `public/arquivos/s5/`, e o
+gabarito/plano em `_gabarito/setor05/` e `_gabarito/PLANO-SETOR05-*.md`. Na
+primeira visita depois da troca, `migrarTrocaSetor5()` (em `progress.js`) apaga
+uma vez só o progresso antigo de RAM-025 a 030 e do RAM-036 (a chave 5 mudou),
+limpa os carimbos `ram.setores.v1` dos setores 04 e 05 e grava
+`ram.troca.setor5.v1`; senha, EO e os demais setores ficam.
 
 O setor 03 exige a senha **`Carlito Pascoal`** antes de listar os pacotes.
 
@@ -250,9 +264,11 @@ endereço é por tag, não `latest`: o redirect de `releases/latest/download` fi
 em cache e já serviu a versão anterior. `VITE_JOGO_DOWNLOAD_URL` /
 `VITE_JOGO_DOWNLOAD_LINUX_URL` sobrepõem os endereços; `VITE_JOGO_DOWNLOAD_LABEL`
 / `VITE_JOGO_DOWNLOAD_LINUX_LABEL` os rótulos. Os seis selos
-EO (enigmas do jogo) aparecem na hora, sem espera. O **Setor 05** só abre
-quando o Setor 04 está 6/6, as 30h do portão venceram e os seis EO foram
-reconhecidos. O estado dos EO fica em `ram.eo.resolvidos.v1` e não altera
+EO (enigmas do jogo) aparecem na hora, sem espera. O **Setor 05** só abre no
+instante global `ABERTURA_SETOR5_EM` (commit + 8h; 2026-12-21 11:45 BRT),
+independente de quanto tempo faz que o jogador fechou o 04 e os EO — e exige o
+Setor 04 6/6 e os seis EO reconhecidos. O Setor 05 tem 12 pacotes e, ao fechar
+12/12, o **Setor 06** espera 12h (`GATE_SETOR6_MS`) contadas do último pacote. O estado dos EO fica em `ram.eo.resolvidos.v1` e não altera
 `ram.setores.v1`. Cada selo EO é conferido **individualmente** (botão
 “conferir” no cartão): quando a resposta bate, o campo fica selado (travado e
 “✓ selado”) e não aceita mais edição; o texto fica guardado em
@@ -285,14 +301,22 @@ O sexto pacote de um setor carimba o instante em `ram.setores.v1`:
 { v: 1, portoes: { "4": { concluidoEm: 1795…, gateMs: 108000000 } } }
 ```
 
-O setor seguinte só abre quando o anterior está 6/6. Os setores 01, 02, 03 e
-05 não têm espera; o setor 04 usa `concluidoEm + gateMs` com 30h para liberar o
-05. O **Setor 05** também exige os seis EO reconhecidos.
-`src/lib/setores.js` guarda a aritmética pura; `src/lib/progress.js` lê o estado
-e recalcula com a **regra atual**, não com o `gateMs` gravado — mudar o cooldown
-no código vale inclusive para quem já tinha concluído. O rail mostra o contador
-regressivo no lugar do `0/6`, e o clique no setor lacrado devolve o tempo
-restante.
+O setor seguinte só abre quando o anterior está completo (6/6; 12/12 no Setor
+05). Os setores 01, 02 e 03 não têm espera. O Setor 05 não usa carimbo por
+jogador: abre em `ABERTURA_SETOR5_EM` (commit + 8h, fixo no código) para quem
+tem o 04 completo e os seis EO. O Setor 06 usa `concluidoEm + gateMs`, com
+`gateMs = GATE_SETOR6_MS` (12h) gravado no 12º pacote do 05.
+
+```js
+{ v: 1, portoes: { "5": { concluidoEm: 1795…, gateMs: 43200000 } } }
+```
+
+`src/lib/setores.js` guarda a aritmética pura (`ABERTURA_SETOR5_EM`,
+`GATE_SETOR6_MS`, `pacotesDoSetor`, `gateDoSetor`, `restanteDePortao`);
+`src/lib/progress.js` lê o estado e recalcula com a **regra atual**, não com o
+`gateMs` gravado — mudar o cooldown no código vale inclusive para quem já tinha
+concluído. O rail mostra o contador regressivo no lugar do `0/6` (ou `0/12`), e
+o clique no setor lacrado devolve o tempo restante.
 
 ### Reset de progresso
 
@@ -310,7 +334,7 @@ seguinte já está liberado.
 ### Onde mexer
 
 ```
-src/content/puzzles.js    os 36 pacotes: título, briefing, artefato, campos, pistas
+src/content/puzzles.js    os 42 pacotes: título, briefing, artefato, campos, pistas
 src/content/dossies.js    os 8 documentos que tornam os enigmas solucionáveis
 src/content/selos.js      GERADO — digests das respostas
 src/content/rewards.js    GERADO — recompensas cifradas
@@ -397,7 +421,7 @@ src/
   App.jsx                 boot → login → arquivo
   content/
     ram.js                identidade do projeto, textos do boot e do login
-    puzzles.js            36 pacotes
+    puzzles.js            42 pacotes
     dossies.js            8 documentos do acervo
     selos.js              digests (gerado)
     rewards.js            recompensas AES-GCM (gerado)

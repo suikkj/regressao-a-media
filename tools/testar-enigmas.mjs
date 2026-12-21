@@ -24,12 +24,16 @@ import { SELOS_EO, EOS_COM_SELO } from "../src/content/selos-eo.js";
 import { conferirEo, conferirEoItem } from "../src/lib/eo.js";
 import { capituloLiberado, capitulosLiberados } from "../src/lib/relatorio.js";
 import {
-  GATE_SETOR5_MS,
+  ABERTURA_SETOR5_EM,
+  GATE_SETOR6_MS,
   PACOTES_POR_SETOR,
+  PACOTES_SETOR5,
+  pacotesDoSetor,
   gateDoSetor,
+  restanteAberturaSetor5,
   restanteDePortao,
 } from "../src/lib/setores.js";
-import { senhaSetor3Valida, senhaSetor4Valida, PERGUNTA_SETOR4, setorDesbloqueado, setorLiberado, migrarTrocaSetor4, CHAVE_TROCA_SETOR4, pacoteAnterior, pacoteDesbloqueado } from "../src/lib/progress.js";
+import { conferir, senhaSetor3Valida, senhaSetor4Valida, PERGUNTA_SETOR4, setorDesbloqueado, setorLiberado, setorConcluido, resolvidosNoSetor, restanteSetor, migrarTrocaSetor4, CHAVE_TROCA_SETOR4, migrarTrocaSetor5, CHAVE_TROCA_SETOR5, pacoteAnterior, pacoteDesbloqueado } from "../src/lib/progress.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const respostas = JSON.parse(
@@ -69,12 +73,18 @@ const digest = async (valor) => {
 };
 
 console.log("\nESTRUTURA");
-teste("36 pacotes", PUZZLES.length === 36, `achei ${PUZZLES.length}`);
+teste("42 pacotes", PUZZLES.length === 42, `achei ${PUZZLES.length}`);
 teste("6 setores", SECTORS.length === 6);
 teste(
-  "6 pacotes por setor",
-  SECTORS.every((s) => puzzlesOfSector(s.n).length === 6),
+  "12 pacotes no setor 05 e 6 em cada outro setor",
+  SECTORS.every((s) => puzzlesOfSector(s.n).length === pacotesDoSetor(s.n)) &&
+    puzzlesOfSector(5).length === PACOTES_SETOR5 &&
+    SECTORS.filter((s) => s.n !== 5).every((s) => puzzlesOfSector(s.n).length === PACOTES_POR_SETOR),
   SECTORS.map((s) => puzzlesOfSector(s.n).length).join("/")
+);
+teste(
+  "setor 05 se chama O Pesadelo de uma Sonhadora",
+  SECTORS.find((s) => s.n === 5).name === "O Pesadelo de uma Sonhadora"
 );
 teste("ids únicos", new Set(PUZZLES.map((p) => p.id)).size === PUZZLES.length);
 teste(
@@ -164,7 +174,11 @@ const recusas = [
   ["RAM-022", ["7714", "magnus mater", "luna"]],
   ["RAM-023", ["profanidade", "fynadiel", "filmadora"]],
   ["RAM-024", ["aisha", "eris", "fortuna"]],
-  ["RAM-026", ["marfim-10", "marfin"]],
+  ["RAM-502", ["Desi", "Tina Okafor"]],
+  ["RAM-504", ["A criatura primordial", "Vazio", "Ele"]],
+  ["RAM-508", ["14 bilhões de anos", "13,8 bilhões de anos", "50 000 anos"]],
+  ["RAM-509", ["Andar 7", "Andar 51", "Elevador"]],
+  ["RAM-512", ["Brahms", "Canção de ninar", "Chopin op. 24"]],
   ["RAM-032", ["33", "32", "195"]],
   ["RAM-036", ["cartaz", "5864"]],
 ];
@@ -203,8 +217,44 @@ teste(
     !existsSync(join(root, "public", "arquivos", "s4", "gerar.py"))
 );
 
+console.log("\nSETOR 05 — GOATBELA (RAM-501..512)");
+{
+  const s5 = puzzlesOfSector(5);
+  teste(
+    "setor 05 tem os 12 pacotes RAM-501 a RAM-512 em ordem",
+    s5.length === 12 && s5.every((p, i) => p.id === `RAM-${501 + i}`)
+  );
+  teste(
+    "RAM-501 é a porta sem recompensa; os outros 11 têm recompensa",
+    s5[0].semRecompensa === true && s5.slice(1).every((p) => !p.semRecompensa)
+  );
+  teste(
+    "RAM-510 tem quatro campos e os demais um",
+    s5.find((p) => p.id === "RAM-510").fields.length === 4 &&
+      s5.filter((p) => p.id !== "RAM-510").every((p) => p.fields.length === 1)
+  );
+  teste("RAM-501 não tem artefato", s5[0].artifacts.length === 0);
+  const aceitas = [
+    ["RAM-501", "Ahoy Hoy"], ["RAM-502", "Desi Guinevere"], ["RAM-503", "Lynnus Philliard"],
+    ["RAM-504", "Você"], ["RAM-505", "SQ-012"], ["RAM-506", "Fynnadiel Dierno"],
+    ["RAM-507", "Darci Hirchien"], ["RAM-508", "14,7 bilhões de anos"],
+    ["RAM-509", "Andar 11"], ["RAM-511", "A Crisálida"], ["RAM-512", "Aleksandr Scriabin op. 24"],
+  ];
+  for (const [id, v] of aceitas) {
+    teste(`${id} aceita "${v}"`, (await conferir(id, [v])).ok === true);
+  }
+  teste(
+    "RAM-510 aceita as quatro espécies",
+    (await conferir("RAM-510", ["Narcissus pseudonarcissus", "Portulaca grandiflora", "Schlumbergera truncata", "Phalaenopsis hybrida"])).ok === true
+  );
+  teste(
+    "RAM-510 recusa a espécie-armadilha",
+    (await conferir("RAM-510", ["Narcissus pseudonarcissus", "Portulaca grandiflora", "Schlumbergera russelliana", "Phalaenopsis hybrida"])).ok === false
+  );
+}
+
 console.log("\nCASO OBRIGATÓRIO — SELO FINAL (RAM-036)");
-const chaves = ["kali", "Heraclião", "Parassonia", "Luna Mater", "marfim", "2782"];
+const chaves = ["kali", "Heraclião", "Parassonia", "Luna Mater", "A Crisálida", "2782"];
 for (let i = 0; i < chaves.length; i += 1) {
   teste(`chave ${i + 1} = ${chaves[i]}`, SELOS["RAM-036"][i].includes(await digest(chaves[i])));
 }
@@ -218,8 +268,6 @@ teste(
 teste("RAM-011: resposta continua Paradoxo", SELOS["RAM-011"][0].includes(await digest("Paradoxo")));
 
 console.log("\nMOTOR — todos os campos precisam bater");
-const { conferir } = await import("../src/lib/progress.js");
-
 const vazio24 = await conferir("RAM-024", [""]);
 teste("RAM-024 vazio não passa", vazio24.ok === false && vazio24.erros.includes(0));
 const errada24 = await conferir("RAM-024", ["Aisha"]);
@@ -227,11 +275,12 @@ teste("RAM-024 errado não passa", errada24.ok === false);
 const certa24 = await conferir("RAM-024", ["Eris Fortuna"]);
 teste("RAM-024 certo passa", certa24.ok === true);
 
-const seloParcial = await conferir("RAM-036", ["kali", "Heraclião", "Parassonia", "Luna Mater", "marfim", ""]);
+const seloParcial = await conferir("RAM-036", ["kali", "Heraclião", "Parassonia", "Luna Mater", "A Crisálida", ""]);
 teste("selo final incompleto não passa", seloParcial.ok === false);
 
-const seloOk = await conferir("RAM-036", ["kali", "Heraclião", "Parassonia", "Luna Mater", "marfim", "2782"]);
-teste("selo final recusa a chave antiga 7714", (await conferir("RAM-036", ["kali", "Heraclião", "Parassonia", "7714", "marfim", "2782"])).ok === false);
+const seloOk = await conferir("RAM-036", ["kali", "Heraclião", "Parassonia", "Luna Mater", "A Crisálida", "2782"]);
+teste("selo final recusa a chave antiga 7714", (await conferir("RAM-036", ["kali", "Heraclião", "Parassonia", "7714", "A Crisálida", "2782"])).ok === false);
+teste("selo final recusa a chave antiga marfim", (await conferir("RAM-036", ["kali", "Heraclião", "Parassonia", "Luna Mater", "marfim", "2782"])).ok === false);
 teste("selo final completo passa", seloOk.ok === true);
 
 const caixa = await conferir("RAM-001", ["  KALI  "]);
@@ -316,54 +365,82 @@ for (const [id, v] of variantesRec) {
 
 console.log("\nPORTÃO ENTRE SETORES");
 const T0 = Date.parse("2026-11-29T17:00:00-03:00");
-teste("portão do setor 05 é 30h", GATE_SETOR5_MS === 30 * 60 * 60 * 1000, `${GATE_SETOR5_MS}`);
+teste("portão do setor 06 é 12h", GATE_SETOR6_MS === 12 * 60 * 60 * 1000, `${GATE_SETOR6_MS}`);
 teste(
-  "setores 01, 02 e 03 liberam o próximo na hora",
-  gateDoSetor(1) === 0 && gateDoSetor(2) === 0 && gateDoSetor(3) === 0
+  "setor 05 tem 12 pacotes e os outros 6",
+  PACOTES_SETOR5 === 12 && PACOTES_POR_SETOR === 6 && pacotesDoSetor(5) === 12 && pacotesDoSetor(4) === 6
 );
-teste("setor 04 espera 30h para liberar o 05", gateDoSetor(4) === GATE_SETOR5_MS);
-teste("setor 05 libera o 06 na hora", gateDoSetor(5) === 0);
+teste(
+  "setores 01 a 04 liberam o próximo na hora",
+  gateDoSetor(1) === 0 && gateDoSetor(2) === 0 && gateDoSetor(3) === 0 && gateDoSetor(4) === 0
+);
+teste("setor 05 espera 12h para liberar o 06", gateDoSetor(5) === GATE_SETOR6_MS);
 teste(
   "portão do setor 03 não conta espera",
   restanteDePortao({ concluidoEm: T0 }, T0, gateDoSetor(3)) === 0
 );
-teste("setor exige seis pacotes", PACOTES_POR_SETOR === 6);
 teste(
-  "portão recém-concluído do setor 04 conta 30h",
-  restanteDePortao({ concluidoEm: T0 }, T0, gateDoSetor(4)) === GATE_SETOR5_MS
+  "portão recém-concluído do setor 05 conta 12h",
+  restanteDePortao({ concluidoEm: T0 }, T0, gateDoSetor(5)) === GATE_SETOR6_MS
 );
 teste(
-  "portão do 04 a 1s do fim ainda bloqueia",
-  restanteDePortao({ concluidoEm: T0 }, T0 + GATE_SETOR5_MS - 1000, gateDoSetor(4)) === 1000
+  "portão do 05 a 1s do fim ainda bloqueia",
+  restanteDePortao({ concluidoEm: T0 }, T0 + GATE_SETOR6_MS - 1000, gateDoSetor(5)) === 1000
 );
 teste(
-  "portão do 04 vencido libera",
-  restanteDePortao({ concluidoEm: T0 }, T0 + GATE_SETOR5_MS, gateDoSetor(4)) === 0
-);
-teste(
-  "setor 05 liberado não tem espera depois de concluído",
-  restanteDePortao({ concluidoEm: T0 }, T0, gateDoSetor(5)) === 0
+  "portão do 05 vencido libera",
+  restanteDePortao({ concluidoEm: T0 }, T0 + GATE_SETOR6_MS, gateDoSetor(5)) === 0
 );
 teste("sem carimbo não bloqueia", restanteDePortao(null, T0) === 0);
-
-const ateSetor4 = new Set(
-  PUZZLES.filter((p) => p.sector <= 4).map((p) => p.id)
+teste(
+  "abertura global do setor 05: 8 horas",
+  restanteAberturaSetor5(ABERTURA_SETOR5_EM - 8 * 60 * 60 * 1000) === 8 * 60 * 60 * 1000 &&
+    restanteAberturaSetor5(ABERTURA_SETOR5_EM - 1000) === 1000 &&
+    restanteAberturaSetor5(ABERTURA_SETOR5_EM) === 0 &&
+    restanteAberturaSetor5(ABERTURA_SETOR5_EM + 60000) === 0
 );
+
+const ateSetor4 = new Set(PUZZLES.filter((p) => p.sector <= 4).map((p) => p.id));
 const eoSeis = new Set(["EO-01", "EO-02", "EO-03", "EO-04", "EO-05", "EO-06"]);
 teste(
+  "setor 05 não abre antes da hora marcada, mesmo com 04 e EO completos",
+  !setorLiberado(ateSetor4, 5, ABERTURA_SETOR5_EM - 1000, eoSeis)
+);
+teste(
   "setor 05 exige os seis EO",
-  !setorLiberado(ateSetor4, 5, T0, new Set()) &&
-    !setorLiberado(ateSetor4, 5, T0) &&
-    !setorLiberado(ateSetor4, 5, T0, new Set(["EO-01", "EO-02", "EO-03"]))
+  !setorLiberado(ateSetor4, 5, ABERTURA_SETOR5_EM, new Set()) &&
+    !setorLiberado(ateSetor4, 5, ABERTURA_SETOR5_EM) &&
+    !setorLiberado(ateSetor4, 5, ABERTURA_SETOR5_EM, new Set(["EO-01", "EO-02", "EO-03"]))
 );
 teste(
-  "setor 05 abre com os seis EO",
-  setorLiberado(ateSetor4, 5, T0, eoSeis)
+  "setor 05 abre na hora marcada com 04 completo e os seis EO",
+  setorLiberado(ateSetor4, 5, ABERTURA_SETOR5_EM, eoSeis)
 );
 teste(
-  "setor 04 não exige EO",
-  setorLiberado(ateSetor4, 4, T0, new Set())
+  "setor 05 não abre sem o 04 completo mesmo depois das 8h",
+  !setorLiberado(new Set(), 5, ABERTURA_SETOR5_EM, eoSeis)
 );
+teste("setor 04 não exige EO", setorLiberado(ateSetor4, 4, T0, new Set()));
+
+{
+  const mem = new Map();
+  globalThis.localStorage = {
+    getItem: (k) => (mem.has(k) ? mem.get(k) : null),
+    setItem: (k, v) => mem.set(k, String(v)),
+    removeItem: (k) => mem.delete(k),
+  };
+  const ate5 = new Set(PUZZLES.filter((p) => p.sector <= 5).map((p) => p.id));
+  mem.set("ram.setores.v1", JSON.stringify({ v: 1, portoes: { 5: { concluidoEm: T0 } } }));
+  const dozeH = 12 * 60 * 60 * 1000;
+  teste("setor 05 completo conta 12 de 12", setorConcluido(ate5, 5) && resolvidosNoSetor(ate5, 5) === 12);
+  teste(
+    "setor 06 espera 12h depois do 05",
+    restanteSetor(ate5, 6, T0 + dozeH - 1000) === 1000 &&
+      !setorLiberado(ate5, 6, T0 + dozeH - 1000, eoSeis)
+  );
+  teste("setor 06 abre depois das 12h", setorLiberado(ate5, 6, T0 + dozeH, eoSeis));
+  delete globalThis.localStorage;
+}
 
 console.log("\nNOME DOS SETORES");
 const S1 = new Set(["RAM-001", "RAM-002", "RAM-003", "RAM-004", "RAM-005", "RAM-006"]);
@@ -406,7 +483,7 @@ console.log("\nSETOR 04 SEM ESPERA DEPOIS DA SENHA");
     "senha do setor 04 libera direto",
     /const liberarSetor4 = useCallback\(\(\) => \{\s*setAcesso4\(true\);\s*salvarAcessoSetor4\(\);\s*\}, \[\]\);/.test(archive)
   );
-  teste("a espera de 12h saiu do README", !/12 horas|12h/.test(readFileSync(join(root, "README.md"), "utf8")));
+  teste("a espera de 12h do setor 04 saiu do README", !/setor 04[^.\n]*(12 ?h|12 horas)|(12 ?h|12 horas)[^.\n]*setor 04/i.test(readFileSync(join(root, "README.md"), "utf8")));
   let ok = true;
   try { senhaSetor4Valida("Obrigada Carlito"); } catch { ok = false; }
   teste("senha do setor 04 continua válida", ok);
@@ -459,6 +536,45 @@ console.log("\nTROCA DO SETOR 04 — PROGRESSO ANTIGO");
   teste("marca a troca", mem.get(CHAVE_TROCA_SETOR4) === "true");
   mem.set("ram.solved.v3", JSON.stringify(["RAM-019"]));
   teste("não roda de novo", migrarTrocaSetor4() === false && mem.get("ram.solved.v3") === JSON.stringify(["RAM-019"]));
+  delete globalThis.localStorage;
+}
+
+console.log("\nTROCA DO SETOR 05 — PROGRESSO ANTIGO");
+{
+  const mem = new Map();
+  globalThis.localStorage = {
+    getItem: (k) => (mem.has(k) ? mem.get(k) : null),
+    setItem: (k, v) => mem.set(k, String(v)),
+    removeItem: (k) => mem.delete(k),
+  };
+  mem.set("ram.solved.v3", JSON.stringify(["RAM-018", "RAM-024", "RAM-029", "RAM-036", "RAM-501"]));
+  mem.set("ram.pistas.v1", JSON.stringify({ "RAM-026": 2, "RAM-010": 1 }));
+  mem.set("ram.respostas.v1", JSON.stringify({ "RAM-025": ["cigarra"], "RAM-001": ["kali"] }));
+  mem.set("ram.setores.v1", JSON.stringify({ v: 1, portoes: { 4: { concluidoEm: T0 }, 5: { concluidoEm: T0 } } }));
+  mem.set("ram.eo.resolvidos.v1", JSON.stringify(["EO-01"]));
+  teste("migração do setor 05 roda na primeira vez", migrarTrocaSetor5() === true);
+  const solved = JSON.parse(mem.get("ram.solved.v3"));
+  teste(
+    "apaga RAM-025 a 030 e o RAM-036 dos resolvidos",
+    JSON.stringify(solved) === JSON.stringify(["RAM-018", "RAM-024", "RAM-501"])
+  );
+  teste(
+    "apaga pistas e respostas antigas do setor 05",
+    JSON.stringify(JSON.parse(mem.get("ram.pistas.v1"))) === JSON.stringify({ "RAM-010": 1 }) &&
+      JSON.stringify(JSON.parse(mem.get("ram.respostas.v1"))) === JSON.stringify({ "RAM-001": ["kali"] })
+  );
+  teste(
+    "limpa os carimbos dos setores 04 e 05 (timer novo vale do zero)",
+    JSON.stringify(JSON.parse(mem.get("ram.setores.v1")).portoes) === JSON.stringify({}) &&
+      mem.get("ram.setores.v1").includes('"v":1')
+  );
+  teste("EO ficam", mem.get("ram.eo.resolvidos.v1").includes("EO-01"));
+  teste("marca a troca do setor 05", mem.get(CHAVE_TROCA_SETOR5) === "true");
+  mem.set("ram.solved.v3", JSON.stringify(["RAM-025"]));
+  teste(
+    "não roda de novo",
+    migrarTrocaSetor5() === false && mem.get("ram.solved.v3") === JSON.stringify(["RAM-025"])
+  );
   delete globalThis.localStorage;
 }
 
@@ -729,8 +845,8 @@ const fontesClienteEo = [
   "src/components/DownloadJogo.jsx",
 ];
 teste(
-  "EO não altera os 36 pacotes",
-  PUZZLES.length === 36 && !PUZZLES.some((p) => p.id.startsWith("EO-"))
+  "EO não altera os 42 pacotes",
+  PUZZLES.length === 42 && !PUZZLES.some((p) => p.id.startsWith("EO-"))
 );
 teste(
   "EO não mexe no progresso dos setores",

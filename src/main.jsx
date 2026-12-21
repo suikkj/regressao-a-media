@@ -17,7 +17,7 @@ aplicarReset();
 // Só nos builds de inspeção (`VITE_TRAVA_SETORES=1` ou `VITE_ABRE_SETORES=1`):
 // `?demo=1` abre o arquivo autenticado para revisar o estado sem passar pelo
 // login. No build normal, nenhuma das variáveis existe e o atalho não faz nada.
-// No build aberto, `?demo=1&completo=1` marca os 36 pacotes como resolvidos
+// No build aberto, `?demo=1&completo=1` marca os 42 pacotes como resolvidos
 // para revisar o pós-Setor 04 (download do jogo e selos EO) sem jogar tudo.
 const inspecao =
   import.meta.env.VITE_TRAVA_SETORES === "1" ||

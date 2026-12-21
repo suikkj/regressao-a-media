@@ -9,14 +9,24 @@
 import { SELOS } from "../content/selos.js";
 import { PUZZLES } from "../content/puzzles.js";
 import {
-  GATE_SETOR5_MS,
+  ABERTURA_SETOR5_EM,
+  GATE_SETOR6_MS,
   PACOTES_POR_SETOR,
+  PACOTES_SETOR5,
+  pacotesDoSetor,
   gateDoSetor,
+  restanteAberturaSetor5,
   restanteDePortao,
   setorCompleto,
 } from "./setores.js";
 
-export { GATE_SETOR5_MS, PACOTES_POR_SETOR };
+export {
+  ABERTURA_SETOR5_EM,
+  GATE_SETOR6_MS,
+  PACOTES_POR_SETOR,
+  PACOTES_SETOR5,
+  pacotesDoSetor,
+};
 
 const CHAVE_RESOLVIDOS = "ram.solved.v3";
 const CHAVE_NOTAS = "ram.caderno.v1";
@@ -186,11 +196,16 @@ export function marcarSetorConcluido(setor, quando = Date.now()) {
  * aplica (setor 1, setor anterior incompleto ou portão já vencido) — quem
  * chama distingue "lacrado por conteúdo" de "lacrado por tempo" olhando o
  * número de pacotes do setor anterior.
+ *
+ * O Setor 05 não usa carimbo por jogador: ele abre no instante global
+ * `ABERTURA_SETOR5_EM` (commit + 8h), valendo para quem fechou o 04 e os EO
+ * hoje ou há dias. O Setor 06 usa as 12h contadas do último pacote do 05.
  */
 export function restanteSetor(solved, setor, agora = Date.now()) {
   if (ABRE_SETORES) return 0;
   if (setor <= 1) return 0;
-  if (!setorCompleto(resolvidosNoSetor(solved, setor - 1))) return 0;
+  if (!setorCompleto(resolvidosNoSetor(solved, setor - 1), setor - 1)) return 0;
+  if (setor === 5) return restanteAberturaSetor5(agora);
   return restanteDePortao(
     lerPortoes().portoes[setor - 1],
     agora,
@@ -277,9 +292,9 @@ export function resolvidosNoSetor(solved, setor) {
   return PUZZLES.filter((p) => p.sector === setor && solved.has(p.id)).length;
 }
 
-/** O setor anterior foi até o fim? (seis de seis) */
+/** O setor anterior foi até o fim? (todos os pacotes: seis, ou doze no 05) */
 export function setorConcluido(solved, setor) {
-  return setorCompleto(resolvidosNoSetor(solved, setor));
+  return setorCompleto(resolvidosNoSetor(solved, setor), setor);
 }
 
 /**
@@ -298,8 +313,10 @@ export function setorDesbloqueado(solved, setor) {
 
 /**
  * Setor 1 sempre aberto. Do 2 em diante: o anterior precisa estar 100%
- * concluído. Os setores 01, 02 e 03 liberam o próximo na hora; o setor 04
- * libera o 05 depois de 30h; o setor 05 libera o 06 na hora.
+ * concluído. Os setores 01, 02 e 03 liberam o próximo na hora; o setor 05
+ * abre num instante global marcado no código (`ABERTURA_SETOR5_EM`, commit
+ * + 8h), independente de quanto tempo faz que o jogador fechou o 04 e os EO;
+ * o setor 06 abre 12h depois de o 05 fechar (12/12).
  *
  * O Setor 05 exige também os seis selos EO do pós-Setor 04. O argumento
  * `eoResolvidos` é um Set com os ids EO já reconhecidos; quando omitido,
@@ -348,5 +365,49 @@ export function migrarTrocaSetor4() {
   return true;
 }
 
+/* ---------------- troca do Setor 05 (Goatbela) ---------------- */
+
+/**
+ * Os seis pacotes antigos do Setor 05 (RAM-025..030) saíram: o setor agora é o
+ * diário da Goatbela, com 12 pacotes (RAM-501..512). Apaga uma vez por
+ * navegador o progresso antigo desses seis e o do RAM-036 (o selo final lia a
+ * chave velha do setor 05, que mudou), e limpa os carimbos de tempo dos
+ * setores 04 e 05 (o 05 passou a ter timer global e o 06 conta 12h do 05).
+ * Senha, EO e os demais setores ficam.
+ */
+export const CHAVE_TROCA_SETOR5 = "ram.troca.setor5.v1";
+export const PACOTES_SETOR5_ANTIGOS = [
+  "RAM-025",
+  "RAM-026",
+  "RAM-027",
+  "RAM-028",
+  "RAM-029",
+  "RAM-030",
+  "RAM-036",
+];
+
+export function migrarTrocaSetor5() {
+  if (typeof localStorage === "undefined") return false;
+  if (ler(CHAVE_TROCA_SETOR5, false) === true) return false;
+  const antigos = PACOTES_SETOR5_ANTIGOS;
+  salvarResolvidos(new Set([...lerResolvidos()].filter((id) => !antigos.includes(id))));
+  for (const chave of [CHAVE_PISTAS, CHAVE_RESPOSTAS]) {
+    const mapa = ler(chave, {});
+    if (mapa && typeof mapa === "object") {
+      antigos.forEach((id) => delete mapa[id]);
+      escrever(chave, mapa);
+    }
+  }
+  const estado = ler(CHAVE_PORTES, null);
+  if (estado && typeof estado === "object" && estado.portoes && typeof estado.portoes === "object") {
+    delete estado.portoes[4];
+    delete estado.portoes[5];
+    escrever(CHAVE_PORTES, estado);
+  }
+  escrever(CHAVE_TROCA_SETOR5, true);
+  return true;
+}
+
 // Roda ao carregar o módulo, antes de o Archive ler o progresso.
 migrarTrocaSetor4();
+migrarTrocaSetor5();

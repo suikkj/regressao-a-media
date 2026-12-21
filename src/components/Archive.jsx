@@ -3,8 +3,8 @@ import gsap from "gsap";
 import { SECTORS, puzzlesOfSector, PUZZLE_BY_ID, PUZZLES } from "../content/puzzles.js";
 import { PROJECT } from "../content/ram.js";
 import {
-  PACOTES_POR_SETOR,
   TOTAL_PACOTES,
+  pacotesDoSetor,
   lerLog,
   lerNotas,
   lerPistas,
@@ -159,7 +159,7 @@ export default function Archive({ session, onLogout }) {
       proximo.add(id);
       salvarResolvidos(proximo);
       // Sexto pacote do setor: carimba o início do portão (30h só depois do 04; zero nos demais).
-      if (puzzle && resolvidosNoSetor(proximo, puzzle.sector) >= PACOTES_POR_SETOR) {
+      if (puzzle && resolvidosNoSetor(proximo, puzzle.sector) >= pacotesDoSetor(puzzle.sector)) {
         marcarSetorConcluido(puzzle.sector, now());
       }
       return proximo;
@@ -240,7 +240,7 @@ export default function Archive({ session, onLogout }) {
     if (n === 5 && !eoCompleto && setorConcluido(resolvidos, 4)) {
       return "setor 05 lacrado — conclua os seis selos EO do setor 04.";
     }
-    return `setor ${cod} lacrado — conclua os ${PACOTES_POR_SETOR} pacotes do setor ${String(n - 1).padStart(2, "0")}.`;
+    return `setor ${cod} lacrado — conclua os ${pacotesDoSetor(n - 1)} pacotes do setor ${String(n - 1).padStart(2, "0")}.`;
   }
 
   function abrirPacote(puzzle, estado) {
@@ -393,7 +393,7 @@ export default function Archive({ session, onLogout }) {
             <div className="sec__stat">
               <span className="label">pacotes</span>
               <b className="mono">
-                {feitos} <i>/ {PACOTES_POR_SETOR}</i>
+                {feitos} <i>/ {pacotesDoSetor(setor.n)}</i>
               </b>
             </div>
             <div className="sec__stat">
@@ -405,7 +405,7 @@ export default function Archive({ session, onLogout }) {
             <div className="sec__stat sec__stat--wide">
               <span className="label">reconstrução do setor</span>
               <span className="sec__meter">
-                <i style={{ width: `${(feitos / PACOTES_POR_SETOR) * 100}%` }} />
+                <i style={{ width: `${(feitos / pacotesDoSetor(setor.n)) * 100}%` }} />
               </span>
             </div>
           </div>
@@ -433,7 +433,7 @@ export default function Archive({ session, onLogout }) {
                 <>Setor lacrado — conclua os seis selos EO do Setor 04.</>
               ) : (
                 <>
-                  Setor lacrado. Conclua os {PACOTES_POR_SETOR} pacotes do setor{" "}
+                  Setor lacrado. Conclua os {pacotesDoSetor(setor.n - 1)} pacotes do setor{" "}
                   {String(setor.n - 1).padStart(2, "0")} para que o índice libere
                   este.
                 </>
@@ -541,12 +541,12 @@ export default function Archive({ session, onLogout }) {
                     {desbloqueado ? s.name : "[CRIPTOGRAFADO]"}
                   </span>
                   <span className="sitem__bar">
-                    <i style={{ width: `${(feitos / PACOTES_POR_SETOR) * 100}%` }} />
+                    <i style={{ width: `${(feitos / pacotesDoSetor(s.n)) * 100}%` }} />
                   </span>
                 </span>
                 <span className="sitem__n2 mono">
                   {liberado
-                    ? `${feitos}/${PACOTES_POR_SETOR}`
+                    ? `${feitos}/${pacotesDoSetor(s.n)}`
                     : restante > 0
                       ? hhmmss(restante)
                       : faltaEo ? "EO" : "×"}
