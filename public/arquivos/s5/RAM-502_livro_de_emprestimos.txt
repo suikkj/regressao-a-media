@@ -1,0 +1,31 @@
+LIVRO DE EMPRESTIMOS - EQUIPAMENTO DE IMPRESSAO - 5912
+
+SERIE      MODELO           RETIRADA           DEVOLUCAO          SOBRENOME, NOME
+--------------------------------------------------------------------------------------
+48415962   DocuColor 12     27/11/5912 08:31   27/11/5912 11:23   Astrigan, Belmora
+21079354   DocuColor 240    10/12/5912 14:24   10/12/5912 16:54   Brillant, Eudoxane
+70361845   DocuColor 5252   27/11/5912 08:24   27/11/5912 11:51   Capstrin, Joravel
+21079354   DocuColor 240    06/12/5912 12:53   06/12/5912 16:21   Cranoske, Ulverio
+48415962   DocuColor 12     29/11/5912 09:28   29/11/5912 11:31   Dreuth, Caspiano
+48415962   DocuColor 12     04/12/5912 12:33   04/12/5912 15:05   Embrall, Lucinara
+70361845   DocuColor 5252   08/12/5912 13:56   08/12/5912 15:26   Fiskarn, Nerival
+48415962   DocuColor 12     10/12/5912 14:37   10/12/5912 17:07   Gorvelt, Matrisa
+48415962   DocuColor 12     01/12/5912 09:49   01/12/5912 12:10   Hulvek, Teodrina
+48415962   DocuColor 12     08/12/5912 13:50   08/12/5912 17:27   Ildemar, Zoraldo
+21079354   DocuColor 240    03/12/5912 11:30   03/12/5912 13:45   Jorvald, Osmarino
+21079354   DocuColor 240    13/12/5912 14:57   13/12/5912 16:23   Kovrath, Elmirante
+48415962   DocuColor 12     16/12/5912 15:45   16/12/5912 19:09   Lospeck, Wilmara
+21079354   DocuColor 240    07/12/5912 12:40   07/12/5912 14:18   Monnevar, Izaltra
+48415962   DocuColor 12     07/12/5912 12:35   07/12/5912 14:56   Nostrick, Pavlena
+21079354   DocuColor 240    04/12/5912 11:59   04/12/5912 16:05   Orthuin, Galdina
+21079354   DocuColor 240    01/12/5912 09:34   01/12/5912 11:32   Pellgrin, Sorvane
+21079354   DocuColor 240    27/11/5912 08:55   27/11/5912 11:15   Quillor, Dovrane
+70361845   DocuColor 5252   06/12/5912 13:21   06/12/5912 15:58   Ruskane, Adelvino
+21079354   DocuColor 240    12/12/5912 14:25   12/12/5912 15:51   Sarnecke, Vandrilo
+70361845   DocuColor 5252   29/11/5912 09:08   29/11/5912 12:48   Tovask, Elzimar
+21079354   DocuColor 240    15/12/5912 14:20   15/12/5912 16:53   Tullio, Rosvenia
+48415962   DocuColor 12     13/12/5912 15:15   13/12/5912 17:43   Uxbrel, Floriano
+48415962   DocuColor 12     03/12/5912 11:28   03/12/5912 13:59   Vaskell, Ismerio
+21079354   DocuColor 240    16/12/5912 16:20   16/12/5912 19:44   Winnaker, Edraldo
+70361845   DocuColor 5252   12/12/5912 13:44   12/12/5912 16:55   Yestrin, Hildoran
+70361845   DocuColor 5252   15/12/5912 14:31   15/12/5912 17:37   Zandroy, Kelvira

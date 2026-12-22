@@ -178,7 +178,7 @@ const recusas = [
   ["RAM-504", ["A criatura primordial", "Vazio", "Ele"]],
   ["RAM-508", ["14 bilhões de anos", "13,8 bilhões de anos", "50 000 anos"]],
   ["RAM-509", ["Andar 7", "Andar 51", "Elevador"]],
-  ["RAM-512", ["Brahms", "Canção de ninar", "Chopin op. 24"]],
+  ["RAM-512", ["Brahms", "Canção de ninar", "Chopin op. 24", "Glazunov op. 24", "Rêverie op. 24"]],
   ["RAM-032", ["33", "32", "195"]],
   ["RAM-036", ["cartaz", "5864"]],
 ];
