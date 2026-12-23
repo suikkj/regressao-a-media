@@ -1,5 +1,5 @@
 /**
- * ESCADA DE ENIGMAS — 54 pacotes, 6 setores, dificuldade crescente.
+ * ESCADA DE ENIGMAS — 48 pacotes, 6 setores, dificuldade crescente.
  *
  * Regra de ouro deste arquivo: se o fato necessário para resolver não está no
  * briefing, nos artefatos de /public/arquivos ou num dossiê citado aqui, o
@@ -736,8 +736,10 @@ hints: [
       "Dois russos deram o mesmo nome e o mesmo número ao mesmo devaneio. Só um deles está na gravação: compare o começo.",
     ],
   },
+
+  /* ─────────────── SETOR 06 ─────────────── */
   {
-    id: "RAM-513", sector: 5, tier: 5, title: "Sem sinal",
+    id: "RAM-513", sector: 6, tier: 5, title: "Sem sinal",
     brief: "...",
     artifacts: [
       { k: "video", src: "/arquivos/s5/RAM-513_camera.mp4", name: "RAM-513_camera.mp4", meta: "2,4 MB · MP4" },
@@ -751,7 +753,7 @@ hints: [
     ],
   },
   {
-    id: "RAM-514", sector: 5, tier: 5, title: "Nove...Interlocutor?",
+    id: "RAM-514", sector: 6, tier: 5, title: "Nove...Interlocutor?",
     brief: "Hmmm olá? Eu não entendi muito bem o que eu to fazendo aqui. Eu achei a sua câmera no chão, Orib- Oribela?? Você tava aqui? Por que você tava num labirinto? Se você tiver uma conexão com essa câmera, olá! Meu nome é Desi. Eu cai aqui e não sei muito onde eu tô mas eu gostaria de sair daqui e te achar se possível. Me manda alguma mensagem se conseguir comunicação.",
     artifacts: [],
     fields: ["Qual o status de Nove Interlocutor"],
@@ -762,7 +764,7 @@ hints: [
     ],
   },
   {
-    id: "RAM-515", sector: 5, tier: 5, title: "É o Kali falando?",
+    id: "RAM-515", sector: 6, tier: 5, title: "É o Kali falando?",
     brief: "Eu achei um vídeo que ela gravou de um quadro de alta assim. O que deveria ser isso? Esses pontos. Me parece como o Kali fala.",
     artifacts: [
       { k: "image", src: "/arquivos/s5/RAM-515_quadro.png", name: "RAM-515_quadro.png", meta: "930 KB · PNG", baixavel: false },
@@ -772,7 +774,7 @@ hints: [
     hints: [],
   },
   {
-    id: "RAM-516", sector: 5, tier: 5, title: "Um fliperama",
+    id: "RAM-516", sector: 6, tier: 5, title: "Um fliperama",
     brief: "Tem vários jogos em fliperama aqui. Deu certa nostalgia ver alguns aqui. Meu irmão adorava esses jogos. Às vezes ele não tinha dinheiro para pagar alguns jogos e ele mendigava algumas moedas pras pessoas do bar da frente. Somando de pouco em pouco a gente sempre conseguia jogar um joguinho a mais. Me pergunto como ele tá agora. Mesmo que... tudo tenha acontecido. Aquilo são... manchas de sangue? Eu preciso ver.",
     artifacts: [
       { k: "image", src: "/arquivos/s5/RAM-516_fliperama.png", name: "RAM-516_fliperama.png", meta: "693 KB · PNG" },
@@ -782,7 +784,7 @@ hints: [
     hints: [],
   },
   {
-    id: "RAM-517", sector: 5, tier: 5, title: "Rose?",
+    id: "RAM-517", sector: 6, tier: 5, title: "Rose?",
     semRecompensa: true,
     brief: "",
     artifacts: [
@@ -792,7 +794,7 @@ hints: [
     hints: [],
   },
   {
-    id: "RAM-518", sector: 5, tier: 5, title: "Devaneios",
+    id: "RAM-518", sector: 6, tier: 5, title: "Devaneios",
     semRecompensa: true,
     brief: "Eu nem dormi e acordei em outra sala. Uma... piscina? Eu não entendo muito bem o que era para ser. Eu tinha achado o que parecia ser a Oribela, mas assim que cheguei perto eu acordei aqui. Talvez eu estivesse perto da saída e me colocaram para longe? Não é a primeira vez que sou teleportade para lugares estranhos. Espero que o Kali e Mnemosyne não tenham ido ao [CRIPTOGRAFADO] ainda. Preciso ir ao centro de tudo isso.",
     artifacts: [
@@ -802,24 +804,24 @@ hints: [
     hints: [],
   },
   {
-    id: "RAM-519", sector: 5, tier: 5, title: "Regressão",
+    id: "RAM-519", sector: 6, tier: 5, title: "Regressão",
     semRecompensa: true,
     brief: "Eu.... acho que eu vi Desi....? Como isso é possível..? Eu pensei que elu...tava morto. Ah caralho... Esse labirinto tá mexendo mesmo com minha cabeça. Ok.... eu preciso estudar mais sobre a PGPM, o projeto FE-009 e o SQ-012. Acho que isso é o que eu preciso saber pra avançar no RAM. LAI, eu preciso que você rode um diagnóstico da seguinte mudança. As mudanças sobre o escalonamento do Fator Z em:",
     artifacts: [
       { k: "text", label: "diagnostico.txt", v: "fator Z      antes    depois\n\nPGPM          1,00      1,00\nFE-009        1,00      1,50\nSQ-012        1,00     −2,00" },
-      { k: "image", src: "/arquivos/s5/RAM-519_PGPM.png", name: "RAM-519_PGPM.png", meta: "20 KB · PNG" },
-      { k: "image", src: "/arquivos/s5/RAM-519_FE-009.png", name: "RAM-519_FE-009.png", meta: "39 KB · PNG" },
-      { k: "image", src: "/arquivos/s5/RAM-519_SQ-012.png", name: "RAM-519_SQ-012.png", meta: "27 KB · PNG" },
+      { k: "image", src: "/arquivos/s5/RAM-519_PGPM.png", name: "RAM-519_PGPM.png", meta: "37 KB · PNG" },
+      { k: "image", src: "/arquivos/s5/RAM-519_FE-009.png", name: "RAM-519_FE-009.png", meta: "44 KB · PNG" },
+      { k: "image", src: "/arquivos/s5/RAM-519_SQ-012.png", name: "RAM-519_SQ-012.png", meta: "48 KB · PNG" },
     ],
     fields: ["Qual foi a ordem que o Kali passou?"],
     hints: [
       "As três folhas têm o mesmo desenho por baixo do chiado. Só o tamanho mudou, e a tabela diz quanto.",
-      "Desfaça a mudança de cada uma até as três voltarem ao mesmo tamanho. Número negativo não encolhe: ele vira ao contrário, como no espelho.",
-      "Sobreposição. Ponha as três uma em cima da outra num editor de imagem, no modo Multiplicar, e olhe de longe.",
+      "Desfaça a mudança de cada uma até as três voltarem ao mesmo tamanho. Número negativo não encolhe: ele vira a folha, trocando esquerda e direita.",
+      "Sobreposição. Ponha as três uma em cima da outra num editor de imagem e use o modo Diferença nas duas de cima.",
     ],
   },
   {
-    id: "RAM-520", sector: 5, tier: 5, title: "Os sacrificantes",
+    id: "RAM-520", sector: 6, tier: 5, title: "Os sacrificantes",
     brief: "Vocês passaram por muitas coisas. Se perderam, se encontraram. Foi difícil, não foi? Eu imagino o peso que foi passar por tudo isso. Vamos fazer uma leve brincadeira, ok? Eu quero que vocês joguem um jogo de dedução social, ok? Algo similar a um mistério do assassino. Um de vocês, com exceção de Darci Hirchien e Thalia Carballo, é um lindo sacrificante que está preso aqui. Um de vocês sacrificou alguém, e merece estar aqui. E eu sei que vocês são inteligentes o suficiente para descobrir quem foi. Mas eu quero que vocês me falem, me fale o nome de quem essa pessoa matou?",
     artifacts: [
       { k: "image", src: "/arquivos/s5/RAM-520_depoimentos.png", name: "RAM-520_depoimentos.png", meta: "3,1 MB · PNG" },
@@ -832,7 +834,7 @@ hints: [
     ],
   },
   {
-    id: "RAM-521", sector: 5, tier: 5, title: "CRIPTOGRAFADO",
+    id: "RAM-521", sector: 6, tier: 5, title: "CRIPTOGRAFADO",
     semRecompensa: true,
     brief: "",
     artifacts: [],
@@ -840,7 +842,7 @@ hints: [
     hints: [],
   },
   {
-    id: "RAM-522", sector: 5, tier: 5, title: "CRIPTOGRAFADO",
+    id: "RAM-522", sector: 6, tier: 5, title: "CRIPTOGRAFADO",
     semRecompensa: true,
     brief: "",
     artifacts: [],
@@ -848,7 +850,7 @@ hints: [
     hints: [],
   },
   {
-    id: "RAM-523", sector: 5, tier: 5, title: "CRIPTOGRAFADO",
+    id: "RAM-523", sector: 6, tier: 5, title: "CRIPTOGRAFADO",
     semRecompensa: true,
     brief: "",
     artifacts: [],
@@ -856,99 +858,12 @@ hints: [
     hints: [],
   },
   {
-    id: "RAM-524", sector: 5, tier: 5, title: "CRIPTOGRAFADO",
+    id: "RAM-524", sector: 6, tier: 5, title: "CRIPTOGRAFADO",
     semRecompensa: true,
     brief: "",
     artifacts: [],
     fields: ["Senha"],
     hints: [],
-  },
-
-  /* ─────────────── SETOR 06 ─────────────── */
-  {
-    id: "RAM-031", sector: 6, tier: 5, title: "Intervalo",
-    brief:
-      "A cronologia tem seis marcos. Quantos anos separam a descoberta do Vazio do ano corrente do índice?",
-    artifacts: [{ k: "doc", id: "d5" }],
-    fields: ["Intervalo em anos"],
-    hints: [
-      "O índice dá duas datas; a pergunta é a diferença.",
-      "Subtraia a descoberta do ano corrente.",
-      "O resultado é um intervalo de anos com quatro dígitos.",
-    ],
-  },
-  {
-    id: "RAM-032", sector: 6, tier: 5, title: "A média",
-    brief:
-      "Seis números recuperados de seis pacotes diferentes. O índice quer um número só.",
-    artifacts: [
-      { k: "text", label: "amostras", v: "12 · 44 · 07 · 91 · 23 · 18" },
-      { k: "doc", id: "d11" },
-    ],
-    fields: ["Média aritmética"],
-    hints: [
-      "São vários valores; o resultado não é inteiro.",
-      "Some tudo e divida pela quantidade.",
-      "A soma já foi feita; o resto é aritmética.",
-    ],
-  },
-  {
-    id: "RAM-033", sector: 6, tier: 5, title: "Quem assinou",
-    brief:
-      "O relatório de investigação sobre o abandono tem autor. O índice quer o sobrenome de quem escreveu.",
-    artifacts: [{ k: "doc", id: "d1" }],
-    fields: ["Sobrenome do investigador"],
-    hints: [
-      "A resposta está no rodapé, não no corpo.",
-      "O relatório é assinado por Minadiel ______.",
-      "O sobrenome tem oito letras e começa com a mesma letra de câmera.",
-    ],
-  },
-  {
-    id: "RAM-034", sector: 6, tier: 5, title: "A carta 87",
-    brief:
-      "O lote tem 86 cartas. A pergunta é sobre a 87ª.",
-    artifacts: [{ k: "doc", id: "d7" }],
-    fields: ["Responsável pela apreensão"],
-    hints: [
-      "A resposta está na última linha da tabela.",
-      "São três letras, com pontos entre elas.",
-      "É a sigla da organização que construiu os refúgios.",
-    ],
-  },
-  {
-    id: "RAM-035", sector: 6, tier: 5, title: "Dias fora",
-    brief:
-      "Dois sobreviventes, dois números diferentes.",
-    artifacts: [{ k: "doc", id: "d1" }],
-    fields: ["Soma dos dias"],
-    hints: [
-      "Dois sobreviventes, dois tempos; some.",
-      "Otto viveu 49 dias; Claire, 13.",
-      "O total está entre 60 e 65.",
-    ],
-  },
-  {
-    id: "RAM-036", sector: 6, tier: 5, title: "O último selo",
-    brief:
-      "Este pacote não traz artefato. Ele pede as seis chaves que você recuperou, na ordem dos setores. O índice não aceita nenhuma delas com erro.",
-    artifacts: [
-      { k: "text", label: "formulário de selo", v: "SETOR 01 ................\nSETOR 02 ................\nSETOR 03 ................\nSETOR 04 ................\nSETOR 05 ................\nSETOR 06 ................" },
-      { k: "doc", id: "d12" },
-    ],
-    fields: [
-      "Chave do setor 01",
-      "Chave do setor 02",
-      "Chave do setor 03",
-      "Chave do setor 04",
-      "Chave do setor 05",
-      "Chave do setor 06",
-    ],
-    hints: [
-      "Cada campo é uma resposta que abriu um pacote importante do setor.",
-      "Os seis campos vêm de setores diferentes; releia os selos, não as pistas.",
-      "Use as respostas dos pacotes 001, 009, 015, 022, 511 e 031; a ordem é a do índice.",
-    ],
   },
 ];
 export const PUZZLE_BY_ID = Object.fromEntries(PUZZLES.map((p) => [p.id, p]));

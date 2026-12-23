@@ -24,7 +24,6 @@ import {
   salvarPistas,
   salvarResolvidos,
   setorConcluido,
-  setorVencido,
   setorDesbloqueado,
   setorLiberado,
   ABRE_SETORES,
@@ -111,7 +110,7 @@ function Caderno({ notas, onSalvar }) {
         <span className="label">memória auxiliar</span>
         <h2 className="tool__title">Caderno</h2>
         <p className="tool__sub">
-          Fica salvo neste navegador. Use para as respostas parciais, os números do setor 06 e o
+          Fica salvo neste navegador. Use para as respostas parciais, as senhas e o
           que você não quer esquecer entre uma sessão e outra.
         </p>
       </header>
@@ -120,7 +119,7 @@ function Caderno({ notas, onSalvar }) {
         value={notas.texto ?? ""}
         onChange={(e) => onSalvar({ ...notas, texto: e.target.value })}
         placeholder={
-          "setor 01 — cartas…\nsetor 03 — ramal 4 5 1 2…\nsetor 06 — média 32,5…"
+          "setor 01 — cartas…\nsetor 03 — ramal 4 5 1 2…\nsetor 06 — …"
         }
         spellCheck={false}
         rows={18}
@@ -270,7 +269,7 @@ export default function Archive({ session, onLogout }) {
   const total = resolvidos.size;
   const pct = Math.round((total / TOTAL_PACOTES) * 100);
   const setoresConcluidos = useMemo(
-    () => SECTORS.map((s) => setorVencido(resolvidos, s.n)),
+    () => SECTORS.map((s) => setorConcluido(resolvidos, s.n)),
     [resolvidos]
   );
 

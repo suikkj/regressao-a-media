@@ -67,12 +67,6 @@ const MECANICA = {
   "RAM-522": "Senha externa",
   "RAM-523": "Senha externa",
   "RAM-524": "Senha externa",
-  "RAM-031": "Subtração de anos (d5)",
-  "RAM-032": "Média aritmética",
-  "RAM-033": "Leitura (d1)",
-  "RAM-034": "Leitura (d7)",
-  "RAM-035": "Soma (d1)",
-  "RAM-036": "Selo final — seis chaves de setor",
 };
 
 const linhas = [
