@@ -780,3 +780,51 @@
     grid-template-columns: 76px minmax(0, 1fr) 46px;
   }
 }
+
+/* ───────────────────────── sequência de luzes ───────────────────────── */
+
+.vf__luzes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+.vf__luz {
+  --luz: var(--amber);
+  position: relative;
+  aspect-ratio: 1.25;
+  border: 2px solid var(--luz);
+  background: var(--panel-2);
+  color: var(--luz);
+  font: inherit;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.vf__luz[data-cor="2"] { --luz: #dc5f44; }
+.vf__luz[data-cor="3"] { --luz: #7fae5a; }
+.vf__luz[data-cor="4"] { --luz: #6a9fcb; }
+
+.vf__luz i {
+  position: absolute;
+  right: 9px;
+  bottom: 6px;
+  font-size: 11px;
+  font-style: normal;
+}
+
+.vf__luz[data-acesa="1"] {
+  background: var(--luz);
+  color: var(--panel);
+  box-shadow: 0 0 26px var(--luz);
+}
+
+.vf__luz[aria-disabled="true"] { cursor: default; }
+
+.vf__luz:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}

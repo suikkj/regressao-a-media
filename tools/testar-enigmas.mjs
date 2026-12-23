@@ -99,9 +99,9 @@ teste(
   })
 );
 teste(
-  "todo pacote tem 3 pistas",
-  PUZZLES.every((p) => Array.isArray(p.hints) && p.hints.length === 3),
-  PUZZLES.filter((p) => p.hints?.length !== 3).map((p) => p.id).join(",")
+  "todo pacote tem 3 pistas (o RAM-511 tem 4)",
+  PUZZLES.every((p) => Array.isArray(p.hints) && p.hints.length === (p.id === "RAM-511" ? 4 : 3)),
+  PUZZLES.filter((p) => p.hints?.length !== (p.id === "RAM-511" ? 4 : 3)).map((p) => p.id).join(",")
 );
 const recompensasClaras = JSON.parse(
   readFileSync(join(root, "_gabarito", "rewards.json"), "utf8")

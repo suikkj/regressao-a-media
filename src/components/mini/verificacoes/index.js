@@ -6,6 +6,7 @@ import PilhaPacotes from "./PilhaPacotes.jsx";
 import CRC from "./CRC.jsx";
 import HandshakeTriplo from "./HandshakeTriplo.jsx";
 import CompiladorCego from "./CompiladorCego.jsx";
+import SequenciaLuzes from "./SequenciaLuzes.jsx";
 
 /**
  * As oito verificações de pista. A ordem é fixa porque o índice é derivado do
@@ -27,7 +28,14 @@ export const VERIFICACOES = [
   { Comp: CompiladorCego, nome: "Compilador cego", func: "PIPELINE DE OPERAÇÕES" },
 ];
 
+/** Provas fixas de uma pista específica, fora do rodízio: "pacote-pista". */
+const FIXAS = {
+  "511-4": { Comp: SequenciaLuzes, nome: "Sequência de luzes", func: "REPETIÇÃO DE PADRÃO" },
+};
+
 export function verificacaoPara(numero, pista) {
+  const fixa = FIXAS[`${numero}-${pista}`];
+  if (fixa) return fixa;
   const indice = ((Math.max(1, numero) - 1) * 3 + (Math.max(1, pista) - 1)) % VERIFICACOES.length;
   return VERIFICACOES[indice];
 }

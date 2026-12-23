@@ -718,6 +718,7 @@ hints: [
       "A página não está em branco: a tinta é quase da cor do papel. Puxe a luz até as sombras aparecerem.",
       "São as celinhas de seis que todo mundo conhece, só que você está do lado de trás da folha. E o que elas dizem não são letras: são quantidades.",
       "Cada quantidade carrega o peso do próprio pacote. Tire o que vem depois do cinco e conte o alfabeto.",
+      "Cesar ao contrário.",
     ],
   },
   {
