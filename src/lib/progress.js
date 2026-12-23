@@ -204,7 +204,7 @@ export function marcarSetorConcluido(setor, quando = Date.now()) {
 export function restanteSetor(solved, setor, agora = Date.now()) {
   if (ABRE_SETORES) return 0;
   if (setor <= 1) return 0;
-  if (!setorCompleto(resolvidosNoSetor(solved, setor - 1), setor - 1)) return 0;
+  if (!setorVencido(solved, setor - 1)) return 0;
   if (setor === 5) return restanteAberturaSetor5(agora);
   return restanteDePortao(
     lerPortoes().portoes[setor - 1],
@@ -292,9 +292,18 @@ export function resolvidosNoSetor(solved, setor) {
   return PUZZLES.filter((p) => p.sector === setor && solved.has(p.id)).length;
 }
 
-/** O setor anterior foi até o fim? (todos os pacotes: seis, ou doze no 05) */
+/** O setor foi até o fim? (todos os pacotes: seis, ou vinte e quatro no 05) */
 export function setorConcluido(solved, setor) {
   return setorCompleto(resolvidosNoSetor(solved, setor), setor);
+}
+
+/**
+ * O setor já serviu de chave para o seguinte? O Setor 05 cresceu de 12 para 24
+ * pacotes: quem fechou os 12 antigos já tem o carimbo dele e não perde o que
+ * tinha aberto. Jogador novo só ganha o carimbo com os 24.
+ */
+export function setorVencido(solved, setor) {
+  return setorConcluido(solved, setor) || (setor === 5 && Boolean(lerPortoes().portoes[5]));
 }
 
 /**
@@ -308,7 +317,7 @@ export function setorDesbloqueado(solved, setor) {
   if (TRAVA_SETORES) return false;
   if (ABRE_SETORES || TUDO) return true;
   if (setor <= 1) return true;
-  return setorConcluido(solved, setor - 1);
+  return setorVencido(solved, setor - 1);
 }
 
 /**
@@ -316,7 +325,7 @@ export function setorDesbloqueado(solved, setor) {
  * concluído. Os setores 01, 02 e 03 liberam o próximo na hora; o setor 05
  * abre num instante global marcado no código (`ABERTURA_SETOR5_EM`, commit
  * + 8h), independente de quanto tempo faz que o jogador fechou o 04 e os EO;
- * o setor 06 abre 12h depois de o 05 fechar (12/12).
+ * o setor 06 abre 12h depois de o 05 fechar (24/24).
  *
  * O Setor 05 exige também os seis selos EO do pós-Setor 04. O argumento
  * `eoResolvidos` é um Set com os ids EO já reconhecidos; quando omitido,

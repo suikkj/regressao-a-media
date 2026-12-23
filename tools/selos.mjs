@@ -124,6 +124,18 @@ for (const [id, texto] of Object.entries(recompensas)) {
   linhasRec.push(`  "${id}": [${cifrados.join(", ")}],`);
 }
 
+// Respostas erradas que levam a um link: { id: { resposta: url } }.
+const desvios = JSON.parse(readFileSync(join(root, "_gabarito", "desvios.json"), "utf8"));
+const linhasDesvio = [];
+for (const [id, mapa] of Object.entries(desvios)) {
+  const itens = [];
+  for (const [resposta, url] of Object.entries(mapa)) {
+    const c = await cifrar(url, resposta);
+    itens.push(`{ iv: "${c.iv}", ct: "${c.ct}" }`);
+  }
+  linhasDesvio.push(`  "${id}": [${itens.join(", ")}],`);
+}
+
 writeFileSync(
   join(root, "src", "content", "rewards.js"),
   `// GERADO POR tools/selos.mjs — não edite à mão.
@@ -133,6 +145,10 @@ writeFileSync(
 
 export const RECOMPENSAS = {
 ${linhasRec.join("\n")}
+};
+
+export const DESVIOS = {
+${linhasDesvio.join("\n")}
 };
 `,
   "utf8"

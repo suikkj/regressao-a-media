@@ -24,6 +24,7 @@ import {
   salvarPistas,
   salvarResolvidos,
   setorConcluido,
+  setorVencido,
   setorDesbloqueado,
   setorLiberado,
   ABRE_SETORES,
@@ -269,7 +270,7 @@ export default function Archive({ session, onLogout }) {
   const total = resolvidos.size;
   const pct = Math.round((total / TOTAL_PACOTES) * 100);
   const setoresConcluidos = useMemo(
-    () => SECTORS.map((s) => setorConcluido(resolvidos, s.n)),
+    () => SECTORS.map((s) => setorVencido(resolvidos, s.n)),
     [resolvidos]
   );
 

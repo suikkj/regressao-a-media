@@ -8,7 +8,7 @@ import { SintoniaProva } from "./mini/SintoniaProva.jsx";
 import { VERIFICACOES, verificacaoPara } from "./mini/verificacoes/index.js";
 import ProvasRam017 from "./mini/ProvasRam017.jsx";
 import { conferir, lerRespostas } from "../lib/progress.js";
-import { abrirRecompensa } from "../lib/reward.js";
+import { abrirDesvio, abrirRecompensa } from "../lib/reward.js";
 import { DOSSIE_BY_ID } from "../content/dossies.js";
 
 /* ───────────────────────── artefatos ───────────────────────── */
@@ -50,6 +50,17 @@ function Audio({ a }) {
 
 function Imagem({ a }) {
   if (a.organizer) return <QuebraCabeca a={a} />;
+  if (a.baixavel === false) {
+    return (
+      <figure className="artifact artifact--img artifact--fixa" onContextMenu={(e) => e.preventDefault()}>
+        <div className="artifact__bar">
+          <span className="label">{a.name}</span>
+          <span className="artifact__hint">não baixável</span>
+        </div>
+        <img src={a.src} alt={a.name} draggable={false} />
+      </figure>
+    );
+  }
   return (
     <figure className="artifact artifact--img">
       <div className="artifact__bar">
@@ -66,6 +77,23 @@ function Imagem({ a }) {
       </a>
       <figcaption className="artifact__hint">clique para abrir em tamanho real</figcaption>
     </figure>
+  );
+}
+
+function Video({ a }) {
+  return (
+    <div className="artifact">
+      <div className="artifact__bar">
+        <span className="label">{a.name}</span>
+        <span className="artifact__hint">
+          {a.meta}
+          <a className="artifact__dl" href={a.src} download>
+            baixar
+          </a>
+        </span>
+      </div>
+      <video className="artifact__video" src={a.src} controls playsInline preload="metadata" />
+    </div>
   );
 }
 
@@ -159,6 +187,7 @@ function Artefato({ a, onAbrirDossie, puzzleId, onResolver }) {
   if (a.k === "morseAudio") return <MorseAudio a={a} />;
   if (a.k === "songs") return <Disco a={a} />;
   if (a.k === "image") return <Imagem a={a} />;
+  if (a.k === "video") return <Video a={a} />;
   if (a.k === "file") return <Arquivo a={a} />;
   if (a.k === "doc") return <Documento a={a} onAbrir={onAbrirDossie} />;
   if (a.k === "sinal") return <Sinal a={a} puzzleId={puzzleId} />;
@@ -339,6 +368,7 @@ export default function PuzzleView({
   const [erros, setErros] = useState([]);
   const [tentativas, setTentativas] = useState(0);
   const [recompensa, setRecompensa] = useState(null);
+  const [desvio, setDesvio] = useState(null);
   const gracaRef = useRef(false);
 
   // A recompensa é cifrada com a própria resposta: só abre com a chave certa.
@@ -386,6 +416,7 @@ export default function PuzzleView({
     if (ocupado || resolvido) return;
 
     setEstado("checando");
+    setDesvio(null);
     const resultado = await conferir(puzzle.id, valores);
     setTentativas((n) => n + 1);
 
@@ -397,6 +428,12 @@ export default function PuzzleView({
     } else {
       setEstado("erro");
       setErros(resultado.erros);
+      const url = await abrirDesvio(puzzle.id, valores[0]);
+      if (url) {
+        setDesvio(url);
+        const aba = window.open(url, "_blank");
+        if (aba) aba.opener = null;
+      }
     }
   }
 
@@ -422,7 +459,7 @@ export default function PuzzleView({
           {resolvido && <span className="pz__state">resolvido</span>}
         </div>
         <h2 className="pz__title">{puzzle.title}</h2>
-        <p className="pz__brief">{puzzle.brief}</p>
+        {puzzle.brief ? <p className="pz__brief">{puzzle.brief}</p> : null}
       </header>
 
       {(puzzle.artifacts ?? []).length > 0 && (
@@ -515,11 +552,18 @@ export default function PuzzleView({
                     : `campo${erros.length > 1 ? "s" : ""} ${erros.map((n) => n + 1).join(", ")} não confere${erros.length > 1 ? "m" : ""}.`}
               </p>
             )}
+            {desvio ? (
+              <a className="artifact__dl" href={desvio} target="_blank" rel="noopener noreferrer">
+                algo respondeu do outro lado
+              </a>
+            ) : null}
           </div>
         </form>
       )}
 
-      <Pistas puzzle={puzzle} reveladas={pistasReveladas} onPedir={onPedirPista} />
+      {puzzle.hints.length ? (
+        <Pistas puzzle={puzzle} reveladas={pistasReveladas} onPedir={onPedirPista} />
+      ) : null}
     </div>
   );
 }

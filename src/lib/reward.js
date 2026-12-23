@@ -10,7 +10,7 @@
  * exatamente o comportamento desejado.
  */
 
-import { RECOMPENSAS } from "../content/rewards.js";
+import { DESVIOS, RECOMPENSAS } from "../content/rewards.js";
 import { normalizar } from "./progress.js";
 
 const cache = new Map();
@@ -20,7 +20,17 @@ const b64ParaBytes = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))
 export async function abrirRecompensa(id, resposta) {
   if (cache.has(id)) return cache.get(id);
 
-  const lista = RECOMPENSAS[id];
+  const texto = await decifrar(RECOMPENSAS[id], resposta);
+  if (texto) cache.set(id, texto);
+  return texto;
+}
+
+/** Resposta errada que leva a outro lugar: devolve o link, ou null. */
+export async function abrirDesvio(id, resposta) {
+  return decifrar(DESVIOS[id], resposta);
+}
+
+async function decifrar(lista, resposta) {
   if (!lista || !resposta?.trim()) return null;
   if (typeof crypto === "undefined" || !crypto.subtle) return null;
 
@@ -40,9 +50,7 @@ export async function abrirRecompensa(id, resposta) {
           chave,
           b64ParaBytes(cifrada.ct)
         );
-        const texto = new TextDecoder().decode(claro);
-        cache.set(id, texto);
-        return texto;
+        return new TextDecoder().decode(claro);
       } catch {
         /* variante não é esta; tenta a próxima */
       }

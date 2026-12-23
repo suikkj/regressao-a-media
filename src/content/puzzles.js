@@ -1,5 +1,5 @@
 /**
- * ESCADA DE ENIGMAS — 42 pacotes, 6 setores, dificuldade crescente.
+ * ESCADA DE ENIGMAS — 54 pacotes, 6 setores, dificuldade crescente.
  *
  * Regra de ouro deste arquivo: se o fato necessário para resolver não está no
  * briefing, nos artefatos de /public/arquivos ou num dossiê citado aqui, o
@@ -735,6 +735,133 @@ hints: [
       "Espinho que não encontra dente está esperando a vez dele.",
       "Dois russos deram o mesmo nome e o mesmo número ao mesmo devaneio. Só um deles está na gravação: compare o começo.",
     ],
+  },
+  {
+    id: "RAM-513", sector: 5, tier: 5, title: "Sem sinal",
+    brief: "...",
+    artifacts: [
+      { k: "video", src: "/arquivos/s5/RAM-513_camera.mp4", name: "RAM-513_camera.mp4", meta: "2,4 MB · MP4" },
+      { k: "image", src: "/arquivos/s5/RAM-513_planta.png", name: "RAM-513_planta.png", meta: "814 KB · PNG" },
+    ],
+    fields: ["Onde ela foi vista na visão do Carlito?"],
+    hints: [
+      "A planta do andar não diz onde ele começou. Ele também não.",
+      "Esqueça a distância. Anote só para que lado ele vira, na ordem.",
+      "Só existe um caminho na planta com essas mesmas curvas. Ela está na porta bem à frente dele quando o sinal cai.",
+    ],
+  },
+  {
+    id: "RAM-514", sector: 5, tier: 5, title: "Nove...Interlocutor?",
+    brief: "Hmmm olá? Eu não entendi muito bem o que eu to fazendo aqui. Eu achei a sua câmera no chão, Orib- Oribela?? Você tava aqui? Por que você tava num labirinto? Se você tiver uma conexão com essa câmera, olá! Meu nome é Desi. Eu cai aqui e não sei muito onde eu tô mas eu gostaria de sair daqui e te achar se possível. Me manda alguma mensagem se conseguir comunicação.",
+    artifacts: [],
+    fields: ["Qual o status de Nove Interlocutor"],
+    hints: [
+      "Não tem nada escondido aqui. Leia a mensagem com calma.",
+      "Interlocutor é quem está falando com você. Este é novo.",
+      "A câmera era de uma pessoa, mas quem fala é outra. Ela se apresenta.",
+    ],
+  },
+  {
+    id: "RAM-515", sector: 5, tier: 5, title: "É o Kali falando?",
+    brief: "Eu achei um vídeo que ela gravou de um quadro de alta assim. O que deveria ser isso? Esses pontos. Me parece como o Kali fala.",
+    artifacts: [
+      { k: "image", src: "/arquivos/s5/RAM-515_quadro.png", name: "RAM-515_quadro.png", meta: "930 KB · PNG", baixavel: false },
+      { k: "file", src: "/arquivos/s5/RAM-515_mochila.zip", name: "RAM-515_mochila.zip", meta: "10,7 MB · ZIP" },
+    ],
+    fields: ["Qual o nome do Reino onde ficava o Refúgio Vespa?"],
+    hints: [],
+  },
+  {
+    id: "RAM-516", sector: 5, tier: 5, title: "Um fliperama",
+    brief: "Tem vários jogos em fliperama aqui. Deu certa nostalgia ver alguns aqui. Meu irmão adorava esses jogos. Às vezes ele não tinha dinheiro para pagar alguns jogos e ele mendigava algumas moedas pras pessoas do bar da frente. Somando de pouco em pouco a gente sempre conseguia jogar um joguinho a mais. Me pergunto como ele tá agora. Mesmo que... tudo tenha acontecido. Aquilo são... manchas de sangue? Eu preciso ver.",
+    artifacts: [
+      { k: "image", src: "/arquivos/s5/RAM-516_fliperama.png", name: "RAM-516_fliperama.png", meta: "693 KB · PNG" },
+      { k: "image", src: "/arquivos/s5/RAM-516_tabela_da_casa.png", name: "RAM-516_tabela_da_casa.png", meta: "1,3 MB · PNG" },
+    ],
+    fields: ["Quantos reais faltou naquele dia?"],
+    hints: [],
+  },
+  {
+    id: "RAM-517", sector: 5, tier: 5, title: "Rose?",
+    semRecompensa: true,
+    brief: "",
+    artifacts: [
+      { k: "audio", src: "/arquivos/s5/RAM-517_Rose.wav", name: "RAM-517_Rose.wav", meta: "3,6 MB · WAV" },
+    ],
+    fields: ["Qual o código de 6 dígitos?"],
+    hints: [],
+  },
+  {
+    id: "RAM-518", sector: 5, tier: 5, title: "Devaneios",
+    semRecompensa: true,
+    brief: "Eu nem dormi e acordei em outra sala. Uma... piscina? Eu não entendo muito bem o que era para ser. Eu tinha achado o que parecia ser a Oribela, mas assim que cheguei perto eu acordei aqui. Talvez eu estivesse perto da saída e me colocaram para longe? Não é a primeira vez que sou teleportade para lugares estranhos. Espero que o Kali e Mnemosyne não tenham ido ao [CRIPTOGRAFADO] ainda. Preciso ir ao centro de tudo isso.",
+    artifacts: [
+      { k: "image", src: "/arquivos/s5/RAM-518_entradas.png", name: "RAM-518_entradas.png", meta: "1,2 MB · PNG" },
+    ],
+    fields: ["Onde isso se localiza?"],
+    hints: [],
+  },
+  {
+    id: "RAM-519", sector: 5, tier: 5, title: "Regressão",
+    semRecompensa: true,
+    brief: "Eu.... acho que eu vi Desi....? Como isso é possível..? Eu pensei que elu...tava morto. Ah caralho... Esse labirinto tá mexendo mesmo com minha cabeça. Ok.... eu preciso estudar mais sobre a PGPM, o projeto FE-009 e o SQ-012. Acho que isso é o que eu preciso saber pra avançar no RAM. LAI, eu preciso que você rode um diagnóstico da seguinte mudança. As mudanças sobre o escalonamento do Fator Z em:",
+    artifacts: [
+      { k: "text", label: "diagnostico.txt", v: "fator Z      antes    depois\n\nPGPM          1,00      1,00\nFE-009        1,00      1,50\nSQ-012        1,00     −2,00" },
+      { k: "image", src: "/arquivos/s5/RAM-519_PGPM.png", name: "RAM-519_PGPM.png", meta: "20 KB · PNG" },
+      { k: "image", src: "/arquivos/s5/RAM-519_FE-009.png", name: "RAM-519_FE-009.png", meta: "39 KB · PNG" },
+      { k: "image", src: "/arquivos/s5/RAM-519_SQ-012.png", name: "RAM-519_SQ-012.png", meta: "27 KB · PNG" },
+    ],
+    fields: ["Qual foi a ordem que o Kali passou?"],
+    hints: [
+      "As três folhas têm o mesmo desenho por baixo do chiado. Só o tamanho mudou, e a tabela diz quanto.",
+      "Desfaça a mudança de cada uma até as três voltarem ao mesmo tamanho. Número negativo não encolhe: ele vira ao contrário, como no espelho.",
+      "Sobreposição. Ponha as três uma em cima da outra num editor de imagem, no modo Multiplicar, e olhe de longe.",
+    ],
+  },
+  {
+    id: "RAM-520", sector: 5, tier: 5, title: "Os sacrificantes",
+    brief: "Vocês passaram por muitas coisas. Se perderam, se encontraram. Foi difícil, não foi? Eu imagino o peso que foi passar por tudo isso. Vamos fazer uma leve brincadeira, ok? Eu quero que vocês joguem um jogo de dedução social, ok? Algo similar a um mistério do assassino. Um de vocês, com exceção de Darci Hirchien e Thalia Carballo, é um lindo sacrificante que está preso aqui. Um de vocês sacrificou alguém, e merece estar aqui. E eu sei que vocês são inteligentes o suficiente para descobrir quem foi. Mas eu quero que vocês me falem, me fale o nome de quem essa pessoa matou?",
+    artifacts: [
+      { k: "image", src: "/arquivos/s5/RAM-520_depoimentos.png", name: "RAM-520_depoimentos.png", meta: "3,1 MB · PNG" },
+    ],
+    fields: ["Me fale o nome de quem essa pessoa matou?"],
+    hints: [
+      "Compare onde cada um diz que estava e com quem.",
+      "Quando dois depoimentos não cabem juntos, um dos dois é mentira. Ache quem briga com mais de uma pessoa.",
+      "Quem matou não quis falar o nome, mas escreveu mesmo assim. Uma letra por frase.",
+    ],
+  },
+  {
+    id: "RAM-521", sector: 5, tier: 5, title: "CRIPTOGRAFADO",
+    semRecompensa: true,
+    brief: "",
+    artifacts: [],
+    fields: ["Senha"],
+    hints: [],
+  },
+  {
+    id: "RAM-522", sector: 5, tier: 5, title: "CRIPTOGRAFADO",
+    semRecompensa: true,
+    brief: "",
+    artifacts: [],
+    fields: ["Senha"],
+    hints: [],
+  },
+  {
+    id: "RAM-523", sector: 5, tier: 5, title: "CRIPTOGRAFADO",
+    semRecompensa: true,
+    brief: "",
+    artifacts: [],
+    fields: ["Senha"],
+    hints: [],
+  },
+  {
+    id: "RAM-524", sector: 5, tier: 5, title: "CRIPTOGRAFADO",
+    semRecompensa: true,
+    brief: "",
+    artifacts: [],
+    fields: ["Senha"],
+    hints: [],
   },
 
   /* ─────────────── SETOR 06 ─────────────── */

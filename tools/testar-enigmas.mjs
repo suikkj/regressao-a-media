@@ -72,11 +72,14 @@ const digest = async (valor) => {
     .digest("hex");
 };
 
+const SEM_PISTA = [515, 516, 517, 518, 521, 522, 523, 524].map((n) => `RAM-${n}`);
+const pistasEsperadas = (id) => (id === "RAM-511" ? 4 : SEM_PISTA.includes(id) ? 0 : 3);
+
 console.log("\nESTRUTURA");
-teste("42 pacotes", PUZZLES.length === 42, `achei ${PUZZLES.length}`);
+teste("54 pacotes", PUZZLES.length === 54, `achei ${PUZZLES.length}`);
 teste("6 setores", SECTORS.length === 6);
 teste(
-  "12 pacotes no setor 05 e 6 em cada outro setor",
+  "24 pacotes no setor 05 e 6 em cada outro setor",
   SECTORS.every((s) => puzzlesOfSector(s.n).length === pacotesDoSetor(s.n)) &&
     puzzlesOfSector(5).length === PACOTES_SETOR5 &&
     SECTORS.filter((s) => s.n !== 5).every((s) => puzzlesOfSector(s.n).length === PACOTES_POR_SETOR),
@@ -99,9 +102,9 @@ teste(
   })
 );
 teste(
-  "todo pacote tem 3 pistas (o RAM-511 tem 4)",
-  PUZZLES.every((p) => Array.isArray(p.hints) && p.hints.length === (p.id === "RAM-511" ? 4 : 3)),
-  PUZZLES.filter((p) => p.hints?.length !== (p.id === "RAM-511" ? 4 : 3)).map((p) => p.id).join(",")
+  "todo pacote tem 3 pistas (o RAM-511 tem 4; os Sem Dica e os de senha, nenhuma)",
+  PUZZLES.every((p) => Array.isArray(p.hints) && p.hints.length === pistasEsperadas(p.id)),
+  PUZZLES.filter((p) => p.hints?.length !== pistasEsperadas(p.id)).map((p) => p.id).join(",")
 );
 const recompensasClaras = JSON.parse(
   readFileSync(join(root, "_gabarito", "rewards.json"), "utf8")
@@ -179,6 +182,10 @@ const recusas = [
   ["RAM-508", ["14 bilhões de anos", "13,8 bilhões de anos", "50 000 anos"]],
   ["RAM-509", ["Andar 7", "Andar 51", "Elevador"]],
   ["RAM-512", ["Brahms", "Canção de ninar", "Chopin op. 24", "Glazunov op. 24", "Rêverie op. 24"]],
+  ["RAM-515", ["Israel"]],
+  ["RAM-519", ["Luna Mater", "Eris Fortuna"]],
+  ["RAM-520", ["Marina", "Helena", "Dalila"]],
+  ["RAM-521", ["RAM-042"]],
   ["RAM-032", ["33", "32", "195"]],
   ["RAM-036", ["cartaz", "5864"]],
 ];
@@ -217,16 +224,16 @@ teste(
     !existsSync(join(root, "public", "arquivos", "s4", "gerar.py"))
 );
 
-console.log("\nSETOR 05 — GOATBELA (RAM-501..512)");
+console.log("\nSETOR 05 — RAM-501..524");
 {
   const s5 = puzzlesOfSector(5);
   teste(
-    "setor 05 tem os 12 pacotes RAM-501 a RAM-512 em ordem",
-    s5.length === 12 && s5.every((p, i) => p.id === `RAM-${501 + i}`)
+    "setor 05 tem os 24 pacotes RAM-501 a RAM-524 em ordem",
+    s5.length === 24 && s5.every((p, i) => p.id === `RAM-${501 + i}`)
   );
   teste(
-    "RAM-501 é a porta sem recompensa; os outros 11 têm recompensa",
-    s5[0].semRecompensa === true && s5.slice(1).every((p) => !p.semRecompensa)
+    "sem recompensa: 501, 517, 518, 519 e as quatro senhas",
+    s5.filter((p) => p.semRecompensa).map((p) => p.id.slice(4)).join() === "501,517,518,519,521,522,523,524"
   );
   teste(
     "RAM-510 tem quatro campos e os demais um",
@@ -239,6 +246,9 @@ console.log("\nSETOR 05 — GOATBELA (RAM-501..512)");
     ["RAM-504", "Você"], ["RAM-505", "SQ-012"], ["RAM-506", "Fynnadiel Dierno"],
     ["RAM-507", "Darci Hirchien"], ["RAM-508", "14,7 bilhões de anos"],
     ["RAM-509", "Andar 11"], ["RAM-511", "A Crisálida"], ["RAM-512", "Aleksandr Scriabin op. 24"],
+    ["RAM-513", "manutencao"], ["RAM-514", "Desi Carballo"], ["RAM-515", "Reino  de Ilhadium"], ["RAM-516", "18,44"],
+    ["RAM-517", "563940"], ["RAM-518", "Babilônia"], ["RAM-519", "Luna Fortuna"], ["RAM-520", "Sirena"],
+    ["RAM-521", "RAM-041"], ["RAM-522", "YT4-133"], ["RAM-523", "GIT-249"], ["RAM-524", "VVV-001"],
   ];
   for (const [id, v] of aceitas) {
     teste(`${id} aceita "${v}"`, (await conferir(id, [v])).ok === true);
@@ -349,6 +359,15 @@ for (const p of PUZZLES) {
   teste(`${p.id} não decifra com resposta errada`, errado === null);
 }
 
+console.log("\nDESVIO DO RAM-515");
+{
+  const { abrirDesvio } = await import("../src/lib/reward.js");
+  teste("Israel abre o vídeo", String(await abrirDesvio("RAM-515", " israel ")).includes("ZUHpUXlsvbI"));
+  teste("outra resposta errada não abre nada", (await abrirDesvio("RAM-515", "Portugal")) === null);
+  const fontes = ["puzzles.js", "rewards.js", "selos.js"].map((f) => readFileSync(join(root, "src", "content", f), "utf8")).join("");
+  teste("links e senhas não estão no código", ["ZUHpUXlsvbI", "hl5ffP5eFDA", "F10VPrF6eTI", "RAM-041", "YT4-133", "GIT-249", "VVV-001"].every((x) => !fontes.includes(x)));
+}
+
 console.log("\nVARIANTES DE RESPOSTA (recompensa)");
 const variantesRec = [
   ["RAM-001", "Kali Minerva"],
@@ -367,8 +386,8 @@ console.log("\nPORTÃO ENTRE SETORES");
 const T0 = Date.parse("2026-11-29T17:00:00-03:00");
 teste("portão do setor 06 é 12h", GATE_SETOR6_MS === 12 * 60 * 60 * 1000, `${GATE_SETOR6_MS}`);
 teste(
-  "setor 05 tem 12 pacotes e os outros 6",
-  PACOTES_SETOR5 === 12 && PACOTES_POR_SETOR === 6 && pacotesDoSetor(5) === 12 && pacotesDoSetor(4) === 6
+  "setor 05 tem 24 pacotes e os outros 6",
+  PACOTES_SETOR5 === 24 && PACOTES_POR_SETOR === 6 && pacotesDoSetor(5) === 24 && pacotesDoSetor(4) === 6
 );
 teste(
   "setores 01 a 04 liberam o próximo na hora",
@@ -432,13 +451,17 @@ teste("setor 04 não exige EO", setorLiberado(ateSetor4, 4, T0, new Set()));
   const ate5 = new Set(PUZZLES.filter((p) => p.sector <= 5).map((p) => p.id));
   mem.set("ram.setores.v1", JSON.stringify({ v: 1, portoes: { 5: { concluidoEm: T0 } } }));
   const dozeH = 12 * 60 * 60 * 1000;
-  teste("setor 05 completo conta 12 de 12", setorConcluido(ate5, 5) && resolvidosNoSetor(ate5, 5) === 12);
+  teste("setor 05 completo conta 24 de 24", setorConcluido(ate5, 5) && resolvidosNoSetor(ate5, 5) === 24);
   teste(
     "setor 06 espera 12h depois do 05",
     restanteSetor(ate5, 6, T0 + dozeH - 1000) === 1000 &&
       !setorLiberado(ate5, 6, T0 + dozeH - 1000, eoSeis)
   );
   teste("setor 06 abre depois das 12h", setorLiberado(ate5, 6, T0 + dozeH, eoSeis));
+  const antigos = new Set([...ate5].filter((id) => !/RAM-5(1[3-9]|2)/.test(id)));
+  teste("quem fechou os 12 antigos não perde o setor 06", antigos.size === ate5.size - 12 && !setorConcluido(antigos, 5) && setorLiberado(antigos, 6, T0 + dozeH, eoSeis));
+  mem.clear();
+  teste("jogador novo precisa dos 24", !setorLiberado(antigos, 6, T0 + dozeH, eoSeis));
   delete globalThis.localStorage;
 }
 
@@ -597,7 +620,7 @@ for (const p of PUZZLES) {
         faltando.push(`${p.id} → ${src}`);
       }
     };
-    if (["audio", "image", "file"].includes(a.k)) checar(a.src);
+    if (["audio", "image", "file", "video"].includes(a.k)) checar(a.src);
     if (a.k === "songs") {
       for (const t of a.tracks ?? []) {
         checar(t.src);
@@ -845,8 +868,8 @@ const fontesClienteEo = [
   "src/components/DownloadJogo.jsx",
 ];
 teste(
-  "EO não altera os 42 pacotes",
-  PUZZLES.length === 42 && !PUZZLES.some((p) => p.id.startsWith("EO-"))
+  "EO não altera os 54 pacotes",
+  PUZZLES.length === 54 && !PUZZLES.some((p) => p.id.startsWith("EO-"))
 );
 teste(
   "EO não mexe no progresso dos setores",

@@ -4,14 +4,14 @@
  * Um setor só abre o seguinte quando TODOS os pacotes dele foram resolvidos.
  * Os setores 01, 02 e 03 liberam o próximo na hora.
  *
- * O Setor 05 tem 12 pacotes (RAM-501..512); os outros têm 6.
+ * O Setor 05 tem 24 pacotes (RAM-501..524); os outros têm 6.
  *
  * Tempo:
  *   - Setor 05: timer GLOBAL de 8 horas contado do deploy (ABERTURA_SETOR5_EM),
  *     independente de quando o jogador fechou o 04 ou os EO do 04. Antes de
  *     ABERTURA_SETOR5_EM ninguém entra; depois, quem tem o 04 (6/6) e os seis
  *     EO entra na hora.
- *   - Setor 06: 12 horas contadas do 12º pacote do 05 (concluidoEm + gateMs),
+ *   - Setor 06: 12 horas contadas do último pacote do 05 (concluidoEm + gateMs),
  *     gravado em `ram.setores.v1`:
  *
  *   { v: 1, portoes: { "5": { concluidoEm: 1797…, gateMs: 43200000 } } }
@@ -25,9 +25,9 @@
  */
 
 export const PACOTES_POR_SETOR = 6;
-export const PACOTES_SETOR5 = 12;
+export const PACOTES_SETOR5 = 24;
 
-/** Quantos pacotes um setor tem (o 05 tem doze; os demais, seis). */
+/** Quantos pacotes um setor tem (o 05 tem vinte e quatro; os demais, seis). */
 export function pacotesDoSetor(setor) {
   return setor === 5 ? PACOTES_SETOR5 : PACOTES_POR_SETOR;
 }
