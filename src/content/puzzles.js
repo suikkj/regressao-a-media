@@ -756,7 +756,7 @@ hints: [
     id: "RAM-514", sector: 6, tier: 5, title: "Nove...Interlocutor?",
     brief: "Hmmm olá? Eu não entendi muito bem o que eu to fazendo aqui. Eu achei a sua câmera no chão, Orib- Oribela?? Você tava aqui? Por que você tava num labirinto? Se você tiver uma conexão com essa câmera, olá! Meu nome é Desi. Eu cai aqui e não sei muito onde eu tô mas eu gostaria de sair daqui e te achar se possível. Me manda alguma mensagem se conseguir comunicação.",
     artifacts: [],
-    fields: ["Qual o status de Nove Interlocutor"],
+    fields: ["Quem é o Nove Interlocutor?"],
     hints: [
       "Não tem nada escondido aqui. Leia a mensagem com calma.",
       "Interlocutor é quem está falando com você. Este é novo.",
