@@ -701,9 +701,9 @@ artifacts: [
     ],
     fields: ["Flor 1 · nome científico", "Flor 2 · nome científico", "Flor 3 · nome científico", "Flor 4 · nome científico"],
 hints: [
-      "Ninguém pisou nessas flores. Alguém cortou cada uma ao meio e olhou de cima.",
-      "Em cima está a família, embaixo está o parente. As fichas têm dez convidados, e só quatro foram pisados pelo desenho.",
-      "Quem escreveu as fichas já morreu, e as flores se casaram de novo. Descubra como cada uma assina hoje. A última nunca teve mato: é filha de estufa.",
+      "Os desenhos do chão são flores cortadas e vistas de cima, do jeito que os botânicos desenham. Cada anel é uma parte: por fora as pétalas, depois os pontinhos de pólen, e no centro o miolo. Conte as peças de cada anel.",
+      "A contagem diz de que família a flor é, mas mais de uma ficha serve para a mesma família. Para desempatar, compare a marca embaixo de cada desenho com a descrição das fichas: ela mostra um detalhe da planta.",
+      "Os nomes das fichas são antigos, e os botânicos já trocaram quase todos. Pesquise cada um e responda com o nome científico usado hoje, na ordem do chão. A quarta é um cruzamento de estufa: a ficha só diz de quem ela descende.",
     ],
   },
   {
