@@ -197,9 +197,7 @@ export function marcarSetorConcluido(setor, quando = Date.now()) {
  * chama distingue "lacrado por conteúdo" de "lacrado por tempo" olhando o
  * número de pacotes do setor anterior.
  *
- * O Setor 05 não usa carimbo por jogador: ele abre no instante global
- * `ABERTURA_SETOR5_EM` (commit + 8h), valendo para quem fechou o 04 e os EO
- * hoje ou há dias. O Setor 06 usa as 12h contadas do último pacote do 05.
+ * Hoje nenhum setor tem espera (ver setores.js), então isto devolve 0.
  */
 export function restanteSetor(solved, setor, agora = Date.now()) {
   if (ABRE_SETORES) return 0;
@@ -313,10 +311,7 @@ export function setorDesbloqueado(solved, setor) {
 
 /**
  * Setor 1 sempre aberto. Do 2 em diante: o anterior precisa estar 100%
- * concluído. Os setores 01, 02 e 03 liberam o próximo na hora; o setor 05
- * abre num instante global marcado no código (`ABERTURA_SETOR5_EM`, commit
- * + 8h), independente de quanto tempo faz que o jogador fechou o 04 e os EO;
- * o setor 06 abre 12h depois de o 05 fechar (12/12).
+ * concluído. Todos liberam o próximo na hora, sem espera.
  *
  * O Setor 05 exige também os seis selos EO do pós-Setor 04. O argumento
  * `eoResolvidos` é um Set com os ids EO já reconhecidos; quando omitido,

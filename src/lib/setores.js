@@ -2,19 +2,12 @@
  * PORTÃO ENTRE SETORES
  *
  * Um setor só abre o seguinte quando TODOS os pacotes dele foram resolvidos.
- * Os setores 01, 02 e 03 liberam o próximo na hora.
+ * Nenhum setor tem espera: fechou um, o próximo abre na hora.
  *
  * Os setores 05 (RAM-501..512) e 06 (RAM-513..524) têm 12 pacotes; os outros, 6.
  *
- * Tempo:
- *   - Setor 05: timer GLOBAL de 8 horas contado do deploy (ABERTURA_SETOR5_EM),
- *     independente de quando o jogador fechou o 04 ou os EO do 04. Antes de
- *     ABERTURA_SETOR5_EM ninguém entra; depois, quem tem o 04 (6/6) e os seis
- *     EO entra na hora.
- *   - Setor 06: 12 horas contadas do 12º pacote do 05 (concluidoEm + gateMs),
- *     gravado em `ram.setores.v1`:
- *
- *   { v: 1, portoes: { "5": { concluidoEm: 1797…, gateMs: 43200000 } } }
+ * Tempo: desligado. O mecanismo continua aqui (carimbo em `ram.setores.v1` +
+ * regra atual) para o dia em que um setor voltar a ter espera.
  *
  * `concluidoEm` é a ENTRADA (quando o último pacote caiu) e `gateMs` é a regra
  * usada naquele dia. A leitura recalcula com a regra ATUAL: se o cooldown
@@ -35,15 +28,11 @@ export function pacotesDoSetor(setor) {
   return PACOTES_POR_SETOR;
 }
 
-/** 12 horas entre fechar o Setor 05 e o Setor 06 abrir. */
-export const GATE_SETOR6_MS = 12 * 60 * 60 * 1000;
+/** Espera entre fechar o Setor 05 e o Setor 06 abrir. Zero: sem timer. */
+export const GATE_SETOR6_MS = 0;
 
-/**
- * Instante (epoch ms) em que o Setor 05 abre para todo mundo: o commit do
- * deploy + 8 horas. Não depende de quando cada um fechou o Setor 04 nem os
- * EO. 2026-12-21 11:45:00 BRT.
- */
-export const ABERTURA_SETOR5_EM = 1797864300000;
+/** Instante em que o Setor 05 abre para todos. Zero: sem hora marcada. */
+export const ABERTURA_SETOR5_EM = 0;
 
 /** Portão de saída de um setor concluído para o próximo. */
 export function gateDoSetor(setorConcluido) {

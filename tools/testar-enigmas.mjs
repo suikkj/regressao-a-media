@@ -369,7 +369,7 @@ for (const [id, v] of variantesRec) {
 
 console.log("\nPORTÃO ENTRE SETORES");
 const T0 = Date.parse("2026-11-29T17:00:00-03:00");
-teste("portão do setor 06 é 12h", GATE_SETOR6_MS === 12 * 60 * 60 * 1000, `${GATE_SETOR6_MS}`);
+teste("nenhum setor tem espera", GATE_SETOR6_MS === 0 && ABERTURA_SETOR5_EM === 0 && [1, 2, 3, 4, 5].every((n) => gateDoSetor(n) === 0));
 teste(
   "setores 05 e 06 têm 12 pacotes e os outros 6",
   PACOTES_SETOR5 === 12 && pacotesDoSetor(6) === 12 && PACOTES_POR_SETOR === 6 && pacotesDoSetor(5) === 12 && pacotesDoSetor(4) === 6
@@ -378,38 +378,15 @@ teste(
   "setores 01 a 04 liberam o próximo na hora",
   gateDoSetor(1) === 0 && gateDoSetor(2) === 0 && gateDoSetor(3) === 0 && gateDoSetor(4) === 0
 );
-teste("setor 05 espera 12h para liberar o 06", gateDoSetor(5) === GATE_SETOR6_MS);
 teste(
   "portão do setor 03 não conta espera",
   restanteDePortao({ concluidoEm: T0 }, T0, gateDoSetor(3)) === 0
 );
-teste(
-  "portão recém-concluído do setor 05 conta 12h",
-  restanteDePortao({ concluidoEm: T0 }, T0, gateDoSetor(5)) === GATE_SETOR6_MS
-);
-teste(
-  "portão do 05 a 1s do fim ainda bloqueia",
-  restanteDePortao({ concluidoEm: T0 }, T0 + GATE_SETOR6_MS - 1000, gateDoSetor(5)) === 1000
-);
-teste(
-  "portão do 05 vencido libera",
-  restanteDePortao({ concluidoEm: T0 }, T0 + GATE_SETOR6_MS, gateDoSetor(5)) === 0
-);
 teste("sem carimbo não bloqueia", restanteDePortao(null, T0) === 0);
-teste(
-  "abertura global do setor 05: 8 horas",
-  restanteAberturaSetor5(ABERTURA_SETOR5_EM - 8 * 60 * 60 * 1000) === 8 * 60 * 60 * 1000 &&
-    restanteAberturaSetor5(ABERTURA_SETOR5_EM - 1000) === 1000 &&
-    restanteAberturaSetor5(ABERTURA_SETOR5_EM) === 0 &&
-    restanteAberturaSetor5(ABERTURA_SETOR5_EM + 60000) === 0
-);
+teste("setor 05 não tem hora marcada", restanteAberturaSetor5(T0) === 0);
 
 const ateSetor4 = new Set(PUZZLES.filter((p) => p.sector <= 4).map((p) => p.id));
 const eoSeis = new Set(["EO-01", "EO-02", "EO-03", "EO-04", "EO-05", "EO-06"]);
-teste(
-  "setor 05 não abre antes da hora marcada, mesmo com 04 e EO completos",
-  !setorLiberado(ateSetor4, 5, ABERTURA_SETOR5_EM - 1000, eoSeis)
-);
 teste(
   "setor 05 exige os seis EO",
   !setorLiberado(ateSetor4, 5, ABERTURA_SETOR5_EM, new Set()) &&
@@ -417,11 +394,11 @@ teste(
     !setorLiberado(ateSetor4, 5, ABERTURA_SETOR5_EM, new Set(["EO-01", "EO-02", "EO-03"]))
 );
 teste(
-  "setor 05 abre na hora marcada com 04 completo e os seis EO",
+  "setor 05 abre com 04 completo e os seis EO",
   setorLiberado(ateSetor4, 5, ABERTURA_SETOR5_EM, eoSeis)
 );
 teste(
-  "setor 05 não abre sem o 04 completo mesmo depois das 8h",
+  "setor 05 não abre sem o 04 completo ",
   !setorLiberado(new Set(), 5, ABERTURA_SETOR5_EM, eoSeis)
 );
 teste("setor 04 não exige EO", setorLiberado(ateSetor4, 4, T0, new Set()));
@@ -435,14 +412,10 @@ teste("setor 04 não exige EO", setorLiberado(ateSetor4, 4, T0, new Set()));
   };
   const ate5 = new Set(PUZZLES.filter((p) => p.sector <= 5).map((p) => p.id));
   mem.set("ram.setores.v1", JSON.stringify({ v: 1, portoes: { 5: { concluidoEm: T0 } } }));
-  const dozeH = 12 * 60 * 60 * 1000;
   teste("setor 05 completo conta 12 de 12", setorConcluido(ate5, 5) && resolvidosNoSetor(ate5, 5) === 12);
-  teste(
-    "setor 06 espera 12h depois do 05",
-    restanteSetor(ate5, 6, T0 + dozeH - 1000) === 1000 &&
-      !setorLiberado(ate5, 6, T0 + dozeH - 1000, eoSeis)
-  );
-  teste("setor 06 abre depois das 12h", setorLiberado(ate5, 6, T0 + dozeH, eoSeis));
+  teste("setor 06 abre no mesmo instante em que o 05 fecha", restanteSetor(ate5, 6, T0) === 0 && setorLiberado(ate5, 6, T0, eoSeis));
+  const falta1 = new Set([...ate5].filter((id) => id !== "RAM-512"));
+  teste("setor 06 continua fechado com o 05 incompleto", !setorLiberado(falta1, 6, T0, eoSeis));
   delete globalThis.localStorage;
 }
 
