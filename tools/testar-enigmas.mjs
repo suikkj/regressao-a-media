@@ -72,7 +72,7 @@ const digest = async (valor) => {
     .digest("hex");
 };
 
-const SEM_PISTA = [515, 516, 517, 518, 521, 522, 523, 524].map((n) => `RAM-${n}`);
+const SEM_PISTA = PUZZLES.filter((p) => p.sector === 6).map((p) => p.id);
 const pistasEsperadas = (id) => (id === "RAM-511" ? 4 : SEM_PISTA.includes(id) ? 0 : 3);
 
 console.log("\nESTRUTURA");
@@ -103,7 +103,7 @@ teste(
   })
 );
 teste(
-  "todo pacote tem 3 pistas (o RAM-511 tem 4; os Sem Dica e os de senha, nenhuma)",
+  "todo pacote tem 3 pistas (o RAM-511 tem 4; os do setor 06, nenhuma)",
   PUZZLES.every((p) => Array.isArray(p.hints) && p.hints.length === pistasEsperadas(p.id)),
   PUZZLES.filter((p) => p.hints?.length !== pistasEsperadas(p.id)).map((p) => p.id).join(",")
 );
@@ -566,6 +566,16 @@ console.log("\nTROCA DO SETOR 06 — PROGRESSO ANTIGO");
   const portoes = JSON.parse(mem.get("ram.setores.v1")).portoes;
   teste("guarda o carimbo do 05 e solta o do 06", Boolean(portoes[5]) && !portoes[6]);
   delete globalThis.localStorage;
+}
+
+{
+  const fonte = readFileSync(join(root, "src", "components", "PuzzleView.jsx"), "utf8");
+  teste("não há botão de próximo no topo do pacote", !fonte.includes("pz__next"));
+  teste(
+    "o próximo só aparece dentro da recompensa",
+    fonte.split("onClick={onProximo}").length === 2 &&
+      fonte.indexOf("onClick={onProximo}") > fonte.indexOf('className="reward"')
+  );
 }
 
 console.log("\nNORMALIZAÇÃO");

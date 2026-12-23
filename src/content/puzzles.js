@@ -746,22 +746,14 @@ hints: [
       { k: "image", src: "/arquivos/s5/RAM-513_planta.png", name: "RAM-513_planta.png", meta: "814 KB · PNG" },
     ],
     fields: ["Onde ela foi vista na visão do Carlito?"],
-    hints: [
-      "A planta do andar não diz onde ele começou. Ele também não.",
-      "Esqueça a distância. Anote só para que lado ele vira, na ordem.",
-      "Só existe um caminho na planta com essas mesmas curvas. Ela está na porta bem à frente dele quando o sinal cai.",
-    ],
+    hints: [],
   },
   {
     id: "RAM-514", sector: 6, tier: 5, title: "Nove...Interlocutor?",
     brief: "Hmmm olá? Eu não entendi muito bem o que eu to fazendo aqui. Eu achei a sua câmera no chão, Orib- Oribela?? Você tava aqui? Por que você tava num labirinto? Se você tiver uma conexão com essa câmera, olá! Meu nome é Desi. Eu cai aqui e não sei muito onde eu tô mas eu gostaria de sair daqui e te achar se possível. Me manda alguma mensagem se conseguir comunicação.",
     artifacts: [],
     fields: ["Quem é o Nove Interlocutor?"],
-    hints: [
-      "Não tem nada escondido aqui. Leia a mensagem com calma.",
-      "Interlocutor é quem está falando com você. Este é novo.",
-      "A câmera era de uma pessoa, mas quem fala é outra. Ela se apresenta.",
-    ],
+    hints: [],
   },
   {
     id: "RAM-515", sector: 6, tier: 5, title: "É o Kali falando?",
@@ -814,11 +806,7 @@ hints: [
       { k: "image", src: "/arquivos/s5/RAM-519_SQ-012.png", name: "RAM-519_SQ-012.png", meta: "48 KB · PNG" },
     ],
     fields: ["Qual foi a ordem que o Kali passou?"],
-    hints: [
-      "As três folhas têm o mesmo desenho por baixo do chiado. Só o tamanho mudou, e a tabela diz quanto.",
-      "Desfaça a mudança de cada uma até as três voltarem ao mesmo tamanho. Número negativo não encolhe: ele vira a folha, trocando esquerda e direita.",
-      "Sobreposição. Ponha as três uma em cima da outra num editor de imagem e use o modo Diferença nas duas de cima.",
-    ],
+    hints: [],
   },
   {
     id: "RAM-520", sector: 6, tier: 5, title: "Os sacrificantes",
@@ -827,11 +815,7 @@ hints: [
       { k: "image", src: "/arquivos/s5/RAM-520_depoimentos.png", name: "RAM-520_depoimentos.png", meta: "3,1 MB · PNG" },
     ],
     fields: ["Me fale o nome de quem essa pessoa matou?"],
-    hints: [
-      "Compare onde cada um diz que estava e com quem.",
-      "Quando dois depoimentos não cabem juntos, um dos dois é mentira. Ache quem briga com mais de uma pessoa.",
-      "Quem matou não quis falar o nome, mas escreveu mesmo assim. Uma letra por frase.",
-    ],
+    hints: [],
   },
   {
     id: "RAM-521", sector: 6, tier: 5, title: "CRIPTOGRAFADO",

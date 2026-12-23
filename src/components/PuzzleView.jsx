@@ -443,13 +443,6 @@ export default function PuzzleView({
         <button type="button" className="linkback" onClick={onVoltar}>
           ← setor {String(puzzle.sector).padStart(2, "0")}
         </button>
-        {proximo ? (
-          <button type="button" className="pz__next" onClick={onProximo}>
-            <span>{proximo.sector !== puzzle.sector ? "próximo setor" : "próximo"}</span>
-            <b>{proximo.id}</b>
-            <span aria-hidden="true">→</span>
-          </button>
-        ) : null}
       </div>
 
       <header className="pz__head">
