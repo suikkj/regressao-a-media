@@ -687,7 +687,7 @@ hints: [
     brief:
       "ME LEVOU A UM ANDAR LINDO CHEIO DE FLORES! Nem sabia que podia ter tantos andares assim nesse labirinto. Será que eu to na torre labiríntica de Istarossa? Independente do que for, QUE BOM QUE É NÃO VER PEDRA AMÉM AGALEON. Acho que vou até fazer um acampamentinho aqui. Eu posso fazer uma enxadinha com o que tem na minha mochila e fazer uma colheita hihihi AI QUE DIA BOM. Cansei de comer só cenoura dourada. Eu sei que provavelmente essa sala tem seus próprios enigmas já que sempre tem uma sequência de flores no chão MAS EU NÃO ME IMPORTO COM ISSO AGORA QUE BOM É TOCAR EM GRAMA DENOVO\n\nQuais as flores?",
 artifacts: [
-      { k: "image", src: "/arquivos/s5/RAM-510_andar11_chao.png", name: "RAM-510_andar11_chao.png", meta: "1,3 MB · PNG" },
+      { k: "image", src: "/arquivos/s5/RAM-510_andar11_chao.png", name: "RAM-510_andar11_chao.png", meta: "1,2 MB · PNG" },
       { k: "image", src: "/arquivos/s5/RAM-510_ficha_01.png", name: "RAM-510_ficha_01.png", meta: "205 KB · PNG" },
       { k: "image", src: "/arquivos/s5/RAM-510_ficha_02.png", name: "RAM-510_ficha_02.png", meta: "223 KB · PNG" },
       { k: "image", src: "/arquivos/s5/RAM-510_ficha_03.png", name: "RAM-510_ficha_03.png", meta: "209 KB · PNG" },
@@ -701,7 +701,7 @@ artifacts: [
     ],
     fields: ["Flor 1 · nome científico", "Flor 2 · nome científico", "Flor 3 · nome científico", "Flor 4 · nome científico"],
 hints: [
-      "Os desenhos do chão são flores cortadas e vistas de cima, do jeito que os botânicos desenham. Cada anel é uma parte: por fora as pétalas, depois os pontinhos de pólen, e no centro o miolo. Conte as peças de cada anel.",
+      "Os desenhos de cima são flores abertas, vistas de frente. Repare em quantas pétalas cada uma tem, se há poucos ou muitos pontinhos no meio e se alguma pétala é diferente das outras.",
       "A contagem diz de que família a flor é, mas mais de uma ficha serve para a mesma família. Para desempatar, compare a marca embaixo de cada desenho com a descrição das fichas: ela mostra um detalhe da planta.",
       "Os nomes das fichas são antigos, e os botânicos já trocaram quase todos. Pesquise cada um e responda com o nome científico usado hoje, na ordem do chão. A quarta é um cruzamento de estufa: a ficha só diz de quem ela descende.",
     ],
