@@ -609,7 +609,7 @@ artifacts: [
       { k: "image", src: "/arquivos/s5/RAM-505_cartao_16.jpg", name: "RAM-505_cartao_16.jpg", meta: "95 KB · JPG" },
       { k: "image", src: "/arquivos/s5/RAM-505_cartao_17.jpg", name: "RAM-505_cartao_17.jpg", meta: "95 KB · JPG" },
     ],
-    fields: ["Qual o nome do Quinto Projeto da PGPM?"],
+    fields: ["Qual o nome do Décimo Segundo Projeto da PGPM?"],
 hints: [
       "Antes de tela, as máquinas comiam papelão. Um canto mordido diz qual lado é o de cima.",
       "Quando dois cartões brigam pelo mesmo lugar, o mais novo ganha.",
