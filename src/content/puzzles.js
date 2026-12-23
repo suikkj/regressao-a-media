@@ -701,9 +701,9 @@ artifacts: [
     ],
     fields: ["Flor 1 · nome científico", "Flor 2 · nome científico", "Flor 3 · nome científico", "Flor 4 · nome científico"],
 hints: [
-      "O chão não desenhou a flor. Desenhou a planta baixa dela.",
-      "Conte o que cada uma tem e descubra o sobrenome da família.",
-      "As fichas são velhas, e flor também troca de nome. O jardim quer o de hoje.",
+      "Ninguém pisou nessas flores. Alguém cortou cada uma ao meio e olhou de cima.",
+      "Em cima está a família, embaixo está o parente. As fichas têm dez convidados, e só quatro foram pisados pelo desenho.",
+      "Quem escreveu as fichas já morreu, e as flores se casaram de novo. Descubra como cada uma assina hoje. A última nunca teve mato: é filha de estufa.",
     ],
   },
   {
